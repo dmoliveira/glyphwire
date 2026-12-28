@@ -1,0 +1,72 @@
+import argparse
+import sys
+
+from ._json import MAX_BYTES, dump, load
+from .actions import Action, decode, encode
+from .records import HINT, counter, pack, select, unpack
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(prog="glyphwire")
+    commands = parser.add_subparsers(dest="command", required=True)
+    for name in ("encode", "decode", "pack", "unpack"):
+        commands.add_parser(name)
+    for name in ("filter", "stream"):
+        cmd = commands.add_parser(name, help="compress explicitly selected JSON tool data")
+        cmd.add_argument("--encoding", default="o200k_base", choices=["o200k_base", "cl100k_base"])
+        cmd.add_argument("--minimum", type=int, default=8)
+        cmd.add_argument("--stats", action="store_true")
+    args = parser.parse_args(argv)
+
+    def transform(raw, count):
+        if len(raw) > MAX_BYTES:
+            return raw
+        result = select(raw.decode("utf-8"), count, args.minimum)
+        if args.stats:
+            print(
+                dump({"mode": result.kind, "before": result.before, "after": result.after}),
+                file=sys.stderr,
+            )
+        return result.text.encode()
+
+    try:
+        stream = sys.stdin.buffer
+        if args.command in {"filter", "stream"}:
+            if args.minimum < 0:
+                parser.error("--minimum must be nonnegative")
+            count = counter(args.encoding)
+            if args.command == "stream":
+                # Each record is a JSON string, so line breaks in payloads are unambiguous.
+                for line in stream:
+                    value = load(line.decode())
+                    if type(value) is not str:
+                        raise ValueError("expected a JSON string")
+                    print(dump(transform(value.encode(), count).decode()), flush=True)
+            else:
+                raw = stream.read(MAX_BYTES + 1)
+                try:
+                    data = transform(raw, count)
+                except UnicodeDecodeError:
+                    data = raw
+                sys.stdout.buffer.write(data)
+                if len(raw) > MAX_BYTES:
+                    import shutil
+
+                    shutil.copyfileobj(stream, sys.stdout.buffer)
+            return 0
+
+        data = stream.read(MAX_BYTES + 1).decode("utf-8").removesuffix("\n")
+        if args.command == "encode":
+            output = encode(Action.from_dict(load(data)))
+        elif args.command == "decode":
+            output = dump(decode(data).as_dict())
+        elif args.command == "pack":
+            output = pack(load(data))
+        else:
+            output = dump(unpack(data.removeprefix(HINT)))
+        print(output)
+        return 0
+    except ImportError:
+        parser.exit(2, "install glyphwire[tokens] for token counting\n")
+    except (ValueError, OSError):
+        parser.exit(2, "invalid or unsupported input, or tokenizer unavailable\n")
