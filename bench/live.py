@@ -1,0 +1,147 @@
+"""Matched local experiments. Raw observations are flushed after every task."""
+
+import argparse
+import hashlib
+import json
+import platform
+import random
+from dataclasses import asdict
+from datetime import UTC, datetime
+from pathlib import Path
+
+import tiktoken
+
+from glyphwire._json import dump
+from glyphwire.records import counter
+
+from .agent import Agent, message
+from .languages import ARMS
+from .local import Local
+from .tasks import tasks
+
+FAMILIES = ("route", "lookup", "handoff", "repair")
+DEFAULT_ARMS = ("english", "json", "brief", "wire", "letters", "brief_table")
+
+
+def schedule(cases, arms, seed, cycles):
+    """Random complete blocks in two sweeps with reverse positions on the second."""
+    rng = random.Random(seed)
+    for cycle in range(cycles):
+        order = {}
+        for task in cases:
+            group = [a for a in arms if task.rows or a not in ("letters", "brief_table")]
+            if len(group) < 2:
+                raise ValueError("need at least two distinct arms per task")
+            rng.shuffle(group)
+            order[task.key] = group
+        for reverse in range(2):
+            sweep = list(cases)
+            rng.shuffle(sweep)
+            for task in sweep:
+                group = order[task.key][:: (-1 if reverse else 1)]
+                for pos, arm in enumerate(group):
+                    yield task, arm, 2 * cycle + reverse, pos
+
+
+def signature(cases):
+    return hashlib.sha256(dump([asdict(t) for t in cases]).encode()).hexdigest()
+
+
+def stamp():
+    return datetime.now(UTC).isoformat(timespec="seconds")
+
+
+def run(args):
+    cases = tasks(args.n, args.seed, args.families, args.start)
+    steps = list(schedule(cases, args.arms, args.seed, args.cycles))
+    if (
+        args.cycles < 1
+        or len(set(args.arms)) != len(args.arms)
+        or len({c.key for c in cases}) != len(cases)
+    ):
+        raise ValueError("positive cycles, unique arms and families required")
+    count = counter()
+    count("warm counter")
+    llm = Local()
+    props = llm.request("/props")
+    if props["total_slots"] != 1:
+        raise ValueError("run with a single slot")
+    config = dict(
+        seed=args.seed,
+        n=args.n,
+        start=args.start,
+        families=args.families,
+        arms=args.arms,
+        cycles=args.cycles,
+        constrained=not args.free,
+        cache=args.cache,
+        expected=len(steps),
+        cases_sha256=signature(cases),
+        model=Path(props["model_path"]).name,
+        build=props["build_info"],
+        ctx=props["default_generation_settings"]["n_ctx"],
+        platform=platform.system() + " " + platform.release() + " " + platform.machine(),
+        python=platform.python_version(),
+        tiktoken=tiktoken.__version__,
+        temperature=0,
+        generation_seed=72,
+        max_tokens=96,
+    )
+    target = Path(args.out)
+    if args.resume:
+        old = json.loads((target / "config.json").read_text())
+        if {k: old[k] for k in config} != config:
+            raise ValueError("resume requires identical parameters")
+        rows = [
+            json.loads(line) for line in (target / "observations.jsonl").read_text().splitlines()
+        ]
+        for row, (task, arm, rep, pos) in zip(rows, steps[: len(rows)], strict=True):
+            if (row["task_id"], row["arm"], row["rep"], row["pos"]) != (task.key, arm, rep, pos):
+                raise ValueError("unexpected partial file ordering")
+        start = len(rows)
+    else:
+        target.mkdir(parents=True, exist_ok=False)
+        (target / "config.json").write_text(
+            json.dumps({**config, "started": stamp()}, indent=2) + "\n"
+        )
+        start = 0
+    print(dump(config), flush=True)
+    for _ in range(2):
+        llm.chat([message("user", "Return just the word ready.")])
+    with (target / "observations.jsonl").open("a") as out:
+        for i, (task, arm, rep, pos) in enumerate(steps[start:], start):
+            row = Agent(task, arm, llm, count, constrained=not args.free, cache=args.cache).run()
+            row.update(rep=rep, pos=pos, index=i, utc=stamp())
+            print(dump(row), file=out, flush=True)
+            print(
+                i + 1,
+                "/",
+                len(steps),
+                task.key,
+                arm,
+                row["outcome"],
+                row["elapsed_seconds"],
+                flush=True,
+            )
+    print("Completed", len(steps), "observations", stamp(), flush=True)
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--out", required=True)
+    p.add_argument("--seed", type=int, default=811)
+    p.add_argument("--n", type=int, default=1, help="tasks per family")
+    p.add_argument("--start", type=int, default=0)
+    p.add_argument("--cycles", type=int, default=1, help="each cycle includes both orders")
+    p.add_argument("--families", nargs="+", choices=FAMILIES, default=list(FAMILIES))
+    p.add_argument("--arms", nargs="+", choices=list(ARMS), default=list(DEFAULT_ARMS))
+    p.add_argument(
+        "--cache", action="store_true", help="reuse prefixes only after turn one in a session"
+    )
+    p.add_argument("--free", action="store_true", help="disable grammar masks in all arms")
+    p.add_argument("--resume", action="store_true")
+    run(p.parse_args())
+
+
+if __name__ == "__main__":
+    main()
