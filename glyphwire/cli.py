@@ -3,7 +3,7 @@ import sys
 
 from ._json import MAX_BYTES, dump, load
 from .actions import Action, decode, encode
-from .records import HINT, counter, pack, select, unpack
+from .records import counter, optimize, pack, restore
 
 
 def main(argv=None):
@@ -21,7 +21,7 @@ def main(argv=None):
     def transform(raw, count):
         if len(raw) > MAX_BYTES:
             return raw
-        result = select(raw.decode("utf-8"), count, args.minimum)
+        result = optimize(raw.decode("utf-8"), count, args.minimum)
         if args.stats:
             print(
                 dump({"mode": result.kind, "before": result.before, "after": result.after}),
@@ -37,8 +37,10 @@ def main(argv=None):
             count = counter(args.encoding)
             if args.command == "stream":
                 # Each record is a JSON string, so line breaks in payloads are unambiguous.
-                for line in stream:
-                    value = load(line.decode())
+                while line := stream.readline(MAX_BYTES + 2):
+                    if len(line) > MAX_BYTES + 1:
+                        raise ValueError("oversize frame")
+                    value = load(line.decode().removesuffix("\n"))
                     if type(value) is not str:
                         raise ValueError("expected a JSON string")
                     print(dump(transform(value.encode(), count).decode()), flush=True)
@@ -55,7 +57,10 @@ def main(argv=None):
                     shutil.copyfileobj(stream, sys.stdout.buffer)
             return 0
 
-        data = stream.read(MAX_BYTES + 1).decode("utf-8").removesuffix("\n")
+        raw = stream.read(MAX_BYTES + 2)
+        if len(raw) > MAX_BYTES + 1:
+            raise ValueError("oversize input")
+        data = raw.decode("utf-8").removesuffix("\n")
         if args.command == "encode":
             output = encode(Action.from_dict(load(data)))
         elif args.command == "decode":
@@ -63,7 +68,7 @@ def main(argv=None):
         elif args.command == "pack":
             output = pack(load(data))
         else:
-            output = dump(unpack(data.removeprefix(HINT)))
+            output = dump(restore(data))
         print(output)
         return 0
     except ImportError:

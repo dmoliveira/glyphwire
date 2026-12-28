@@ -10,6 +10,7 @@ from glyphwire.catalog import menu
 from glyphwire.grammar import grammar
 from glyphwire.records import select
 
+from . import bound
 from .edits import check_line
 from .languages import ARMS, parse, render
 
@@ -63,11 +64,12 @@ def message(role, text):
 
 
 class Agent:
-    def __init__(self, task, arm, client, count, *, constrained=True, cache=False):
+    def __init__(self, task, arm, client, count, *, constrained=True, cache=False, layout="menu"):
         self.task, self.client, self.count = task, client, count
         self.style, self.format = ARMS[arm]
         self.constrained = constrained
         self.cache = cache
+        self.layout = layout
         self.arm = arm
         self.sessions = []
         self.trace = []
@@ -80,11 +82,30 @@ class Agent:
         if new:
             self.history = [message("system", RULE)]
             self.sessions.append([])
-        if patch:
-            directions, gbnf = patch_language(patch, self.style)
+        slots = None
+        if self.layout == "bound" and not patch:
+            t = self.task
+            text, gbnf, slots, mode = bound.prompt(
+                family=t.family,
+                request=t.request,
+                context=t.context,
+                rows=t.rows if not self.trace else [],
+                mapping=t.mapping,
+                question=question,
+                first=not self.trace,
+                actions=actions,
+                style=self.style,
+                count=self.count,
+            )
+            if mode:
+                self.packet = mode
         else:
-            directions, gbnf = finite(actions, self.style)
-        self.history.append(message("user", question + "\n" + directions))
+            if patch:
+                directions, gbnf = patch_language(patch, self.style)
+            else:
+                directions, gbnf = finite(actions, self.style)
+            text = question + "\n" + directions
+        self.history.append(message("user", text))
         while True:
             constrained = gbnf if self.constrained else None
             t0 = time.perf_counter()
@@ -123,7 +144,9 @@ class Agent:
             try:
                 if choice["finish_reason"] != "stop":
                     raise ValueError("truncated")
-                if not patch and self.style == "letters":
+                if slots:
+                    a = slots.accept(raw.strip(" \t\n\r"))
+                elif not patch and self.style == "letters":
                     a = Offers(actions).accept(raw.strip(" \t\n\r"))
                 else:
                     a = parse(raw, self.style)
@@ -139,6 +162,8 @@ class Agent:
                 if self.repaired:
                     return None
                 self.repaired = True
+                if slots:
+                    slots = bound.Slots(actions)
                 self.history.append(
                     message(
                         "user",
@@ -149,7 +174,7 @@ class Agent:
     def solve(self):
         t = self.task
         prompt = t.question
-        if t.rows:
+        if t.rows and self.layout == "menu":
             data = dump(t.rows)
             if self.format == "table":
                 selection = select(data, self.count)

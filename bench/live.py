@@ -52,6 +52,8 @@ def stamp():
 
 
 def run(args):
+    if args.layout == "bound" and set(args.arms).intersection({"letters", "brief_table"}):
+        raise ValueError("bound layout requires --arms english json brief wire or a subset")
     cases = tasks(args.n, args.seed, args.families, args.start)
     steps = list(schedule(cases, args.arms, args.seed, args.cycles))
     if (
@@ -67,6 +69,7 @@ def run(args):
     if props["total_slots"] != 1:
         raise ValueError("run with a single slot")
     config = dict(
+        layout=args.layout,
         seed=args.seed,
         n=args.n,
         start=args.start,
@@ -90,6 +93,7 @@ def run(args):
     target = Path(args.out)
     if args.resume:
         old = json.loads((target / "config.json").read_text())
+        old.setdefault("layout", "menu")
         if {k: old[k] for k in config} != config:
             raise ValueError("resume requires identical parameters")
         rows = [
@@ -110,7 +114,15 @@ def run(args):
         llm.chat([message("user", "Return just the word ready.")])
     with (target / "observations.jsonl").open("a") as out:
         for i, (task, arm, rep, pos) in enumerate(steps[start:], start):
-            row = Agent(task, arm, llm, count, constrained=not args.free, cache=args.cache).run()
+            row = Agent(
+                task,
+                arm,
+                llm,
+                count,
+                constrained=not args.free,
+                cache=args.cache,
+                layout=args.layout,
+            ).run()
             row.update(rep=rep, pos=pos, index=i, utc=stamp())
             print(dump(row), file=out, flush=True)
             print(
@@ -129,6 +141,7 @@ def run(args):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--out", required=True)
+    p.add_argument("--layout", choices=["menu", "bound"], default="menu")
     p.add_argument("--seed", type=int, default=811)
     p.add_argument("--n", type=int, default=1, help="tasks per family")
     p.add_argument("--start", type=int, default=0)

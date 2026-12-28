@@ -1,0 +1,98 @@
+"""Verify experiment order, prompt fingerprints and semantic grading offline."""
+
+import argparse
+import json
+from pathlib import Path
+
+from glyphwire.records import counter
+
+from .agent import Agent
+from .live import schedule, signature
+from .tasks import tasks
+
+
+def read_run(path):
+    path = Path(path)
+    config = json.loads((path / "config.json").read_text())
+    rows = [json.loads(line) for line in (path / "observations.jsonl").read_text().splitlines()]
+    cases = tasks(config["n"], config["seed"], config["families"], config["start"])
+    if signature(cases) != config["cases_sha256"]:
+        raise ValueError("case set changed")
+    plan = list(schedule(cases, config["arms"], config["seed"], config["cycles"]))
+    if len(rows) != len(plan) or len(plan) != config["expected"]:
+        raise ValueError(f"incomplete data: {len(rows)} of {len(plan)}")
+    for i, (r, (t, arm, rep, pos)) in enumerate(zip(rows, plan, strict=True)):
+        if (r["task_id"], r["arm"], r["rep"], r["pos"], r["index"]) != (t.key, arm, rep, pos, i):
+            raise ValueError(f"unexpected order at {i}")
+    return config, cases, rows
+
+
+class Replay:
+    def __init__(self, trace):
+        self.trace = iter(trace)
+
+    def chat(self, history, cache=False, grammar=None):
+        t = next(self.trace)
+        return {
+            "choices": [{"finish_reason": t["stop"], "message": {"content": t["response"]}}],
+            "usage": {
+                "prompt_tokens": t["input"],
+                "completion_tokens": t["output"],
+                "prompt_tokens_details": {"cached_tokens": t["cached"]},
+            },
+            "timings": {
+                "prompt_n": t["input"] - t["cached"],
+                "predicted_n": t["output"],
+                "cache_n": t["cached"],
+                "prompt_ms": t["prefill_ms"],
+                "predicted_ms": t["decode_ms"],
+            },
+        }
+
+
+def comparable(row):
+    return {
+        **{
+            k: v
+            for k, v in row.items()
+            if k not in {"index", "utc", "elapsed_seconds", "rep", "pos"}
+        },
+        "trace": [{k: v for k, v in t.items() if k != "wall_ms"} for t in row["trace"]],
+    }
+
+
+def audit(path):
+    cfg, cases, rows = read_run(path)
+    case_map = {t.key: t for t in cases}
+    count = counter()
+    for row in rows:
+        replay = Replay(row["trace"])
+        fresh = Agent(
+            case_map[row["task_id"]],
+            row["arm"],
+            replay,
+            count,
+            constrained=cfg["constrained"],
+            cache=cfg["cache"],
+            layout=cfg.get("layout", "menu"),
+        ).run()
+        if comparable(fresh) != comparable(row):
+            raise ValueError(f"replay mismatch at {row['index']}")
+        if any(
+            min(t["input"], t["output"], t["cached"], t["prefill_ms"], t["decode_ms"], t["wall_ms"])
+            < 0
+            or t["cached"] > t["input"]
+            for t in row["trace"]
+        ):
+            raise ValueError("inconsistent usage")
+        total = sum(t["wall_ms"] for t in row["trace"])
+        if not 0 < total <= row["elapsed_seconds"] * 1000 + 0.05:
+            raise ValueError(f"inconsistent elapsed time at {row['index']}")
+    return len(rows)
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("run", nargs="+")
+    for run in p.parse_args().run:
+        print(run, audit(run), "verified observations")

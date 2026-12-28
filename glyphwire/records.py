@@ -127,8 +127,53 @@ def preprocess(
             and type(m.get("content")) is str
             and len(m["content"].encode()) <= MAX_BYTES
         ):
-            choice = select(m["content"], count, minimum)
+            choice = optimize(m["content"], count, minimum)
             output.append({**m, "content": choice.text})
         else:
             output.append(m.copy())
     return output
+
+
+def expand_columns(text: str) -> list[dict]:
+    """Decode the self-describing JSON variant with the same bounds as @."""
+    table = load(text)
+    if type(table) is not dict or set(table) != {"columns", "rows"}:
+        raise ValueError("expected columns and rows")
+    columns, values = table["columns"], table["rows"]
+    _columns(columns)
+    if type(values) is not list or not 1 <= len(values) <= MAX_ROWS:
+        raise ValueError("invalid row count")
+    # Reuse the canonical table decoder with its pre-expansion size check.
+    return unpack(HEADER + dump(columns) + "\n" + "\n".join(dump(r) for r in values))
+
+
+def optimize(raw: str, count: Callable[[str], int], minimum=8) -> Choice:
+    """Select amongst unmodified data and two reversible tabular layouts."""
+    if type(minimum) is not int or minimum < 0:
+        raise ValueError("expected a nonnegative minimum saving")
+    check_text(raw)
+    before = count(raw)
+    try:
+        rows = load(raw)
+        packet = pack(rows)
+        columns = dump({"columns": list(rows[0]), "rows": [list(row.values()) for row in rows]})
+        check_text(columns)
+        candidates = [(count(columns), "columns", columns)]
+        if len((HINT + packet).encode()) <= MAX_BYTES:
+            candidates.append((count(HINT + packet), "table", HINT + packet))
+        after, kind, text = min(candidates)
+        if before - after < max(1, minimum):
+            return Choice(raw, before, before, "small")
+        decoded = expand_columns(text) if kind == "columns" else unpack(packet)
+        if dump(decoded) != dump(rows):
+            raise ValueError("verification failed")
+        return Choice(text, before, after, kind)
+    except ValueError:
+        return Choice(raw, before, before, "unsupported")
+
+
+def restore(text: str) -> list[dict]:
+    """Use on a packet identified by the trusted transport, never on user input."""
+    if text.startswith((HINT, HEADER)):
+        return unpack(text.removeprefix(HINT))
+    return expand_columns(text)

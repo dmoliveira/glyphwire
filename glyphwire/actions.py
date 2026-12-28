@@ -87,7 +87,7 @@ class Action:
         if op not in FIELDS:
             raise ValueError("unknown operation")
         fields = RANGE if op == "read" and "start" in value else FIELDS[op]
-        if set(value) != {"op", *fields}:
+        if set(value) != {"op", *fields} or any(v is None for v in value.values()):
             raise ValueError("missing or extra fields")
         return cls(**value)
 

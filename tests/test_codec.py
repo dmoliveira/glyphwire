@@ -7,7 +7,7 @@ import unittest
 
 from glyphwire import Action, Offers, decode, encode
 from glyphwire._json import MAX_BYTES, dump, load
-from glyphwire.records import HINT, pack, preprocess, select, unpack
+from glyphwire.records import HINT, optimize, pack, preprocess, restore, select, unpack
 
 
 class Actions(unittest.TestCase):
@@ -189,8 +189,24 @@ class Records(unittest.TestCase):
         self.assertEqual(changed[-1], msgs[-1])
         self.assertEqual(changed[4]["tool_call_id"], "C")
         self.assertEqual(msgs[4]["content"], data)
-        self.assertEqual(changed[4]["content"], HINT + pack(json.loads(data)))
+        self.assertEqual(restore(changed[4]["content"]), json.loads(data))
         self.assertEqual(changed, preprocess(changed, tools={"scan"}, count=len))
+
+    def test_structural_baseline(self):
+        rows = [{"file": "a.hpp", "severity": "warning", "line": i} for i in range(30)]
+        choice = optimize(dump(rows), len)
+        self.assertEqual(choice.kind, "columns")
+        self.assertEqual(restore(choice.text), rows)
+        self.assertLess(choice.after, choice.before)
+        for text in [
+            '{"columns":["x","x"],"rows":[[1,2]]}',
+            '{"columns":["x"],"rows":[[2]],"drop":true}',
+            '{"columns":["a"],"rows":[[]]}',
+            "{}",
+            "null",
+        ]:
+            with self.assertRaises(ValueError):
+                restore(text)
 
     def test_size_limits(self):
         with self.assertRaises(ValueError):
