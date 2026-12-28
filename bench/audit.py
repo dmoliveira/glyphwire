@@ -6,16 +6,20 @@ from pathlib import Path
 
 from glyphwire.records import counter
 
-from .agent import Agent
-from .live import schedule, signature
-from .tasks import tasks
+from .live import generate_cases, runner, schedule, signature
 
 
 def read_run(path):
     path = Path(path)
     config = json.loads((path / "config.json").read_text())
     rows = [json.loads(line) for line in (path / "observations.jsonl").read_text().splitlines()]
-    cases = tasks(config["n"], config["seed"], config["families"], config["start"])
+    cases = generate_cases(
+        config.get("layout", "menu"),
+        config["n"],
+        config["seed"],
+        config["families"],
+        config["start"],
+    )
     if signature(cases) != config["cases_sha256"]:
         raise ValueError("case set changed")
     plan = list(schedule(cases, config["arms"], config["seed"], config["cycles"]))
@@ -67,7 +71,7 @@ def audit(path):
     count = counter()
     for row in rows:
         replay = Replay(row["trace"])
-        fresh = Agent(
+        fresh = runner(cfg.get("layout", "menu"))(
             case_map[row["task_id"]],
             row["arm"],
             replay,

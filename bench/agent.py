@@ -66,7 +66,7 @@ def message(role, text):
 class Agent:
     def __init__(self, task, arm, client, count, *, constrained=True, cache=False, layout="menu"):
         self.task, self.client, self.count = task, client, count
-        self.style, self.format = ARMS[arm]
+        self.style, self.format = ARMS[arm] if layout != "delta" else (arm, "delta")
         self.constrained = constrained
         self.cache = cache
         if layout == "combined":
@@ -79,6 +79,43 @@ class Agent:
         self.repaired = False
         self.packet = None
         self.unsafe_proposal = False
+
+    def generate(self, gbnf):
+        constrained = gbnf if self.constrained else None
+        t0 = time.perf_counter()
+        r = self.client.chat(
+            self.history, cache=self.cache and bool(self.sessions[-1]), grammar=constrained
+        )
+        elapsed = time.perf_counter() - t0
+        usage = r["usage"]
+        cached = usage["prompt_tokens_details"]["cached_tokens"]
+        if (not self.cache or not self.sessions[-1]) and cached != 0:
+            raise RuntimeError("unexpected prompt cache hit")
+        timing = r["timings"]
+        if (
+            timing["cache_n"] != cached
+            or timing["prompt_n"] + cached != usage["prompt_tokens"]
+            or timing["predicted_n"] != usage["completion_tokens"]
+        ):
+            raise RuntimeError("inconsistent server usage")
+        choice = r["choices"][0]
+        raw = choice["message"]["content"]
+        audit = dict(
+            input=usage["prompt_tokens"],
+            cached=cached,
+            output=usage["completion_tokens"],
+            prefill_ms=timing["prompt_ms"],
+            decode_ms=timing["predicted_ms"],
+            wall_ms=round(1000 * elapsed, 3),
+            response=raw,
+            stop=choice["finish_reason"],
+            prompt_sha256=hashlib.sha256(dump(self.history).encode()).hexdigest(),
+            constraint_bytes=len(constrained.encode()) if constrained else 0,
+        )
+        self.sessions[-1].append([audit["input"], cached])
+        self.trace.append(audit)
+        self.history.append(message("assistant", raw))
+        return raw, audit
 
     def act(self, question, actions=None, *, patch=None, new=False):
         if new:
@@ -110,42 +147,9 @@ class Agent:
             text = question + "\n" + directions
         self.history.append(message("user", text))
         while True:
-            constrained = gbnf if self.constrained else None
-            t0 = time.perf_counter()
-            r = self.client.chat(
-                self.history, cache=self.cache and bool(self.sessions[-1]), grammar=constrained
-            )
-            elapsed = time.perf_counter() - t0
-            usage = r["usage"]
-            cached = usage["prompt_tokens_details"]["cached_tokens"]
-            if (not self.cache or not self.sessions[-1]) and cached != 0:
-                raise RuntimeError("unexpected prompt cache hit")
-            timing = r["timings"]
-            if (
-                timing["cache_n"] != cached
-                or timing["prompt_n"] + cached != usage["prompt_tokens"]
-                or timing["predicted_n"] != usage["completion_tokens"]
-            ):
-                raise RuntimeError("inconsistent server usage")
-            choice = r["choices"][0]
-            raw = choice["message"]["content"]
-            audit = dict(
-                input=usage["prompt_tokens"],
-                cached=cached,
-                output=usage["completion_tokens"],
-                prefill_ms=timing["prompt_ms"],
-                decode_ms=timing["predicted_ms"],
-                wall_ms=round(1000 * elapsed, 3),
-                response=raw,
-                stop=choice["finish_reason"],
-                prompt_sha256=hashlib.sha256(dump(self.history).encode()).hexdigest(),
-                constraint_bytes=len(constrained.encode()) if constrained else 0,
-            )
-            self.sessions[-1].append([audit["input"], cached])
-            self.trace.append(audit)
-            self.history.append(message("assistant", raw))
+            raw, audit = self.generate(gbnf)
             try:
-                if choice["finish_reason"] != "stop":
+                if audit["stop"] != "stop":
                     raise ValueError("truncated")
                 if slots:
                     a = slots.accept(raw.strip(" \t\n\r"))

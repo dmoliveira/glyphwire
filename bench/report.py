@@ -68,7 +68,11 @@ def render(config, rows, results):
         "The second sweep reverses the first order.",
         "",
         (
-            "The candidate is **wire**. **brief** uses terse verbs, **english** uses fixed sentences, "
+            "The candidate **wire** sends an operator and integer. **alpha** spells the operator with letters. "
+            "**code** returns a compact expression. **brief**, **english** and **json** return complete line patches. "
+            "All receive the same selected line, syntactic options and STOP alternative."
+            if config.get("layout") == "delta"
+            else "The candidate is **wire**. **brief** uses terse verbs, **english** uses fixed sentences, "
             "and **json** uses minified action objects. "
             + (
                 "Each arm sees commands beside each choice and uses the same adaptive record optimizer. "

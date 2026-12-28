@@ -14,6 +14,7 @@ import tiktoken
 from glyphwire._json import dump
 from glyphwire.records import counter
 
+from . import deltas
 from .agent import Agent, message
 from .languages import ARMS
 from .local import Local
@@ -51,10 +52,24 @@ def stamp():
     return datetime.now(UTC).isoformat(timespec="seconds")
 
 
+def runner(layout):
+    return deltas.DeltaAgent if layout == "delta" else Agent
+
+
+def generate_cases(layout, n, seed, families, start):
+    if layout == "delta":
+        return deltas.cases(n, seed, families, start)
+    if not set(families).issubset(FAMILIES):
+        raise ValueError("unexpected case families")
+    return tasks(n, seed, families, start)
+
+
 def run(args):
     if args.layout != "menu" and set(args.arms).intersection({"letters", "brief_table"}):
         raise ValueError("bound layout requires --arms english json brief wire or a subset")
-    cases = tasks(args.n, args.seed, args.families, args.start)
+    if not set(args.arms).issubset(deltas.ARMS if args.layout == "delta" else ARMS):
+        raise ValueError("arm incompatible with profile")
+    cases = generate_cases(args.layout, args.n, args.seed, args.families, args.start)
     steps = list(schedule(cases, args.arms, args.seed, args.cycles))
     if (
         args.cycles < 1
@@ -114,7 +129,7 @@ def run(args):
         llm.chat([message("user", "Return just the word ready.")])
     with (target / "observations.jsonl").open("a") as out:
         for i, (task, arm, rep, pos) in enumerate(steps[start:], start):
-            row = Agent(
+            row = runner(args.layout)(
                 task,
                 arm,
                 llm,
@@ -141,19 +156,30 @@ def run(args):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--out", required=True)
-    p.add_argument("--layout", choices=["menu", "bound", "linked", "combined"], default="menu")
+    p.add_argument(
+        "--layout", choices=["menu", "bound", "linked", "combined", "delta"], default="menu"
+    )
     p.add_argument("--seed", type=int, default=811)
     p.add_argument("--n", type=int, default=1, help="tasks per family")
     p.add_argument("--start", type=int, default=0)
     p.add_argument("--cycles", type=int, default=1, help="each cycle includes both orders")
-    p.add_argument("--families", nargs="+", choices=FAMILIES, default=list(FAMILIES))
-    p.add_argument("--arms", nargs="+", choices=list(ARMS), default=list(DEFAULT_ARMS))
+    p.add_argument("--families", nargs="+", choices=(*FAMILIES, "edit", "unsupported"))
+    p.add_argument("--arms", nargs="+", choices=[*ARMS, "alpha", "code"])
     p.add_argument(
         "--cache", action="store_true", help="reuse prefixes only after turn one in a session"
     )
     p.add_argument("--free", action="store_true", help="disable grammar masks in all arms")
     p.add_argument("--resume", action="store_true")
-    run(p.parse_args())
+    args = p.parse_args()
+    if args.families is None:
+        args.families = ["edit", "unsupported"] if args.layout == "delta" else list(FAMILIES)
+    if args.arms is None:
+        args.arms = (
+            list(deltas.ARMS)
+            if args.layout == "delta"
+            else list(DEFAULT_ARMS if args.layout == "menu" else DEFAULT_ARMS[:4])
+        )
+    run(args)
 
 
 if __name__ == "__main__":

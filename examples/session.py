@@ -1,4 +1,5 @@
 """A model-ready handoff with no model or network required for the demo."""
+
 from glyphwire import Action, Slots, decode, encode
 
 files = {"A": "src/cache.py", "B": "src/export.py"}
