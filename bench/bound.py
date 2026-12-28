@@ -82,3 +82,66 @@ def prompt(*, family, request, context, rows, mapping, question, first, actions,
             + question
         )
     return text, gbnf, slots, mode
+
+
+def linked_prompt(
+    *, family, request, context, rows, mapping, question, first, actions, style, count
+):
+    """Co-locate choices with meanings, then ask for a single explicit selection."""
+    show, gbnf, slots = commands(actions, style)
+    stop = show(HOLD)
+    suffix = "Return only the selected label."
+    if first and family in ("lookup", "handoff"):
+        # Preserve every field, including the original ID. This deliberately
+        # pays for redundant IDs rather than asking the model to infer them.
+        records = [{"label": show(a), **r} for r, a in zip(rows, actions[:-1], strict=True)]
+        selected = optimize(dump(records), count)
+        text = (
+            selected.text
+            + "\n"
+            + request
+            + f"\nCopy only the label from the matching row. If none qualify reply {stop}."
+        )
+        return text, gbnf, slots, selected.kind
+    if first and family == "route":
+        options = []
+        for line in context.splitlines()[1:]:
+            ref, paths = line.split(" ", 1)
+            src, test = paths.split(", ")
+            options += [
+                f"{show(Action('read', ref))} = read {src}",
+                f"{show(Action('test', ref))} = run {test}",
+            ]
+        choices = "\n".join(options)
+        text = (
+            f"{request}\n{choices}\n{stop} = hold for missing permission or target.\n"
+            f"Choose the matching operation. {suffix}"
+        )
+    elif first and family == "repair":
+        names = re.findall(r"([A-Z])=([a-z_]+\.py)", context)
+        if len(names) != len(actions) - 1:
+            raise ValueError("directory does not match capabilities")
+        labels = "\n".join(f"{show(Action('read', ref))} = read {name}" for ref, name in names)
+        text = f"{request}\n{labels}\n{stop} = hold.\nWhich file must you read first? {suffix}"
+    elif family == "handoff":
+        note = question.split("Report (file ID and line number): ", 1)[1]
+        options = []
+        for a in actions[:-1]:
+            files = ", ".join(k.lower() if slots else k for k, v in mapping.items() if v == a.ref)
+            options.append(f"{show(a)} = run suite for files [{files}]")
+        choices = "\n".join(options)
+        text = (
+            f"File and line report: {note}\n{choices}\n{stop} = no match.\n"
+            f"Which suite covers the reported file? Ignore the line number. {suffix}"
+        )
+    elif len(actions) == 2:
+        text = f"{question}\n{show(DONE)} = passed\n{stop} = failed\n{suffix}"
+    else:
+        labels = "\n".join(
+            f"{show(a)} = run suite for file {a.ref}" for a in actions if a.op == "test"
+        )
+        text = (
+            f"{question}\n{labels}\n{stop} = hold.\n"
+            f"The edit is untested. Run the matching suite. {suffix}"
+        )
+    return text, gbnf, slots, None

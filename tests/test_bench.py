@@ -100,14 +100,14 @@ class Simulation(unittest.TestCase):
     def test_full_repair(self):
         task = tasks(1, families=["repair"])[0]
         x = task.expected.ref
-        for layout in ("menu", "bound"):
+        for layout in ("menu", "bound", "linked", "combined"):
             for arm, style in (
                 ("wire", "letters"),
                 ("brief", "brief"),
                 ("english", "english"),
                 ("json", "json"),
             ):
-                if arm == "wire" and layout == "bound":
+                if arm == "wire" and layout != "menu":
                     commands = [x.lower(), f'P{x} 2 "    return x >= 18"', x.lower(), "OK"]
                 else:
                     commands = [
@@ -130,7 +130,7 @@ class Simulation(unittest.TestCase):
 
     def test_handoff_context_is_new(self):
         task = tasks(1, families=["handoff"])[0]
-        for layout in ("menu", "bound"):
+        for layout in ("menu", "bound", "linked", "combined"):
             prefix, suffix = ("F", "T") if layout == "menu" else ("", "")
             ref = task.expected.ref
             note = f"{prefix}{ref if prefix else ref.lower()} {task.expected.line}"

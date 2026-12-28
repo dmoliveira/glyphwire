@@ -62,7 +62,7 @@ def render(config, rows, results):
     lines = [
         f"# {kind} generation with prefix reuse {cache}",
         "",
-        f"Model `{config['model']}` on {config['platform']}. llama.cpp `{config['build']}`. "
+        f"Profile `{config.get('layout', 'menu')}`. Model `{config['model']}` on {config['platform']}. llama.cpp `{config['build']}`. "
         f"Recorded {len(rows)} task attempts from {len(set(r['task_id'] for r in rows))} unique tasks. "
         f"Each arm ran {config['cycles'] * 2} times per included task. "
         "The second sweep reverses the first order.",
@@ -73,7 +73,7 @@ def render(config, rows, results):
             + (
                 "Each arm sees commands beside each choice and uses the same adaptive record optimizer. "
                 "The wire arm uses local lowercase aliases, STOP and OK, plus typed patches."
-                if config.get("layout") == "bound"
+                if config.get("layout") in ("bound", "linked", "combined")
                 else "The controls use compact JSON records. **letters** changes only the actions. "
                 "**brief_table** changes only the records. These last two controls run only for tasks with records."
             )

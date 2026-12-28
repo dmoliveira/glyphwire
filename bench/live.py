@@ -52,7 +52,7 @@ def stamp():
 
 
 def run(args):
-    if args.layout == "bound" and set(args.arms).intersection({"letters", "brief_table"}):
+    if args.layout != "menu" and set(args.arms).intersection({"letters", "brief_table"}):
         raise ValueError("bound layout requires --arms english json brief wire or a subset")
     cases = tasks(args.n, args.seed, args.families, args.start)
     steps = list(schedule(cases, args.arms, args.seed, args.cycles))
@@ -141,7 +141,7 @@ def run(args):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--out", required=True)
-    p.add_argument("--layout", choices=["menu", "bound"], default="menu")
+    p.add_argument("--layout", choices=["menu", "bound", "linked", "combined"], default="menu")
     p.add_argument("--seed", type=int, default=811)
     p.add_argument("--n", type=int, default=1, help="tasks per family")
     p.add_argument("--start", type=int, default=0)

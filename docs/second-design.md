@@ -10,3 +10,17 @@ In the second comparison, every arm sees the same command placement and record o
 2. Lock the profile before running indices 12–21, ten held-out instances per family, task seed 811. Use all four arms, the two matched orders, the same local model and no prompt reuse. These are new instances of the same synthetic templates. They are not an independent benchmark of other task distributions.
 3. Check free generation on five cases per family and prefix reuse on eight repair tasks. Record attempts, format retries and successful coverage with no pooled headline. Use the same gates and measurement boundaries as the [first protocol](experiment.md). Conditioning or constrained decoding only changes visible messages.
 4. Keep any further tuning out of this comparison. Record failures even when the formal gate fails on a single repeated instance. Do not silently switch a failed proposal to the expected answer.
+
+## Profile lock before the holdout
+
+The first pilot (`bound-dev`) used compact command columns and a direct file-to-suite map. Most repair failures came from accepting a premature finish or hold instead of a test. The second pilot (`linked-dev`) retained full row IDs, put text labels beside paths and removed the premature finish command from both arms. It grouped files by suite for the receiving agent, which harmed handoffs.
+
+Use `combined` on the held-out instances. It selects the direct-map `bound` design for the entire handoff task and `linked` for the other three families, for every arm, with no per-instance switching. On the first pilot sweep the compact candidate scored 2, 2, 3, 0 out of 4 on routing, lookup, handoff, repair. The revised scores were 3, 3, 0, 3. These tiny pilot results selected the design and cannot establish its quality. Both pilots remain replayable. The profile lock includes these exact commands.
+
+```sh
+python -m bench.live --layout combined --start 12 --n 10 --arms english json brief wire --out results/holdout
+python -m bench.live --layout combined --start 12 --n 5 --arms brief wire --free --out results/free
+python -m bench.live --layout combined --start 12 --n 8 --families repair --arms english json brief wire --cache --out results/cached
+```
+
+The selected profile uses the same layout choices for all baselines. Each trial has independent chat sessions. The cached test asks for prefix reuse after the first call of each repair only. Measured cache counters determine how much was reused.

@@ -69,6 +69,8 @@ class Agent:
         self.style, self.format = ARMS[arm]
         self.constrained = constrained
         self.cache = cache
+        if layout == "combined":
+            layout = "bound" if task.family == "handoff" else "linked"
         self.layout = layout
         self.arm = arm
         self.sessions = []
@@ -83,9 +85,10 @@ class Agent:
             self.history = [message("system", RULE)]
             self.sessions.append([])
         slots = None
-        if self.layout == "bound" and not patch:
+        if self.layout in ("bound", "linked") and not patch:
+            builder = bound.linked_prompt if self.layout == "linked" else bound.prompt
             t = self.task
-            text, gbnf, slots, mode = bound.prompt(
+            text, gbnf, slots, mode = builder(
                 family=t.family,
                 request=t.request,
                 context=t.context,
@@ -215,7 +218,7 @@ class Agent:
             self.tool_calls += 1
             test = self.act(
                 f"Replacement applied in memory to file {ref}. Select the next step.",
-                batch("test", t.ids) + [DONE, HOLD],
+                batch("test", t.ids) + ([HOLD] if self.layout == "linked" else [DONE, HOLD]),
             )
             if test != Action("test", ref):
                 return "invalid" if test is None else "wrong_test"
