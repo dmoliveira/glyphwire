@@ -18,6 +18,7 @@ SHARED = (
 )
 TARGETS = {**dict.fromkeys(SHARED, ".agents"), "claude": ".claude", "cline": ".cline"}
 ALIASES = {
+    "cline-cli": "cline",
     "claude-code": "claude",
     "github-copilot": "copilot",
     "deepseek-harness": "deepseek",

@@ -5,13 +5,23 @@ import re
 import sys
 from pathlib import Path
 
+from .install import ALIASES
 from .mcp import policies
 
 JSON_HOSTS = ("claude", "gemini", "muse", "antigravity", "cursor", "cline", "copilot", "generic")
-HOSTS = ("codex", "codex-app", "opencode", "vscode", *JSON_HOSTS)
+HOSTS = ("codex", "codex-app", "opencode", "vscode", "deepseek", "vibe", "cline-cli", *JSON_HOSTS)
 
 
-def render(host, name, tools, server, *, demo=False, use_path=False, symbols=None):
+def dialect(host):
+    return host if host in HOSTS else ALIASES.get(host, host)
+
+
+def render(host, name, tools, server, *, demo=False, use_path=False, symbols=None, required=False):
+    host = dialect(host)
+    if required and host not in ("codex", "codex-app"):
+        raise ValueError("--required is specific to Codex")
+    if host == "deepseek" and len(name) > 32:
+        raise ValueError("DeepSeek Harness names are limited to 32 characters")
     if host not in HOSTS or not re.fullmatch(r"[A-Za-z0-9_-]{1,64}", name):
         raise ValueError("expected a supported host and a simple server name")
     # A venv interpreter also works in GUI clients without the user's shell PATH.
@@ -46,12 +56,35 @@ def render(host, name, tools, server, *, demo=False, use_path=False, symbols=Non
         permitted = ["checks", "original"] if demo else list(modes)
     if any(any(ord(c) < 32 or ord(c) == 127 for c in arg) for arg in cmd):
         raise ValueError("control characters are not valid arguments")
-    if host in ("codex", "codex-app"):
+    if host in ("codex", "codex-app", "vibe"):
         # A JSON basic string without control characters is a TOML basic string too.
         command = json.dumps(cmd[0], ensure_ascii=False)
         args = json.dumps(cmd[1:], ensure_ascii=False)
-        return f"[mcp_servers.{name}]\ncommand = {command}\nargs = {args}"
-    if host == "opencode":
+        if host == "vibe":
+            return f'[[mcp_servers]]\nname = "{name}"\ntransport = "stdio"\ncommand = {command}\nargs = {args}'
+        suffix = "\nrequired = true" if required else ""
+        return f"[mcp_servers.{name}]\ncommand = {command}\nargs = {args}{suffix}"
+    if host == "deepseek":
+        # JSON is a YAML subset accepted by the headless CLI's --patch option.
+        transport = {"serverName": name, "transport": "stdio", "command": cmd[0], "args": cmd[1:]}
+        data = [
+            {
+                "insert": [
+                    {
+                        "id": "mcp-" + name,
+                        "name": "@deepseek-ai/dsh-mcp-client",
+                        "config": transport,
+                    }
+                ]
+            }
+        ]
+    elif host == "cline-cli":
+        data = {
+            "mcpServers": {
+                name: {"transport": {"type": "stdio", "command": cmd[0], "args": cmd[1:]}}
+            }
+        }
+    elif host == "opencode":
         data = {"mcp": {"servers": {name: {"type": "local", "command": cmd}}}}
     else:
         spec = {"command": cmd[0], "args": cmd[1:]}

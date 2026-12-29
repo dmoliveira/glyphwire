@@ -2,9 +2,10 @@ import argparse
 import sys
 
 from ._json import MAX_BYTES, dump, load
+from ._version import VERSION
 from .actions import Action, decode, encode
 from .compact import FORMATS, KINDS, compact, expand_compact
-from .config import HOSTS, render
+from .config import HOSTS, dialect, render
 from .delta import edit_frame
 from .demo import demo
 from .install import CHOICES, run
@@ -30,7 +31,7 @@ def menu_frame(payload, *, resolve=False, prompt_only=False, allow_echo=False):
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="glyphwire")
     commands = parser.add_subparsers(dest="command", required=True)
-    parser.add_argument("--version", action="version", version="%(prog)s 0.2.0")
+    parser.add_argument("--version", action="version", version=f"%(prog)s {VERSION}")
     commands.add_parser(
         "lookup", help="return a unique ID for an exact typed predicate, without a model"
     )
@@ -76,7 +77,12 @@ def main(argv=None):
         metavar="FILE.py",
         help="serve exact names in these relative Python files",
     )
-    config.add_argument("--host", required=True, choices=HOSTS)
+    config.add_argument("--host", required=True, choices=HOSTS, type=dialect)
+    config.add_argument(
+        "--required",
+        action="store_true",
+        help="Codex only: wait for this server at startup and fail if unavailable",
+    )
     config.add_argument("--name", default="glyphwire", help="server name in the host config")
     config.add_argument("--tool", action="append", help="eligible NAME=FORMAT, repeatable")
     config.add_argument(
@@ -175,6 +181,7 @@ def main(argv=None):
                     args.tool,
                     args.server,
                     demo=args.demo,
+                    required=args.required,
                     symbols=args.symbols,
                     use_path=args.use_path,
                 )

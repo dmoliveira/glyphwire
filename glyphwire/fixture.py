@@ -3,6 +3,8 @@
 import json
 import sys
 
+from ._version import VERSION
+
 
 def call(message):
     method = message["method"]
@@ -11,7 +13,7 @@ def call(message):
         return {
             "protocolVersion": params.get("protocolVersion", "2025-06-18"),
             "capabilities": {"tools": {}},
-            "serverInfo": {"name": "glyphwire-fixture", "version": "0.2.0"},
+            "serverInfo": {"name": "glyphwire-fixture", "version": VERSION},
         }
     if method == "ping":
         return {}

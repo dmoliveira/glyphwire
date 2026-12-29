@@ -6,6 +6,7 @@ import sys
 from pathlib import Path
 
 from ._json import MAX_BYTES, dump, load
+from ._version import VERSION
 from .records import MAX_ROWS
 
 MAX_FILES = 128
@@ -97,7 +98,7 @@ def call(index, method, params):
         return {
             "protocolVersion": params.get("protocolVersion", "2025-06-18"),
             "capabilities": {"tools": {}},
-            "serverInfo": {"name": "glyphwire-symbols", "version": "0.2.0"},
+            "serverInfo": {"name": "glyphwire-symbols", "version": VERSION},
         }
     if method == "ping":
         return {}

@@ -26,12 +26,52 @@ class ConfigChecks(unittest.TestCase):
                 raw = render(host, "ci-1", ["checks", "metrics=lookup"], server, use_path=True)
                 if host in ("codex", "codex-app"):
                     item = tomllib.loads(raw)["mcp_servers"]["ci-1"]
+                elif host == "vibe":
+                    [item] = tomllib.loads(raw)["mcp_servers"]
+                    self.assertEqual((item["name"], item["transport"]), ("ci-1", "stdio"))
+                elif host == "deepseek":
+                    [entry] = json.loads(raw)[0]["insert"]
+                    self.assertEqual(
+                        (entry["id"], entry["name"]), ("mcp-ci-1", "@deepseek-ai/dsh-mcp-client")
+                    )
+                    item = entry["config"]
+                    self.assertEqual((item["serverName"], item["transport"]), ("ci-1", "stdio"))
+                elif host == "cline-cli":
+                    item = json.loads(raw)["mcpServers"]["ci-1"]["transport"]
+                    self.assertEqual(item["type"], "stdio")
                 elif host == "opencode":
                     self.assertEqual(json.loads(raw)["mcp"]["servers"]["ci-1"]["command"], command)
                     continue
                 else:
                     item = json.loads(raw)["servers" if host == "vscode" else "mcpServers"]["ci-1"]
                 self.assertEqual([item["command"], *item["args"]], command)
+
+    def test_readiness_is_opt_in_and_does_not_set_permissions(self):
+        for host in ("codex", "codex-app"):
+            for required in (False, True):
+                packet = render(host, "demo", None, [], demo=True, required=required)
+                data = tomllib.loads(packet)["mcp_servers"]["demo"]
+                self.assertIs(data.get("required", False), required)
+                self.assertEqual(
+                    set(data), {"command", "args", "required"} if required else {"command", "args"}
+                )
+        with self.assertRaises(ValueError):
+            render("vibe", "demo", None, [], demo=True, required=True)
+        with self.assertRaises(ValueError):
+            render("dsh", "a" * 33, None, [], demo=True)
+
+    def test_dialects_accept_install_names(self):
+        for long, short in [
+            ("deepseek-harness", "deepseek"),
+            ("dsh", "deepseek"),
+            ("claude-code", "claude"),
+            ("github-copilot", "copilot"),
+            ("mistral-vibe", "vibe"),
+        ]:
+            self.assertEqual(
+                render(long, "demo", None, [], demo=True),
+                render(short, "demo", None, [], demo=True),
+            )
 
     def test_invalid(self):
         for args in [
