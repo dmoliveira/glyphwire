@@ -2,12 +2,16 @@
 
 from .actions import Action, Offers, decode, encode
 from .catalog import Catalog
+from .delta import EditSlot
 from .guide import guide
 from .records import counter, optimize, pack, preprocess, restore, select, unpack
+from .request import filter_request
 from .slots import Slots
 
 __all__ = [
     "Action",
+    "EditSlot",
+    "filter_request",
     "Catalog",
     "Offers",
     "Slots",

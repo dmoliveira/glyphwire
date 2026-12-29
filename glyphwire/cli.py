@@ -4,6 +4,7 @@ import sys
 from ._json import MAX_BYTES, dump, load
 from .actions import Action, decode, encode
 from .records import counter, optimize, pack, restore
+from .request import filter_request
 
 
 def main(argv=None):
@@ -11,8 +12,12 @@ def main(argv=None):
     commands = parser.add_subparsers(dest="command", required=True)
     for name in ("encode", "decode", "pack", "unpack"):
         commands.add_parser(name)
-    for name in ("filter", "stream"):
+    for name in ("filter", "stream", "request"):
         cmd = commands.add_parser(name, help="compress explicitly selected JSON tool data")
+        if name == "request":
+            cmd.add_argument(
+                "--tool", action="append", required=True, help="eligible tool name (repeatable)"
+            )
         cmd.add_argument("--encoding", default="o200k_base", choices=["o200k_base", "cl100k_base"])
         cmd.add_argument("--minimum", type=int, default=8)
         cmd.add_argument("--stats", action="store_true")
@@ -31,7 +36,7 @@ def main(argv=None):
 
     try:
         stream = sys.stdin.buffer
-        if args.command in {"filter", "stream"}:
+        if args.command in {"filter", "stream", "request"}:
             if args.minimum < 0:
                 parser.error("--minimum must be nonnegative")
             count = counter(args.encoding)
@@ -46,10 +51,18 @@ def main(argv=None):
                     print(dump(transform(value.encode(), count).decode()), flush=True)
             else:
                 raw = stream.read(MAX_BYTES + 1)
-                try:
-                    data = transform(raw, count)
-                except UnicodeDecodeError:
-                    data = raw
+                if args.command == "request":
+                    req = filter_request(
+                        raw, tools=set(args.tool), count=count, minimum=args.minimum
+                    )
+                    data = req.body
+                    if args.stats:
+                        print(dump({"changed": req.changed, "saved": req.saved}), file=sys.stderr)
+                else:
+                    try:
+                        data = transform(raw, count)
+                    except UnicodeDecodeError:
+                        data = raw
                 sys.stdout.buffer.write(data)
                 if len(raw) > MAX_BYTES:
                     import shutil
