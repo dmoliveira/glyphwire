@@ -31,7 +31,7 @@ def isolated(home):
     return env
 
 
-def _config(project, env, servers):
+def _config(project, env, servers, *, required=False):
     config = (
         "analytics.enabled=false\n"
         'model_provider="test"\n'
@@ -49,6 +49,8 @@ def _config(project, env, servers):
             f"args={json.dumps(cmd[1:])}\n"
             "startup_timeout_sec=90\ntool_timeout_sec=60\n"
         )
+        if required:
+            config += "required=true\n"
         if "TIKTOKEN_CACHE_DIR" in env:
             config += (
                 f"[{section}.env]\nTIKTOKEN_CACHE_DIR={json.dumps(env['TIKTOKEN_CACHE_DIR'])}\n"

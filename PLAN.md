@@ -33,3 +33,15 @@
 1. Freeze a small read-only CI diagnostic test. Generate real assertions over public examples with controlled faults. Use fresh cases and an independent scorer. Exercise a local model through the OpenAI Agents SDK including its tool selection, arguments, transport and answer.
 2. Preserve all orders, replies, original logs, token counts, timings and client versions. Test the selected adapter against original logs and a source-native short control. Recompute the same quality gates. A fixture is evidence only for this specific path.
 3. Keep the SDK optional and loopback-only. Demonstrate the integration with no cloud service, shell tool, credentials for an external provider or customer files. Keep the opt-in CLI usable without the SDK.
+
+## Verify the published package
+
+1. Fetch the tagged assets anonymously, verify their checksums and test the public commands on macOS and in a disposable Debian guest. Repeat the test suite and the evidence audit from clean clones.
+2. Check host discovery and connection against the downloaded wheel in temporary homes. Distinguish an installed project file, an actual listing, a connected server and a tool result delivered in a client request.
+3. Use local scripted HTTP replies to ask installed clients to call only the read-only demo. Check the next request for the exact tool data and restore it independently. Make no model calls, keep all client prompts off disk and publish only versioned checks and measured counts. Keep this separate from the live inference studies.
+
+## Client configuration follow-up
+
+1. Keep 0.2.0 artifacts and model evidence unchanged. Add native DeepSeek Harness, Cline CLI and Mistral Vibe entries and an optional Codex readiness setting. Leave permissions under the operator’s control.
+2. Test the new entries with the actual installed clients. Repeat the negative permission control, original data and filtered data at 12 and 128 records. Compare tool content with the estimated effect across both complete request projections. No timing or billing claim follows from these scripted calls.
+3. Verify every distribution again before publishing the updated installer and release. Document both operating systems and the limits of desktop coverage.

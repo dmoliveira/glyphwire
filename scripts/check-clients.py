@@ -11,6 +11,7 @@ import subprocess
 import sys
 import tempfile
 import time
+import tomllib
 from pathlib import Path
 
 sys.path.insert(0, os.fspath(Path(__file__).resolve().parents[1]))
@@ -19,6 +20,8 @@ from bench.codex_client import isolated  # noqa: E402
 PROGRAMS = {
     "claude": "claude",
     "copilot": "copilot",
+    "cline": "cline",
+    "vibe": "vibe",
     "gemini": "gemini",
     "antigravity": "agy",
     "cursor": "cursor-agent",
@@ -117,6 +120,9 @@ def verify(root, cli, target):
         NO_COLOR="1",
     )
 
+    if target == "vibe":
+        env["VIBE_HOME"] = str(home / ".vibe")
+
     def run(*cmd):
         result = subprocess.run(
             list(cmd), cwd=project, env=env, capture_output=True, text=True, timeout=180, check=True
@@ -130,7 +136,8 @@ def verify(root, cli, target):
     print(target, version, flush=True)
     run(cli, "install", target)
     run(cli, "doctor", target)
-    config = json.loads(run(cli, "config", "--host", target, "--demo"))
+    dialect = "generic" if target == "vibe" else target
+    config = json.loads(run(cli, "config", "--host", dialect, "--demo"))
     if target == "opencode":
         (project / "opencode.json").write_text(json.dumps(config))
         sources = json.loads(run(program, "debug", "config", "--standalone"))
@@ -151,6 +158,57 @@ def verify(root, cli, target):
                 "connected demo",
             )
             status = "local demo connected"
+        elif target == "cline":
+            reply = json.loads(
+                run(program, "mcp", "add", "--yes", "--json", "glyphwire", "--", command, *args)
+            )
+            expected = dict(type="stdio", command=command, args=args)
+            file = home / ".cline/data/settings/cline_mcp_settings.json"
+            saved = json.loads(file.read_text())["mcpServers"]["glyphwire"]
+            check(
+                reply["status"] == "installed"
+                and reply["transport"] == saved["transport"] == expected,
+                "Cline transport",
+            )
+            run(program, "mcp", "remove", "--json", "glyphwire")
+            check(
+                not file.exists()
+                or "glyphwire" not in json.loads(file.read_text()).get("mcpServers", {}),
+                "Cline removal",
+            )
+            status = "registered and removed the exact stdio command"
+        elif target == "vibe":
+            python = Path(shutil.which("vibe")).resolve().with_name("python")
+            check(python.is_file(), "install Vibe in a Python virtual environment")
+            result = run(
+                str(python), "-I", str(Path(__file__).resolve().with_name("check-vibe-skill.py"))
+            )
+            check("PASS trusted project" in result, "Vibe skill discovery")
+            run(
+                program,
+                "mcp",
+                "add",
+                "glyphwire",
+                "--transport",
+                "stdio",
+                "--command",
+                command,
+                *["--arg=" + a for a in args],
+            )
+            file = home / ".vibe/config.toml"
+            saved = tomllib.loads(file.read_text())["mcp_servers"]
+            check(
+                saved == [dict(name="glyphwire", transport="stdio", command=command, args=args)],
+                "Vibe saved command",
+            )
+            run(program, "mcp", "remove", "glyphwire")
+            check(
+                not file.exists() or not tomllib.loads(file.read_text()).get("mcp_servers"),
+                "Vibe removal",
+            )
+            status = (
+                "trusted project only, explicit skill, exact prompt, stdio registration and removal"
+            )
         elif target == "copilot":
             folder = home / ".copilot"
             folder.mkdir(exist_ok=True)
