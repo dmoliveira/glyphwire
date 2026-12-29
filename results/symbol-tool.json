@@ -1,0 +1,548 @@
+{
+  "revision": "971217be10dff2bbfcbf20ba105d3f690c9ad393",
+  "queries": [
+    {
+      "task": "encoding-00",
+      "scope": "encoding",
+      "name": "Action"
+    },
+    {
+      "task": "encoding-01",
+      "scope": "encoding",
+      "name": "unpack"
+    },
+    {
+      "task": "encoding-02",
+      "scope": "encoding",
+      "name": "_matrix"
+    },
+    {
+      "task": "encoding-03",
+      "scope": "encoding",
+      "name": "preprocess"
+    },
+    {
+      "task": "encoding-04",
+      "scope": "encoding",
+      "name": "expand_columns"
+    },
+    {
+      "task": "encoding-05",
+      "scope": "encoding",
+      "name": "Selection"
+    },
+    {
+      "task": "encoding-09",
+      "scope": "encoding",
+      "name": "read_config"
+    },
+    {
+      "task": "encoding-10",
+      "scope": "encoding",
+      "name": "encode_stream"
+    },
+    {
+      "task": "encoding-11",
+      "scope": "encoding",
+      "name": "CommandParser"
+    },
+    {
+      "task": "adapters-00",
+      "scope": "adapters",
+      "name": "resource_root"
+    },
+    {
+      "task": "adapters-01",
+      "scope": "adapters",
+      "name": "_empty"
+    },
+    {
+      "task": "adapters-02",
+      "scope": "adapters",
+      "name": "predicate"
+    },
+    {
+      "task": "adapters-03",
+      "scope": "adapters",
+      "name": "_pump"
+    },
+    {
+      "task": "adapters-04",
+      "scope": "adapters",
+      "name": "FilteredRequest"
+    },
+    {
+      "task": "adapters-05",
+      "scope": "adapters",
+      "name": "checked_table"
+    },
+    {
+      "task": "adapters-09",
+      "scope": "adapters",
+      "name": "write_config"
+    },
+    {
+      "task": "adapters-10",
+      "scope": "adapters",
+      "name": "async_bridge"
+    },
+    {
+      "task": "adapters-11",
+      "scope": "adapters",
+      "name": "remove_plugin"
+    },
+    {
+      "task": "formats-00",
+      "scope": "formats",
+      "name": "_decode"
+    },
+    {
+      "task": "formats-01",
+      "scope": "formats",
+      "name": "_lines"
+    },
+    {
+      "task": "formats-02",
+      "scope": "formats",
+      "name": "expand_compact"
+    },
+    {
+      "task": "formats-03",
+      "scope": "formats",
+      "name": "restore_labels"
+    },
+    {
+      "task": "formats-04",
+      "scope": "formats",
+      "name": "row_choices"
+    },
+    {
+      "task": "formats-05",
+      "scope": "formats",
+      "name": "_number"
+    },
+    {
+      "task": "formats-09",
+      "scope": "formats",
+      "name": "compress_file"
+    },
+    {
+      "task": "formats-10",
+      "scope": "formats",
+      "name": "restore_events"
+    },
+    {
+      "task": "formats-11",
+      "scope": "formats",
+      "name": "read_csv"
+    },
+    {
+      "task": "analysis-00",
+      "scope": "analysis",
+      "name": "read_run"
+    },
+    {
+      "task": "analysis-01",
+      "scope": "analysis",
+      "name": "comparable"
+    },
+    {
+      "task": "analysis-02",
+      "scope": "analysis",
+      "name": "interval_text"
+    },
+    {
+      "task": "analysis-03",
+      "scope": "analysis",
+      "name": "groups"
+    },
+    {
+      "task": "analysis-04",
+      "scope": "analysis",
+      "name": "matched"
+    },
+    {
+      "task": "analysis-05",
+      "scope": "analysis",
+      "name": "saving"
+    },
+    {
+      "task": "analysis-09",
+      "scope": "analysis",
+      "name": "read_config"
+    },
+    {
+      "task": "analysis-10",
+      "scope": "analysis",
+      "name": "bootstrap_sample"
+    },
+    {
+      "task": "analysis-11",
+      "scope": "analysis",
+      "name": "plot_results"
+    },
+    {
+      "task": "duplicate-1",
+      "scope": "adapters",
+      "name": "run"
+    },
+    {
+      "task": "duplicate-2",
+      "scope": "adapters",
+      "name": "run"
+    }
+  ],
+  "verified_locations": 78,
+  "version": "glyphwire 0.2.0",
+  "client": "codex-cli 0.180.0",
+  "clients": {
+    "codex": {
+      "setup_us": 4574781,
+      "values": [
+        {
+          "us": 19935,
+          "raw": "{\"status\":\"found\",\"path\":\"glyphwire/actions.py\",\"line\":37,\"kind\":\"class\"}"
+        },
+        {
+          "us": 9762,
+          "raw": "{\"status\":\"found\",\"path\":\"glyphwire/records.py\",\"line\":79,\"kind\":\"def\"}"
+        },
+        {
+          "us": 6075,
+          "raw": "{\"status\":\"found\",\"path\":\"glyphwire/records.py\",\"line\":30,\"kind\":\"def\"}"
+        },
+        {
+          "us": 10453,
+          "raw": "{\"status\":\"found\",\"path\":\"glyphwire/records.py\",\"line\":142,\"kind\":\"def\"}"
+        },
+        {
+          "us": 16304,
+          "raw": "{\"status\":\"found\",\"path\":\"glyphwire/records.py\",\"line\":162,\"kind\":\"def\"}"
+        },
+        {
+          "us": 2140,
+          "raw": "{\"status\":\"found\",\"path\":\"glyphwire/selection.py\",\"line\":9,\"kind\":\"class\"}"
+        },
+        {
+          "us": 2165,
+          "raw": "{\"status\":\"missing\"}"
+        },
+        {
+          "us": 1287,
+          "raw": "{\"status\":\"missing\"}"
+        },
+        {
+          "us": 1014,
+          "raw": "{\"status\":\"missing\"}"
+        },
+        {
+          "us": 7303,
+          "raw": "{\"status\":\"found\",\"path\":\"glyphwire/install.py\",\"line\":33,\"kind\":\"def\"}"
+        },
+        {
+          "us": 1815,
+          "raw": "{\"status\":\"found\",\"path\":\"glyphwire/install.py\",\"line\":112,\"kind\":\"def\"}"
+        },
+        {
+          "us": 2234,
+          "raw": "{\"status\":\"found\",\"path\":\"glyphwire/lookup.py\",\"line\":9,\"kind\":\"def\"}"
+        },
+        {
+          "us": 995,
+          "raw": "{\"status\":\"found\",\"path\":\"glyphwire/mcp.py\",\"line\":166,\"kind\":\"def\"}"
+        },
+        {
+          "us": 839,
+          "raw": "{\"status\":\"found\",\"path\":\"glyphwire/request.py\",\"line\":39,\"kind\":\"class\"}"
+        },
+        {
+          "us": 862,
+          "raw": "{\"status\":\"found\",\"path\":\"glyphwire/lookup.py\",\"line\":50,\"kind\":\"def\"}"
+        },
+        {
+          "us": 1657,
+          "raw": "{\"status\":\"missing\"}"
+        },
+        {
+          "us": 1223,
+          "raw": "{\"status\":\"missing\"}"
+        },
+        {
+          "us": 1440,
+          "raw": "{\"status\":\"missing\"}"
+        },
+        {
+          "us": 1420,
+          "raw": "{\"status\":\"found\",\"path\":\"glyphwire/compact.py\",\"line\":55,\"kind\":\"def\"}"
+        },
+        {
+          "us": 4264,
+          "raw": "{\"status\":\"found\",\"path\":\"glyphwire/compact.py\",\"line\":78,\"kind\":\"def\"}"
+        },
+        {
+          "us": 2620,
+          "raw": "{\"status\":\"found\",\"path\":\"glyphwire/compact.py\",\"line\":124,\"kind\":\"def\"}"
+        },
+        {
+          "us": 957,
+          "raw": "{\"status\":\"found\",\"path\":\"glyphwire/labels.py\",\"line\":57,\"kind\":\"def\"}"
+        },
+        {
+          "us": 1082,
+          "raw": "{\"status\":\"found\",\"path\":\"glyphwire/rowwise.py\",\"line\":40,\"kind\":\"def\"}"
+        },
+        {
+          "us": 911,
+          "raw": "{\"status\":\"found\",\"path\":\"glyphwire/rowwise.py\",\"line\":34,\"kind\":\"def\"}"
+        },
+        {
+          "us": 1026,
+          "raw": "{\"status\":\"missing\"}"
+        },
+        {
+          "us": 1149,
+          "raw": "{\"status\":\"missing\"}"
+        },
+        {
+          "us": 44377,
+          "raw": "{\"status\":\"missing\"}"
+        },
+        {
+          "us": 6542,
+          "raw": "{\"status\":\"found\",\"path\":\"bench/audit.py\",\"line\":12,\"kind\":\"def\"}"
+        },
+        {
+          "us": 7343,
+          "raw": "{\"status\":\"found\",\"path\":\"bench/audit.py\",\"line\":57,\"kind\":\"def\"}"
+        },
+        {
+          "us": 1677,
+          "raw": "{\"status\":\"found\",\"path\":\"bench/report.py\",\"line\":16,\"kind\":\"def\"}"
+        },
+        {
+          "us": 1134,
+          "raw": "{\"status\":\"found\",\"path\":\"bench/report.py\",\"line\":29,\"kind\":\"def\"}"
+        },
+        {
+          "us": 15707,
+          "raw": "{\"status\":\"found\",\"path\":\"bench/stats.py\",\"line\":58,\"kind\":\"def\"}"
+        },
+        {
+          "us": 1823,
+          "raw": "{\"status\":\"found\",\"path\":\"bench/stats.py\",\"line\":76,\"kind\":\"def\"}"
+        },
+        {
+          "us": 2817,
+          "raw": "{\"status\":\"missing\"}"
+        },
+        {
+          "us": 13806,
+          "raw": "{\"status\":\"missing\"}"
+        },
+        {
+          "us": 19612,
+          "raw": "{\"status\":\"missing\"}"
+        },
+        {
+          "us": 16857,
+          "raw": "{\"status\":\"ambiguous\",\"matches\":2}"
+        },
+        {
+          "us": 1345,
+          "raw": "{\"status\":\"ambiguous\",\"matches\":2}"
+        }
+      ],
+      "rejected_path": true
+    },
+    "sdk": {
+      "setup_us": 6006780,
+      "values": [
+        {
+          "us": 6878,
+          "raw": "{\"status\":\"found\",\"path\":\"glyphwire/actions.py\",\"line\":37,\"kind\":\"class\"}"
+        },
+        {
+          "us": 3527,
+          "raw": "{\"status\":\"found\",\"path\":\"glyphwire/records.py\",\"line\":79,\"kind\":\"def\"}"
+        },
+        {
+          "us": 4876,
+          "raw": "{\"status\":\"found\",\"path\":\"glyphwire/records.py\",\"line\":30,\"kind\":\"def\"}"
+        },
+        {
+          "us": 2738,
+          "raw": "{\"status\":\"found\",\"path\":\"glyphwire/records.py\",\"line\":142,\"kind\":\"def\"}"
+        },
+        {
+          "us": 1170,
+          "raw": "{\"status\":\"found\",\"path\":\"glyphwire/records.py\",\"line\":162,\"kind\":\"def\"}"
+        },
+        {
+          "us": 8840,
+          "raw": "{\"status\":\"found\",\"path\":\"glyphwire/selection.py\",\"line\":9,\"kind\":\"class\"}"
+        },
+        {
+          "us": 1871,
+          "raw": "{\"status\":\"missing\"}"
+        },
+        {
+          "us": 478,
+          "raw": "{\"status\":\"missing\"}"
+        },
+        {
+          "us": 6983,
+          "raw": "{\"status\":\"missing\"}"
+        },
+        {
+          "us": 17947,
+          "raw": "{\"status\":\"found\",\"path\":\"glyphwire/install.py\",\"line\":33,\"kind\":\"def\"}"
+        },
+        {
+          "us": 9951,
+          "raw": "{\"status\":\"found\",\"path\":\"glyphwire/install.py\",\"line\":112,\"kind\":\"def\"}"
+        },
+        {
+          "us": 15381,
+          "raw": "{\"status\":\"found\",\"path\":\"glyphwire/lookup.py\",\"line\":9,\"kind\":\"def\"}"
+        },
+        {
+          "us": 21411,
+          "raw": "{\"status\":\"found\",\"path\":\"glyphwire/mcp.py\",\"line\":166,\"kind\":\"def\"}"
+        },
+        {
+          "us": 30062,
+          "raw": "{\"status\":\"found\",\"path\":\"glyphwire/request.py\",\"line\":39,\"kind\":\"class\"}"
+        },
+        {
+          "us": 13551,
+          "raw": "{\"status\":\"found\",\"path\":\"glyphwire/lookup.py\",\"line\":50,\"kind\":\"def\"}"
+        },
+        {
+          "us": 4840,
+          "raw": "{\"status\":\"missing\"}"
+        },
+        {
+          "us": 22638,
+          "raw": "{\"status\":\"missing\"}"
+        },
+        {
+          "us": 49146,
+          "raw": "{\"status\":\"missing\"}"
+        },
+        {
+          "us": 16893,
+          "raw": "{\"status\":\"found\",\"path\":\"glyphwire/compact.py\",\"line\":55,\"kind\":\"def\"}"
+        },
+        {
+          "us": 14850,
+          "raw": "{\"status\":\"found\",\"path\":\"glyphwire/compact.py\",\"line\":78,\"kind\":\"def\"}"
+        },
+        {
+          "us": 9219,
+          "raw": "{\"status\":\"found\",\"path\":\"glyphwire/compact.py\",\"line\":124,\"kind\":\"def\"}"
+        },
+        {
+          "us": 22065,
+          "raw": "{\"status\":\"found\",\"path\":\"glyphwire/labels.py\",\"line\":57,\"kind\":\"def\"}"
+        },
+        {
+          "us": 11049,
+          "raw": "{\"status\":\"found\",\"path\":\"glyphwire/rowwise.py\",\"line\":40,\"kind\":\"def\"}"
+        },
+        {
+          "us": 6784,
+          "raw": "{\"status\":\"found\",\"path\":\"glyphwire/rowwise.py\",\"line\":34,\"kind\":\"def\"}"
+        },
+        {
+          "us": 27711,
+          "raw": "{\"status\":\"missing\"}"
+        },
+        {
+          "us": 2280,
+          "raw": "{\"status\":\"missing\"}"
+        },
+        {
+          "us": 16571,
+          "raw": "{\"status\":\"missing\"}"
+        },
+        {
+          "us": 22176,
+          "raw": "{\"status\":\"found\",\"path\":\"bench/audit.py\",\"line\":12,\"kind\":\"def\"}"
+        },
+        {
+          "us": 28485,
+          "raw": "{\"status\":\"found\",\"path\":\"bench/audit.py\",\"line\":57,\"kind\":\"def\"}"
+        },
+        {
+          "us": 14416,
+          "raw": "{\"status\":\"found\",\"path\":\"bench/report.py\",\"line\":16,\"kind\":\"def\"}"
+        },
+        {
+          "us": 7200,
+          "raw": "{\"status\":\"found\",\"path\":\"bench/report.py\",\"line\":29,\"kind\":\"def\"}"
+        },
+        {
+          "us": 6634,
+          "raw": "{\"status\":\"found\",\"path\":\"bench/stats.py\",\"line\":58,\"kind\":\"def\"}"
+        },
+        {
+          "us": 6305,
+          "raw": "{\"status\":\"found\",\"path\":\"bench/stats.py\",\"line\":76,\"kind\":\"def\"}"
+        },
+        {
+          "us": 12572,
+          "raw": "{\"status\":\"missing\"}"
+        },
+        {
+          "us": 7974,
+          "raw": "{\"status\":\"missing\"}"
+        },
+        {
+          "us": 9484,
+          "raw": "{\"status\":\"missing\"}"
+        },
+        {
+          "us": 18823,
+          "raw": "{\"status\":\"ambiguous\",\"matches\":2}"
+        },
+        {
+          "us": 50967,
+          "raw": "{\"status\":\"ambiguous\",\"matches\":2}"
+        }
+      ],
+      "rejected_path": true
+    }
+  },
+  "summary": {
+    "tokens_on_36_requests": {
+      "o200k_base": {
+        "json": 17082,
+        "text": 7740,
+        "filtered": 259,
+        "tool": 554
+      },
+      "cl100k_base": {
+        "json": 16992,
+        "text": 7668,
+        "filtered": 258,
+        "tool": 552
+      }
+    },
+    "timing_all_requests": {
+      "codex": {
+        "setup_us": 4574781,
+        "count": 38,
+        "p50_us": 1823,
+        "p95_us": 19935,
+        "p99_us": 44377
+      },
+      "sdk": {
+        "setup_us": 6006780,
+        "count": 38,
+        "p50_us": 9951,
+        "p95_us": 49146,
+        "p99_us": 50967
+      }
+    }
+  }
+}

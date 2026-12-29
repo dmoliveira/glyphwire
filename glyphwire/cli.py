@@ -62,7 +62,20 @@ def main(argv=None):
         )
         cmd.add_argument("--dry-run", action="store_true", help="show paths and make no changes")
     commands.add_parser("fixture", help="run the read-only demonstration MCP server over stdio")
+    symbols = commands.add_parser(
+        "symbols",
+        help="find an exact name in explicit Python files or serve find_symbol over stdio",
+    )
+    symbols.add_argument("--root", default=".", help="source directory (default: current project)")
+    symbols.add_argument("--name", help="look up one identifier and exit")
+    symbols.add_argument("files", nargs="+", metavar="FILE.py")
     config = commands.add_parser("config", help="print one MCP server entry without editing files")
+    config.add_argument(
+        "--symbols",
+        nargs="+",
+        metavar="FILE.py",
+        help="serve exact names in these relative Python files",
+    )
     config.add_argument("--host", required=True, choices=HOSTS)
     config.add_argument("--name", default="glyphwire", help="server name in the host config")
     config.add_argument("--tool", action="append", help="eligible NAME=FORMAT, repeatable")
@@ -145,6 +158,14 @@ def main(argv=None):
 
         fixture()
         return 0
+    if args.command == "symbols":
+        from .symbols import run as serve_symbols
+
+        try:
+            serve_symbols(args)
+        except (ValueError, OSError) as exc:
+            parser.exit(2, f"glyphwire symbols: {exc}\n")
+        return 0
     if args.command == "config":
         try:
             print(
@@ -154,10 +175,11 @@ def main(argv=None):
                     args.tool,
                     args.server,
                     demo=args.demo,
+                    symbols=args.symbols,
                     use_path=args.use_path,
                 )
             )
-        except ValueError as exc:
+        except (ValueError, OSError) as exc:
             parser.exit(2, f"glyphwire config: {exc}\n")
         return 0
     if args.command == "demo":

@@ -11,7 +11,7 @@ JSON_HOSTS = ("claude", "gemini", "muse", "antigravity", "cursor", "cline", "cop
 HOSTS = ("codex", "codex-app", "opencode", "vscode", *JSON_HOSTS)
 
 
-def render(host, name, tools, server, *, demo=False, use_path=False):
+def render(host, name, tools, server, *, demo=False, use_path=False, symbols=None):
     if host not in HOSTS or not re.fullmatch(r"[A-Za-z0-9_-]{1,64}", name):
         raise ValueError("expected a supported host and a simple server name")
     # A venv interpreter also works in GUI clients without the user's shell PATH.
@@ -23,16 +23,27 @@ def render(host, name, tools, server, *, demo=False, use_path=False):
     else:
         # Never give a project-local glyphwire.py precedence over the installed CLI.
         entry = [sys.executable, "-P", "-m", "glyphwire"]
-    if demo:
-        if tools or server:
-            raise ValueError("use --demo alone or specify both --tool and a server")
-        tools = ["checks=json"]
-        server = ["--", *entry, "fixture"]
-    if not tools or len(server) < 2 or server[0] != "--" or not server[1]:
-        raise ValueError("supply --tool and the server after --, or choose --demo")
-    modes = policies(tools)
-    flags = [arg for key, value in modes.items() for arg in ("--tool", f"{key}={value}")]
-    cmd = [*entry, "mcp", *flags, *server]
+    if symbols is not None:
+        from .symbols import NAME, selected_files
+
+        if demo or tools or server:
+            raise ValueError("use --symbols separately from demo or an existing server")
+        root = Path.cwd().resolve()
+        paths = selected_files(root, symbols)
+        cmd = [*entry, "symbols", "--root", str(root), "--", *paths]
+        permitted = [NAME]
+    else:
+        if demo:
+            if tools or server:
+                raise ValueError("use --demo alone or specify both --tool and a server")
+            tools = ["checks=json"]
+            server = ["--", *entry, "fixture"]
+        if not tools or len(server) < 2 or server[0] != "--" or not server[1]:
+            raise ValueError("supply --tool and the server after --, or choose --demo")
+        modes = policies(tools)
+        flags = [arg for key, value in modes.items() for arg in ("--tool", f"{key}={value}")]
+        cmd = [*entry, "mcp", *flags, *server]
+        permitted = ["checks", "original"] if demo else list(modes)
     if any(any(ord(c) < 32 or ord(c) == 127 for c in arg) for arg in cmd):
         raise ValueError("control characters are not valid arguments")
     if host in ("codex", "codex-app"):
@@ -48,6 +59,6 @@ def render(host, name, tools, server, *, demo=False, use_path=False):
             spec["type"] = "stdio"
         elif host == "copilot":
             spec["type"] = "local"
-            spec["tools"] = ["checks", "original"] if demo else list(modes)
+            spec["tools"] = permitted
         data = {"servers" if host == "vscode" else "mcpServers": {name: spec}}
     return json.dumps(data, indent=2, ensure_ascii=False)
