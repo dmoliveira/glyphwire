@@ -67,18 +67,21 @@ dashboard:
 	$(VENV)/python -m bench.dashboard
 
 site:
+	$(PYTHON) -m bench.read_page
 	$(PYTHON) -m bench.native_page
 	$(PYTHON) -m bench.summary
 	$(PYTHON) -m bench.pages --bundle dist/glyphwire-report.zip
 	$(PYTHON) -m bench.press
 
 site-check:
+	$(PYTHON) -m bench.read_page --check
 	$(PYTHON) -m bench.native_page --check
 	$(PYTHON) -m bench.summary --check
 	$(PYTHON) -m bench.pages --check
 	$(PYTHON) -m bench.press --check
 
 verify:
+	$(VENV)/python -m bench.read_page --check
 	$(VENV)/python -m bench.check_diagnostics
 	$(VENV)/python -m bench.verify
 	$(VENV)/python -m bench.replication
@@ -98,7 +101,7 @@ replay:
 # Bounded examples and protocol checks. No network, model or optional tokenizer.
 reads-quick:
 	$(PYTHON) -m glyphwire read --demo
-	$(PYTHON) -m unittest -q tests.test_reads tests.test_read_server tests.test_read_receipts tests.test_read_experiments
+	$(PYTHON) -m unittest -q tests.test_reads tests.test_read_server tests.test_read_receipts tests.test_read_experiments tests.test_read_applications
 
 # Complete replay from retained observations. Use 'make setup' for Ruff and tiktoken.
 reads-verify: reads-quick
@@ -107,6 +110,7 @@ reads-verify: reads-quick
 	$(VENV)/python -m bench.read_receipts
 	$(VENV)/python -m bench.read_vocabulary
 	$(VENV)/python -m bench.read_tools
+	$(VENV)/python -m bench.read_git
 	$(VENV)/python -m bench.read_report
 	$(VENV)/python -m bench.read_paired_report
 	$(VENV)/python -m bench.read_page --check

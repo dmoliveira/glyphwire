@@ -1,0 +1,53 @@
+{
+  "sources": {
+    "accepted": 60,
+    "unsupported": 4,
+    "empty": 0,
+    "entries": 693,
+    "reordered": 57
+  },
+  "methods": {
+    "paths": {
+      "correct": 60,
+      "wrong": 0,
+      "necessary": 0,
+      "avoidable": 4
+    },
+    "tests": {
+      "correct": 60,
+      "wrong": 0,
+      "necessary": 0,
+      "avoidable": 4
+    },
+    "added_py": {
+      "correct": 60,
+      "wrong": 0,
+      "necessary": 0,
+      "avoidable": 4
+    },
+    "changed_py": {
+      "correct": 26,
+      "wrong": 0,
+      "necessary": 37,
+      "avoidable": 1
+    }
+  },
+  "faults": {
+    "omitted": {
+      "rejected": 64,
+      "accepted": 0
+    },
+    "changed": {
+      "rejected": 64,
+      "accepted": 0
+    },
+    "duplicate": {
+      "rejected": 64,
+      "accepted": 0
+    },
+    "invented": {
+      "rejected": 64,
+      "accepted": 0
+    }
+  }
+}

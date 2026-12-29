@@ -79,14 +79,29 @@ class GitRead(unittest.TestCase):
             b"foo/../root",
             b"a//b",
             b"x\ny",
-            b".env",
-            b"a b",
+            b"a\\b",
+            b"a\xe2\x80\xaeb",
             b"ab\xff",
         ):
             self.assertRaises(ValueError, app.checked_answers, [(b"A", path)], {path: b"A"})
         for err in (OSError(), subprocess.TimeoutExpired("git", 1), ValueError()):
             with patch.object(app, "tree", side_effect=err):
                 self.assertEqual(app.answer("1" * 40, "2" * 40, "paths")["status"], "defer")
+
+    def test_host_index(self):
+        for p in (b".hidden", b"tests/a b.py", "tests/ç.py".encode()):
+            self.assertRaises(
+                ValueError, app.checked_answers, [(b"M", p)], {p: b"M"}, indexed=False
+            )
+            result = app.checked_answers([(b"M", p)], {p: b"M"})
+            self.assertEqual(result["paths"]["value"], 1)
+            if p.startswith(b"tests/"):
+                self.assertEqual(result["tests"]["value"], [p.decode()])
+                self.assertEqual(result["changed_py"]["value"], [p.decode()])
+        many = {f"tests/{i}.py".encode(): b"M" for i in range(129)}
+        answers = app.checked_answers([(v, k) for k, v in many.items()], many)
+        self.assertEqual(answers["paths"]["value"], 129)
+        self.assertEqual(answers["tests"], {"status": "defer", "reason": "limit"})
 
     def test_new_repo(self):
         with tempfile.TemporaryDirectory(prefix="local repo ") as tmp:
@@ -125,6 +140,10 @@ class GitRead(unittest.TestCase):
             (root / "tests/x.py").write_text("test=1\n")
             right = save()
             (root / "tests/x.py").write_text("uncommitted")
+            (root / ".demo").write_text("dot file")
+            (root / "tests" / "two words.py").write_text("demo")
+            (root / "tests" / "Δ.py").write_text("demo")
+            extra = save()
             nested = root / "tests"
             normal = app.git
 
@@ -142,13 +161,20 @@ class GitRead(unittest.TestCase):
                 self.assertEqual(app.answer(left, right, "tests")["value"], ["tests/x.py"])
                 self.assertEqual(app.answer(left, right, "added_py")["value"], 1)
                 self.assertEqual(app.answer(left, right, "paths")["value"], 2)
+                self.assertEqual(
+                    app.answer(right, extra, "tests")["value"],
+                    ["tests/two words.py", "tests/x.py", "tests/Δ.py"],
+                )
+                self.assertEqual(app.answer(right, extra, "paths")["value"], 4)
                 self.assertEqual(app.answer(left, left, "paths")["status"], "defer")
                 self.assertEqual(app.answer(left, right, "any")["status"], "defer")
 
     def test_real_observations(self):
         data = json.loads(read_git.OUTPUT.read_text())
         self.assertEqual(read_git.evaluate(data["snapshots"]), data)
-        self.assertGreater(data["sources"]["accepted"], 0)
+        self.assertEqual(data["sources"]["accepted"], 64)
+        self.assertEqual(sum(c["correct"] for c in data["methods"].values()), 219)
+        self.assertEqual(sum(c["avoidable"] for c in data["methods"].values()), 0)
         self.assertGreater(data["methods"]["changed_py"]["correct"], 0)
         self.assertTrue(
             all(sum(r.values()) == 64 and r["wrong"] == 0 for r in data["methods"].values())

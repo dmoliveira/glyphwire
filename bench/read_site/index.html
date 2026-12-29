@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>When should an agent answer? · Glyphwire</title>
+<meta name="description" content="What 15,000 controlled requests, two local language models and six CLI clients taught us about checking an agent’s answer.">
+<link rel="canonical" href="https://dmoliveira.github.io/glyphwire/reads/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="When should an AI agent answer?">
+<meta property="og:description" content="In one controlled mix of 7,500 requests, an approved vocabulary returned 2,829 correct answers, made zero errors and deferred 4,671. See what it missed.">
+<meta property="og:image" content="https://dmoliveira.github.io/glyphwire/reads/cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Glyphwire. On 7,500 mixed requests the system answered 2,829 correctly and deferred 4,671.">
+<meta property="og:url" content="https://dmoliveira.github.io/glyphwire/reads/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://dmoliveira.github.io/glyphwire/reads/cover.png">
+<style>__STYLE__</style>
+</head>
+<body>
+<a class="skip" href="#evidence">Skip to results</a>
+<header><div class="wrap top"><a class="brand" href="https://dmoliveira.github.io/glyphwire/">__LOGO__Glyphwire</a>
+<nav aria-label="Sections"><a href="#try">Try a read</a><a href="#evidence">Results</a><a href="#language">Models</a><a href="#integrity">Integrity</a><a href="#time">Timing</a></nav>
+<a class="button" href="https://dmoliveira.github.io/glyphwire/install/">Install ↗</a></div></header>
+<main>
+<section class="hero"><div class="wrap opening">
+<div><div class="label"><i></i> Research report &nbsp; / &nbsp; 0.4.0</div>
+<h1>When should an<br>agent <em>answer?</em></h1>
+<p>A coding agent can get a one-letter answer wrong even when a tool hands it the right letter. We tested what happens when the host checks the question, the evidence and the final reply.</p>
+<div class="actions"><a class="button bright" href="#try">Try the rule ↓</a><a class="link" href="https://dmoliveira.github.io/glyphwire/reads/glyphwire-reads.pdf">Get the PDF ↗</a></div>
+</div>
+<div class="result">
+<div class="label">Mixed language test <b>7,500 requests</b></div>
+<div class="big">2,829<span> correct</span></div>
+<div class="heroPlot" aria-label="37.72% of requests answered correctly, 62.28% deferred, none wrong" role="img"><div></div></div>
+<div class="heroLegend"><span>37.7% answered · 0 wrong</span><span>4,671 deferred</span></div>
+<p>Of 3,376 answerable requests, <strong>83.8%</strong> got a correct reply. It missed all 547 with unfamiliar wording.</p>
+<div class="note">Adjusted upper error bound among replies <b>0.155%</b></div>
+</div>
+</div></section>
+<div class="under"><div class="wrap"><b>Where the rule stopped working</b><span>It declined all 80 hand-written challenges, including 32 answerable ones.</span><a href="#language">See the trade-off ↘</a></div></div>
+<noscript><div class="wrap">Interactive charts require JavaScript. <a href="https://dmoliveira.github.io/glyphwire/reads/read-results.csv">Download all results as CSV</a>.</div></noscript>
+<section class="wrap block" id="try">
+<div class="jumprow"><div class="eyebrow">01 &nbsp; / &nbsp; The rule</div><a href="#time">Jump to the Codex timing test ↓</a></div>
+<h2>A failed job gets a second chance.</h2>
+<p class="lead">The question sounds simple. Which job failed? A past failure and a current failure can point to different answers. Change the evidence to see when the host can reply.</p>
+<div class="demo">
+<div class="controls" role="group" aria-label="Change the evidence" id="scenario">
+<button data-value="again" aria-pressed="true">Failed again</button><button data-value="retry">Passed on retry</button><button data-value="absent">No match</button><button data-value="incomplete">Missing page</button><button data-value="changed">Changed source</button>
+</div>
+<div id="sim" class="sim" aria-live="polite">
+<div><span class="label" id="simTitle"></span><div class="timeline"><div id="before"></div><span aria-hidden="true">→</span><div id="after"></div></div>
+<div class="small" id="interpret"></div></div>
+<div class="reply"><span class="label">Glyphwire returns</span><code id="output"></code><p id="reason"></p></div>
+</div></div>
+<p class="caption">The examples use outputs from the Python evaluator. For any combination of the optional filters, the set of matching IDs lies between the strictest and broadest results. If both are identical, every intermediate result agrees.</p>
+<div class="outset"><strong>12,000 tables</strong><span>Using that rule gave the same decisions as explicitly checking <b>493,934</b> possible interpretations. It returned 6,252 correct answers and deferred 5,748 cases. Assuming only the broad scope would have released 2,076 unjustified answers.</span></div>
+</section>
+<section class="tint" id="evidence"><div class="wrap block">
+<div class="eyebrow">02 &nbsp; / &nbsp; Controlled language</div>
+<h2>What did the small vocabulary buy?</h2>
+<p class="lead">From 499 labeled examples, we extracted 44 descriptions and combined them with seven approved question forms. The host checks the build number and any exclusion. The remaining words must match a complete approved sentence.</p>
+<div class="tablebox" tabindex="0" role="region" aria-label="Phrase results, scroll for more columns"><table id="vocab"><caption>Exact phrase policy · one attempt per request</caption>
+<thead><tr><th>Question set</th><th>Requests</th><th>Correct</th><th>Wrong</th><th>Deferred</th><th>Useful answers</th><th>Upper error</th></tr></thead><tbody></tbody></table></div>
+<div class="twins"><article><h3>Reusing the same words</h3><p id="reuse"></p></article><article><h3>Where it breaks</h3><p id="novel"></p></article></div>
+<details><summary>How the uncertainty bounds were calculated</summary>
+<p>Useful answers divide correct releases by all answerable requests. Risk divides wrong releases by all releases. For the two generated sets, we used four one-sided exact binomial limits, each with a 1.25% tail, for 95% simultaneous coverage under independent draws from the specified generators and a fixed phrase book. This follow-up was specified after an initial model pilot and before scoring these new draws.</p>
+<p id="limits"></p>
+<p>Neither set represents production traffic. Familiar forms share training templates. The mixed generator draws 50% familiar requests, 10% new wording and 40% deliberate near misses. The hand-written set is diagnostic and receives no error bound.</p>
+</details>
+</div></section>
+<section class="wrap block" id="language">
+<div class="eyebrow">03 &nbsp; / &nbsp; Language models</div>
+<h2>What if the wording changes?</h2>
+<p class="lead">Two local models picked a single word from <code>failed · timeout · cancel · skip · other</code>. A second policy kept a calibrated set of plausible choices and released an answer only on agreement. Switch from generated questions to hand-written ones.</p>
+<div class="switchrow">
+<div class="controls" id="model" role="group" aria-label="Local model"><button data-value="smol" aria-pressed="true">SmolLM2 1.7B</button><button data-value="coder">Qwen Coder 1.5B</button></div>
+<div class="controls" id="split" role="group" aria-label="Test set"><button data-value="primary" aria-pressed="true">600 generated</button><button data-value="challenge">80 challenges</button></div>
+</div>
+<div class="plotbox">
+<div class="key"><span>Correct</span><span>Wrong</span><span>Deferred</span></div>
+<div id="bars" aria-label="Outcome counts by method"></div>
+<p id="modelNote" aria-live="polite"></p>
+</div>
+<details><summary>See the denominators and all controls</summary>
+<div class="tablebox" tabindex="0" role="region" aria-label="Model results, scroll for more columns"><table id="methods"><caption>One decision per question</caption><thead><tr><th>Method</th><th>Correct</th><th>Wrong</th><th>Held</th><th>Useful</th><th>Risk</th><th>Upper 95%</th></tr></thead><tbody></tbody></table></div>
+<p>Full JSON and reversible rows require the model to identify the outcome and perform the lookup. They use the same one-token reply alphabet and instruction. In the other methods the host executes the lookup. The host-supplied key is an upper control. Reused questions require the same whole question body as an example. The later seven-form vocabulary has its own test above.</p>
+<p id="reversal"></p>
+</details>
+<p class="caption">The challenge set includes requests for another build, negation, multiple tasks and attempted actions. These 80 questions were deliberately difficult. No commands were executed. A 99% target for including the right label in a set does not imply a 1% error rate among returned answers.</p>
+</section>
+<section class="dark" id="integrity"><div class="wrap block">
+<div class="eyebrow">04 &nbsp; / &nbsp; Source integrity</div>
+<h2>What if the records are wrong?</h2>
+<p class="lead">A trustworthy answer needs more than a valid question. First check the event inventory against a separate plan. When a trusted producer has the original data, keep a separate reference to the contents as well.</p>
+<div id="faults"></div>
+<p class="caption">Each experiment uses 1,200 independent synthetic histories with paired modifications. Variants of one history are related. The charts count modified inputs, not independent trials.</p>
+<div class="warning"><b>Hard limit</b><span>When the trusted producer started with a false value or the wrong question, the reference accepted all 2,400 wrong originals. It can detect a change after collection. It cannot establish that the original source was right.</span></div>
+</div></section>
+<section class="wrap block" id="time">
+<div class="eyebrow">05 &nbsp; / &nbsp; Codex MCP client</div>
+<h2>Does a model need to copy the ID?</h2>
+<p class="lead">The host already knew the exact filter. We timed a real Codex MCP client fetching a whole table or its verified answer, then asked local Qwen2.5 Coder 1.5B to give the final ID. Two additional paths returned it without inference.</p>
+<div class="demo copyCase">
+<div class="controls" id="copyMode" role="group" aria-label="Last step for a single recorded lookup">
+<button data-value="verified" aria-pressed="true">Let Qwen copy</button>
+<button data-value="agreement">Check the copy</button>
+<button data-value="local_verified">Use the tool value</button>
+</div>
+<div class="copyDetail" aria-live="polite"><div><div class="eyebrow">Fresh lookup 144 &nbsp; / &nbsp; both orders</div><h3 id="copyTitle"></h3><p id="copyWhy"></p></div>
+<div class="reply"><div class="label">First 400 lookups</div><b id="copyCorrect"></b><div id="copyOther"></div></div></div>
+</div>
+<p class="caption">The comparison after generation is a replay of the same replies. It has no separate timing. On these fresh cases, its one-sided 95% upper limit on error among releases was 0.748%. Letting the model copy without a check gave 1.180%, above the 1% goal.</p>
+<h3 class="m25">Measure the two model paths</h3>
+<div class="switchrow"><div class="controls" id="cohort" role="group" aria-label="Lookup cohort"><button data-value="fresh" aria-pressed="true">400 fresh lookups</button><button data-value="previous">48 original lookups</button></div>
+<div class="controls" id="timingScope" role="group" aria-label="Timing scope"><button data-value="all" aria-pressed="true">All attempts</button><button data-value="same">Both correct</button></div></div>
+<div id="timing" aria-live="polite"></div>
+<p class="caption">Every lookup ran twice in opposite orders. The timing includes the tool call, return transport and any local generation. Producer setup and server startup are separate. A shared machine affects timing. Treat these results as local measurements. Hosted inference, pricing and autonomous agent work are outside this test.</p>
+<details open><summary>Inspect the two paths without a model</summary><div id="local"></div></details>
+<div class="rule"></div>
+<h3>What happened on actual Git history?</h3>
+<p>For every pair of successive commits up to Glyphwire 0.3.0, we compared Git’s change list to the difference between the two file trees. We asked four fixed questions on each of the 64 comparisons. This test ran without a model.</p>
+<div class="tablebox" tabindex="0" role="region" aria-label="Git results, scroll for more columns"><table id="changes"><caption>Same 256 questions at each step</caption>
+<thead><tr><th>Implementation</th><th>Correct</th><th>Wrong</th><th>Needed a hold</th><th>Missed an answer</th></tr></thead><tbody></tbody></table></div>
+<p class="caption">The first implementation mixed counts and lists in one menu. The second refused four comparisons that contained dotfiles. Assigning a number to each path fixed this on the same data. All 256 altered deliveries were rejected. The 37 remaining holds were genuine disagreements about whether additions and deletions counted as changes. <a href="https://github.com/dmoliveira/glyphwire/blob/v0.4.0/examples/verified_git.py">Inspect the example ↗</a></p>
+<div class="rule"></div>
+<h3>Six clients delivered the reply</h3>
+<p>Each client passed an answer, a genuine absence and a refusal after a record changed. The local test provider was scripted. It verified the exact tool reply once and checked that a marker in the source records stayed out of the request.</p>
+<div id="hosts"></div>
+<p class="caption">Copilot also ran with just the test tool. OpenCode sent an extra auxiliary request. These checks cover the CLI versions shown, without testing desktop interfaces.</p>
+</section>
+<section class="tint" id="reproduce"><div class="wrap block">
+<div class="eyebrow">06 &nbsp; / &nbsp; Reproduce it</div>
+<h2>Start with five offline checks.</h2>
+<p class="lead">With Python 3.11+ and uv, the first run downloads the package. The demo uses no model or tokenizer and makes no project changes.</p>
+<div class="command"><code id="cmd">uvx --from https://github.com/dmoliveira/glyphwire/releases/download/v0.4.0/glyphwire-0.4.0-py3-none-any.whl glyphwire read --demo</code><button id="copy">Copy</button></div>
+<div class="files"><a href="https://github.com/dmoliveira/glyphwire/blob/v0.4.0/docs/reads/README.md">Use it in a project ↗</a><a href="https://github.com/dmoliveira/glyphwire/blob/v0.4.0/docs/reads/reproduce.md">Reproduce the tests ↗</a><a href="https://github.com/dmoliveira/glyphwire/blob/v0.4.0/docs/read-protocol.md">Protocol &amp; papers ↗</a><a href="https://github.com/dmoliveira/glyphwire/tree/v0.4.0/results/reads">Raw observations ↗</a></div>
+<h3>Download the evidence</h3>
+<div class="files"><a download href="read-results.csv">Answers CSV ↓</a><a download href="read-speed.csv">Timing CSV ↓</a><a download href="read-integrity.csv">Faults CSV ↓</a><a download href="read-git.csv">Git CSV ↓</a><a download href="glyphwire-reads.pdf">Brief PDF ↓</a><a download href="glyphwire-reads-linkedin.pdf">LinkedIn slides ↓</a><a download href="linkedin.txt">Post draft ↓</a></div>
+</div></section>
+</main>
+<footer><div class="wrap"><b>Glyphwire · MIT</b><a href="https://github.com/dmoliveira/glyphwire">GitHub ↗</a><a href="https://dmoliveira.github.io/glyphwire/summary/">Original 32 studies ↗</a><a href="https://buy.stripe.com/8x200i8bSgVe3Vl3g8bfO00">Support via Stripe ↗</a></div></footer>
+<script id="data" type="application/json">__DATA__</script>
+<script>__D3__</script><script>__BEHAVIOR__</script>
+</body></html>

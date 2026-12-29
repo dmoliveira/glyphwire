@@ -5,6 +5,7 @@ import json
 import math
 from collections import Counter
 
+from examples.verified_reply import check_copy
 from glyphwire import lookup
 from glyphwire._json import load
 
@@ -157,7 +158,12 @@ def analyze():
         observe(counts[arm], truth, answer(value))
         if arm == "verified":
             agree = value if value == render(text) else None
-            observe(counts["agreement"], truth, answer(agree))
+            # A separately reusable guard must agree with the frozen replay rule.
+            guarded = check_copy(load(text), value)
+            actual = None if guarded["status"] == "defer" else guarded
+            if actual != answer(agree):
+                raise ValueError("model reply guard disagrees with replay")
+            observe(counts["agreement"], truth, actual)
     for g in TASKS:
         result[g] = summarize(g, [r for r in data if r["group"] == g], methods[g])
     return result

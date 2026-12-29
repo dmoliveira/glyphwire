@@ -62,14 +62,14 @@ def variants(rows):
     }
 
 
-def decide(rows, changes):
+def decide(rows, changes, indexed=True):
     try:
-        return checked_answers(rows, changes)
+        return checked_answers(rows, changes, indexed=indexed)
     except ValueError:
         return None
 
 
-def evaluate(items):
+def evaluate(items, indexed=True):
     if (
         len(items) != 64
         or items[-1]["head"] != LAST
@@ -84,8 +84,8 @@ def evaluate(items):
         rows = [(s.encode(), p.encode()) for s, p in row["delivered"]]
         if sorted(rows) != sorted((s, p) for p, s in changes.items()):
             raise ValueError("original Git views disagree")
-        answers = decide(rows, changes)
-        if decide(rows[::-1], changes) != answers:
+        answers = decide(rows, changes, indexed)
+        if decide(rows[::-1], changes, indexed) != answers:
             raise ValueError("order matters")
         sources["entries"] += len(rows)
         if not rows:
@@ -105,7 +105,9 @@ def evaluate(items):
                 c["wrong"] += 1
         if rows:
             for k, broken in variants(rows).items():
-                faults[k]["rejected" if decide(broken, changes) is None else "accepted"] += 1
+                faults[k][
+                    "rejected" if decide(broken, changes, indexed) is None else "accepted"
+                ] += 1
     return dict(sources=sources, methods=counts, faults=faults, snapshots=items)
 
 
@@ -117,6 +119,10 @@ def main():
     if args.write and (OUTPUT.exists() or not args.live):
         p.error("only collect a new archive in an empty location with --live")
     items = list(archive()) if args.live else json.loads(OUTPUT.read_text())["snapshots"]
+    plain = evaluate(items, False)
+    baseline = {k: v for k, v in plain.items() if k != "snapshots"}
+    if baseline != json.loads(OUTPUT.with_name("git-names.json").read_text()):
+        raise ValueError("literal path results changed")
     results = evaluate(items)
     if args.write:
         OUTPUT.write_text(json.dumps(results, indent=2) + "\n")

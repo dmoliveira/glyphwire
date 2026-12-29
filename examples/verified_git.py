@@ -125,9 +125,12 @@ def diff(left, right):
     return list(zip(parts[::2], parts[1::2], strict=True))
 
 
-def checked_answers(delivery, inventory):
+def checked_answers(delivery, inventory, *, indexed=True):
     if not 1 <= len(delivery) == len(inventory) <= 4096:
         raise ValueError("empty or inconsistent snapshot")
+    # The host owns this exact bijection. A model never supplies an index.
+    names = sorted(inventory)
+    slots = {name: i for i, name in enumerate(names)}
     seen = set()
     rows = []
     for status, path in delivery:
@@ -135,14 +138,17 @@ def checked_answers(delivery, inventory):
             status not in (b"A", b"D", b"M", b"T")
             or inventory.get(path) != status
             or path in seen
-            or not PATH.fullmatch(path)
+            or not 1 <= len(path) <= 1024
+            or not path.decode("utf-8").isprintable()
+            or b"\\" in path
+            or (not indexed and not PATH.fullmatch(path))
             or any(segment in (b"", b".", b"..") for segment in path.split(b"/"))
         ):
             raise ValueError("inconsistent or unsupported path")
         seen.add(path)
         rows.append(
             {
-                "path": path.decode("ascii"),
+                "path": slots[path] if indexed else path.decode("ascii"),
                 "status": status.decode("ascii"),
                 "changed": True,
                 "test": path.startswith(b"tests/"),
@@ -154,7 +160,11 @@ def checked_answers(delivery, inventory):
     for mode in ("count", "set"):
         queries = {k: q for k, q in QUERIES.items() if q["mode"] == mode}
         menu = ReadMenu({"complete": True, "queries": queries, "rows": rows})
-        verified.update({key: menu.resolve([key]) for key in menu.keys})
+        for key in menu.keys:
+            reply = menu.resolve([key])
+            if indexed and mode == "set" and reply["status"] == "answer":
+                reply["value"] = [names[i].decode("utf-8") for i in reply["value"]]
+            verified[key] = reply
     return verified
 
 
