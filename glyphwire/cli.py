@@ -4,6 +4,7 @@ import sys
 from ._json import MAX_BYTES, dump, load
 from .actions import Action, decode, encode
 from .compact import FORMATS, KINDS, compact, expand_compact
+from .config import HOSTS, render
 from .delta import edit_frame
 from .demo import demo
 from .install import CHOICES, run
@@ -44,6 +45,18 @@ def main(argv=None):
             "--user", action="store_true", help="apply to the user home instead of one project"
         )
         cmd.add_argument("--dry-run", action="store_true", help="show paths and make no changes")
+    commands.add_parser("fixture", help="run the read-only demonstration MCP server over stdio")
+    config = commands.add_parser("config", help="print one MCP server entry without editing files")
+    config.add_argument("--host", required=True, choices=HOSTS)
+    config.add_argument("--name", default="glyphwire", help="server name in the host config")
+    config.add_argument("--tool", action="append", help="eligible NAME=FORMAT, repeatable")
+    config.add_argument(
+        "--demo", action="store_true", help="connect to the included read-only fixture"
+    )
+    config.add_argument(
+        "--use-path", action="store_true", help="use glyphwire on PATH instead of this interpreter"
+    )
+    config.add_argument("server", nargs=argparse.REMAINDER, metavar="-- EXECUTABLE [ARG ...]")
     bridge = commands.add_parser(
         "mcp", help="wrap a trusted local stdio server, filtering only named tools"
     )
@@ -95,6 +108,26 @@ def main(argv=None):
 
     if args.command in ("install", "doctor", "uninstall"):
         return run(args)
+    if args.command == "fixture":
+        from .fixture import main as fixture
+
+        fixture()
+        return 0
+    if args.command == "config":
+        try:
+            print(
+                render(
+                    args.host,
+                    args.name,
+                    args.tool,
+                    args.server,
+                    demo=args.demo,
+                    use_path=args.use_path,
+                )
+            )
+        except ValueError as exc:
+            parser.exit(2, f"glyphwire config: {exc}\n")
+        return 0
     if args.command == "demo":
         demo()
         return 0
