@@ -1,0 +1,35 @@
+{
+  "layout": "labellogs",
+  "seed": 10837,
+  "n": 12,
+  "start": 0,
+  "families": [
+    "incident",
+    "routine",
+    "repeats",
+    "sequence"
+  ],
+  "arms": [
+    "brief",
+    "rtk",
+    "engine",
+    "trim",
+    "lines",
+    "wire"
+  ],
+  "cycles": 1,
+  "constrained": true,
+  "cache": false,
+  "expected": 576,
+  "cases_sha256": "57eb54664e8a513ce46f920557600d35bab370cf5aed267267d498487ccabad1",
+  "model": "Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+  "build": "b13368-7b923e60a",
+  "ctx": 8192,
+  "platform": "Darwin 25.4.0 arm64",
+  "python": "3.12.16",
+  "tiktoken": "0.14.0",
+  "temperature": 0,
+  "generation_seed": 72,
+  "max_tokens": 96,
+  "started": "2026-12-29T04:00:03+00:00"
+}
