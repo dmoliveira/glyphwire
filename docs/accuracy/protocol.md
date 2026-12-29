@@ -41,3 +41,13 @@ Replay the 400 previous lookup questions as a regression cohort. Separately take
 3. Direct. Return the typed tool result directly after decoding. This is also the recommended path when no model turn is required.
 
 Use the same shuffled complete blocks and opposite second-sweep order as the previous experiment. Verify task identities, grammar, prompt, token accounting, timings and final replies on replay. Count system and tool messages. Include a trivial always-A control offline. No unresolved tool result is sent to a model. Separately test the host’s handling of stale input and mismatches under all reply codes. This task omits tool selection, free-form generation and permission decisions.
+
+### Frozen external check
+
+Use normalized exact reuse, nearest character trigrams, agreement of nearest trigram and word neighbors (both cosine at least .40, both class margins at least .08), and rules requiring evidence such as a file, issue or date. The primary candidate also requires at least one neighbor to agree with the rules. Fit the vocabulary and IDF weights on the 337 training entries. Training diagnostics led us to distinguish bug assignments from file-specific expertise, mask issue numbers before reading dates, and recognize class names. Keep spelling and entities as written, stripping annotation wrappers including a doubled closing bracket in training.
+
+Score all entries and separately report those with no normalized match in training. Report the number of suggestions on the archive's Ubuntu test and Stack Overflow oracle, the 80 familiar CI probes, and six unsupported variants per repository test entry. The six add negation, changed project, a write, a second request, translation or an invisible character. In this single-request setting every suggestion on these controls counts against the gate. No further fitting after the first test read.
+
+### Second family
+
+Repeat the same frozen test of replies with SmolLM2 1.7B Q4 if local resources permit. Report it separately on the same cases with its own tokenizer. Do not pool repetitions or model families as additional distinct questions.
