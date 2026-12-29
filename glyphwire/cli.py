@@ -43,6 +43,11 @@ def main(argv=None):
         metavar="FILE.json",
         help="verify independent run, event inventory and authorized query",
     )
+    read.add_argument(
+        "--expect",
+        metavar="RECEIPT",
+        help="require an independently stored producer receipt for --contract",
+    )
     read_mode = read.add_mutually_exclusive_group()
     read_mode.add_argument(
         "--serve",
@@ -54,6 +59,11 @@ def main(argv=None):
         action="append",
         metavar="NAME",
         help="read a registered question from stdin, repeat to require agreement",
+    )
+    read_mode.add_argument(
+        "--receipt",
+        action="store_true",
+        help="issue a reference at the trusted source for one complete --contract snapshot",
     )
     diagnostic = commands.add_parser(
         "selftest", help="verify an installed MCP bridge and restore sample data with no model"
@@ -117,6 +127,11 @@ def main(argv=None):
         "--contract",
         metavar="FILE.json",
         help="bind --reads to one query and an independent expected event inventory",
+    )
+    config.add_argument(
+        "--expect",
+        metavar="RECEIPT",
+        help="require a trusted producer receipt, for --reads with --contract",
     )
     config.add_argument("--host", required=True, choices=HOSTS, type=dialect)
     config.add_argument(
@@ -244,6 +259,7 @@ def main(argv=None):
                     symbols=args.symbols,
                     reads=args.reads,
                     contract=args.contract,
+                    expect=args.expect,
                     use_path=args.use_path,
                 )
             )

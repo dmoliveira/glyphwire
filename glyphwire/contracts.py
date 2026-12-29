@@ -1,6 +1,9 @@
 """Bind a read to independent information from the calling application."""
 
+import hashlib
 import json
+import re
+from operator import itemgetter
 
 from ._json import MAX_BYTES, check_json, check_text, dump, load
 from .reads import _evaluate, _field, _identifier, _plan, _predicate, _validate, defer
@@ -40,6 +43,30 @@ class ReadContract:
         self._scope = tuple(scope.items())
         self._query = dump(spec["query"])
         self._question = _canonical(_plan(spec["query"]))
+
+    def _receipt(self, delivery):
+        ordered = sorted(delivery["rows"], key=itemgetter(self._index))
+        text = _canonical(
+            ["glyphwire/read/v1", self._index, dict(self._scope), self._question, ordered]
+        )
+        return "gw1-" + hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+    def receipt(self, delivery):
+        """At the trusted producer only. Retain this string separately from the data."""
+        if self.check(delivery)["status"] == "defer":
+            raise ValueError("cannot issue a receipt for a deferred read")
+        return self._receipt(delivery)
+
+    def verify(self, delivery, receipt):
+        """Require an independent producer receipt. Never silently disable this check."""
+        if type(receipt) is not str or not re.fullmatch(r"gw1-[0-9a-f]{64}", receipt):
+            return defer("receipt")
+        result = self.check(delivery)
+        if result["status"] == "defer":
+            return result
+        if self._receipt(delivery) != receipt:
+            return defer("receipt")
+        return result
 
     def check(self, delivery):
         """Accept an exact permutation of the expected events for the bound question."""

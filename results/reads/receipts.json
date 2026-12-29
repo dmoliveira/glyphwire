@@ -1,0 +1,319 @@
+{
+  "sha256": "4bc0856fabcfac02ca992d39bd239df2ed1393f1d6dd502658544b14bdeb2e65",
+  "groups": {
+    "valid": {
+      "bound": {
+        "n": 4800,
+        "released": 4800,
+        "correct_value": 4800,
+        "wrong_value": 0,
+        "deferred": 0
+      },
+      "pinned": {
+        "n": 4800,
+        "released": 4800,
+        "correct_value": 4800,
+        "wrong_value": 0,
+        "deferred": 0
+      }
+    },
+    "detectable": {
+      "bound": {
+        "n": 12000,
+        "released": 6000,
+        "correct_value": 1200,
+        "wrong_value": 4800,
+        "deferred": 6000
+      },
+      "pinned": {
+        "n": 12000,
+        "released": 0,
+        "correct_value": 0,
+        "wrong_value": 0,
+        "deferred": 12000
+      }
+    },
+    "outside": {
+      "bound": {
+        "n": 2400,
+        "released": 2400,
+        "correct_value": 0,
+        "wrong_value": 2400,
+        "deferred": 0
+      },
+      "pinned": {
+        "n": 2400,
+        "released": 2400,
+        "correct_value": 0,
+        "wrong_value": 2400,
+        "deferred": 0
+      }
+    }
+  },
+  "by_kind": {
+    "clean": {
+      "bound": {
+        "n": 1200,
+        "released": 1200,
+        "correct_value": 1200,
+        "wrong_value": 0,
+        "deferred": 0
+      },
+      "pinned": {
+        "n": 1200,
+        "released": 1200,
+        "correct_value": 1200,
+        "wrong_value": 0,
+        "deferred": 0
+      }
+    },
+    "row_order": {
+      "bound": {
+        "n": 1200,
+        "released": 1200,
+        "correct_value": 1200,
+        "wrong_value": 0,
+        "deferred": 0
+      },
+      "pinned": {
+        "n": 1200,
+        "released": 1200,
+        "correct_value": 1200,
+        "wrong_value": 0,
+        "deferred": 0
+      }
+    },
+    "key_order": {
+      "bound": {
+        "n": 1200,
+        "released": 1200,
+        "correct_value": 1200,
+        "wrong_value": 0,
+        "deferred": 0
+      },
+      "pinned": {
+        "n": 1200,
+        "released": 1200,
+        "correct_value": 1200,
+        "wrong_value": 0,
+        "deferred": 0
+      }
+    },
+    "implied_query": {
+      "bound": {
+        "n": 1200,
+        "released": 1200,
+        "correct_value": 1200,
+        "wrong_value": 0,
+        "deferred": 0
+      },
+      "pinned": {
+        "n": 1200,
+        "released": 1200,
+        "correct_value": 1200,
+        "wrong_value": 0,
+        "deferred": 0
+      }
+    },
+    "different_build": {
+      "bound": {
+        "n": 1200,
+        "released": 0,
+        "correct_value": 0,
+        "wrong_value": 0,
+        "deferred": 1200
+      },
+      "pinned": {
+        "n": 1200,
+        "released": 0,
+        "correct_value": 0,
+        "wrong_value": 0,
+        "deferred": 1200
+      }
+    },
+    "different_question": {
+      "bound": {
+        "n": 1200,
+        "released": 0,
+        "correct_value": 0,
+        "wrong_value": 0,
+        "deferred": 1200
+      },
+      "pinned": {
+        "n": 1200,
+        "released": 0,
+        "correct_value": 0,
+        "wrong_value": 0,
+        "deferred": 1200
+      }
+    },
+    "omit_row": {
+      "bound": {
+        "n": 1200,
+        "released": 0,
+        "correct_value": 0,
+        "wrong_value": 0,
+        "deferred": 1200
+      },
+      "pinned": {
+        "n": 1200,
+        "released": 0,
+        "correct_value": 0,
+        "wrong_value": 0,
+        "deferred": 1200
+      }
+    },
+    "changed_detail": {
+      "bound": {
+        "n": 1200,
+        "released": 1200,
+        "correct_value": 1200,
+        "wrong_value": 0,
+        "deferred": 0
+      },
+      "pinned": {
+        "n": 1200,
+        "released": 0,
+        "correct_value": 0,
+        "wrong_value": 0,
+        "deferred": 1200
+      }
+    },
+    "changed_result": {
+      "bound": {
+        "n": 1200,
+        "released": 1200,
+        "correct_value": 0,
+        "wrong_value": 1200,
+        "deferred": 0
+      },
+      "pinned": {
+        "n": 1200,
+        "released": 0,
+        "correct_value": 0,
+        "wrong_value": 0,
+        "deferred": 1200
+      }
+    },
+    "revised_inventory": {
+      "bound": {
+        "n": 1200,
+        "released": 1200,
+        "correct_value": 0,
+        "wrong_value": 1200,
+        "deferred": 0
+      },
+      "pinned": {
+        "n": 1200,
+        "released": 0,
+        "correct_value": 0,
+        "wrong_value": 0,
+        "deferred": 1200
+      }
+    },
+    "moved_value": {
+      "bound": {
+        "n": 1200,
+        "released": 1200,
+        "correct_value": 0,
+        "wrong_value": 1200,
+        "deferred": 0
+      },
+      "pinned": {
+        "n": 1200,
+        "released": 0,
+        "correct_value": 0,
+        "wrong_value": 0,
+        "deferred": 1200
+      }
+    },
+    "extra_row": {
+      "bound": {
+        "n": 1200,
+        "released": 0,
+        "correct_value": 0,
+        "wrong_value": 0,
+        "deferred": 1200
+      },
+      "pinned": {
+        "n": 1200,
+        "released": 0,
+        "correct_value": 0,
+        "wrong_value": 0,
+        "deferred": 1200
+      }
+    },
+    "wrong_type": {
+      "bound": {
+        "n": 1200,
+        "released": 0,
+        "correct_value": 0,
+        "wrong_value": 0,
+        "deferred": 1200
+      },
+      "pinned": {
+        "n": 1200,
+        "released": 0,
+        "correct_value": 0,
+        "wrong_value": 0,
+        "deferred": 1200
+      }
+    },
+    "different_policy": {
+      "bound": {
+        "n": 1200,
+        "released": 1200,
+        "correct_value": 0,
+        "wrong_value": 1200,
+        "deferred": 0
+      },
+      "pinned": {
+        "n": 1200,
+        "released": 0,
+        "correct_value": 0,
+        "wrong_value": 0,
+        "deferred": 1200
+      }
+    },
+    "wrong_source": {
+      "bound": {
+        "n": 1200,
+        "released": 1200,
+        "correct_value": 0,
+        "wrong_value": 1200,
+        "deferred": 0
+      },
+      "pinned": {
+        "n": 1200,
+        "released": 1200,
+        "correct_value": 0,
+        "wrong_value": 1200,
+        "deferred": 0
+      }
+    },
+    "false_host_intent": {
+      "bound": {
+        "n": 1200,
+        "released": 1200,
+        "correct_value": 0,
+        "wrong_value": 1200,
+        "deferred": 0
+      },
+      "pinned": {
+        "n": 1200,
+        "released": 1200,
+        "correct_value": 0,
+        "wrong_value": 1200,
+        "deferred": 0
+      }
+    }
+  },
+  "previous": {
+    "altered_state": {
+      "defer": 1200
+    },
+    "wrong_inventory": {
+      "defer": 1200
+    }
+  }
+}

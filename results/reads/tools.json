@@ -1,0 +1,324 @@
+{
+  "lookup": {
+    "n": 48,
+    "statuses": {
+      "answer": 36,
+      "missing": 12
+    },
+    "content_tokens": {
+      "o200k_base": {
+        "raw": 28276,
+        "minified": 28276,
+        "reply": 384,
+        "saving_vs_minified": 98.642
+      },
+      "cl100k_base": {
+        "raw": 28077,
+        "minified": 28077,
+        "reply": 384,
+        "saving_vs_minified": 98.632
+      }
+    },
+    "sha256": "b5213df89a53eb543be6cf94f704951245c3db55a2db725f633e0e4c1ed7bad9",
+    "outcomes": {
+      "builds-00": {
+        "status": "answer",
+        "value": "D"
+      },
+      "delivery-00": {
+        "status": "answer",
+        "value": "G"
+      },
+      "staff-00": {
+        "status": "answer",
+        "value": "B"
+      },
+      "metrics-00": {
+        "status": "answer",
+        "value": "K"
+      },
+      "builds-01": {
+        "status": "answer",
+        "value": "B"
+      },
+      "delivery-01": {
+        "status": "answer",
+        "value": "A"
+      },
+      "staff-01": {
+        "status": "answer",
+        "value": "K"
+      },
+      "metrics-01": {
+        "status": "answer",
+        "value": "B"
+      },
+      "builds-02": {
+        "status": "answer",
+        "value": "J"
+      },
+      "delivery-02": {
+        "status": "answer",
+        "value": "E"
+      },
+      "staff-02": {
+        "status": "answer",
+        "value": "A"
+      },
+      "metrics-02": {
+        "status": "answer",
+        "value": "K"
+      },
+      "builds-03": {
+        "status": "missing"
+      },
+      "delivery-03": {
+        "status": "missing"
+      },
+      "staff-03": {
+        "status": "missing"
+      },
+      "metrics-03": {
+        "status": "missing"
+      },
+      "builds-04": {
+        "status": "answer",
+        "value": "A"
+      },
+      "delivery-04": {
+        "status": "answer",
+        "value": "H"
+      },
+      "staff-04": {
+        "status": "answer",
+        "value": "K"
+      },
+      "metrics-04": {
+        "status": "answer",
+        "value": "O"
+      },
+      "builds-05": {
+        "status": "answer",
+        "value": "L"
+      },
+      "delivery-05": {
+        "status": "answer",
+        "value": "G"
+      },
+      "staff-05": {
+        "status": "answer",
+        "value": "N"
+      },
+      "metrics-05": {
+        "status": "answer",
+        "value": "O"
+      },
+      "builds-06": {
+        "status": "answer",
+        "value": "O"
+      },
+      "delivery-06": {
+        "status": "answer",
+        "value": "K"
+      },
+      "staff-06": {
+        "status": "answer",
+        "value": "G"
+      },
+      "metrics-06": {
+        "status": "answer",
+        "value": "O"
+      },
+      "builds-07": {
+        "status": "missing"
+      },
+      "delivery-07": {
+        "status": "missing"
+      },
+      "staff-07": {
+        "status": "missing"
+      },
+      "metrics-07": {
+        "status": "missing"
+      },
+      "builds-08": {
+        "status": "answer",
+        "value": "T"
+      },
+      "delivery-08": {
+        "status": "answer",
+        "value": "L"
+      },
+      "staff-08": {
+        "status": "answer",
+        "value": "F"
+      },
+      "metrics-08": {
+        "status": "answer",
+        "value": "S"
+      },
+      "builds-09": {
+        "status": "answer",
+        "value": "V"
+      },
+      "delivery-09": {
+        "status": "answer",
+        "value": "N"
+      },
+      "staff-09": {
+        "status": "answer",
+        "value": "T"
+      },
+      "metrics-09": {
+        "status": "answer",
+        "value": "K"
+      },
+      "builds-10": {
+        "status": "answer",
+        "value": "F"
+      },
+      "delivery-10": {
+        "status": "answer",
+        "value": "G"
+      },
+      "staff-10": {
+        "status": "answer",
+        "value": "F"
+      },
+      "metrics-10": {
+        "status": "answer",
+        "value": "G"
+      },
+      "builds-11": {
+        "status": "missing"
+      },
+      "delivery-11": {
+        "status": "missing"
+      },
+      "staff-11": {
+        "status": "missing"
+      },
+      "metrics-11": {
+        "status": "missing"
+      }
+    }
+  },
+  "diagnostics": {
+    "n": 24,
+    "statuses": {
+      "answer": 16,
+      "missing": 4,
+      "defer": 4
+    },
+    "content_tokens": {
+      "o200k_base": {
+        "raw": 83040,
+        "minified": 50664,
+        "reply": 204,
+        "saving_vs_minified": 99.597
+      },
+      "cl100k_base": {
+        "raw": 82392,
+        "minified": 50016,
+        "reply": 200,
+        "saving_vs_minified": 99.6
+      }
+    },
+    "sha256": "94f824bb7974e1dfa6bdbcac1f33bbf9422f8f583c2b61e398ea80bfa6b7ff9b",
+    "outcomes": {
+      "lint-00": {
+        "status": "answer",
+        "value": 36
+      },
+      "lint-01": {
+        "status": "answer",
+        "value": 14
+      },
+      "lint-02": {
+        "status": "answer",
+        "value": 33
+      },
+      "lint-03": {
+        "status": "answer",
+        "value": 20
+      },
+      "lint-04": {
+        "status": "answer",
+        "value": 19
+      },
+      "lint-05": {
+        "status": "answer",
+        "value": 27
+      },
+      "lint-06": {
+        "status": "answer",
+        "value": 23
+      },
+      "lint-07": {
+        "status": "answer",
+        "value": 31
+      },
+      "lint-08": {
+        "status": "missing"
+      },
+      "lint-09": {
+        "status": "missing"
+      },
+      "lint-10": {
+        "status": "defer",
+        "reason": "multiple"
+      },
+      "lint-11": {
+        "status": "defer",
+        "reason": "multiple"
+      },
+      "lint-12": {
+        "status": "answer",
+        "value": 58
+      },
+      "lint-13": {
+        "status": "answer",
+        "value": 59
+      },
+      "lint-14": {
+        "status": "answer",
+        "value": 9
+      },
+      "lint-15": {
+        "status": "answer",
+        "value": 61
+      },
+      "lint-16": {
+        "status": "answer",
+        "value": 66
+      },
+      "lint-17": {
+        "status": "answer",
+        "value": 115
+      },
+      "lint-18": {
+        "status": "answer",
+        "value": 12
+      },
+      "lint-19": {
+        "status": "answer",
+        "value": 44
+      },
+      "lint-20": {
+        "status": "missing"
+      },
+      "lint-21": {
+        "status": "missing"
+      },
+      "lint-22": {
+        "status": "defer",
+        "reason": "multiple"
+      },
+      "lint-23": {
+        "status": "defer",
+        "reason": "multiple"
+      }
+    }
+  },
+  "ruff": "ruff 0.17.8"
+}

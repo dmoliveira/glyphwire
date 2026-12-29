@@ -28,12 +28,16 @@ def json_file(source):
     return path.resolve(strict=True), data
 
 
-def snapshot_file(source, contract=None):
+def snapshot_file(source, contract=None, expect=None):
     path, data = json_file(source)
     if contract is None:
+        if expect is not None:
+            raise ValueError("a receipt requires a contract")
         return path, None, ReadMenu(data)
     policy, spec = json_file(contract)
-    return path, policy, ReadContract(spec).check(data)
+    bound = ReadContract(spec)
+    result = bound.verify(data, expect) if expect is not None else bound.check(data)
+    return path, policy, result
 
 
 def call(menu, method, params):
@@ -83,8 +87,12 @@ def call(menu, method, params):
 
 
 def run(args):
+    if (args.receipt or args.expect is not None) and args.contract is None:
+        raise ValueError("expected a contract")
+    if args.receipt and args.expect is not None:
+        raise ValueError("issue and verify the receipt separately")
     if args.serve is not None:
-        _, _, menu = snapshot_file(args.serve, args.contract)
+        _, _, menu = snapshot_file(args.serve, args.contract, args.expect)
         serve_tool(
             menu,
             call,
@@ -98,7 +106,12 @@ def run(args):
     contract = ReadContract(json_file(args.contract)[1]) if args.contract is not None else None
     data = load(sys.stdin.buffer.read(MAX_BYTES + 1).decode())
     if contract is not None:
-        result = contract.check(data)
+        if args.receipt:
+            print(contract.receipt(data))
+            return
+        result = (
+            contract.verify(data, args.expect) if args.expect is not None else contract.check(data)
+        )
     else:
         result = ReadMenu(data).resolve(args.key) if args.key else checked_read(data)
     print(dump(result))
