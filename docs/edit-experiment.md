@@ -24,3 +24,13 @@ All arms know the selected file, source, line, integer domain and list of legal 
 | wire | `>=18` | Selected line and variable |
 
 The complete description and example are counted each time, including the alpha dictionary. The user request is identical. The explicit patch baselines repeat the address because they use a general patch interface. The compact expression control tests whether specializing the interface accounts for the improvement. The original chat and coding-agent comparisons remain the test of broader utility.
+
+## Confirmation after examining the six formats
+
+On the supported development edits `x>=18` and other complete compact expressions were more reliable than omitting the variable. The originally nominated operator-only candidate did **not** pass. Freeze the variable-preserving expression as the candidate for a new run before querying the model on that set. Keep the earlier failure and both comparisons.
+
+```sh
+python -m bench.live --layout expression --n 36 --seed 6041 --out results/confirmation
+```
+
+Use 36 new natural-language descriptions in different domains, four for each operator, distinct variable names, 2–4 line functions and varying file IDs, plus nine separate unsupported targets. These have no previous generated answers. This is within the same restricted expression domain. The original integer domain and 129-value interpreter remain unchanged. Each arm receives the line number, unchanged source, request, legal operators and an equivalent format example. The compact reply must repeat the original identifier exactly. The host retains all surrounding source. Run two orders with no cache and compare with terse full patches first, then English and JSON. Apply the same quality and timing gates to supported edits. Report failures to decline out-of-domain tasks separately and never infer a general user-intent classifier from these results.

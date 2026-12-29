@@ -81,6 +81,19 @@ class EditSlot:
             raise ValueError("outside the selected slot")
         return reply
 
+    def propose_expression(self, reply: str) -> Action:
+        """Read a familiar compact expression while preserving its variable."""
+        check_text(reply, 4096)
+        if reply == "STOP":
+            return Action("hold")
+        var = self.variable
+        if not reply.startswith(var):
+            raise ValueError("wrong variable")
+        return self.propose(reply[len(var) :])
+
+    def expression(self, action: Action) -> str:
+        return "STOP" if action == Action("hold") else self.variable + self.encode(action)
+
     def preview(self, current: str, action: Action) -> str:
         """Return the new bytes as text only if every character still matches."""
         if self.source != current:

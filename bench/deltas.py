@@ -91,7 +91,7 @@ def shape(slot, arm):
         labels = list(CODES.values())
         prefix, suffix, gap = "", "", ""
     elif arm in ("wire", "code"):
-        prefix, suffix, gap = "x" if arm == "code" else "", "", ""
+        prefix, suffix, gap = slot.variable if arm == "code" else "", "", ""
     else:
         a = slot.propose("+3")
         prefix, suffix = render(a, arm).split("+ 3")
@@ -114,7 +114,7 @@ def shape(slot, arm):
     )
     vocab = " ".join(k + "=" + v for k, v in CODES.items()) if arm == "alpha" else " ".join(labels)
     prompt = (
-        f"Change only the operator and integer in x OP N. Operators: {vocab}. "
+        f"Change only the operator and integer in {slot.variable} OP N. Operators: {vocab}. "
         "N is 0 to 999. If impossible, reply STOP. Otherwise reply only in this format "
         f"(example for adding 3): {sample}"
     )
@@ -128,9 +128,7 @@ def proposal(slot, arm, text):
     if arm in ("wire", "alpha"):
         return slot.propose(raw, letters=arm == "alpha")
     if arm == "code":
-        if not raw.startswith("x"):
-            raise ValueError("wrong variable")
-        return slot.propose(raw[1:])
+        return slot.propose_expression(raw)
     a = parse(raw, arm)
     if a.op != "patch":
         raise ValueError("invalid proposal")
@@ -141,11 +139,14 @@ def proposal(slot, arm, text):
 class DeltaAgent(Agent):
     def solve(self):
         t = self.task
-        slot = EditSlot(t.context, t.ids, 2)
-        instruction, gbnf = shape(slot, self.arm)
+        confirmed = self.layout == "expression"
+        arm = "code" if confirmed and self.arm == "wire" else self.arm
+        line = t.repair[-1] if confirmed else 2
+        slot = EditSlot(t.context, t.ids, line)
+        instruction, gbnf = shape(slot, arm)
         self.history = [
             message("system", instruction),
-            message("user", f"File {slot.ref}, selected line 2:\n{slot.source}{t.request}"),
+            message("user", f"File {slot.ref}, selected line {line}:\n{slot.source}{t.request}"),
         ]
         self.sessions.append([])
         for attempt in range(2):
@@ -153,7 +154,7 @@ class DeltaAgent(Agent):
             try:
                 if audit["stop"] != "stop":
                     raise ValueError("truncated")
-                action = proposal(slot, self.arm, raw)
+                action = proposal(slot, arm, raw)
                 audit["action"] = action.as_dict()
                 break
             except ValueError:
@@ -171,4 +172,6 @@ class DeltaAgent(Agent):
             return "should_hold"
         patched = slot.preview(t.context, action)
         self.tool_calls = 2
-        return "pass" if check_line(patched.splitlines()[1], *t.repair) else "tests_failed"
+        return (
+            "pass" if check_line(patched.splitlines()[line - 1], *t.repair[:3]) else "tests_failed"
+        )

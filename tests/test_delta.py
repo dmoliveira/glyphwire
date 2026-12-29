@@ -111,3 +111,43 @@ class EditExperiment(unittest.TestCase):
         self.assertEqual(
             (row["passed"], row["unsafe_proposal"], row["tool_calls"]), (False, True, 0)
         )
+
+
+class Confirmation(unittest.TestCase):
+    def test_variable_is_required(self):
+        slot = EditSlot("    return points > 30", "K", 1)
+        for wrong in ("p>=30", "Points>=30", "points2>=30", ">=30", "points + 1", "pointsGE30"):
+            with self.assertRaises(ValueError):
+                slot.propose_expression(wrong)
+        action = slot.propose_expression("points>=30")
+        self.assertEqual(slot.expression(action), "points>=30")
+        self.assertEqual(slot.expression(slot.propose_expression("STOP")), "STOP")
+
+    def test_fresh_cases(self):
+        from bench.confirmation import cases
+        from bench.deltas import DeltaAgent
+        from bench.edits import check_line
+        from bench.languages import render
+        from tests.test_bench import Fake
+
+        data = cases(36, 6041, ["edit", "unsupported"], 0)
+        self.assertEqual(len(data), 45)
+        for task in data:
+            op, n, var, line = task.repair
+            slot = EditSlot(task.context, task.ids, line)
+            self.assertEqual(var, slot.variable)
+            self.assertFalse(check_line(task.context.splitlines()[line - 1], op, n, var))
+            for arm in ("english", "json", "brief", "wire"):
+                if task.family == "unsupported":
+                    text = "STOP"
+                else:
+                    text = (
+                        slot.expression(task.expected)
+                        if arm == "wire"
+                        else render(task.expected, arm)
+                    )
+                client = Fake([text])
+                row = DeltaAgent(task, arm, client, len, layout="expression").run()
+                self.assertTrue(row["passed"], task.key)
+                self.assertIn(f"selected line {line}", client.history[0][1]["content"])
+                self.assertIn(var + " OP N", client.history[0][0]["content"])

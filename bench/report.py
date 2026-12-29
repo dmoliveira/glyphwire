@@ -68,7 +68,9 @@ def render(config, rows, results):
         "The second sweep reverses the first order.",
         "",
         (
-            "The candidate **wire** sends an operator and integer. **alpha** spells the operator with letters. "
+            "The candidate **wire** keeps the variable, operator and integer. All other formats send a full line patch. Each arm has the same scoped edit grammar and STOP alternative."
+            if config.get("layout") == "expression"
+            else "The candidate **wire** sends an operator and integer. **alpha** spells the operator with letters. "
             "**code** returns a compact expression. **brief**, **english** and **json** return complete line patches. "
             "All receive the same selected line, syntactic options and STOP alternative."
             if config.get("layout") == "delta"

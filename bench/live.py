@@ -14,7 +14,7 @@ import tiktoken
 from glyphwire._json import dump
 from glyphwire.records import counter
 
-from . import deltas
+from . import confirmation, deltas
 from .agent import Agent, message
 from .languages import ARMS
 from .local import Local
@@ -53,10 +53,12 @@ def stamp():
 
 
 def runner(layout):
-    return deltas.DeltaAgent if layout == "delta" else Agent
+    return deltas.DeltaAgent if layout in {"delta", "expression"} else Agent
 
 
 def generate_cases(layout, n, seed, families, start):
+    if layout == "expression":
+        return confirmation.cases(n, seed, families, start)
     if layout == "delta":
         return deltas.cases(n, seed, families, start)
     if not set(families).issubset(FAMILIES):
@@ -157,7 +159,9 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--out", required=True)
     p.add_argument(
-        "--layout", choices=["menu", "bound", "linked", "combined", "delta"], default="menu"
+        "--layout",
+        choices=["menu", "bound", "linked", "combined", "delta", "expression"],
+        default="menu",
     )
     p.add_argument("--seed", type=int, default=811)
     p.add_argument("--n", type=int, default=1, help="tasks per family")
@@ -172,7 +176,9 @@ def main():
     p.add_argument("--resume", action="store_true")
     args = p.parse_args()
     if args.families is None:
-        args.families = ["edit", "unsupported"] if args.layout == "delta" else list(FAMILIES)
+        args.families = (
+            ["edit", "unsupported"] if args.layout in {"delta", "expression"} else list(FAMILIES)
+        )
     if args.arms is None:
         args.arms = (
             list(deltas.ARMS)

@@ -1,0 +1,31 @@
+{
+  "layout": "combined",
+  "seed": 811,
+  "n": 5,
+  "start": 12,
+  "families": [
+    "route",
+    "lookup",
+    "handoff",
+    "repair"
+  ],
+  "arms": [
+    "brief",
+    "wire"
+  ],
+  "cycles": 1,
+  "constrained": false,
+  "cache": false,
+  "expected": 80,
+  "cases_sha256": "f303ccfab63e39c793c331526c9adab2252972de19284d5bf9a5c8dade576156",
+  "model": "Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+  "build": "b13368-7b923e60a",
+  "ctx": 8192,
+  "platform": "Darwin 25.4.0 arm64",
+  "python": "3.12.16",
+  "tiktoken": "0.14.0",
+  "temperature": 0,
+  "generation_seed": 72,
+  "max_tokens": 96,
+  "started": "2026-12-28T23:59:50+00:00"
+}
