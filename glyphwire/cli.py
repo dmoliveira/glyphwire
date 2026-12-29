@@ -3,6 +3,7 @@ import sys
 
 from ._json import MAX_BYTES, dump, load
 from .actions import Action, decode, encode
+from .delta import edit_frame
 from .records import counter, optimize, pack, restore
 from .request import filter_request
 
@@ -10,7 +11,7 @@ from .request import filter_request
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="glyphwire")
     commands = parser.add_subparsers(dest="command", required=True)
-    for name in ("encode", "decode", "pack", "unpack"):
+    for name in ("encode", "decode", "pack", "unpack", "edit-prompt", "edit-preview"):
         commands.add_parser(name)
     for name in ("filter", "stream", "request"):
         cmd = commands.add_parser(name, help="compress explicitly selected JSON tool data")
@@ -74,7 +75,9 @@ def main(argv=None):
         if len(raw) > MAX_BYTES + 1:
             raise ValueError("oversize input")
         data = raw.decode("utf-8").removesuffix("\n")
-        if args.command == "encode":
+        if args.command in ("edit-prompt", "edit-preview"):
+            output = dump(edit_frame(load(data), review=args.command == "edit-preview"))
+        elif args.command == "encode":
             output = encode(Action.from_dict(load(data)))
         elif args.command == "decode":
             output = dump(decode(data).as_dict())

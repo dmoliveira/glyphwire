@@ -143,11 +143,17 @@ class DeltaAgent(Agent):
         arm = "code" if confirmed and self.arm == "wire" else self.arm
         line = t.repair[-1] if confirmed else 2
         slot = EditSlot(t.context, t.ids, line)
-        instruction, gbnf = shape(slot, arm)
-        self.history = [
-            message("system", instruction),
-            message("user", f"File {slot.ref}, selected line {line}:\n{slot.source}{t.request}"),
-        ]
+        if arm == "code":
+            request = slot.request(t.request)
+            self.history, gbnf = request["messages"], request["grammar"]
+        else:
+            instruction, gbnf = shape(slot, arm)
+            self.history = [
+                message("system", instruction),
+                message(
+                    "user", f"File {slot.ref}, selected line {line}:\n{slot.source}{t.request}"
+                ),
+            ]
         self.sessions.append([])
         for attempt in range(2):
             raw, audit = self.generate(gbnf)

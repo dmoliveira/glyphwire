@@ -151,3 +151,56 @@ class Confirmation(unittest.TestCase):
                 self.assertTrue(row["passed"], task.key)
                 self.assertIn(f"selected line {line}", client.history[0][1]["content"])
                 self.assertIn(var + " OP N", client.history[0][0]["content"])
+
+
+class EditorAdapter(unittest.TestCase):
+    def setUp(self):
+        self.src = "def adult(age):\r\n    return age > 18"
+        self.slot = EditSlot(self.src, "B", 2)
+        self.checks = [[17, False], [18, True], [19, True]]
+
+    def test_grammar_matches_experiment(self):
+        from bench.deltas import shape
+
+        body = self.slot.request("Include 18.")
+        self.assertEqual(
+            (body["messages"][0]["content"], body["grammar"]), shape(self.slot, "code")
+        )
+        self.assertTrue(body["messages"][1]["content"].endswith("18\nInclude 18."))
+        self.assertEqual(
+            self.slot.checked_preview(self.src, "age>=18", self.checks),
+            self.src.replace(">", ">="),
+        )
+        self.assertIsNone(self.slot.checked_preview(self.src, "STOP", []))
+
+    def test_behavioral_gate(self):
+        for reply, checks in [
+            ("age>18", self.checks),
+            ("other>=18", self.checks),
+            ("age<18", self.checks),
+            ("age>=18", []),
+            ("age>=18", [[18, 1]]),
+            ("age>=18", [[True, False]]),
+            ("age>=18", [[17, False, None]]),
+            ("age>=18", [[1, False]] * 4097),
+            ("age*2", [[18, True]]),
+            ("age>=18\nOK", self.checks),
+        ]:
+            with self.assertRaises(ValueError):
+                self.slot.checked_preview(self.src, reply, checks)
+        with self.assertRaises(ValueError):
+            self.slot.checked_preview(self.src + "\n", "age>=18", self.checks)
+        self.assertIn("age * 2", self.slot.checked_preview(self.src, "age*2", [(18, 36)]))
+
+    def test_envelopes(self):
+        from glyphwire.delta import edit_frame
+
+        envelope = {"source": self.src, "ref": "B", "line": 2}
+        task = dict(envelope, request="Include 18.")
+        self.assertIn("grammar", edit_frame(task, review=False))
+        review = dict(envelope, current=self.src, reply="age>=18", checks=self.checks)
+        self.assertEqual(edit_frame(review, review=True)["status"], "preview")
+        self.assertEqual(edit_frame(dict(review, reply="STOP"), review=True), {"status": "held"})
+        for bad in [[], task, dict(review, command="run")]:
+            with self.assertRaises(ValueError):
+                edit_frame(bad, review=True)
