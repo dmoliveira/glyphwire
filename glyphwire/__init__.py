@@ -8,6 +8,7 @@ from .contracts import ReadContract
 from .delta import EditSlot
 from .guide import guide
 from .lookup import checked_table, lookup
+from .phrases import PhraseBook
 from .reads import ReadMenu, checked_read
 from .records import columns, counter, optimize, pack, preprocess, restore, select, unpack
 from .request import filter_request
@@ -18,6 +19,7 @@ from .vocabulary import bind, one_token_ids
 __all__ = [
     "Action",
     "CalibratedMenu",
+    "PhraseBook",
     "ReadContract",
     "ReadMenu",
     "checked_read",

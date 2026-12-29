@@ -48,6 +48,9 @@ def main(argv=None):
         metavar="RECEIPT",
         help="require an independently stored producer receipt for --contract",
     )
+    read.add_argument(
+        "--book", metavar="FILE.json", help="approved whole questions and registered keys for --ask"
+    )
     read_mode = read.add_mutually_exclusive_group()
     read_mode.add_argument(
         "--serve",
@@ -64,6 +67,11 @@ def main(argv=None):
         "--receipt",
         action="store_true",
         help="issue a reference at the trusted source for one complete --contract snapshot",
+    )
+    read_mode.add_argument(
+        "--ask",
+        metavar="QUESTION",
+        help="match an original request exactly in --book and read the menu from stdin",
     )
     diagnostic = commands.add_parser(
         "selftest", help="verify an installed MCP bridge and restore sample data with no model"

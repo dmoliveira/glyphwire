@@ -9,6 +9,7 @@ from ._json import MAX_BYTES, dump, load
 from ._stdio import serve_tool
 from ._version import VERSION
 from .contracts import ReadContract
+from .phrases import PhraseBook
 from .reads import ReadMenu, checked_read
 
 NAME = "verified_read"
@@ -87,6 +88,10 @@ def call(menu, method, params):
 
 
 def run(args):
+    if (args.book is None) != (args.ask is None) or (
+        args.book is not None and args.contract is not None
+    ):
+        raise ValueError("use --book and --ask together with a menu")
     if (args.receipt or args.expect is not None) and args.contract is None:
         raise ValueError("expected a contract")
     if args.receipt and args.expect is not None:
@@ -105,7 +110,9 @@ def run(args):
         raise ValueError("a contract already binds one question")
     contract = ReadContract(json_file(args.contract)[1]) if args.contract is not None else None
     data = load(sys.stdin.buffer.read(MAX_BYTES + 1).decode())
-    if contract is not None:
+    if args.book is not None:
+        result = PhraseBook(json_file(args.book)[1]).resolve(ReadMenu(data), args.ask)
+    elif contract is not None:
         if args.receipt:
             print(contract.receipt(data))
             return

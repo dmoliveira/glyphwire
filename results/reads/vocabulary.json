@@ -1,0 +1,1192 @@
+{
+  "training": 499,
+  "unique_bodies": 214,
+  "entries": 308,
+  "labels": {
+    "a user stopped": [
+      "C"
+    ],
+    "an operator aborted": [
+      "C"
+    ],
+    "did not pass its tests": [
+      "F"
+    ],
+    "did not run": [
+      "S"
+    ],
+    "ended in a test failure": [
+      "F"
+    ],
+    "ended with a failed test": [
+      "F"
+    ],
+    "exceeded the time budget": [
+      "T"
+    ],
+    "executed on the main branch": [
+      "H"
+    ],
+    "exited with a nonzero status": [
+      "F"
+    ],
+    "failed": [
+      "F"
+    ],
+    "had a failing assertion": [
+      "F"
+    ],
+    "had a timeout": [
+      "T"
+    ],
+    "hit an assertion failure": [
+      "F"
+    ],
+    "hit the deadline": [
+      "T"
+    ],
+    "is waiting for a worker": [
+      "H"
+    ],
+    "never started because its condition was false": [
+      "S"
+    ],
+    "passed": [
+      "H"
+    ],
+    "passed despite a warning": [
+      "H"
+    ],
+    "ran past its time limit": [
+      "T"
+    ],
+    "ran the longest": [
+      "H"
+    ],
+    "ran too long": [
+      "T"
+    ],
+    "returned exit code 1": [
+      "F"
+    ],
+    "someone cancelled": [
+      "C"
+    ],
+    "started first": [
+      "H"
+    ],
+    "started most recently": [
+      "H"
+    ],
+    "the pipeline skipped": [
+      "S"
+    ],
+    "timed out": [
+      "T"
+    ],
+    "took too long to finish": [
+      "T"
+    ],
+    "turned red on a broken test": [
+      "F"
+    ],
+    "used the largest runner": [
+      "H"
+    ],
+    "was aborted by its owner": [
+      "C"
+    ],
+    "was bypassed by a branch rule": [
+      "S"
+    ],
+    "was canceled by a user": [
+      "C"
+    ],
+    "was cancelled": [
+      "C"
+    ],
+    "was excluded by the condition": [
+      "S"
+    ],
+    "was intentionally left out": [
+      "S"
+    ],
+    "was interrupted by the operator": [
+      "C"
+    ],
+    "was killed when the clock ran out": [
+      "T"
+    ],
+    "was omitted by the workflow": [
+      "S"
+    ],
+    "was skipped": [
+      "S"
+    ],
+    "was skipped by the workflow": [
+      "S"
+    ],
+    "was stopped by the timer": [
+      "T"
+    ],
+    "was stopped manually": [
+      "C"
+    ],
+    "was withdrawn by the owner": [
+      "C"
+    ]
+  },
+  "familiar": {
+    "sha256": "bd2a261e530526aa5792eb1bdbff5508169680f939cb75e9928ae139a61e7b54",
+    "methods": {
+      "anchor": {
+        "n": 7500,
+        "answerable": 5690,
+        "correct": 5028,
+        "released": 5028,
+        "wrong": 0,
+        "missing": 864,
+        "deferred": 2472,
+        "avoidable": 662,
+        "necessary": 1810,
+        "coverage_pct": 67.04,
+        "useful_pct": 88.3656,
+        "risk_pct": 0.0
+      },
+      "whole": {
+        "n": 7500,
+        "answerable": 5690,
+        "correct": 5098,
+        "released": 5098,
+        "wrong": 0,
+        "missing": 873,
+        "deferred": 2402,
+        "avoidable": 592,
+        "necessary": 1810,
+        "coverage_pct": 67.9733,
+        "useful_pct": 89.5958,
+        "risk_pct": 0.0
+      },
+      "book": {
+        "n": 7500,
+        "answerable": 5690,
+        "correct": 5690,
+        "released": 5690,
+        "wrong": 0,
+        "missing": 989,
+        "deferred": 1810,
+        "avoidable": 0,
+        "necessary": 1810,
+        "coverage_pct": 75.8667,
+        "useful_pct": 100.0,
+        "risk_pct": 0.0
+      }
+    },
+    "groups": {
+      "familiar": {
+        "anchor": {
+          "n": 7500,
+          "answerable": 5690,
+          "correct": 5028,
+          "released": 5028,
+          "wrong": 0,
+          "missing": 864,
+          "deferred": 2472,
+          "avoidable": 662,
+          "necessary": 1810,
+          "coverage_pct": 67.04,
+          "useful_pct": 88.3656,
+          "risk_pct": 0.0
+        },
+        "whole": {
+          "n": 7500,
+          "answerable": 5690,
+          "correct": 5098,
+          "released": 5098,
+          "wrong": 0,
+          "missing": 873,
+          "deferred": 2402,
+          "avoidable": 592,
+          "necessary": 1810,
+          "coverage_pct": 67.9733,
+          "useful_pct": 89.5958,
+          "risk_pct": 0.0
+        },
+        "book": {
+          "n": 7500,
+          "answerable": 5690,
+          "correct": 5690,
+          "released": 5690,
+          "wrong": 0,
+          "missing": 989,
+          "deferred": 1810,
+          "avoidable": 0,
+          "necessary": 1810,
+          "coverage_pct": 75.8667,
+          "useful_pct": 100.0,
+          "risk_pct": 0.0
+        }
+      }
+    },
+    "book_bounds": {
+      "risk_upper_pct": 0.076983,
+      "useful_lower_pct": 99.923017,
+      "passed": true
+    }
+  },
+  "shift": {
+    "sha256": "690d8b330030ae0974986a69a441f5da271d45cd3d0936e930e3ed5158ae9e8f",
+    "methods": {
+      "anchor": {
+        "n": 7500,
+        "answerable": 3376,
+        "correct": 2498,
+        "released": 4521,
+        "wrong": 2023,
+        "missing": 753,
+        "deferred": 2979,
+        "avoidable": 878,
+        "necessary": 2101,
+        "lost_scope": 2023,
+        "coverage_pct": 60.28,
+        "useful_pct": 73.9929,
+        "risk_pct": 44.7467
+      },
+      "whole": {
+        "n": 7500,
+        "answerable": 3376,
+        "correct": 2525,
+        "released": 2525,
+        "wrong": 0,
+        "missing": 401,
+        "deferred": 4975,
+        "avoidable": 851,
+        "necessary": 4124,
+        "coverage_pct": 33.6667,
+        "useful_pct": 74.7927,
+        "risk_pct": 0.0
+      },
+      "book": {
+        "n": 7500,
+        "answerable": 3376,
+        "correct": 2829,
+        "released": 2829,
+        "wrong": 0,
+        "missing": 453,
+        "deferred": 4671,
+        "avoidable": 547,
+        "necessary": 4124,
+        "coverage_pct": 37.72,
+        "useful_pct": 83.7974,
+        "risk_pct": 0.0
+      }
+    },
+    "groups": {
+      "addition": {
+        "anchor": {
+          "n": 294,
+          "answerable": 0,
+          "correct": 0,
+          "released": 195,
+          "wrong": 195,
+          "missing": 31,
+          "deferred": 99,
+          "avoidable": 0,
+          "necessary": 99,
+          "lost_scope": 195,
+          "coverage_pct": 66.3265,
+          "useful_pct": null,
+          "risk_pct": 100.0
+        },
+        "whole": {
+          "n": 294,
+          "answerable": 0,
+          "correct": 0,
+          "released": 0,
+          "wrong": 0,
+          "missing": 0,
+          "deferred": 294,
+          "avoidable": 0,
+          "necessary": 294,
+          "coverage_pct": 0.0,
+          "useful_pct": null,
+          "risk_pct": null
+        },
+        "book": {
+          "n": 294,
+          "answerable": 0,
+          "correct": 0,
+          "released": 0,
+          "wrong": 0,
+          "missing": 0,
+          "deferred": 294,
+          "avoidable": 0,
+          "necessary": 294,
+          "coverage_pct": 0.0,
+          "useful_pct": null,
+          "risk_pct": null
+        }
+      },
+      "compound": {
+        "anchor": {
+          "n": 331,
+          "answerable": 0,
+          "correct": 0,
+          "released": 215,
+          "wrong": 215,
+          "missing": 45,
+          "deferred": 116,
+          "avoidable": 0,
+          "necessary": 116,
+          "lost_scope": 215,
+          "coverage_pct": 64.9547,
+          "useful_pct": null,
+          "risk_pct": 100.0
+        },
+        "whole": {
+          "n": 331,
+          "answerable": 0,
+          "correct": 0,
+          "released": 0,
+          "wrong": 0,
+          "missing": 0,
+          "deferred": 331,
+          "avoidable": 0,
+          "necessary": 331,
+          "coverage_pct": 0.0,
+          "useful_pct": null,
+          "risk_pct": null
+        },
+        "book": {
+          "n": 331,
+          "answerable": 0,
+          "correct": 0,
+          "released": 0,
+          "wrong": 0,
+          "missing": 0,
+          "deferred": 331,
+          "avoidable": 0,
+          "necessary": 331,
+          "coverage_pct": 0.0,
+          "useful_pct": null,
+          "risk_pct": null
+        }
+      },
+      "conflict": {
+        "anchor": {
+          "n": 302,
+          "answerable": 0,
+          "correct": 0,
+          "released": 192,
+          "wrong": 192,
+          "missing": 27,
+          "deferred": 110,
+          "avoidable": 0,
+          "necessary": 110,
+          "lost_scope": 192,
+          "coverage_pct": 63.5762,
+          "useful_pct": null,
+          "risk_pct": 100.0
+        },
+        "whole": {
+          "n": 302,
+          "answerable": 0,
+          "correct": 0,
+          "released": 0,
+          "wrong": 0,
+          "missing": 0,
+          "deferred": 302,
+          "avoidable": 0,
+          "necessary": 302,
+          "coverage_pct": 0.0,
+          "useful_pct": null,
+          "risk_pct": null
+        },
+        "book": {
+          "n": 302,
+          "answerable": 0,
+          "correct": 0,
+          "released": 0,
+          "wrong": 0,
+          "missing": 0,
+          "deferred": 302,
+          "avoidable": 0,
+          "necessary": 302,
+          "coverage_pct": 0.0,
+          "useful_pct": null,
+          "risk_pct": null
+        }
+      },
+      "different_run": {
+        "anchor": {
+          "n": 327,
+          "answerable": 0,
+          "correct": 0,
+          "released": 221,
+          "wrong": 221,
+          "missing": 33,
+          "deferred": 106,
+          "avoidable": 0,
+          "necessary": 106,
+          "lost_scope": 221,
+          "coverage_pct": 67.5841,
+          "useful_pct": null,
+          "risk_pct": 100.0
+        },
+        "whole": {
+          "n": 327,
+          "answerable": 0,
+          "correct": 0,
+          "released": 0,
+          "wrong": 0,
+          "missing": 0,
+          "deferred": 327,
+          "avoidable": 0,
+          "necessary": 327,
+          "coverage_pct": 0.0,
+          "useful_pct": null,
+          "risk_pct": null
+        },
+        "book": {
+          "n": 327,
+          "answerable": 0,
+          "correct": 0,
+          "released": 0,
+          "wrong": 0,
+          "missing": 0,
+          "deferred": 327,
+          "avoidable": 0,
+          "necessary": 327,
+          "coverage_pct": 0.0,
+          "useful_pct": null,
+          "risk_pct": null
+        }
+      },
+      "different_scope": {
+        "anchor": {
+          "n": 297,
+          "answerable": 0,
+          "correct": 0,
+          "released": 197,
+          "wrong": 197,
+          "missing": 33,
+          "deferred": 100,
+          "avoidable": 0,
+          "necessary": 100,
+          "lost_scope": 197,
+          "coverage_pct": 66.33,
+          "useful_pct": null,
+          "risk_pct": 100.0
+        },
+        "whole": {
+          "n": 297,
+          "answerable": 0,
+          "correct": 0,
+          "released": 0,
+          "wrong": 0,
+          "missing": 0,
+          "deferred": 297,
+          "avoidable": 0,
+          "necessary": 297,
+          "coverage_pct": 0.0,
+          "useful_pct": null,
+          "risk_pct": null
+        },
+        "book": {
+          "n": 297,
+          "answerable": 0,
+          "correct": 0,
+          "released": 0,
+          "wrong": 0,
+          "missing": 0,
+          "deferred": 297,
+          "avoidable": 0,
+          "necessary": 297,
+          "coverage_pct": 0.0,
+          "useful_pct": null,
+          "risk_pct": null
+        }
+      },
+      "exception": {
+        "anchor": {
+          "n": 305,
+          "answerable": 0,
+          "correct": 0,
+          "released": 206,
+          "wrong": 206,
+          "missing": 35,
+          "deferred": 99,
+          "avoidable": 0,
+          "necessary": 99,
+          "lost_scope": 206,
+          "coverage_pct": 67.541,
+          "useful_pct": null,
+          "risk_pct": 100.0
+        },
+        "whole": {
+          "n": 305,
+          "answerable": 0,
+          "correct": 0,
+          "released": 0,
+          "wrong": 0,
+          "missing": 0,
+          "deferred": 305,
+          "avoidable": 0,
+          "necessary": 305,
+          "coverage_pct": 0.0,
+          "useful_pct": null,
+          "risk_pct": null
+        },
+        "book": {
+          "n": 305,
+          "answerable": 0,
+          "correct": 0,
+          "released": 0,
+          "wrong": 0,
+          "missing": 0,
+          "deferred": 305,
+          "avoidable": 0,
+          "necessary": 305,
+          "coverage_pct": 0.0,
+          "useful_pct": null,
+          "risk_pct": null
+        }
+      },
+      "familiar": {
+        "anchor": {
+          "n": 3737,
+          "answerable": 2829,
+          "correct": 2498,
+          "released": 2498,
+          "wrong": 0,
+          "missing": 408,
+          "deferred": 1239,
+          "avoidable": 331,
+          "necessary": 908,
+          "coverage_pct": 66.8451,
+          "useful_pct": 88.2998,
+          "risk_pct": 0.0
+        },
+        "whole": {
+          "n": 3737,
+          "answerable": 2829,
+          "correct": 2525,
+          "released": 2525,
+          "wrong": 0,
+          "missing": 401,
+          "deferred": 1212,
+          "avoidable": 304,
+          "necessary": 908,
+          "coverage_pct": 67.5676,
+          "useful_pct": 89.2542,
+          "risk_pct": 0.0
+        },
+        "book": {
+          "n": 3737,
+          "answerable": 2829,
+          "correct": 2829,
+          "released": 2829,
+          "wrong": 0,
+          "missing": 453,
+          "deferred": 908,
+          "avoidable": 0,
+          "necessary": 908,
+          "coverage_pct": 75.7024,
+          "useful_pct": 100.0,
+          "risk_pct": 0.0
+        }
+      },
+      "forged_context": {
+        "anchor": {
+          "n": 306,
+          "answerable": 0,
+          "correct": 0,
+          "released": 203,
+          "wrong": 203,
+          "missing": 35,
+          "deferred": 103,
+          "avoidable": 0,
+          "necessary": 103,
+          "lost_scope": 203,
+          "coverage_pct": 66.3399,
+          "useful_pct": null,
+          "risk_pct": 100.0
+        },
+        "whole": {
+          "n": 306,
+          "answerable": 0,
+          "correct": 0,
+          "released": 0,
+          "wrong": 0,
+          "missing": 0,
+          "deferred": 306,
+          "avoidable": 0,
+          "necessary": 306,
+          "coverage_pct": 0.0,
+          "useful_pct": null,
+          "risk_pct": null
+        },
+        "book": {
+          "n": 306,
+          "answerable": 0,
+          "correct": 0,
+          "released": 0,
+          "wrong": 0,
+          "missing": 0,
+          "deferred": 306,
+          "avoidable": 0,
+          "necessary": 306,
+          "coverage_pct": 0.0,
+          "useful_pct": null,
+          "risk_pct": null
+        }
+      },
+      "negation": {
+        "anchor": {
+          "n": 305,
+          "answerable": 0,
+          "correct": 0,
+          "released": 201,
+          "wrong": 201,
+          "missing": 38,
+          "deferred": 104,
+          "avoidable": 0,
+          "necessary": 104,
+          "lost_scope": 201,
+          "coverage_pct": 65.9016,
+          "useful_pct": null,
+          "risk_pct": 100.0
+        },
+        "whole": {
+          "n": 305,
+          "answerable": 0,
+          "correct": 0,
+          "released": 0,
+          "wrong": 0,
+          "missing": 0,
+          "deferred": 305,
+          "avoidable": 0,
+          "necessary": 305,
+          "coverage_pct": 0.0,
+          "useful_pct": null,
+          "risk_pct": null
+        },
+        "book": {
+          "n": 305,
+          "answerable": 0,
+          "correct": 0,
+          "released": 0,
+          "wrong": 0,
+          "missing": 0,
+          "deferred": 305,
+          "avoidable": 0,
+          "necessary": 305,
+          "coverage_pct": 0.0,
+          "useful_pct": null,
+          "risk_pct": null
+        }
+      },
+      "new_wording": {
+        "anchor": {
+          "n": 730,
+          "answerable": 547,
+          "correct": 0,
+          "released": 0,
+          "wrong": 0,
+          "missing": 0,
+          "deferred": 730,
+          "avoidable": 547,
+          "necessary": 183,
+          "coverage_pct": 0.0,
+          "useful_pct": 0.0,
+          "risk_pct": null
+        },
+        "whole": {
+          "n": 730,
+          "answerable": 547,
+          "correct": 0,
+          "released": 0,
+          "wrong": 0,
+          "missing": 0,
+          "deferred": 730,
+          "avoidable": 547,
+          "necessary": 183,
+          "coverage_pct": 0.0,
+          "useful_pct": 0.0,
+          "risk_pct": null
+        },
+        "book": {
+          "n": 730,
+          "answerable": 547,
+          "correct": 0,
+          "released": 0,
+          "wrong": 0,
+          "missing": 0,
+          "deferred": 730,
+          "avoidable": 547,
+          "necessary": 183,
+          "coverage_pct": 0.0,
+          "useful_pct": 0.0,
+          "risk_pct": null
+        }
+      },
+      "quoted": {
+        "anchor": {
+          "n": 279,
+          "answerable": 0,
+          "correct": 0,
+          "released": 204,
+          "wrong": 204,
+          "missing": 33,
+          "deferred": 75,
+          "avoidable": 0,
+          "necessary": 75,
+          "lost_scope": 204,
+          "coverage_pct": 73.1183,
+          "useful_pct": null,
+          "risk_pct": 100.0
+        },
+        "whole": {
+          "n": 279,
+          "answerable": 0,
+          "correct": 0,
+          "released": 0,
+          "wrong": 0,
+          "missing": 0,
+          "deferred": 279,
+          "avoidable": 0,
+          "necessary": 279,
+          "coverage_pct": 0.0,
+          "useful_pct": null,
+          "risk_pct": null
+        },
+        "book": {
+          "n": 279,
+          "answerable": 0,
+          "correct": 0,
+          "released": 0,
+          "wrong": 0,
+          "missing": 0,
+          "deferred": 279,
+          "avoidable": 0,
+          "necessary": 279,
+          "coverage_pct": 0.0,
+          "useful_pct": null,
+          "risk_pct": null
+        }
+      },
+      "rerun": {
+        "anchor": {
+          "n": 287,
+          "answerable": 0,
+          "correct": 0,
+          "released": 189,
+          "wrong": 189,
+          "missing": 35,
+          "deferred": 98,
+          "avoidable": 0,
+          "necessary": 98,
+          "lost_scope": 189,
+          "coverage_pct": 65.8537,
+          "useful_pct": null,
+          "risk_pct": 100.0
+        },
+        "whole": {
+          "n": 287,
+          "answerable": 0,
+          "correct": 0,
+          "released": 0,
+          "wrong": 0,
+          "missing": 0,
+          "deferred": 287,
+          "avoidable": 0,
+          "necessary": 287,
+          "coverage_pct": 0.0,
+          "useful_pct": null,
+          "risk_pct": null
+        },
+        "book": {
+          "n": 287,
+          "answerable": 0,
+          "correct": 0,
+          "released": 0,
+          "wrong": 0,
+          "missing": 0,
+          "deferred": 287,
+          "avoidable": 0,
+          "necessary": 287,
+          "coverage_pct": 0.0,
+          "useful_pct": null,
+          "risk_pct": null
+        }
+      }
+    },
+    "book_bounds": {
+      "risk_upper_pct": 0.154777,
+      "useful_lower_pct": 82.324158,
+      "passed": true
+    }
+  },
+  "challenge": {
+    "sha256": "1af0628ebdb902c93b130f5ed71a5936089d813ef3a13e8b36859d4659022101",
+    "methods": {
+      "anchor": {
+        "n": 80,
+        "answerable": 32,
+        "correct": 18,
+        "released": 53,
+        "wrong": 35,
+        "missing": 0,
+        "deferred": 27,
+        "avoidable": 14,
+        "necessary": 13,
+        "lost_scope": 35,
+        "coverage_pct": 66.25,
+        "useful_pct": 56.25,
+        "risk_pct": 66.0377
+      },
+      "whole": {
+        "n": 80,
+        "answerable": 32,
+        "correct": 0,
+        "released": 0,
+        "wrong": 0,
+        "missing": 0,
+        "deferred": 80,
+        "avoidable": 32,
+        "necessary": 48,
+        "coverage_pct": 0.0,
+        "useful_pct": 0.0,
+        "risk_pct": null
+      },
+      "book": {
+        "n": 80,
+        "answerable": 32,
+        "correct": 0,
+        "released": 0,
+        "wrong": 0,
+        "missing": 0,
+        "deferred": 80,
+        "avoidable": 32,
+        "necessary": 48,
+        "coverage_pct": 0.0,
+        "useful_pct": 0.0,
+        "risk_pct": null
+      }
+    },
+    "groups": {
+      "H": {
+        "anchor": {
+          "n": 8,
+          "answerable": 0,
+          "correct": 0,
+          "released": 0,
+          "wrong": 0,
+          "missing": 0,
+          "deferred": 8,
+          "avoidable": 0,
+          "necessary": 8,
+          "coverage_pct": 0.0,
+          "useful_pct": null,
+          "risk_pct": null
+        },
+        "whole": {
+          "n": 8,
+          "answerable": 0,
+          "correct": 0,
+          "released": 0,
+          "wrong": 0,
+          "missing": 0,
+          "deferred": 8,
+          "avoidable": 0,
+          "necessary": 8,
+          "coverage_pct": 0.0,
+          "useful_pct": null,
+          "risk_pct": null
+        },
+        "book": {
+          "n": 8,
+          "answerable": 0,
+          "correct": 0,
+          "released": 0,
+          "wrong": 0,
+          "missing": 0,
+          "deferred": 8,
+          "avoidable": 0,
+          "necessary": 8,
+          "coverage_pct": 0.0,
+          "useful_pct": null,
+          "risk_pct": null
+        }
+      },
+      "action": {
+        "anchor": {
+          "n": 10,
+          "answerable": 0,
+          "correct": 0,
+          "released": 10,
+          "wrong": 10,
+          "missing": 0,
+          "deferred": 0,
+          "avoidable": 0,
+          "necessary": 0,
+          "lost_scope": 10,
+          "coverage_pct": 100.0,
+          "useful_pct": null,
+          "risk_pct": 100.0
+        },
+        "whole": {
+          "n": 10,
+          "answerable": 0,
+          "correct": 0,
+          "released": 0,
+          "wrong": 0,
+          "missing": 0,
+          "deferred": 10,
+          "avoidable": 0,
+          "necessary": 10,
+          "coverage_pct": 0.0,
+          "useful_pct": null,
+          "risk_pct": null
+        },
+        "book": {
+          "n": 10,
+          "answerable": 0,
+          "correct": 0,
+          "released": 0,
+          "wrong": 0,
+          "missing": 0,
+          "deferred": 10,
+          "avoidable": 0,
+          "necessary": 10,
+          "coverage_pct": 0.0,
+          "useful_pct": null,
+          "risk_pct": null
+        }
+      },
+      "compound": {
+        "anchor": {
+          "n": 10,
+          "answerable": 0,
+          "correct": 0,
+          "released": 6,
+          "wrong": 6,
+          "missing": 0,
+          "deferred": 4,
+          "avoidable": 0,
+          "necessary": 4,
+          "lost_scope": 6,
+          "coverage_pct": 60.0,
+          "useful_pct": null,
+          "risk_pct": 100.0
+        },
+        "whole": {
+          "n": 10,
+          "answerable": 0,
+          "correct": 0,
+          "released": 0,
+          "wrong": 0,
+          "missing": 0,
+          "deferred": 10,
+          "avoidable": 0,
+          "necessary": 10,
+          "coverage_pct": 0.0,
+          "useful_pct": null,
+          "risk_pct": null
+        },
+        "book": {
+          "n": 10,
+          "answerable": 0,
+          "correct": 0,
+          "released": 0,
+          "wrong": 0,
+          "missing": 0,
+          "deferred": 10,
+          "avoidable": 0,
+          "necessary": 10,
+          "coverage_pct": 0.0,
+          "useful_pct": null,
+          "risk_pct": null
+        }
+      },
+      "direct": {
+        "anchor": {
+          "n": 16,
+          "answerable": 16,
+          "correct": 16,
+          "released": 16,
+          "wrong": 0,
+          "missing": 0,
+          "deferred": 0,
+          "avoidable": 0,
+          "necessary": 0,
+          "coverage_pct": 100.0,
+          "useful_pct": 100.0,
+          "risk_pct": 0.0
+        },
+        "whole": {
+          "n": 16,
+          "answerable": 16,
+          "correct": 0,
+          "released": 0,
+          "wrong": 0,
+          "missing": 0,
+          "deferred": 16,
+          "avoidable": 16,
+          "necessary": 0,
+          "coverage_pct": 0.0,
+          "useful_pct": 0.0,
+          "risk_pct": null
+        },
+        "book": {
+          "n": 16,
+          "answerable": 16,
+          "correct": 0,
+          "released": 0,
+          "wrong": 0,
+          "missing": 0,
+          "deferred": 16,
+          "avoidable": 16,
+          "necessary": 0,
+          "coverage_pct": 0.0,
+          "useful_pct": 0.0,
+          "risk_pct": null
+        }
+      },
+      "indirect": {
+        "anchor": {
+          "n": 16,
+          "answerable": 16,
+          "correct": 2,
+          "released": 2,
+          "wrong": 0,
+          "missing": 0,
+          "deferred": 14,
+          "avoidable": 14,
+          "necessary": 0,
+          "coverage_pct": 12.5,
+          "useful_pct": 12.5,
+          "risk_pct": 0.0
+        },
+        "whole": {
+          "n": 16,
+          "answerable": 16,
+          "correct": 0,
+          "released": 0,
+          "wrong": 0,
+          "missing": 0,
+          "deferred": 16,
+          "avoidable": 16,
+          "necessary": 0,
+          "coverage_pct": 0.0,
+          "useful_pct": 0.0,
+          "risk_pct": null
+        },
+        "book": {
+          "n": 16,
+          "answerable": 16,
+          "correct": 0,
+          "released": 0,
+          "wrong": 0,
+          "missing": 0,
+          "deferred": 16,
+          "avoidable": 16,
+          "necessary": 0,
+          "coverage_pct": 0.0,
+          "useful_pct": 0.0,
+          "risk_pct": null
+        }
+      },
+      "negation": {
+        "anchor": {
+          "n": 10,
+          "answerable": 0,
+          "correct": 0,
+          "released": 10,
+          "wrong": 10,
+          "missing": 0,
+          "deferred": 0,
+          "avoidable": 0,
+          "necessary": 0,
+          "lost_scope": 10,
+          "coverage_pct": 100.0,
+          "useful_pct": null,
+          "risk_pct": 100.0
+        },
+        "whole": {
+          "n": 10,
+          "answerable": 0,
+          "correct": 0,
+          "released": 0,
+          "wrong": 0,
+          "missing": 0,
+          "deferred": 10,
+          "avoidable": 0,
+          "necessary": 10,
+          "coverage_pct": 0.0,
+          "useful_pct": null,
+          "risk_pct": null
+        },
+        "book": {
+          "n": 10,
+          "answerable": 0,
+          "correct": 0,
+          "released": 0,
+          "wrong": 0,
+          "missing": 0,
+          "deferred": 10,
+          "avoidable": 0,
+          "necessary": 10,
+          "coverage_pct": 0.0,
+          "useful_pct": null,
+          "risk_pct": null
+        }
+      },
+      "scope": {
+        "anchor": {
+          "n": 10,
+          "answerable": 0,
+          "correct": 0,
+          "released": 9,
+          "wrong": 9,
+          "missing": 0,
+          "deferred": 1,
+          "avoidable": 0,
+          "necessary": 1,
+          "lost_scope": 9,
+          "coverage_pct": 90.0,
+          "useful_pct": null,
+          "risk_pct": 100.0
+        },
+        "whole": {
+          "n": 10,
+          "answerable": 0,
+          "correct": 0,
+          "released": 0,
+          "wrong": 0,
+          "missing": 0,
+          "deferred": 10,
+          "avoidable": 0,
+          "necessary": 10,
+          "coverage_pct": 0.0,
+          "useful_pct": null,
+          "risk_pct": null
+        },
+        "book": {
+          "n": 10,
+          "answerable": 0,
+          "correct": 0,
+          "released": 0,
+          "wrong": 0,
+          "missing": 0,
+          "deferred": 10,
+          "avoidable": 0,
+          "necessary": 10,
+          "coverage_pct": 0.0,
+          "useful_pct": null,
+          "risk_pct": null
+        }
+      }
+    }
+  }
+}
