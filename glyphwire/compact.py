@@ -2,7 +2,7 @@
 
 import json
 from collections.abc import Callable
-from decimal import Decimal
+from decimal import Decimal, InvalidOperation
 from itertools import groupby
 
 from ._json import MAX_BYTES, check_text, dump, load
@@ -16,8 +16,12 @@ _TABLE = {"columns", "rows"}
 def _parse(text):
     value = load(text)
     # Python floats may round a literal. Never use the rounded value in a rewrite.
-    if json.loads(text, parse_float=Decimal) != json.loads(dump(value), parse_float=Decimal):
-        raise ValueError("inexact JSON number")
+    try:
+        exact = json.loads(text, parse_float=Decimal)
+        if exact != json.loads(dump(value), parse_float=Decimal):
+            raise ValueError("inexact JSON number")
+    except InvalidOperation as exc:
+        raise ValueError("unsupported JSON exponent") from exc
     return value
 
 

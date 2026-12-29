@@ -201,6 +201,8 @@ def main(argv=None):
         print(output)
         return 0
     except ImportError:
-        parser.exit(2, "install glyphwire[tokens] for token counting\n")
+        parser.exit(
+            2, "install the tokens extra from https://dmoliveira.github.io/glyphwire/install/\n"
+        )
     except (ValueError, OSError):
         parser.exit(2, "invalid or unsupported input, or tokenizer unavailable\n")
