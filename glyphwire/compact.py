@@ -7,12 +7,13 @@ from itertools import groupby
 
 from ._json import MAX_BYTES, check_text, dump, load
 from .factor import factor, pattern, unfactor, unpattern
+from .labels import labelled, restore_labels
 from .records import MAX_COLUMNS, MAX_ROWS, Choice, _columns
 from .rowwise import line_table, restore_lines, restore_rows, row_choices
 
-FORMATS = ("json", "jsonl", "log", "rows", "lines")
-LAB = ("keyed", "trace")  # Replay only. Never enable on a live tool adapter.
-KINDS = ("tree", "minified", "jsonl", "runs", "keyed", "pattern", "rows", "lines")
+FORMATS = ("json", "jsonl", "log", "rows")
+LAB = ("keyed", "trace", "lines", "labels")  # Replay only. Never enable on a live tool adapter.
+KINDS = ("tree", "minified", "jsonl", "runs", "keyed", "pattern", "rows", "lines", "labels")
 _TABLE = {"columns", "rows"}
 
 
@@ -123,6 +124,8 @@ def expand_compact(text: str, kind: str) -> str:
         raise ValueError("unknown compact format")
     if kind == "rows":
         return restore_rows(text)
+    if kind == "labels":
+        return restore_labels(text)
     if kind == "lines":
         return restore_lines(text)
     packet = _parse(text)
@@ -152,9 +155,14 @@ def compact(raw: str, count: Callable[[str], int], minimum=8, *, format="json") 
     check_text(raw)
     before = count(raw)
     try:
-        if format in ("log", "trace", "lines"):
+        if format in ("log", "trace", "lines", "labels"):
             original = raw
             options = [("runs", _runs(raw))]
+            if format == "labels":
+                try:
+                    options.append(("labels", labelled(raw)))
+                except ValueError:
+                    pass
             if format == "lines":
                 try:
                     options.append(("lines", line_table(raw)))

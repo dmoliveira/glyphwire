@@ -82,6 +82,7 @@ class Agent:
                 "journal",
                 "rowgrids",
                 "rowlogs",
+                "labellogs",
             )
             else (arm, "delta")
         )

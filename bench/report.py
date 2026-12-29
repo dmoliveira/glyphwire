@@ -72,6 +72,10 @@ def render(config, rows, results):
             "**brief** is minified JSON. **keyed** repeats the ID-vector method. CSV and TOON are independent controls. "
             "The clock starts after all representations have been prepared."
             if config.get("layout") == "rowgrids"
+            else "Fresh logs. **wire** keeps changing field labels next to their values. **brief** is the original. "
+            "**lines** repeats the prior row template. RTK OSS log, Engine and trim-2 are independent controls. "
+            "Timing excludes conversion and there is no recovery call."
+            if config.get("layout") == "labellogs"
             else "Fresh logs. **wire** uses a literal template with a line per observation or run. **brief** is the original. "
             "**template** repeats the earlier JSON template. RTK OSS log, Engine and trim-2 are independent controls. "
             "The clock starts after encoding, and recovery calls are excluded for every method."
@@ -171,7 +175,7 @@ def render(config, rows, results):
         [
             "## Regressions against unfiltered results"
             if config.get("layout")
-            in ("transfer", "selective", "grids", "journal", "rowgrids", "rowlogs")
+            in ("transfer", "selective", "grids", "journal", "rowgrids", "rowlogs", "labellogs")
             else "## Regressions against JSON rows"
             if config.get("layout") == "records"
             else "## Regressions against terse verbs",

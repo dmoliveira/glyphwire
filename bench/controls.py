@@ -27,13 +27,16 @@ ARMS = {
     "grids": ("brief", "columns", "csv", "toon", "engine", "wire"),
     "journal": ("brief", "runs", "rtk", "engine", "trim", "wire"),
 }
-FAMILIES.update(rowgrids=FAMILIES["grids"], rowlogs=FAMILIES["journal"])
+FAMILIES.update(
+    rowgrids=FAMILIES["grids"], rowlogs=FAMILIES["journal"], labellogs=FAMILIES["journal"]
+)
 ARMS.update(
     rowgrids=("brief", "csv", "toon", "keyed", "wire"),
     rowlogs=("brief", "rtk", "engine", "trim", "template", "wire"),
+    labellogs=("brief", "rtk", "engine", "trim", "lines", "wire"),
 )
-SEEDS = {"grids": 4751, "journal": 6151, "rowgrids": 8407, "rowlogs": 9571}
-REVISED = ("rowgrids", "rowlogs")
+SEEDS = {"grids": 4751, "journal": 6151, "rowgrids": 8407, "rowlogs": 9571, "labellogs": 10837}
+REVISED = ("rowgrids", "rowlogs", "labellogs")
 SIZE = 12
 
 
@@ -167,6 +170,8 @@ def variants(t, controls, count, layout):
         modes = {"keyed": "keyed", "wire": "rows"}
     elif layout == "rowlogs":
         modes = {"template": "trace", "wire": "lines"}
+    elif layout == "labellogs":
+        modes = {"lines": "lines", "wire": "labels"}
     for arm, mode in modes.items():
         result = compact(raw, count, format=mode)
         if expand_compact(result.text, result.kind) != raw or result.after > result.before:
