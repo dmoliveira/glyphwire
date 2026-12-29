@@ -13,7 +13,23 @@ python3 -m bench.focus results/confirmation --family edit
 python3 -m bench.echo results/instructions
 ```
 
-`make demo` uses scripted replies, including a boundary-checked edit preview. `make proof` recomputes paired outcomes, task-level timing intervals and the quality gate from recorded observations. It does not re-time model calls. To look at individual attempts without Python, open `results/index.html` locally in a browser. It carries the data, CSS and rendering code inside the file. It does not need a server.
+`make demo` uses scripted replies, including a boundary-checked edit preview. `make proof` recomputes paired outcomes, task-level timing intervals and the quality gate from recorded observations. It does not re-time model calls. To look at individual attempts without Python, open [the report](index.html) locally in a browser or use the [compact pair list](../results/index.html). Both work offline without a server.
+
+## Static report and private bundle
+
+The [two-page brief](../output/pdf/glyphwire-brief.pdf) covers the main decisions, all primary comparisons and the test method. The interactive report embeds the underlying observations and can also print the same brief. A local browser can open `docs/index.html` directly. On macOS the following commands rebuild the report, verify it and open it.
+
+```sh
+make site
+make site-check
+open docs/index.html
+```
+
+- `make site` uses Python's standard library and the project code. It writes `docs/index.html`, `docs/.nojekyll` and `dist/glyphwire-report.zip`. The ZIP contains only the HTML and the marker at the root. Extract it to view the report offline or use the extracted contents as a static site. Building the files never publishes them.
+- Keep the bundle private. It contains the benchmark requests, recorded replies and per-attempt metrics. It needs no account, third-party scripts, web fonts, analytics or remote requests. The HTML contains all its data, including rows hidden by a filter.
+- Select a study in **Progress** and choose **Inspect the matched results**. In **Compare**, change the baseline and family. Open the verdict explanation for failed checks and input versus output time. Use the outcome filter or arrow keys to browse individual pairs.
+- **Export CSV** downloads one measurement row per attempt. The pair export uses two rows per visible pair, including any outcome filter. Numeric totals above the squares use the full comparison scope. Both CSV files omit prose. The JSON download in **Methods** includes the summary statistics for each baseline and task family, with timing intervals.
+- The history, sources and print layout live in `bench/site/`. The generator reads the studies in order, rejects an incomplete archive and embeds escaped JSON in the HTML. When adding an experiment, register its folder in `bench/dashboard.py`, update `bench/site/studies.json`, review the written conclusions and refresh the reference tests and brief. `make reports` regenerates derived comparisons and both viewers. Browser rendering is separate.
 
 ## Tokenizer and integrity checks
 
@@ -99,7 +115,15 @@ python -m bench.dashboard --root runs
 
 The saved preparation microbenchmark uses `python -m bench.preprocess --cycles 5 --out runs/preparation.json`. The two echo replays use `python -m bench.echo runs/instructions` and `python -m bench.echo runs/guided`. Neither command generates new model completions.
 
-The optional browser test in `scripts/check-dashboard.cjs` targets the completed archived dashboard. It requires Playwright with Chromium installed and visible to Node. It exercises each comparison, outcome filters and narrow viewports, and rejects outbound HTTP requests. The HTML viewer itself has no dependency on Node.
+The optional browser test targets both saved viewers. From a checkout with Playwright and Chromium available to Node, run `node scripts/check-dashboard.cjs`. It checks all comparisons in both scopes, keyboard selection, outcome filters, downloads, print layout and narrow screens. It rejects outbound HTTP requests. To refresh the checked-in PDF and preview on a machine with the same fonts, run the following and visually inspect both pages. Browser timestamps can change PDF bytes even if the content is identical.
+
+```sh
+GLYPHWIRE_QA=1 node scripts/check-dashboard.cjs
+cp .local/site-overview.png docs/report-preview.png
+pdfinfo output/pdf/glyphwire-brief.pdf
+```
+
+The HTML report itself has no dependency on Node or a PDF renderer.
 
 ## Measurement limits
 

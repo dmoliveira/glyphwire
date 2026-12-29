@@ -1,0 +1,121 @@
+{
+  "primary": {
+    "name": "Fixed commands",
+    "phase": "First design",
+    "candidate": "Fixed codes + tables",
+    "example": "RA 20 40",
+    "goal": "Can two-letter commands and compact tool tables carry a whole agent workflow?",
+    "result": "The agent attempted routing, travel lookups, handoffs and four-step repairs. It saved tokens but lost 22 attempts the terse agent completed. A wrong first action ended work early, making some failures look fast.",
+    "decision": "Move each reply beside its meaning. Check completed work as well as all attempts."
+  },
+  "bound-dev": {
+    "name": "Local labels",
+    "phase": "Development pilot",
+    "candidate": "Bound labels",
+    "example": "a",
+    "goal": "Would a letter beside each option be easier to copy?",
+    "result": "The host offered single-use labels. On the first sweep the model solved three of four handoffs, but no repair. It could finish before testing, wasting the work already done.",
+    "decision": "Keep the direct handoff map. Remove premature completion from the test step."
+  },
+  "linked-dev": {
+    "name": "Revised prompts",
+    "phase": "Development pilot",
+    "candidate": "Revised labels",
+    "example": "a → test A",
+    "goal": "Can the host make the next valid step clearer?",
+    "result": "Preserving IDs and narrowing the test step helped repairs. Grouping files by test suite harmed handoffs. This was a small development set, so it informed design only.",
+    "decision": "Freeze one format per task family. Test on previously unused cases."
+  },
+  "holdout": {
+    "name": "Mixed agent",
+    "phase": "Held-out cases",
+    "candidate": "Bound labels",
+    "example": "d 77",
+    "goal": "Do the pilot changes generalize to new instances?",
+    "result": "Both arms finished with 56 correct attempts. The compact arm lost eight previous successes and gained eight different ones. Handoffs suffered while more repairs got through, costing ten extra model turns.",
+    "decision": "Reject blanket use. Separate the effects of constraints, caching and task type."
+  },
+  "free": {
+    "name": "No grammar",
+    "phase": "Stress test",
+    "candidate": "Unmasked labels",
+    "example": "STOP",
+    "goal": "Can the agent follow the same menu without a decoder restricting the output?",
+    "result": "Format retries fell from 24 attempts to four. Total success improved, yet six prior successes disappeared. On pairs where both succeeded, elapsed time was slightly worse.",
+    "decision": "Keep retries in the cost. Never treat a syntactically valid reply as evidence of intent."
+  },
+  "cached": {
+    "name": "Cached repairs",
+    "phase": "Stress test",
+    "candidate": "Cached labels",
+    "example": "OK",
+    "goal": "Would prompt reuse change the result on longer repairs?",
+    "result": "The compact agent passed two more attempts, but required six additional model turns. It consumed 1,266 more total tokens, including cached input. The timing improvement alone was insufficient.",
+    "decision": "Try saving generated tokens at one known editing location."
+  },
+  "edit": {
+    "name": "Selected line",
+    "phase": "Discovery",
+    "candidate": "Operator only",
+    "example": ">=18",
+    "group": "edit",
+    "goal": "What if the editor already knows which line to change?",
+    "result": "The operator-only form lost 16 supported edits. Spelling operators with letters did worse. A secondary form retaining the variable matched 72 of 72 full patches and took 22.8% less time.",
+    "decision": "Retest the promising expression on fresh requests before trusting it."
+  },
+  "confirmation": {
+    "name": "Fresh edits",
+    "phase": "Confirmation",
+    "candidate": "Expression",
+    "example": "age>=18",
+    "group": "edit",
+    "goal": "Does the promising short expression survive new wording, names and line positions?",
+    "result": "It fell to 40 correct supported attempts against 58 for terse full patches. On a separate unsupported set, every format proposed a change on all 18 attempts. The harness blocked those proposals.",
+    "decision": "Keep checked previews only. Do not automatically apply a compact edit."
+  },
+  "selection": {
+    "name": "Read-only routing",
+    "phase": "Narrower task",
+    "candidate": "Two-letter codes",
+    "example": "RB",
+    "goal": "Can the model choose one file or help article from 4–10 options?",
+    "result": "With the grammar enabled, codes handled every question and all eight absent targets in both orders. They beat terse verbs and English. A bare item ID used 24 fewer total tokens than the codes.",
+    "decision": "Use an explicit, read-only menu when the host owns the mapping. Validate every selection."
+  },
+  "records": {
+    "name": "Tool data filter",
+    "phase": "Isolated change",
+    "candidate": "Auto filter",
+    "example": "columns + rows",
+    "goal": "How much does a different tool payload help with the question and answer format held fixed?",
+    "result": "All 48 test-result and office lookups stayed correct. The filter sent each column name once. The direct JSON column control produced exactly the same prompts and token count.",
+    "decision": "Emit columns directly for known large tables. Use the automatic filter for variable inputs."
+  },
+  "instructions": {
+    "name": "Menu without grammar",
+    "phase": "Prompt only",
+    "candidate": "Code menu",
+    "example": "CD | Change a reservation",
+    "goal": "What happens when the model can generate any text?",
+    "result": "Terse commands scored 42 of 96. The code menu scored 52. Prepending the entire skill raised that to 82 and cut retries from 42 to four, but consumed 28% more tokens. Many rejected replies copied a complete row.",
+    "decision": "Try a shorter formatting cue. Study exact echoes separately from strict live results."
+  },
+  "repository": {
+    "name": "Project navigation",
+    "phase": "Transfer check",
+    "candidate": "Allocated codes",
+    "example": "RJ → RK",
+    "goal": "Can tokenizer-aware IDs help locate files in this repository?",
+    "result": "A verified index of 24 files supplied real paths and symbols. Skipping split letters saved 102 tokens against alphabetical codes. Terse commands and the new codes tied in accuracy, but four successes changed hands each way.",
+    "decision": "Allocate IDs before displaying the menu. Measure semantic quality after any reassignment."
+  },
+  "guided": {
+    "name": "Short instruction",
+    "phase": "Prompt only",
+    "candidate": "Code + example",
+    "example": "Return only its code",
+    "goal": "Can one short example replace a full skill on fresh menus?",
+    "result": "The short cue reached 62 correct attempts, above the original menu’s 44 but below terse commands at 66 and the full skill at 78. It lost 18 successes against terse commands.",
+    "decision": "Prefer a constrained decoder for bounded choices. Keep the original workflow available."
+  }
+}

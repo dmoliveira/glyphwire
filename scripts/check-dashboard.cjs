@@ -6,6 +6,7 @@ const {chromium} = require("playwright");
 (async () => {
   const browser = await chromium.launch({headless:true});
   try {
+    await require("./check-site.cjs")(browser);
     const page = await browser.newPage({viewport:{width:1340,height:960}});
     const errors = [];
     page.on("pageerror",error=>errors.push(String(error)));
@@ -62,6 +63,7 @@ const {chromium} = require("playwright");
     for (const width of [820,390,320]) {
       await page.setViewportSize({width,height:848});
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),width+" overflow");
+      await page.evaluate(()=>scrollTo(0,0));
       if(process.env.GLYPHWIRE_QA && width===390) await page.screenshot({path:".local/mobile.png"});
     }
     assert.deepEqual(errors,[]);

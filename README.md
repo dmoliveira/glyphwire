@@ -4,6 +4,16 @@
 
 A small vocabulary helped two bounded jobs on a local Qwen3 4B model. It also lost correct answers on harder tasks. This is a private, reproducible experiment with an opt-in skill, a Python library, a CLI and an offline viewer. Nothing executes a generated command.
 
+## Read the research report
+
+[Interactive report](docs/index.html) · [Two-page PDF](output/pdf/glyphwire-brief.pdf) · [Analysis and limitations](docs/results.md)
+
+Open `docs/index.html` in a browser from your local checkout. Follow 13 experiments, compare 138 combinations of study, task family and baseline, or inspect individual responses. Switch between all attempts and paired successes to see when a faster failure creates a misleading gain.
+
+[![Glyphwire interactive research report with the tool data comparison](docs/report-preview.png)](docs/index.html)
+
+The report works offline. Run `make site` for a standalone ZIP and `make site-check` to verify the HTML. Keep these files private. The report embeds research inputs and model replies. No deployment step is configured.
+
 ## What worked
 
 | Workload | Baseline → candidate | Correct attempts | Total tokens | Summed time |
@@ -29,9 +39,7 @@ python3 -m glyphwire resolve < examples/reply.json
 python3 -m glyphwire columns < examples/records.json
 ```
 
-Open [results/index.html](results/index.html) from your local checkout in a browser. The page is self-contained. Compare baselines, isolate successful pairs, inspect failed requests and try the vocabulary against three tokenizers. GitHub shows the HTML source. No public site is required.
-
-[![Interactive vocabulary panel showing how RJ splits on two tokenizers](docs/vocabulary.png)](results/index.html)
+The [compact viewer](results/index.html) provides a second way to scan all pairs in a list. The [vocabulary panel](docs/vocabulary.png) shows why `RJ` costs more than `RK` on two of the three tokenizers.
 
 For exact token counts, tests and full replay, install [uv](https://docs.astral.sh/uv/) and run the following.
 

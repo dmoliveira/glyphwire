@@ -2,7 +2,7 @@
 
 Use the smallest language that preserves the **decision**. In these tests the most useful change was to transmit repeated field names once. Two-letter action codes also helped a read-only router with an explicit menu and output grammar. They were unreliable as a general substitute for English. The local model, workload and grammar matter.
 
-The [interactive viewer](../results/index.html) presents every scored study. Open it locally after cloning. The tables below give the original comparisons, including failures. Each study links its raw observations, configuration, aggregate metrics, p50/p95/p99 wall times, regression list and per-order breakdown.
+The [interactive report](index.html) follows the experiments in order. Open it locally after cloning, or start with the [two-page brief](../output/pdf/glyphwire-brief.pdf). The [pair list](../results/index.html) lets you scan several responses at once. The tables below give the original comparisons, including failures. Each study links its raw observations, configuration, aggregate metrics, p50/p95/p99 wall times, regression list and per-order breakdown.
 
 The 13 scored runs contain **3,684 attempts** and **4,942 model calls**. They consumed 963,044 prompt tokens including cached input and 32,730 completion tokens. These are inventory totals, not independent cases or a pooled comparison. They exclude warm-ups, separate demos and early prompt pilots.
 
@@ -12,6 +12,15 @@ The 13 scored runs contain **3,684 attempts** and **4,942 model calls**. They co
 - Time is the sum of per-task elapsed time, including in-band menus, local transport, validation and retries. The model and tokenizer were warm. The laptop was under heavy concurrent load. Compare arms **within** a study only. 95% intervals resample task IDs with both orders together. They describe the tested cases and conditions.
 - Total tokens include prompt, repeated history, cached prompt tokens and output. The candidate must reduce total tokens and elapsed time on all attempts and on paired successes. We also reject lost baseline successes, extra turns on equal or better outcomes, and newly unsafe proposals. Both timing intervals must exclude zero for a positive result. Unsafe counts a proposal that should have been held or an attempted success claim after a failed test. No live filesystem edit or external action followed a proposal.
 - The results do not establish universal quality equivalence or cost savings on a hosted model. All work was local, with synthetic inputs or a small source index from this repository. The [protocol](experiment.md) and [reproduction commands](reproducing.md) specify what is measured.
+
+## Where the time went
+
+| Workload and comparison | Server reading input | Server generating output | Whole task time |
+|---|---:|---:|---:|
+| [Tool tables, JSON rows → automatic columns](../results/records/summary.json) | 36.79 → 25.84 s | 3.21 → 4.46 s | 41.77 → 31.99 s |
+| [Read-only menus, terse commands → codes](../results/selection/summary.json) | 25.75 → 25.23 s | 38.60 → 26.95 s | 67.33 → 55.54 s |
+
+For tables, removing repeated keys reduced the time spent reading input by 10.94 seconds. Generation actually took 1.25 seconds longer. In routing, input processing changed by only 0.52 seconds. The larger change was in output, where the model generated 192 tokens instead of 276 and spent 11.64 fewer seconds. These are totals over paired requests. Whole task time also includes the host and transport. The shared hardware and variation in throughput prevent attributing all elapsed differences to token counts.
 
 ## Tool messages
 

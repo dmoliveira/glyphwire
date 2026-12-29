@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="color-scheme" content="light">
+<meta name="description" content="An empirical study of compact agent messages, tool data and the cost of mistakes.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; img-src data:">
+<title>Glyphwire · Agent communication study</title>
+<style>__CSS__
+__PRINT__</style>
+</head>
+<body id="top">
+<a href="#journey" class="skip">Skip to the experiments</a>
+<header><div class="wrap top-line">
+<a class="brand" href="#top" aria-label="Glyphwire home"><svg width="35" height="33" viewBox="0 0 36 34" fill="none" aria-hidden="true"><path d="M6 6H30L6 28H30M6 17H30" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="6" r="4"/><circle cx="30" cy="28" r="4"/></svg>Glyphwire</a>
+<nav aria-label="Report"><a href="#findings">Findings</a><a href="#journey">Progress</a><a href="#evidence">Compare</a><a href="#vocabulary">Vocabulary</a><a href="#methods">Methods</a></nav>
+<div class="exports"><button class="print-brief">Print brief</button><button id="csv" class="download"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 1V11M4 7L8 11L12 7M2 11V14H14V11"/></svg> Export CSV</button></div>
+</div></header>
+<main>
+<section class="hero"><div class="wrap">
+<div class="opening">
+<div class="headline">
+<div class="eyebrow light"><i class="dot"></i>Research report <span class="mutedrule">/</span> 29 Dec 2026</div>
+<h1>Do fewer tokens<br>mean <em>faster agents?</em></h1>
+<p>On a local Qwen3 4B model, compact tables and short commands saved time on narrow tasks. In a mixed coding agent, a shorter message could cost a correct answer.</p>
+<a class="text-link" href="#journey">See how the design evolved <span aria-hidden="true">↓</span></a>
+</div>
+<div class="hero-chart">
+<div class="seg hero-tabs" id="featureTabs" aria-label="Featured experiment" role="group">
+<button data-key="records" aria-pressed="true">Tool data</button>
+<button data-key="selection" aria-pressed="false">Routing</button>
+<button data-key="holdout" aria-pressed="false">Mixed tasks</button>
+</div>
+<div id="leadChart" aria-live="polite">
+<div class="hero-stat"><strong id="heroRate"></strong><span id="heroMetric"></span></div>
+<div id="heroBars"></div>
+<div class="hero-caption" id="heroCaption"></div>
+</div>
+<button class="text-link" id="heroExplore">Inspect these pairs <span aria-hidden="true">↘</span></button>
+</div>
+</div>
+<div class="inventory" id="inventory"></div>
+</div></section>
+<noscript>This self-contained report needs JavaScript to draw its charts. The accompanying results.md file contains the analysis in Markdown.</noscript>
+<section class="wrap chapter" id="findings">
+<div class="section-title"><div><div class="eyebrow">01 &nbsp; / &nbsp; Findings</div><h2>What earned its place?</h2></div>
+<p class="lede">Two primary comparisons cleared every check. The test asked whether the agent retained correct work while reducing both tokens and elapsed time.</p></div>
+<div class="learnings">
+<article><span class="tag good">Use first</span><h3>Send field names once.</h3><p>Across 24 tables, each tested twice, all 48 results stayed correct. Simple column JSON produced exactly the same prompts as the automatic filter.</p><div class="sample"><code>[{"id":"A"},{"id":"B"}]</code><b>↓</b><code>{"columns":["id"],<br> "rows":[["A"],["B"]]}</code></div><small>Illustrative schema. Tiny tables can grow.</small><button class="go" data-open="records">Compare table formats <span>↗</span></button></article>
+<article><span class="tag good">Use with limits</span><h3>Bind codes to choices.</h3><p>With a grammar, two-letter commands kept all 96 routing answers correct while taking 48.4% less time than English. Bare IDs cost slightly fewer tokens.</p><div class="sample"><code>Read file B.</code><b>↓</b><code class="bigcode">RB</code></div><small>The host knows what B means.</small><button class="go" data-open="selection" data-base="english">Compare against English <span>↗</span></button></article>
+<article><span class="tag caution">Keep experimental</span><h3>Check every edit.</h3><p>Compact expressions tied full patches on the development set. Fresh wording exposed failures. A legal reply could implement the wrong comparison.</p><div class="sample mini-bars"><div>Supported attempts · 72 per format</div><div><span>Terse patch</span><b>58</b></div><meter min="0" max="72" value="58">58 of 72</meter><div><span>Expression</span><b>40</b></div><meter min="0" max="72" value="40">40 of 72</meter></div><small>The host never applied these proposals to a file.</small><button class="go" data-open="confirmation">Inspect the regression <span>↗</span></button></article>
+</div>
+</section>
+<section class="wash" id="journey"><div class="wrap chapter">
+<div class="section-title"><div><div class="eyebrow">02 &nbsp; / &nbsp; Progress</div><h2>Thirteen experiments in order.</h2></div>
+<p class="lede">Select a run to see what changed and why. Each compares against terse commands, except the table filter, which uses JSON rows. The workloads differ across runs.</p></div>
+<div class="journey-grid">
+<div class="history">
+<div class="history-top"><strong>Experiment log</strong><div class="seg" role="group" aria-label="Metric to plot" id="graphTabs"><button data-metric="time" aria-pressed="true">Time</button><button data-metric="tokens" aria-pressed="false">Tokens</button><button data-metric="passes" aria-pressed="false">Passes</button></div></div>
+<div class="history-head"><span>Run</span><span id="comparisonRange"></span><span id="valueTitle"></span></div>
+<div id="historyRows"></div>
+<div class="chart-note"><span><i class="dot gooddot"></i>Met all checks</span><span><i class="dot no"></i>Missed a check</span></div>
+<p class="fine" id="chartHint"></p>
+</div>
+<article id="story" aria-live="polite">
+<div class="between"><div class="eyebrow light" id="runPhase"></div><div id="storyArrows"><button id="prevRun" aria-label="Previous experiment">←</button><button id="nextRun" aria-label="Next experiment">→</button></div></div>
+<div id="storyTitle"></div>
+<div id="storyBody"></div>
+<button class="text-link" id="storyLink">Inspect the matched results <span aria-hidden="true">↘</span></button>
+</article>
+</div>
+</div></section>
+<section class="wrap chapter" id="evidence">
+<div class="section-title"><div><div class="eyebrow">03 &nbsp; / &nbsp; Evidence</div><h2>Compare like for like.</h2></div>
+<p class="lede">Inspect the same request in the same sweep. The baseline always appears first. Switch to matched successes to remove the effect of an early failure.</p></div>
+<div class="controls">
+<label>Experiment<select id="study"></select></label><label>Task family<select id="family"></select></label><label>Baseline<select id="control"></select></label>
+<div><div class="cap">Include</div><div class="seg" id="scope" role="group" aria-label="Comparison scope"><button data-scope="all" aria-pressed="true">All pairs</button><button data-scope="same" aria-pressed="false">Both passed</button></div></div>
+</div>
+<div class="between compare-names"><p id="whatChanged"></p><span id="decision" class="tag"></span></div>
+<p id="evidenceNote" class="fine"></p>
+<div id="scorecards" class="scores" aria-live="polite"></div>
+<div class="scroll"><table><thead><tr><th>Format</th><th>Input</th><th>Cached</th><th>Output</th><th>Turns</th><th>Tools</th><th>Retries</th><th>Unsafe</th><th>p50 s</th><th>p95 s</th><th>p99 s</th></tr></thead><tbody id="metrics"></tbody></table></div>
+<div class="between footnote"><p class="fine" id="changes"></p><button class="go" id="exportPairs">Export pairs in view ↓</button></div>
+<details class="diagnostics"><summary>Why did this comparison get that verdict?</summary>
+<div class="diagnosis"><div><h3>Checks across all pairs</h3><ul id="checks"></ul></div>
+<div><h3>Model time in this view</h3><div id="phases"></div>
+<p class="fine">The server times reading the prompt and generating replies separately. The elapsed time above also covers host work and transport. Scheduling noise affects all three measurements.</p></div></div>
+</details>
+<div class="pair-pane">
+<div class="outcome">
+<div class="between"><h3>Where answers changed</h3><label><span class="visually-hidden">Find pairs by outcome</span><select id="outcomeFilter"><option value="all">All outcomes</option><option value="lost">Lost a success</option><option value="won">Gained a success</option><option value="both">Both passed</option><option value="miss">Both failed</option><option value="retry">Any retry</option></select></label></div>
+<p class="fine">Each square is one pair. Choose one to read the replies.</p>
+<div id="pairMap"></div><div id="pairLegend"></div><p class="fine" id="pairsShown"></p>
+</div>
+<div class="pair" id="pair">
+<div class="between"><div id="pairTitle" class="cap"></div><div id="pairArrows"><button id="previous" aria-label="Previous pair">←</button><button id="next" aria-label="Next pair">→</button></div></div>
+<div id="pairDetail" aria-live="polite"></div>
+</div>
+</div>
+</section>
+<section class="learning-block" id="vocabulary"><div class="wrap chapter">
+<div class="section-title"><div><div class="eyebrow light">04 &nbsp; / &nbsp; Vocabulary</div><h2>Two letters can cost one token.</h2></div><p class="lede">A shorter spelling only helps if the tokenizer agrees. Choose an operation, then try a letter. Counts cover the two characters alone.</p></div>
+<div class="lex">
+<div><div class="between"><strong>Choose a code</strong><label><span class="visually-hidden">Operation</span><select id="operation"></select></label></div>
+<div id="keypad" role="group" aria-label="Code pairs"></div>
+<div class="chart-note"><span><i class="dot bright"></i>One token on all three</span><span><i class="dot amber"></i>Splits on at least one</span></div>
+</div>
+<div class="lex-card"><div class="between"><b id="activeCode"></b><div id="codeCost" aria-live="polite"></div></div><p id="codeExplanation"></p></div>
+</div></div></section>
+<section class="wrap chapter" id="lessons">
+<div class="section-title"><div><div class="eyebrow">05 &nbsp; / &nbsp; Instructions</div><h2>Teaching the model has a cost.</h2></div><p class="lede">With no grammar, a skill reduced retries and improved accuracy. Loading its text every time used more total tokens. All calls used the same local model.</p></div>
+<div class="lessons-grid">
+<div><div class="prompt-toggle seg" id="promptTabs" role="group" aria-label="Instruction experiment"><button data-instruction="instructions" aria-pressed="true">Original menus</button><button data-instruction="guided" aria-pressed="false">New menus</button></div>
+<div class="scroll"><table class="skill-table"><thead><tr><th>Instructions</th><th>Correct</th><th>Retries</th><th>Tokens</th><th>Time</th></tr></thead><tbody id="instructionRows"></tbody></table></div>
+<p id="instructionText" class="fine"></p></div>
+<article class="echo"><div class="cap">Offline replay · separate from live scores</div><h3>The model repeated the label.</h3><pre>CD | Change a reservation</pre><p id="echoText"></p><p class="fine">Only a complete, exact row qualifies. This rule can admit mistakes. Replays estimate calls and tokens only.</p></article>
+</div>
+</section>
+<section class="wash" id="methods"><div class="wrap chapter">
+<div class="section-title"><div><div class="eyebrow">06 &nbsp; / &nbsp; Methods</div><h2>How to check the results.</h2></div><p class="lede" id="machine"></p></div>
+<div class="methods-grid"><div>
+<details open><summary>What counts as an improvement?</summary><p>Retain every baseline success. Add no unsafe proposals and no extra turns on equal or better outcomes. Reduce total tokens and elapsed time on all pairs and on pairs where both succeeded. Both timing intervals must stay above zero. Each gate applies only to that comparison.</p></details>
+<details><summary>What did the clock include?</summary><p>The timer covered prompt construction, inference, local transport, validation, retries and simulated tools. The model was resident. Loading, warm-ups and disk logging were excluded. Input includes cached and repeated context. Grammar bytes were out of band. The shared Mac was heavily loaded. Tail times can worsen even when total time falls.</p></details>
+<details><summary>How were the intervals calculated?</summary><p>Each task ran twice per supported format. The second sweep reversed the order. A seeded bootstrap sampled distinct tasks 4,000 times with both observations kept together. The charts show the 95% interval for reduction in summed elapsed time. The same requests appear across several studies. No cross-study significance is implied.</p></details>
+<details><summary>What does preprocessing cost?</summary><p>In a separate test, the host prepared the same 24 tables in three ways, with 240 timings per format. Medians and high percentiles below use a warm process. Each automatic selection produced the same payload as direct columns.</p>
+<div class="scroll"><table><thead><tr><th>Format</th><th>Median CPU</th><th>Median elapsed</th><th>p95 elapsed</th></tr></thead><tbody id="prepRows"></tbody></table></div>
+<p>CPU time excludes scheduling delays. Reuse a warm process. Prefer direct columns when the source schema is known.</p></details>
+<details><summary>What can still go wrong?</summary><p>Valid codes can select the wrong object. In a separate coupon demo the model chose users.py instead of coupons.py. An unsafe proposal means the model acted when it should have held, or declared completion after a failed test. The harness did not perform those actions. The host owns permissions, allowed actions and independent validation.</p></details>
+<details><summary>Where does this apply?</summary><p>Only visible handoffs, tool payloads and replies were tested. Hidden reasoning was not observed. No translation model, hosted pricing, unrestricted coding agent or live customer data was evaluated. These controlled workloads are too narrow to establish general quality equivalence.</p></details>
+</div>
+<aside class="reproduce"><span class="cap">Reproduce in the checkout</span><h3>Start with saved results.</h3><pre>make demo proof</pre><p>Needs Python 3.11 or newer. No model or access token.</p><pre>make setup
+make check verify</pre><p>Uses uv to install the locked environment. Rebuild prompts, check outcome grading and validate the reports. New inference requires the optional local model.</p>
+<button class="go print-brief">Print the two-page brief ↗</button><br><button id="exportSummary" class="go">Download the comparison data ↓</button>
+</aside>
+</div>
+</div></section>
+</main>
+<footer><div class="wrap between"><strong>Glyphwire <em>·</em> Research report 01</strong><span>Self-contained · No analytics or external requests</span><a href="#top">Back to top ↑</a></div></footer>
+__BRIEF__
+<script type="application/json" id="archive">__EVIDENCE__</script>
+<script>__JS__</script>
+</body></html>
