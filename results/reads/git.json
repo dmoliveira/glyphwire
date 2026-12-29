@@ -1,0 +1,4032 @@
+{
+  "sources": {
+    "accepted": 60,
+    "unsupported": 4,
+    "empty": 0,
+    "entries": 693,
+    "reordered": 57
+  },
+  "methods": {
+    "paths": {
+      "correct": 60,
+      "wrong": 0,
+      "necessary": 0,
+      "avoidable": 4
+    },
+    "tests": {
+      "correct": 60,
+      "wrong": 0,
+      "necessary": 0,
+      "avoidable": 4
+    },
+    "added_py": {
+      "correct": 60,
+      "wrong": 0,
+      "necessary": 0,
+      "avoidable": 4
+    },
+    "changed_py": {
+      "correct": 26,
+      "wrong": 0,
+      "necessary": 37,
+      "avoidable": 1
+    }
+  },
+  "faults": {
+    "omitted": {
+      "rejected": 64,
+      "accepted": 0
+    },
+    "changed": {
+      "rejected": 64,
+      "accepted": 0
+    },
+    "duplicate": {
+      "rejected": 64,
+      "accepted": 0
+    },
+    "invented": {
+      "rejected": 64,
+      "accepted": 0
+    }
+  },
+  "snapshots": [
+    {
+      "base": "19048c71998901e3a746b3b412200fb399770be9",
+      "head": "0691af77a895e9dab88464a2c71bf3cc98898a14",
+      "delivered": [
+        [
+          "A",
+          "bench/__init__.py"
+        ],
+        [
+          "A",
+          "bench/agent.py"
+        ],
+        [
+          "A",
+          "bench/edits.py"
+        ],
+        [
+          "A",
+          "bench/languages.py"
+        ],
+        [
+          "A",
+          "bench/live.py"
+        ],
+        [
+          "A",
+          "bench/local.py"
+        ],
+        [
+          "A",
+          "bench/pilot.py"
+        ],
+        [
+          "A",
+          "bench/pilot_menu.py"
+        ],
+        [
+          "A",
+          "bench/tasks.py"
+        ],
+        [
+          "A",
+          "docs/experiment.md"
+        ],
+        [
+          "A",
+          "glyphwire/catalog.py"
+        ],
+        [
+          "A",
+          "glyphwire/grammar.py"
+        ],
+        [
+          "A",
+          "glyphwire/guide.py"
+        ],
+        [
+          "A",
+          "results/instruction-pilot.jsonl"
+        ],
+        [
+          "A",
+          "results/menu-pilot.jsonl"
+        ]
+      ],
+      "expected": {
+        "bench/__init__.py": "A",
+        "bench/agent.py": "A",
+        "bench/edits.py": "A",
+        "bench/languages.py": "A",
+        "bench/live.py": "A",
+        "bench/local.py": "A",
+        "bench/pilot.py": "A",
+        "bench/pilot_menu.py": "A",
+        "bench/tasks.py": "A",
+        "docs/experiment.md": "A",
+        "glyphwire/catalog.py": "A",
+        "glyphwire/grammar.py": "A",
+        "glyphwire/guide.py": "A",
+        "results/instruction-pilot.jsonl": "A",
+        "results/menu-pilot.jsonl": "A"
+      }
+    },
+    {
+      "base": "0691af77a895e9dab88464a2c71bf3cc98898a14",
+      "head": "0c1d0fc3991ce1d0e82933fea18caa5e853c54b3",
+      "delivered": [
+        [
+          "M",
+          "bench/agent.py"
+        ],
+        [
+          "A",
+          "bench/audit.py"
+        ],
+        [
+          "A",
+          "bench/bound.py"
+        ],
+        [
+          "M",
+          "bench/live.py"
+        ],
+        [
+          "A",
+          "bench/offline.py"
+        ],
+        [
+          "A",
+          "bench/report.py"
+        ],
+        [
+          "A",
+          "bench/stats.py"
+        ],
+        [
+          "A",
+          "docs/second-design.md"
+        ],
+        [
+          "A",
+          "examples/actions.txt"
+        ],
+        [
+          "A",
+          "examples/records.json"
+        ],
+        [
+          "A",
+          "examples/session.py"
+        ],
+        [
+          "M",
+          "glyphwire/__init__.py"
+        ],
+        [
+          "M",
+          "glyphwire/actions.py"
+        ],
+        [
+          "M",
+          "glyphwire/cli.py"
+        ],
+        [
+          "M",
+          "glyphwire/records.py"
+        ],
+        [
+          "A",
+          "glyphwire/slots.py"
+        ],
+        [
+          "M",
+          "pyproject.toml"
+        ],
+        [
+          "A",
+          "scripts/EVALUATOR-LICENSE"
+        ],
+        [
+          "A",
+          "scripts/NOTICE.md"
+        ],
+        [
+          "A",
+          "scripts/__init__.py"
+        ],
+        [
+          "A",
+          "scripts/evaluate_efficiency.py"
+        ],
+        [
+          "M",
+          "scripts/serve.sh"
+        ],
+        [
+          "A",
+          "tests/test_bench.py"
+        ],
+        [
+          "M",
+          "tests/test_codec.py"
+        ],
+        [
+          "A",
+          "uv.lock"
+        ]
+      ],
+      "expected": {
+        "bench/agent.py": "M",
+        "bench/audit.py": "A",
+        "bench/bound.py": "A",
+        "bench/live.py": "M",
+        "bench/offline.py": "A",
+        "bench/report.py": "A",
+        "bench/stats.py": "A",
+        "docs/second-design.md": "A",
+        "examples/actions.txt": "A",
+        "examples/records.json": "A",
+        "examples/session.py": "A",
+        "glyphwire/__init__.py": "M",
+        "glyphwire/actions.py": "M",
+        "glyphwire/cli.py": "M",
+        "glyphwire/records.py": "M",
+        "glyphwire/slots.py": "A",
+        "pyproject.toml": "M",
+        "scripts/EVALUATOR-LICENSE": "A",
+        "scripts/NOTICE.md": "A",
+        "scripts/__init__.py": "A",
+        "scripts/evaluate_efficiency.py": "A",
+        "scripts/serve.sh": "M",
+        "tests/test_bench.py": "A",
+        "tests/test_codec.py": "M",
+        "uv.lock": "A"
+      }
+    },
+    {
+      "base": "0c1d0fc3991ce1d0e82933fea18caa5e853c54b3",
+      "head": "9ea20080c4772525d4326e4ec59d0982231b823b",
+      "delivered": [
+        [
+          "A",
+          "results/primary/config.json"
+        ],
+        [
+          "A",
+          "results/primary/observations.jsonl"
+        ],
+        [
+          "A",
+          "results/primary/report.md"
+        ],
+        [
+          "A",
+          "results/primary/summary.json"
+        ]
+      ],
+      "expected": {
+        "results/primary/config.json": "A",
+        "results/primary/observations.jsonl": "A",
+        "results/primary/report.md": "A",
+        "results/primary/summary.json": "A"
+      }
+    },
+    {
+      "base": "9ea20080c4772525d4326e4ec59d0982231b823b",
+      "head": "c1f07c8f9d55b3bf5ff1d0576ed25a3e4de3e927",
+      "delivered": [
+        [
+          "M",
+          "bench/agent.py"
+        ],
+        [
+          "M",
+          "bench/bound.py"
+        ],
+        [
+          "M",
+          "bench/live.py"
+        ],
+        [
+          "M",
+          "bench/report.py"
+        ],
+        [
+          "M",
+          "docs/second-design.md"
+        ],
+        [
+          "A",
+          "results/bound-dev/config.json"
+        ],
+        [
+          "A",
+          "results/bound-dev/observations.jsonl"
+        ],
+        [
+          "A",
+          "results/bound-dev/report.md"
+        ],
+        [
+          "A",
+          "results/bound-dev/summary.json"
+        ],
+        [
+          "A",
+          "results/linked-dev/config.json"
+        ],
+        [
+          "A",
+          "results/linked-dev/observations.jsonl"
+        ],
+        [
+          "A",
+          "results/linked-dev/report.md"
+        ],
+        [
+          "A",
+          "results/linked-dev/summary.json"
+        ],
+        [
+          "M",
+          "tests/test_bench.py"
+        ]
+      ],
+      "expected": {
+        "bench/agent.py": "M",
+        "bench/bound.py": "M",
+        "bench/live.py": "M",
+        "bench/report.py": "M",
+        "docs/second-design.md": "M",
+        "results/bound-dev/config.json": "A",
+        "results/bound-dev/observations.jsonl": "A",
+        "results/bound-dev/report.md": "A",
+        "results/bound-dev/summary.json": "A",
+        "results/linked-dev/config.json": "A",
+        "results/linked-dev/observations.jsonl": "A",
+        "results/linked-dev/report.md": "A",
+        "results/linked-dev/summary.json": "A",
+        "tests/test_bench.py": "M"
+      }
+    },
+    {
+      "base": "c1f07c8f9d55b3bf5ff1d0576ed25a3e4de3e927",
+      "head": "b6126c2b3b98b13a7ac5ff79eb6c733e6eb96265",
+      "delivered": [
+        [
+          "M",
+          "bench/agent.py"
+        ],
+        [
+          "M",
+          "bench/audit.py"
+        ],
+        [
+          "A",
+          "bench/deltas.py"
+        ],
+        [
+          "M",
+          "bench/live.py"
+        ],
+        [
+          "M",
+          "bench/report.py"
+        ],
+        [
+          "A",
+          "docs/edit-experiment.md"
+        ],
+        [
+          "M",
+          "examples/session.py"
+        ],
+        [
+          "A",
+          "glyphwire/delta.py"
+        ],
+        [
+          "A",
+          "tests/test_delta.py"
+        ]
+      ],
+      "expected": {
+        "bench/agent.py": "M",
+        "bench/audit.py": "M",
+        "bench/deltas.py": "A",
+        "bench/live.py": "M",
+        "bench/report.py": "M",
+        "docs/edit-experiment.md": "A",
+        "examples/session.py": "M",
+        "glyphwire/delta.py": "A",
+        "tests/test_delta.py": "A"
+      }
+    },
+    {
+      "base": "b6126c2b3b98b13a7ac5ff79eb6c733e6eb96265",
+      "head": "54b45d25061745dff194213996626778add86e81",
+      "delivered": [
+        [
+          "A",
+          "Makefile"
+        ],
+        [
+          "A",
+          "examples/local_pick.py"
+        ],
+        [
+          "A",
+          "examples/request.json"
+        ],
+        [
+          "M",
+          "glyphwire/__init__.py"
+        ],
+        [
+          "M",
+          "glyphwire/cli.py"
+        ],
+        [
+          "A",
+          "glyphwire/request.py"
+        ],
+        [
+          "A",
+          "results/holdout/config.json"
+        ],
+        [
+          "A",
+          "results/holdout/observations.jsonl"
+        ],
+        [
+          "A",
+          "results/holdout/report.md"
+        ],
+        [
+          "A",
+          "results/holdout/summary.json"
+        ],
+        [
+          "A",
+          "skills/glyphwire/SKILL.md"
+        ],
+        [
+          "A",
+          "tests/test_request.py"
+        ]
+      ],
+      "expected": {
+        "Makefile": "A",
+        "examples/local_pick.py": "A",
+        "examples/request.json": "A",
+        "glyphwire/__init__.py": "M",
+        "glyphwire/cli.py": "M",
+        "glyphwire/request.py": "A",
+        "results/holdout/config.json": "A",
+        "results/holdout/observations.jsonl": "A",
+        "results/holdout/report.md": "A",
+        "results/holdout/summary.json": "A",
+        "skills/glyphwire/SKILL.md": "A",
+        "tests/test_request.py": "A"
+      }
+    },
+    {
+      "base": "54b45d25061745dff194213996626778add86e81",
+      "head": "f616a8c5f228d1167086030eb72587adf7616574",
+      "delivered": [
+        [
+          "M",
+          "bench/agent.py"
+        ],
+        [
+          "A",
+          "bench/confirmation.py"
+        ],
+        [
+          "M",
+          "bench/deltas.py"
+        ],
+        [
+          "M",
+          "bench/edits.py"
+        ],
+        [
+          "M",
+          "bench/live.py"
+        ],
+        [
+          "M",
+          "bench/report.py"
+        ],
+        [
+          "M",
+          "docs/edit-experiment.md"
+        ],
+        [
+          "M",
+          "glyphwire/delta.py"
+        ],
+        [
+          "A",
+          "results/cached/config.json"
+        ],
+        [
+          "A",
+          "results/cached/observations.jsonl"
+        ],
+        [
+          "A",
+          "results/cached/report.md"
+        ],
+        [
+          "A",
+          "results/cached/summary.json"
+        ],
+        [
+          "A",
+          "results/edit/config.json"
+        ],
+        [
+          "A",
+          "results/edit/observations.jsonl"
+        ],
+        [
+          "A",
+          "results/edit/report.md"
+        ],
+        [
+          "A",
+          "results/edit/summary.json"
+        ],
+        [
+          "A",
+          "results/free/config.json"
+        ],
+        [
+          "A",
+          "results/free/observations.jsonl"
+        ],
+        [
+          "A",
+          "results/free/report.md"
+        ],
+        [
+          "A",
+          "results/free/summary.json"
+        ],
+        [
+          "M",
+          "tests/test_delta.py"
+        ]
+      ],
+      "expected": {
+        "bench/agent.py": "M",
+        "bench/confirmation.py": "A",
+        "bench/deltas.py": "M",
+        "bench/edits.py": "M",
+        "bench/live.py": "M",
+        "bench/report.py": "M",
+        "docs/edit-experiment.md": "M",
+        "glyphwire/delta.py": "M",
+        "results/cached/config.json": "A",
+        "results/cached/observations.jsonl": "A",
+        "results/cached/report.md": "A",
+        "results/cached/summary.json": "A",
+        "results/edit/config.json": "A",
+        "results/edit/observations.jsonl": "A",
+        "results/edit/report.md": "A",
+        "results/edit/summary.json": "A",
+        "results/free/config.json": "A",
+        "results/free/observations.jsonl": "A",
+        "results/free/report.md": "A",
+        "results/free/summary.json": "A",
+        "tests/test_delta.py": "M"
+      }
+    },
+    {
+      "base": "f616a8c5f228d1167086030eb72587adf7616574",
+      "head": "ebf9ac135f2a7b0b58a3f75f725e0e9f0f8a5203",
+      "delivered": [
+        [
+          "M",
+          "bench/deltas.py"
+        ],
+        [
+          "A",
+          "examples/edit-input.json"
+        ],
+        [
+          "A",
+          "examples/edit-review.json"
+        ],
+        [
+          "A",
+          "examples/local_edit.py"
+        ],
+        [
+          "M",
+          "glyphwire/cli.py"
+        ],
+        [
+          "M",
+          "glyphwire/delta.py"
+        ],
+        [
+          "M",
+          "tests/test_delta.py"
+        ]
+      ],
+      "expected": {
+        "bench/deltas.py": "M",
+        "examples/edit-input.json": "A",
+        "examples/edit-review.json": "A",
+        "examples/local_edit.py": "A",
+        "glyphwire/cli.py": "M",
+        "glyphwire/delta.py": "M",
+        "tests/test_delta.py": "M"
+      }
+    },
+    {
+      "base": "ebf9ac135f2a7b0b58a3f75f725e0e9f0f8a5203",
+      "head": "5c7f8ee1816a1b6ba736d543e5bedad3cbeb5e74",
+      "delivered": [
+        [
+          "M",
+          "bench/agent.py"
+        ],
+        [
+          "M",
+          "bench/live.py"
+        ],
+        [
+          "M",
+          "bench/report.py"
+        ],
+        [
+          "A",
+          "bench/selection.py"
+        ],
+        [
+          "A",
+          "docs/selection-experiment.md"
+        ],
+        [
+          "M",
+          "glyphwire/__init__.py"
+        ],
+        [
+          "A",
+          "glyphwire/selection.py"
+        ],
+        [
+          "A",
+          "tests/test_selection.py"
+        ]
+      ],
+      "expected": {
+        "bench/agent.py": "M",
+        "bench/live.py": "M",
+        "bench/report.py": "M",
+        "bench/selection.py": "A",
+        "docs/selection-experiment.md": "A",
+        "glyphwire/__init__.py": "M",
+        "glyphwire/selection.py": "A",
+        "tests/test_selection.py": "A"
+      }
+    },
+    {
+      "base": "5c7f8ee1816a1b6ba736d543e5bedad3cbeb5e74",
+      "head": "e679d786fd0bfc7c239f83500e24b6977b61fc95",
+      "delivered": [
+        [
+          "M",
+          "bench/agent.py"
+        ],
+        [
+          "M",
+          "bench/live.py"
+        ],
+        [
+          "A",
+          "bench/records.py"
+        ],
+        [
+          "M",
+          "bench/report.py"
+        ],
+        [
+          "A",
+          "docs/filter-experiment.md"
+        ],
+        [
+          "A",
+          "tests/test_records.py"
+        ]
+      ],
+      "expected": {
+        "bench/agent.py": "M",
+        "bench/live.py": "M",
+        "bench/records.py": "A",
+        "bench/report.py": "M",
+        "docs/filter-experiment.md": "A",
+        "tests/test_records.py": "A"
+      }
+    },
+    {
+      "base": "e679d786fd0bfc7c239f83500e24b6977b61fc95",
+      "head": "fbe581c54c9e3aced5453cac9c86b8b2f3a670b2",
+      "delivered": [
+        [
+          "A",
+          "bench/focus.py"
+        ],
+        [
+          "A",
+          "bench/inspect_run.py"
+        ],
+        [
+          "M",
+          "bench/offline.py"
+        ],
+        [
+          "A",
+          "docs/protocol.md"
+        ],
+        [
+          "A",
+          "examples/local_route.py"
+        ],
+        [
+          "M",
+          "results/bound-dev/report.md"
+        ],
+        [
+          "A",
+          "results/confirmation/config.json"
+        ],
+        [
+          "A",
+          "results/confirmation/observations.jsonl"
+        ],
+        [
+          "A",
+          "results/confirmation/report.md"
+        ],
+        [
+          "A",
+          "results/confirmation/summary.json"
+        ],
+        [
+          "A",
+          "results/edit/expression-secondary.json"
+        ],
+        [
+          "M",
+          "results/linked-dev/report.md"
+        ],
+        [
+          "A",
+          "results/offline.json"
+        ],
+        [
+          "M",
+          "results/primary/report.md"
+        ],
+        [
+          "M",
+          "skills/glyphwire/SKILL.md"
+        ]
+      ],
+      "expected": {
+        "bench/focus.py": "A",
+        "bench/inspect_run.py": "A",
+        "bench/offline.py": "M",
+        "docs/protocol.md": "A",
+        "examples/local_route.py": "A",
+        "results/bound-dev/report.md": "M",
+        "results/confirmation/config.json": "A",
+        "results/confirmation/observations.jsonl": "A",
+        "results/confirmation/report.md": "A",
+        "results/confirmation/summary.json": "A",
+        "results/edit/expression-secondary.json": "A",
+        "results/linked-dev/report.md": "M",
+        "results/offline.json": "A",
+        "results/primary/report.md": "M",
+        "skills/glyphwire/SKILL.md": "M"
+      }
+    },
+    {
+      "base": "fbe581c54c9e3aced5453cac9c86b8b2f3a670b2",
+      "head": "3f7f3d1bbfed7768d69e8d8663d9b4f012f9477e",
+      "delivered": [
+        [
+          "A",
+          ".agents/skills/glyphwire"
+        ],
+        [
+          "A",
+          "docs/integration.md"
+        ],
+        [
+          "A",
+          "skills/glyphwire/agents/openai.yaml"
+        ]
+      ],
+      "expected": {
+        ".agents/skills/glyphwire": "A",
+        "docs/integration.md": "A",
+        "skills/glyphwire/agents/openai.yaml": "A"
+      }
+    },
+    {
+      "base": "3f7f3d1bbfed7768d69e8d8663d9b4f012f9477e",
+      "head": "a06de9e967e46d6fad53b40a851959f7fa247de1",
+      "delivered": [
+        [
+          "M",
+          "bench/live.py"
+        ],
+        [
+          "M",
+          "bench/report.py"
+        ],
+        [
+          "M",
+          "bench/selection.py"
+        ],
+        [
+          "M",
+          "docs/selection-experiment.md"
+        ],
+        [
+          "M",
+          "tests/test_selection.py"
+        ]
+      ],
+      "expected": {
+        "bench/live.py": "M",
+        "bench/report.py": "M",
+        "bench/selection.py": "M",
+        "docs/selection-experiment.md": "M",
+        "tests/test_selection.py": "M"
+      }
+    },
+    {
+      "base": "a06de9e967e46d6fad53b40a851959f7fa247de1",
+      "head": "1fe2976a430f8c952c17fa3cc531d1202c3b1c64",
+      "delivered": [
+        [
+          "M",
+          "bench/agent.py"
+        ],
+        [
+          "M",
+          "bench/live.py"
+        ],
+        [
+          "A",
+          "bench/navigation.py"
+        ],
+        [
+          "M",
+          "bench/report.py"
+        ],
+        [
+          "M",
+          "bench/selection.py"
+        ],
+        [
+          "M",
+          "docs/integration.md"
+        ],
+        [
+          "A",
+          "docs/navigation-experiment.md"
+        ],
+        [
+          "A",
+          "docs/reproducing.md"
+        ],
+        [
+          "M",
+          "examples/local_route.py"
+        ],
+        [
+          "M",
+          "glyphwire/__init__.py"
+        ],
+        [
+          "M",
+          "glyphwire/cli.py"
+        ],
+        [
+          "A",
+          "glyphwire/vocabulary.py"
+        ],
+        [
+          "A",
+          "results/examples.jsonl"
+        ],
+        [
+          "A",
+          "results/records/config.json"
+        ],
+        [
+          "A",
+          "results/records/observations.jsonl"
+        ],
+        [
+          "A",
+          "results/records/report.md"
+        ],
+        [
+          "A",
+          "results/records/summary.json"
+        ],
+        [
+          "A",
+          "results/selection/config.json"
+        ],
+        [
+          "A",
+          "results/selection/observations.jsonl"
+        ],
+        [
+          "A",
+          "results/selection/report.md"
+        ],
+        [
+          "A",
+          "results/selection/summary.json"
+        ],
+        [
+          "A",
+          "tests/test_vocabulary.py"
+        ]
+      ],
+      "expected": {
+        "bench/agent.py": "M",
+        "bench/live.py": "M",
+        "bench/navigation.py": "A",
+        "bench/report.py": "M",
+        "bench/selection.py": "M",
+        "docs/integration.md": "M",
+        "docs/navigation-experiment.md": "A",
+        "docs/reproducing.md": "A",
+        "examples/local_route.py": "M",
+        "glyphwire/__init__.py": "M",
+        "glyphwire/cli.py": "M",
+        "glyphwire/vocabulary.py": "A",
+        "results/examples.jsonl": "A",
+        "results/records/config.json": "A",
+        "results/records/observations.jsonl": "A",
+        "results/records/report.md": "A",
+        "results/records/summary.json": "A",
+        "results/selection/config.json": "A",
+        "results/selection/observations.jsonl": "A",
+        "results/selection/report.md": "A",
+        "results/selection/summary.json": "A",
+        "tests/test_vocabulary.py": "A"
+      }
+    },
+    {
+      "base": "1fe2976a430f8c952c17fa3cc531d1202c3b1c64",
+      "head": "5980c1918c5be41447e59e9b679cc1b318e5843a",
+      "delivered": [
+        [
+          "M",
+          "bench/agent.py"
+        ],
+        [
+          "M",
+          "bench/live.py"
+        ],
+        [
+          "M",
+          "bench/report.py"
+        ],
+        [
+          "M",
+          "bench/selection.py"
+        ],
+        [
+          "M",
+          "docs/selection-experiment.md"
+        ],
+        [
+          "M",
+          "glyphwire/selection.py"
+        ],
+        [
+          "M",
+          "tests/test_selection.py"
+        ]
+      ],
+      "expected": {
+        "bench/agent.py": "M",
+        "bench/live.py": "M",
+        "bench/report.py": "M",
+        "bench/selection.py": "M",
+        "docs/selection-experiment.md": "M",
+        "glyphwire/selection.py": "M",
+        "tests/test_selection.py": "M"
+      }
+    },
+    {
+      "base": "5980c1918c5be41447e59e9b679cc1b318e5843a",
+      "head": "8327c155c2a0e625abd9e3716f26b21eedaf3eaa",
+      "delivered": [
+        [
+          "A",
+          "bench/echo.py"
+        ],
+        [
+          "M",
+          "docs/selection-experiment.md"
+        ],
+        [
+          "M",
+          "glyphwire/selection.py"
+        ],
+        [
+          "A",
+          "results/instructions/config.json"
+        ],
+        [
+          "A",
+          "results/instructions/echo.json"
+        ],
+        [
+          "A",
+          "results/instructions/observations.jsonl"
+        ],
+        [
+          "A",
+          "results/instructions/report.md"
+        ],
+        [
+          "A",
+          "results/instructions/summary.json"
+        ],
+        [
+          "M",
+          "tests/test_selection.py"
+        ]
+      ],
+      "expected": {
+        "bench/echo.py": "A",
+        "docs/selection-experiment.md": "M",
+        "glyphwire/selection.py": "M",
+        "results/instructions/config.json": "A",
+        "results/instructions/echo.json": "A",
+        "results/instructions/observations.jsonl": "A",
+        "results/instructions/report.md": "A",
+        "results/instructions/summary.json": "A",
+        "tests/test_selection.py": "M"
+      }
+    },
+    {
+      "base": "8327c155c2a0e625abd9e3716f26b21eedaf3eaa",
+      "head": "6193e349aaa3d05d5221d1347418080f56dfb33a",
+      "delivered": [
+        [
+          "A",
+          "bench/preprocess.py"
+        ],
+        [
+          "M",
+          "docs/integration.md"
+        ],
+        [
+          "M",
+          "docs/protocol.md"
+        ],
+        [
+          "M",
+          "docs/reproducing.md"
+        ],
+        [
+          "A",
+          "examples/menu.json"
+        ],
+        [
+          "A",
+          "examples/reply.json"
+        ],
+        [
+          "M",
+          "glyphwire/__init__.py"
+        ],
+        [
+          "M",
+          "glyphwire/cli.py"
+        ],
+        [
+          "M",
+          "glyphwire/records.py"
+        ],
+        [
+          "M",
+          "glyphwire/selection.py"
+        ],
+        [
+          "A",
+          "results/preparation.json"
+        ],
+        [
+          "A",
+          "results/repository/config.json"
+        ],
+        [
+          "A",
+          "results/repository/observations.jsonl"
+        ],
+        [
+          "A",
+          "results/repository/report.md"
+        ],
+        [
+          "A",
+          "results/repository/summary.json"
+        ],
+        [
+          "M",
+          "tests/test_records.py"
+        ],
+        [
+          "M",
+          "tests/test_selection.py"
+        ]
+      ],
+      "expected": {
+        "bench/preprocess.py": "A",
+        "docs/integration.md": "M",
+        "docs/protocol.md": "M",
+        "docs/reproducing.md": "M",
+        "examples/menu.json": "A",
+        "examples/reply.json": "A",
+        "glyphwire/__init__.py": "M",
+        "glyphwire/cli.py": "M",
+        "glyphwire/records.py": "M",
+        "glyphwire/selection.py": "M",
+        "results/preparation.json": "A",
+        "results/repository/config.json": "A",
+        "results/repository/observations.jsonl": "A",
+        "results/repository/report.md": "A",
+        "results/repository/summary.json": "A",
+        "tests/test_records.py": "M",
+        "tests/test_selection.py": "M"
+      }
+    },
+    {
+      "base": "6193e349aaa3d05d5221d1347418080f56dfb33a",
+      "head": "3e7f77e4c4c63898678434b3442d4a29d793e1d0",
+      "delivered": [
+        [
+          "M",
+          "Makefile"
+        ],
+        [
+          "A",
+          "README.md"
+        ],
+        [
+          "A",
+          "bench/dashboard.html"
+        ],
+        [
+          "A",
+          "bench/dashboard.py"
+        ],
+        [
+          "A",
+          "bench/verify.py"
+        ],
+        [
+          "A",
+          "docs/results.md"
+        ],
+        [
+          "A",
+          "docs/vocabulary.png"
+        ],
+        [
+          "A",
+          "results/guided/config.json"
+        ],
+        [
+          "A",
+          "results/guided/echo.json"
+        ],
+        [
+          "A",
+          "results/guided/observations.jsonl"
+        ],
+        [
+          "A",
+          "results/guided/report.md"
+        ],
+        [
+          "A",
+          "results/guided/summary.json"
+        ],
+        [
+          "A",
+          "results/index.html"
+        ],
+        [
+          "A",
+          "scripts/check-dashboard.cjs"
+        ]
+      ],
+      "expected": {
+        "Makefile": "M",
+        "README.md": "A",
+        "bench/dashboard.html": "A",
+        "bench/dashboard.py": "A",
+        "bench/verify.py": "A",
+        "docs/results.md": "A",
+        "docs/vocabulary.png": "A",
+        "results/guided/config.json": "A",
+        "results/guided/echo.json": "A",
+        "results/guided/observations.jsonl": "A",
+        "results/guided/report.md": "A",
+        "results/guided/summary.json": "A",
+        "results/index.html": "A",
+        "scripts/check-dashboard.cjs": "A"
+      }
+    },
+    {
+      "base": "3e7f77e4c4c63898678434b3442d4a29d793e1d0",
+      "head": "8e95e18c39880cd56abd85d3f5e9b72482a24e52",
+      "delivered": [
+        [
+          "M",
+          ".gitignore"
+        ],
+        [
+          "M",
+          "Makefile"
+        ],
+        [
+          "M",
+          "README.md"
+        ],
+        [
+          "A",
+          "bench/pages.py"
+        ],
+        [
+          "A",
+          "bench/site/brief.html"
+        ],
+        [
+          "A",
+          "bench/site/index.html"
+        ],
+        [
+          "A",
+          "bench/site/print.css"
+        ],
+        [
+          "A",
+          "bench/site/report.js"
+        ],
+        [
+          "A",
+          "bench/site/studies.json"
+        ],
+        [
+          "A",
+          "bench/site/style.css"
+        ],
+        [
+          "A",
+          "docs/.nojekyll"
+        ],
+        [
+          "A",
+          "docs/index.html"
+        ],
+        [
+          "A",
+          "docs/report-preview.png"
+        ],
+        [
+          "M",
+          "docs/reproducing.md"
+        ],
+        [
+          "M",
+          "docs/results.md"
+        ],
+        [
+          "A",
+          "output/pdf/glyphwire-brief.pdf"
+        ],
+        [
+          "M",
+          "scripts/check-dashboard.cjs"
+        ],
+        [
+          "A",
+          "scripts/check-site.cjs"
+        ],
+        [
+          "A",
+          "tests/test_pages.py"
+        ]
+      ],
+      "expected": {
+        ".gitignore": "M",
+        "Makefile": "M",
+        "README.md": "M",
+        "bench/pages.py": "A",
+        "bench/site/brief.html": "A",
+        "bench/site/index.html": "A",
+        "bench/site/print.css": "A",
+        "bench/site/report.js": "A",
+        "bench/site/studies.json": "A",
+        "bench/site/style.css": "A",
+        "docs/.nojekyll": "A",
+        "docs/index.html": "A",
+        "docs/report-preview.png": "A",
+        "docs/reproducing.md": "M",
+        "docs/results.md": "M",
+        "output/pdf/glyphwire-brief.pdf": "A",
+        "scripts/check-dashboard.cjs": "M",
+        "scripts/check-site.cjs": "A",
+        "tests/test_pages.py": "A"
+      }
+    },
+    {
+      "base": "8e95e18c39880cd56abd85d3f5e9b72482a24e52",
+      "head": "fe92cb7d9b89f79be0b72da56dfdf40110439f87",
+      "delivered": [
+        [
+          "A",
+          ".github/FUNDING.yml"
+        ],
+        [
+          "A",
+          "LICENSE"
+        ],
+        [
+          "M",
+          "PLAN.md"
+        ],
+        [
+          "M",
+          "bench/agent.py"
+        ],
+        [
+          "M",
+          "bench/live.py"
+        ],
+        [
+          "M",
+          "bench/records.py"
+        ],
+        [
+          "M",
+          "bench/report.py"
+        ],
+        [
+          "A",
+          "bench/transfer_counts.py"
+        ],
+        [
+          "A",
+          "bench/variety.py"
+        ],
+        [
+          "A",
+          "docs/transfer-experiment.md"
+        ],
+        [
+          "M",
+          "glyphwire/__init__.py"
+        ],
+        [
+          "A",
+          "glyphwire/compact.py"
+        ],
+        [
+          "M",
+          "glyphwire/request.py"
+        ],
+        [
+          "A",
+          "results/transfer-counts.json"
+        ],
+        [
+          "A",
+          "tests/test_compact.py"
+        ],
+        [
+          "A",
+          "tests/test_transfer.py"
+        ]
+      ],
+      "expected": {
+        ".github/FUNDING.yml": "A",
+        "LICENSE": "A",
+        "PLAN.md": "M",
+        "bench/agent.py": "M",
+        "bench/live.py": "M",
+        "bench/records.py": "M",
+        "bench/report.py": "M",
+        "bench/transfer_counts.py": "A",
+        "bench/variety.py": "A",
+        "docs/transfer-experiment.md": "A",
+        "glyphwire/__init__.py": "M",
+        "glyphwire/compact.py": "A",
+        "glyphwire/request.py": "M",
+        "results/transfer-counts.json": "A",
+        "tests/test_compact.py": "A",
+        "tests/test_transfer.py": "A"
+      }
+    },
+    {
+      "base": "fe92cb7d9b89f79be0b72da56dfdf40110439f87",
+      "head": "ed2443352359430b886fd78617470d3fa76c219a",
+      "delivered": [
+        [
+          "A",
+          "examples/mcp-session.jsonl"
+        ],
+        [
+          "A",
+          "examples/mcp_fixture.py"
+        ],
+        [
+          "M",
+          "glyphwire/cli.py"
+        ],
+        [
+          "A",
+          "glyphwire/demo.py"
+        ],
+        [
+          "A",
+          "glyphwire/install.py"
+        ],
+        [
+          "A",
+          "glyphwire/mcp.py"
+        ],
+        [
+          "M",
+          "pyproject.toml"
+        ],
+        [
+          "A",
+          "scripts/check-deepseek.mjs"
+        ],
+        [
+          "A",
+          "scripts/check-hosts.py"
+        ],
+        [
+          "A",
+          "tests/test_install.py"
+        ],
+        [
+          "A",
+          "tests/test_mcp.py"
+        ],
+        [
+          "M",
+          "uv.lock"
+        ]
+      ],
+      "expected": {
+        "examples/mcp-session.jsonl": "A",
+        "examples/mcp_fixture.py": "A",
+        "glyphwire/cli.py": "M",
+        "glyphwire/demo.py": "A",
+        "glyphwire/install.py": "A",
+        "glyphwire/mcp.py": "A",
+        "pyproject.toml": "M",
+        "scripts/check-deepseek.mjs": "A",
+        "scripts/check-hosts.py": "A",
+        "tests/test_install.py": "A",
+        "tests/test_mcp.py": "A",
+        "uv.lock": "M"
+      }
+    },
+    {
+      "base": "ed2443352359430b886fd78617470d3fa76c219a",
+      "head": "05fbee2bfa94427f188d550f4f179fb966f33762",
+      "delivered": [
+        [
+          "M",
+          "glyphwire/cli.py"
+        ],
+        [
+          "M",
+          "glyphwire/compact.py"
+        ],
+        [
+          "M",
+          "tests/test_compact.py"
+        ]
+      ],
+      "expected": {
+        "glyphwire/cli.py": "M",
+        "glyphwire/compact.py": "M",
+        "tests/test_compact.py": "M"
+      }
+    },
+    {
+      "base": "05fbee2bfa94427f188d550f4f179fb966f33762",
+      "head": "69e1ef46b354857af55b2383eebd3c9aff78d19e",
+      "delivered": [
+        [
+          "M",
+          "bench/agent.py"
+        ],
+        [
+          "M",
+          "bench/live.py"
+        ],
+        [
+          "M",
+          "bench/report.py"
+        ],
+        [
+          "M",
+          "bench/variety.py"
+        ],
+        [
+          "A",
+          "docs/selective-experiment.md"
+        ],
+        [
+          "M",
+          "tests/test_transfer.py"
+        ]
+      ],
+      "expected": {
+        "bench/agent.py": "M",
+        "bench/live.py": "M",
+        "bench/report.py": "M",
+        "bench/variety.py": "M",
+        "docs/selective-experiment.md": "A",
+        "tests/test_transfer.py": "M"
+      }
+    },
+    {
+      "base": "69e1ef46b354857af55b2383eebd3c9aff78d19e",
+      "head": "b76f5290bb8692aef7d1b0e97a188e8b1621e9bf",
+      "delivered": [
+        [
+          "A",
+          "results/transfer/config.json"
+        ],
+        [
+          "A",
+          "results/transfer/observations.jsonl"
+        ],
+        [
+          "A",
+          "results/transfer/report.md"
+        ],
+        [
+          "A",
+          "results/transfer/summary.json"
+        ]
+      ],
+      "expected": {
+        "results/transfer/config.json": "A",
+        "results/transfer/observations.jsonl": "A",
+        "results/transfer/report.md": "A",
+        "results/transfer/summary.json": "A"
+      }
+    },
+    {
+      "base": "b76f5290bb8692aef7d1b0e97a188e8b1621e9bf",
+      "head": "83a6665a87d9c704d0ee9f164b3a2e0573917896",
+      "delivered": [
+        [
+          "M",
+          "PLAN.md"
+        ],
+        [
+          "A",
+          "results/selective/config.json"
+        ],
+        [
+          "A",
+          "results/selective/observations.jsonl"
+        ],
+        [
+          "A",
+          "results/selective/report.md"
+        ],
+        [
+          "A",
+          "results/selective/summary.json"
+        ]
+      ],
+      "expected": {
+        "PLAN.md": "M",
+        "results/selective/config.json": "A",
+        "results/selective/observations.jsonl": "A",
+        "results/selective/report.md": "A",
+        "results/selective/summary.json": "A"
+      }
+    },
+    {
+      "base": "83a6665a87d9c704d0ee9f164b3a2e0573917896",
+      "head": "fed2cf1f557bf2466f58d1e40db440633ce9d8fc",
+      "delivered": [
+        [
+          "M",
+          "glyphwire/cli.py"
+        ],
+        [
+          "M",
+          "glyphwire/compact.py"
+        ],
+        [
+          "A",
+          "glyphwire/factor.py"
+        ],
+        [
+          "M",
+          "glyphwire/mcp.py"
+        ],
+        [
+          "A",
+          "tests/test_factor.py"
+        ]
+      ],
+      "expected": {
+        "glyphwire/cli.py": "M",
+        "glyphwire/compact.py": "M",
+        "glyphwire/factor.py": "A",
+        "glyphwire/mcp.py": "M",
+        "tests/test_factor.py": "A"
+      }
+    },
+    {
+      "base": "fed2cf1f557bf2466f58d1e40db440633ce9d8fc",
+      "head": "73d1e162ec9bab9cadf76337b9c124d0e55bde12",
+      "delivered": [
+        [
+          "M",
+          "bench/agent.py"
+        ],
+        [
+          "A",
+          "bench/controls.py"
+        ],
+        [
+          "M",
+          "bench/live.py"
+        ],
+        [
+          "A",
+          "bench/prepare_controls.py"
+        ],
+        [
+          "A",
+          "bench/references/compress.go"
+        ],
+        [
+          "A",
+          "bench/references/toon.mjs"
+        ],
+        [
+          "A",
+          "bench/replicate.py"
+        ],
+        [
+          "M",
+          "bench/report.py"
+        ],
+        [
+          "A",
+          "docs/component-experiment.md"
+        ],
+        [
+          "A",
+          "results/control-inputs/grids.jsonl"
+        ],
+        [
+          "A",
+          "results/control-inputs/journal.jsonl"
+        ],
+        [
+          "A",
+          "results/control-inputs/replication.json"
+        ],
+        [
+          "A",
+          "tests/test_controls.py"
+        ]
+      ],
+      "expected": {
+        "bench/agent.py": "M",
+        "bench/controls.py": "A",
+        "bench/live.py": "M",
+        "bench/prepare_controls.py": "A",
+        "bench/references/compress.go": "A",
+        "bench/references/toon.mjs": "A",
+        "bench/replicate.py": "A",
+        "bench/report.py": "M",
+        "docs/component-experiment.md": "A",
+        "results/control-inputs/grids.jsonl": "A",
+        "results/control-inputs/journal.jsonl": "A",
+        "results/control-inputs/replication.json": "A",
+        "tests/test_controls.py": "A"
+      }
+    },
+    {
+      "base": "73d1e162ec9bab9cadf76337b9c124d0e55bde12",
+      "head": "79b5c00cb890adedff9ba398ada88e8990457e70",
+      "delivered": [
+        [
+          "M",
+          "glyphwire/install.py"
+        ],
+        [
+          "A",
+          "scripts/package-release.py"
+        ]
+      ],
+      "expected": {
+        "glyphwire/install.py": "M",
+        "scripts/package-release.py": "A"
+      }
+    },
+    {
+      "base": "79b5c00cb890adedff9ba398ada88e8990457e70",
+      "head": "c877ebbb8bdca762d7f1ed854467e94a45f1c007",
+      "delivered": [
+        [
+          "A",
+          "results/grids/config.json"
+        ],
+        [
+          "A",
+          "results/grids/observations.jsonl"
+        ],
+        [
+          "A",
+          "results/grids/report.md"
+        ],
+        [
+          "A",
+          "results/grids/summary.json"
+        ]
+      ],
+      "expected": {
+        "results/grids/config.json": "A",
+        "results/grids/observations.jsonl": "A",
+        "results/grids/report.md": "A",
+        "results/grids/summary.json": "A"
+      }
+    },
+    {
+      "base": "c877ebbb8bdca762d7f1ed854467e94a45f1c007",
+      "head": "325719c7493c780a8af4b682143f282848217046",
+      "delivered": [
+        [
+          "M",
+          "bench/agent.py"
+        ],
+        [
+          "M",
+          "bench/controls.py"
+        ],
+        [
+          "M",
+          "bench/live.py"
+        ],
+        [
+          "M",
+          "bench/prepare_controls.py"
+        ],
+        [
+          "M",
+          "bench/replicate.py"
+        ],
+        [
+          "M",
+          "bench/report.py"
+        ],
+        [
+          "A",
+          "docs/row-experiment.md"
+        ],
+        [
+          "M",
+          "glyphwire/compact.py"
+        ],
+        [
+          "M",
+          "glyphwire/request.py"
+        ],
+        [
+          "A",
+          "glyphwire/rowwise.py"
+        ],
+        [
+          "A",
+          "results/control-inputs/row-replication.json"
+        ],
+        [
+          "A",
+          "results/control-inputs/rowgrids.jsonl"
+        ],
+        [
+          "A",
+          "results/control-inputs/rowlogs.jsonl"
+        ],
+        [
+          "M",
+          "tests/test_controls.py"
+        ],
+        [
+          "M",
+          "tests/test_factor.py"
+        ],
+        [
+          "A",
+          "tests/test_rowwise.py"
+        ]
+      ],
+      "expected": {
+        "bench/agent.py": "M",
+        "bench/controls.py": "M",
+        "bench/live.py": "M",
+        "bench/prepare_controls.py": "M",
+        "bench/replicate.py": "M",
+        "bench/report.py": "M",
+        "docs/row-experiment.md": "A",
+        "glyphwire/compact.py": "M",
+        "glyphwire/request.py": "M",
+        "glyphwire/rowwise.py": "A",
+        "results/control-inputs/row-replication.json": "A",
+        "results/control-inputs/rowgrids.jsonl": "A",
+        "results/control-inputs/rowlogs.jsonl": "A",
+        "tests/test_controls.py": "M",
+        "tests/test_factor.py": "M",
+        "tests/test_rowwise.py": "A"
+      }
+    },
+    {
+      "base": "325719c7493c780a8af4b682143f282848217046",
+      "head": "869a425012fa49d0a0e98546263081a933b3a68f",
+      "delivered": [
+        [
+          "A",
+          "results/journal/config.json"
+        ],
+        [
+          "A",
+          "results/journal/observations.jsonl"
+        ],
+        [
+          "A",
+          "results/journal/report.md"
+        ],
+        [
+          "A",
+          "results/journal/summary.json"
+        ]
+      ],
+      "expected": {
+        "results/journal/config.json": "A",
+        "results/journal/observations.jsonl": "A",
+        "results/journal/report.md": "A",
+        "results/journal/summary.json": "A"
+      }
+    },
+    {
+      "base": "869a425012fa49d0a0e98546263081a933b3a68f",
+      "head": "40b2191d144791df9d842027dfd93f0929cba276",
+      "delivered": [
+        [
+          "A",
+          "results/rowgrids/config.json"
+        ],
+        [
+          "A",
+          "results/rowgrids/observations.jsonl"
+        ],
+        [
+          "A",
+          "results/rowgrids/report.md"
+        ],
+        [
+          "A",
+          "results/rowgrids/summary.json"
+        ]
+      ],
+      "expected": {
+        "results/rowgrids/config.json": "A",
+        "results/rowgrids/observations.jsonl": "A",
+        "results/rowgrids/report.md": "A",
+        "results/rowgrids/summary.json": "A"
+      }
+    },
+    {
+      "base": "40b2191d144791df9d842027dfd93f0929cba276",
+      "head": "51bb02460c323d6e01ed9df2e20db9c176c17b34",
+      "delivered": [
+        [
+          "M",
+          "bench/agent.py"
+        ],
+        [
+          "M",
+          "bench/controls.py"
+        ],
+        [
+          "M",
+          "bench/report.py"
+        ],
+        [
+          "A",
+          "docs/label-experiment.md"
+        ],
+        [
+          "M",
+          "glyphwire/compact.py"
+        ],
+        [
+          "A",
+          "glyphwire/labels.py"
+        ],
+        [
+          "A",
+          "results/control-inputs/label-replication.json"
+        ],
+        [
+          "A",
+          "results/control-inputs/labellogs.jsonl"
+        ],
+        [
+          "M",
+          "tests/test_factor.py"
+        ],
+        [
+          "A",
+          "tests/test_labels.py"
+        ]
+      ],
+      "expected": {
+        "bench/agent.py": "M",
+        "bench/controls.py": "M",
+        "bench/report.py": "M",
+        "docs/label-experiment.md": "A",
+        "glyphwire/compact.py": "M",
+        "glyphwire/labels.py": "A",
+        "results/control-inputs/label-replication.json": "A",
+        "results/control-inputs/labellogs.jsonl": "A",
+        "tests/test_factor.py": "M",
+        "tests/test_labels.py": "A"
+      }
+    },
+    {
+      "base": "51bb02460c323d6e01ed9df2e20db9c176c17b34",
+      "head": "647cf2397caea24efeea9c10553af63b2de914fc",
+      "delivered": [
+        [
+          "A",
+          "results/rowlogs/config.json"
+        ],
+        [
+          "A",
+          "results/rowlogs/observations.jsonl"
+        ],
+        [
+          "A",
+          "results/rowlogs/report.md"
+        ],
+        [
+          "A",
+          "results/rowlogs/summary.json"
+        ]
+      ],
+      "expected": {
+        "results/rowlogs/config.json": "A",
+        "results/rowlogs/observations.jsonl": "A",
+        "results/rowlogs/report.md": "A",
+        "results/rowlogs/summary.json": "A"
+      }
+    },
+    {
+      "base": "647cf2397caea24efeea9c10553af63b2de914fc",
+      "head": "e5990a51bd23fa81547cbd5764b53cd71dfd6145",
+      "delivered": [
+        [
+          "M",
+          "bench/agent.py"
+        ],
+        [
+          "M",
+          "bench/audit.py"
+        ],
+        [
+          "A",
+          "bench/codex_client.py"
+        ],
+        [
+          "A",
+          "bench/host.py"
+        ],
+        [
+          "A",
+          "bench/host_fixture.py"
+        ],
+        [
+          "M",
+          "bench/live.py"
+        ],
+        [
+          "M",
+          "bench/report.py"
+        ],
+        [
+          "A",
+          "docs/host-experiment.md"
+        ],
+        [
+          "M",
+          "scripts/check-hosts.py"
+        ],
+        [
+          "A",
+          "tests/test_host.py"
+        ]
+      ],
+      "expected": {
+        "bench/agent.py": "M",
+        "bench/audit.py": "M",
+        "bench/codex_client.py": "A",
+        "bench/host.py": "A",
+        "bench/host_fixture.py": "A",
+        "bench/live.py": "M",
+        "bench/report.py": "M",
+        "docs/host-experiment.md": "A",
+        "scripts/check-hosts.py": "M",
+        "tests/test_host.py": "A"
+      }
+    },
+    {
+      "base": "e5990a51bd23fa81547cbd5764b53cd71dfd6145",
+      "head": "b65143ca5ea4bec84a8938998fea1d9fb7eddd29",
+      "delivered": [
+        [
+          "A",
+          "results/labellogs/config.json"
+        ],
+        [
+          "A",
+          "results/labellogs/observations.jsonl"
+        ],
+        [
+          "A",
+          "results/labellogs/report.md"
+        ],
+        [
+          "A",
+          "results/labellogs/summary.json"
+        ]
+      ],
+      "expected": {
+        "results/labellogs/config.json": "A",
+        "results/labellogs/observations.jsonl": "A",
+        "results/labellogs/report.md": "A",
+        "results/labellogs/summary.json": "A"
+      }
+    },
+    {
+      "base": "b65143ca5ea4bec84a8938998fea1d9fb7eddd29",
+      "head": "0d88418e2ff0b68d9a87c219efcd0d9432abb96a",
+      "delivered": [
+        [
+          "A",
+          "results/host/config.json"
+        ],
+        [
+          "A",
+          "results/host/observations.jsonl"
+        ],
+        [
+          "A",
+          "results/host/report.md"
+        ],
+        [
+          "A",
+          "results/host/summary.json"
+        ],
+        [
+          "A",
+          "results/host/transport.jsonl"
+        ]
+      ],
+      "expected": {
+        "results/host/config.json": "A",
+        "results/host/observations.jsonl": "A",
+        "results/host/report.md": "A",
+        "results/host/summary.json": "A",
+        "results/host/transport.jsonl": "A"
+      }
+    },
+    {
+      "base": "0d88418e2ff0b68d9a87c219efcd0d9432abb96a",
+      "head": "bfaf7cae215d9fa68ed34838d9eb695f390245c2",
+      "delivered": [
+        [
+          "M",
+          "bench/agent.py"
+        ],
+        [
+          "M",
+          "bench/audit.py"
+        ],
+        [
+          "M",
+          "bench/host.py"
+        ],
+        [
+          "M",
+          "bench/live.py"
+        ],
+        [
+          "M",
+          "bench/report.py"
+        ],
+        [
+          "M",
+          "docs/host-experiment.md"
+        ],
+        [
+          "M",
+          "glyphwire/compact.py"
+        ],
+        [
+          "M",
+          "glyphwire/rowwise.py"
+        ],
+        [
+          "M",
+          "tests/test_factor.py"
+        ],
+        [
+          "M",
+          "tests/test_rowwise.py"
+        ]
+      ],
+      "expected": {
+        "bench/agent.py": "M",
+        "bench/audit.py": "M",
+        "bench/host.py": "M",
+        "bench/live.py": "M",
+        "bench/report.py": "M",
+        "docs/host-experiment.md": "M",
+        "glyphwire/compact.py": "M",
+        "glyphwire/rowwise.py": "M",
+        "tests/test_factor.py": "M",
+        "tests/test_rowwise.py": "M"
+      }
+    },
+    {
+      "base": "bfaf7cae215d9fa68ed34838d9eb695f390245c2",
+      "head": "59d716bef82a83e313a831fa355c1f47cbafc10a",
+      "delivered": [
+        [
+          "M",
+          "examples/mcp_fixture.py"
+        ],
+        [
+          "M",
+          "glyphwire/cli.py"
+        ],
+        [
+          "A",
+          "glyphwire/config.py"
+        ],
+        [
+          "A",
+          "glyphwire/fixture.py"
+        ],
+        [
+          "A",
+          "tests/test_config.py"
+        ]
+      ],
+      "expected": {
+        "examples/mcp_fixture.py": "M",
+        "glyphwire/cli.py": "M",
+        "glyphwire/config.py": "A",
+        "glyphwire/fixture.py": "A",
+        "tests/test_config.py": "A"
+      }
+    },
+    {
+      "base": "59d716bef82a83e313a831fa355c1f47cbafc10a",
+      "head": "24d93e0f90ccb7d0bcd0f2c278809fe9c3162de5",
+      "delivered": [
+        [
+          "A",
+          "results/guarded/config.json"
+        ],
+        [
+          "A",
+          "results/guarded/observations.jsonl"
+        ],
+        [
+          "A",
+          "results/guarded/report.md"
+        ],
+        [
+          "A",
+          "results/guarded/summary.json"
+        ],
+        [
+          "A",
+          "results/guarded/transport.jsonl"
+        ],
+        [
+          "A",
+          "results/host/packets.json"
+        ]
+      ],
+      "expected": {
+        "results/guarded/config.json": "A",
+        "results/guarded/observations.jsonl": "A",
+        "results/guarded/report.md": "A",
+        "results/guarded/summary.json": "A",
+        "results/guarded/transport.jsonl": "A",
+        "results/host/packets.json": "A"
+      }
+    },
+    {
+      "base": "24d93e0f90ccb7d0bcd0f2c278809fe9c3162de5",
+      "head": "54edcd1f7f3531c73c758f6129e2d656aba4bc29",
+      "delivered": [
+        [
+          "M",
+          "bench/agent.py"
+        ],
+        [
+          "M",
+          "bench/audit.py"
+        ],
+        [
+          "M",
+          "bench/host.py"
+        ],
+        [
+          "M",
+          "bench/host_fixture.py"
+        ],
+        [
+          "M",
+          "bench/live.py"
+        ],
+        [
+          "M",
+          "bench/report.py"
+        ],
+        [
+          "M",
+          "docs/host-experiment.md"
+        ],
+        [
+          "M",
+          "glyphwire/__init__.py"
+        ],
+        [
+          "M",
+          "glyphwire/cli.py"
+        ],
+        [
+          "M",
+          "glyphwire/compact.py"
+        ],
+        [
+          "M",
+          "glyphwire/config.py"
+        ],
+        [
+          "A",
+          "glyphwire/lookup.py"
+        ],
+        [
+          "M",
+          "glyphwire/mcp.py"
+        ],
+        [
+          "A",
+          "results/guarded/packets.json"
+        ],
+        [
+          "M",
+          "tests/test_config.py"
+        ],
+        [
+          "M",
+          "tests/test_factor.py"
+        ],
+        [
+          "A",
+          "tests/test_lookup.py"
+        ]
+      ],
+      "expected": {
+        "bench/agent.py": "M",
+        "bench/audit.py": "M",
+        "bench/host.py": "M",
+        "bench/host_fixture.py": "M",
+        "bench/live.py": "M",
+        "bench/report.py": "M",
+        "docs/host-experiment.md": "M",
+        "glyphwire/__init__.py": "M",
+        "glyphwire/cli.py": "M",
+        "glyphwire/compact.py": "M",
+        "glyphwire/config.py": "M",
+        "glyphwire/lookup.py": "A",
+        "glyphwire/mcp.py": "M",
+        "results/guarded/packets.json": "A",
+        "tests/test_config.py": "M",
+        "tests/test_factor.py": "M",
+        "tests/test_lookup.py": "A"
+      }
+    },
+    {
+      "base": "54edcd1f7f3531c73c758f6129e2d656aba4bc29",
+      "head": "d581b6c38cd70bb01b74b8bb0fceea64c64a5935",
+      "delivered": [
+        [
+          "A",
+          "results/logclient/config.json"
+        ],
+        [
+          "A",
+          "results/logclient/observations.jsonl"
+        ],
+        [
+          "A",
+          "results/logclient/packets.json"
+        ],
+        [
+          "A",
+          "results/logclient/report.md"
+        ],
+        [
+          "A",
+          "results/logclient/summary.json"
+        ],
+        [
+          "A",
+          "results/logclient/transport.jsonl"
+        ]
+      ],
+      "expected": {
+        "results/logclient/config.json": "A",
+        "results/logclient/observations.jsonl": "A",
+        "results/logclient/packets.json": "A",
+        "results/logclient/report.md": "A",
+        "results/logclient/summary.json": "A",
+        "results/logclient/transport.jsonl": "A"
+      }
+    },
+    {
+      "base": "d581b6c38cd70bb01b74b8bb0fceea64c64a5935",
+      "head": "971217be10dff2bbfcbf20ba105d3f690c9ad393",
+      "delivered": [
+        [
+          "A",
+          "results/lookclient/config.json"
+        ],
+        [
+          "A",
+          "results/lookclient/observations.jsonl"
+        ],
+        [
+          "A",
+          "results/lookclient/packets.json"
+        ],
+        [
+          "A",
+          "results/lookclient/report.md"
+        ],
+        [
+          "A",
+          "results/lookclient/summary.json"
+        ],
+        [
+          "A",
+          "results/lookclient/transport.jsonl"
+        ]
+      ],
+      "expected": {
+        "results/lookclient/config.json": "A",
+        "results/lookclient/observations.jsonl": "A",
+        "results/lookclient/packets.json": "A",
+        "results/lookclient/report.md": "A",
+        "results/lookclient/summary.json": "A",
+        "results/lookclient/transport.jsonl": "A"
+      }
+    },
+    {
+      "base": "971217be10dff2bbfcbf20ba105d3f690c9ad393",
+      "head": "c466313cbabf8c1a95ac8656d85c39f01db8bd3b",
+      "delivered": [
+        [
+          "M",
+          "PLAN.md"
+        ],
+        [
+          "A",
+          "docs/git-experiment.md"
+        ]
+      ],
+      "expected": {
+        "PLAN.md": "M",
+        "docs/git-experiment.md": "A"
+      }
+    },
+    {
+      "base": "c466313cbabf8c1a95ac8656d85c39f01db8bd3b",
+      "head": "386fcd1d24b7408f3a275a3dd4ea89629f306fda",
+      "delivered": [
+        [
+          "M",
+          "bench/agent.py"
+        ],
+        [
+          "M",
+          "bench/audit.py"
+        ],
+        [
+          "A",
+          "bench/git_tool.py"
+        ],
+        [
+          "M",
+          "bench/host.py"
+        ],
+        [
+          "M",
+          "bench/live.py"
+        ],
+        [
+          "A",
+          "bench/symbols.py"
+        ],
+        [
+          "M",
+          "docs/git-experiment.md"
+        ],
+        [
+          "M",
+          "glyphwire/cli.py"
+        ],
+        [
+          "M",
+          "glyphwire/config.py"
+        ],
+        [
+          "A",
+          "glyphwire/diagnostics.py"
+        ],
+        [
+          "M",
+          "glyphwire/mcp.py"
+        ],
+        [
+          "A",
+          "results/control-inputs/symbols.json"
+        ],
+        [
+          "A",
+          "scripts/check-clients.py"
+        ],
+        [
+          "M",
+          "scripts/check-hosts.py"
+        ],
+        [
+          "A",
+          "scripts/check-mcp-sdk.cjs"
+        ],
+        [
+          "M",
+          "tests/test_config.py"
+        ],
+        [
+          "A",
+          "tests/test_diagnostics.py"
+        ],
+        [
+          "M",
+          "tests/test_mcp.py"
+        ],
+        [
+          "A",
+          "tests/test_symbols.py"
+        ]
+      ],
+      "expected": {
+        "bench/agent.py": "M",
+        "bench/audit.py": "M",
+        "bench/git_tool.py": "A",
+        "bench/host.py": "M",
+        "bench/live.py": "M",
+        "bench/symbols.py": "A",
+        "docs/git-experiment.md": "M",
+        "glyphwire/cli.py": "M",
+        "glyphwire/config.py": "M",
+        "glyphwire/diagnostics.py": "A",
+        "glyphwire/mcp.py": "M",
+        "results/control-inputs/symbols.json": "A",
+        "scripts/check-clients.py": "A",
+        "scripts/check-hosts.py": "M",
+        "scripts/check-mcp-sdk.cjs": "A",
+        "tests/test_config.py": "M",
+        "tests/test_diagnostics.py": "A",
+        "tests/test_mcp.py": "M",
+        "tests/test_symbols.py": "A"
+      }
+    },
+    {
+      "base": "386fcd1d24b7408f3a275a3dd4ea89629f306fda",
+      "head": "70939fd1e400e68892d5a5be4e132da20357dd6c",
+      "delivered": [
+        [
+          "A",
+          "docs/replication.md"
+        ]
+      ],
+      "expected": {
+        "docs/replication.md": "A"
+      }
+    },
+    {
+      "base": "70939fd1e400e68892d5a5be4e132da20357dd6c",
+      "head": "b09ef2233336f107f63889bdb115486e4d78a805",
+      "delivered": [
+        [
+          "A",
+          "results/symbols/config.json"
+        ],
+        [
+          "A",
+          "results/symbols/observations.jsonl"
+        ],
+        [
+          "A",
+          "results/symbols/packets.json"
+        ],
+        [
+          "A",
+          "results/symbols/report.md"
+        ],
+        [
+          "A",
+          "results/symbols/summary.json"
+        ],
+        [
+          "A",
+          "results/symbols/transport.jsonl"
+        ]
+      ],
+      "expected": {
+        "results/symbols/config.json": "A",
+        "results/symbols/observations.jsonl": "A",
+        "results/symbols/packets.json": "A",
+        "results/symbols/report.md": "A",
+        "results/symbols/summary.json": "A",
+        "results/symbols/transport.jsonl": "A"
+      }
+    },
+    {
+      "base": "b09ef2233336f107f63889bdb115486e4d78a805",
+      "head": "7c5d28a673bb3857384c93a377e8ba46e1c184d1",
+      "delivered": [
+        [
+          "A",
+          "docs/symbol-tool.md"
+        ]
+      ],
+      "expected": {
+        "docs/symbol-tool.md": "A"
+      }
+    },
+    {
+      "base": "7c5d28a673bb3857384c93a377e8ba46e1c184d1",
+      "head": "969024a20008b9246c8d7f4bd964153289647aea",
+      "delivered": [
+        [
+          "M",
+          "PLAN.md"
+        ],
+        [
+          "A",
+          "bench/loop-requirements.txt"
+        ],
+        [
+          "A",
+          "docs/workflow.md"
+        ]
+      ],
+      "expected": {
+        "PLAN.md": "M",
+        "bench/loop-requirements.txt": "A",
+        "docs/workflow.md": "A"
+      }
+    },
+    {
+      "base": "969024a20008b9246c8d7f4bd964153289647aea",
+      "head": "246704a5036dcbc11b8f062542aa762255da2473",
+      "delivered": [
+        [
+          "A",
+          "bench/ci_tool.py"
+        ],
+        [
+          "A",
+          "bench/loop.py"
+        ],
+        [
+          "A",
+          "bench/workflow.py"
+        ]
+      ],
+      "expected": {
+        "bench/ci_tool.py": "A",
+        "bench/loop.py": "A",
+        "bench/workflow.py": "A"
+      }
+    },
+    {
+      "base": "246704a5036dcbc11b8f062542aa762255da2473",
+      "head": "198a84ecebc629f647965f20b527e6eb3767fe67",
+      "delivered": [
+        [
+          "A",
+          "bench/exact.py"
+        ],
+        [
+          "M",
+          "docs/symbol-tool.md"
+        ],
+        [
+          "M",
+          "glyphwire/cli.py"
+        ],
+        [
+          "M",
+          "glyphwire/config.py"
+        ],
+        [
+          "A",
+          "glyphwire/symbols.py"
+        ],
+        [
+          "A",
+          "results/symbol-tool.json"
+        ],
+        [
+          "A",
+          "scripts/check-package.py"
+        ],
+        [
+          "A",
+          "scripts/check-symbol-sdk.cjs"
+        ],
+        [
+          "A",
+          "tests/test_symbol_tool.py"
+        ]
+      ],
+      "expected": {
+        "bench/exact.py": "A",
+        "docs/symbol-tool.md": "M",
+        "glyphwire/cli.py": "M",
+        "glyphwire/config.py": "M",
+        "glyphwire/symbols.py": "A",
+        "results/symbol-tool.json": "A",
+        "scripts/check-package.py": "A",
+        "scripts/check-symbol-sdk.cjs": "A",
+        "tests/test_symbol_tool.py": "A"
+      }
+    },
+    {
+      "base": "198a84ecebc629f647965f20b527e6eb3767fe67",
+      "head": "6b6aec2bff5ce32f9b93823446fc1fd16a69816f",
+      "delivered": [
+        [
+          "A",
+          "bench/replication.py"
+        ],
+        [
+          "M",
+          "docs/git-experiment.md"
+        ],
+        [
+          "M",
+          "docs/replication.md"
+        ],
+        [
+          "A",
+          "results/coder-git/config.json"
+        ],
+        [
+          "A",
+          "results/coder-git/observations.jsonl"
+        ],
+        [
+          "A",
+          "results/coder-git/packets.json"
+        ],
+        [
+          "A",
+          "results/coder-git/report.md"
+        ],
+        [
+          "A",
+          "results/coder-git/summary.json"
+        ],
+        [
+          "A",
+          "results/coder-git/transport.jsonl"
+        ],
+        [
+          "A",
+          "results/coder-logs/config.json"
+        ],
+        [
+          "A",
+          "results/coder-logs/observations.jsonl"
+        ],
+        [
+          "A",
+          "results/coder-logs/packets.json"
+        ],
+        [
+          "A",
+          "results/coder-logs/report.md"
+        ],
+        [
+          "A",
+          "results/coder-logs/summary.json"
+        ],
+        [
+          "A",
+          "results/coder-logs/transport.jsonl"
+        ],
+        [
+          "A",
+          "results/coder-lookup/config.json"
+        ],
+        [
+          "A",
+          "results/coder-lookup/observations.jsonl"
+        ],
+        [
+          "A",
+          "results/coder-lookup/packets.json"
+        ],
+        [
+          "A",
+          "results/coder-lookup/report.md"
+        ],
+        [
+          "A",
+          "results/coder-lookup/summary.json"
+        ],
+        [
+          "A",
+          "results/coder-lookup/transport.jsonl"
+        ]
+      ],
+      "expected": {
+        "bench/replication.py": "A",
+        "docs/git-experiment.md": "M",
+        "docs/replication.md": "M",
+        "results/coder-git/config.json": "A",
+        "results/coder-git/observations.jsonl": "A",
+        "results/coder-git/packets.json": "A",
+        "results/coder-git/report.md": "A",
+        "results/coder-git/summary.json": "A",
+        "results/coder-git/transport.jsonl": "A",
+        "results/coder-logs/config.json": "A",
+        "results/coder-logs/observations.jsonl": "A",
+        "results/coder-logs/packets.json": "A",
+        "results/coder-logs/report.md": "A",
+        "results/coder-logs/summary.json": "A",
+        "results/coder-logs/transport.jsonl": "A",
+        "results/coder-lookup/config.json": "A",
+        "results/coder-lookup/observations.jsonl": "A",
+        "results/coder-lookup/packets.json": "A",
+        "results/coder-lookup/report.md": "A",
+        "results/coder-lookup/summary.json": "A",
+        "results/coder-lookup/transport.jsonl": "A"
+      }
+    },
+    {
+      "base": "6b6aec2bff5ce32f9b93823446fc1fd16a69816f",
+      "head": "e9f583f3560618654262ce2c45068b09790d3b29",
+      "delivered": [
+        [
+          "M",
+          "bench/audit.py"
+        ],
+        [
+          "M",
+          "bench/inspect_run.py"
+        ],
+        [
+          "M",
+          "bench/live.py"
+        ],
+        [
+          "M",
+          "bench/report.py"
+        ],
+        [
+          "M",
+          "bench/workflow.py"
+        ],
+        [
+          "M",
+          "docs/workflow.md"
+        ],
+        [
+          "M",
+          "results/symbols/report.md"
+        ]
+      ],
+      "expected": {
+        "bench/audit.py": "M",
+        "bench/inspect_run.py": "M",
+        "bench/live.py": "M",
+        "bench/report.py": "M",
+        "bench/workflow.py": "M",
+        "docs/workflow.md": "M",
+        "results/symbols/report.md": "M"
+      }
+    },
+    {
+      "base": "e9f583f3560618654262ce2c45068b09790d3b29",
+      "head": "aa0f095fc4ddeebdcff3ffd28939aa52edfc8ed0",
+      "delivered": [
+        [
+          "M",
+          "docs/workflow.md"
+        ],
+        [
+          "A",
+          "results/workflow/config.json"
+        ],
+        [
+          "A",
+          "results/workflow/observations.jsonl"
+        ],
+        [
+          "A",
+          "results/workflow/report.md"
+        ],
+        [
+          "A",
+          "results/workflow/summary.json"
+        ],
+        [
+          "A",
+          "tests/test_workflow.py"
+        ]
+      ],
+      "expected": {
+        "docs/workflow.md": "M",
+        "results/workflow/config.json": "A",
+        "results/workflow/observations.jsonl": "A",
+        "results/workflow/report.md": "A",
+        "results/workflow/summary.json": "A",
+        "tests/test_workflow.py": "A"
+      }
+    },
+    {
+      "base": "aa0f095fc4ddeebdcff3ffd28939aa52edfc8ed0",
+      "head": "314b3d048042a444d2f32c387d10970229949dfa",
+      "delivered": [
+        [
+          "M",
+          ".gitignore"
+        ],
+        [
+          "A",
+          "CHANGELOG.md"
+        ],
+        [
+          "M",
+          "Makefile"
+        ],
+        [
+          "M",
+          "README.md"
+        ],
+        [
+          "M",
+          "bench/dashboard.html"
+        ],
+        [
+          "M",
+          "bench/dashboard.py"
+        ],
+        [
+          "M",
+          "bench/pages.py"
+        ],
+        [
+          "A",
+          "bench/press.py"
+        ],
+        [
+          "A",
+          "bench/share/art.html"
+        ],
+        [
+          "A",
+          "bench/share/index.html"
+        ],
+        [
+          "A",
+          "bench/share/linkedin.txt"
+        ],
+        [
+          "A",
+          "bench/share/slides.html"
+        ],
+        [
+          "A",
+          "bench/share/style.css"
+        ],
+        [
+          "M",
+          "bench/site/brief.html"
+        ],
+        [
+          "M",
+          "bench/site/index.html"
+        ],
+        [
+          "A",
+          "bench/site/plots.js"
+        ],
+        [
+          "M",
+          "bench/site/print.css"
+        ],
+        [
+          "M",
+          "bench/site/report.js"
+        ],
+        [
+          "M",
+          "bench/site/studies.json"
+        ],
+        [
+          "M",
+          "bench/site/style.css"
+        ],
+        [
+          "A",
+          "bench/vendor/bundle.cjs"
+        ],
+        [
+          "A",
+          "bench/vendor/d3.min.js"
+        ],
+        [
+          "A",
+          "bench/vendor/package-lock.json"
+        ],
+        [
+          "A",
+          "bench/vendor/package.json"
+        ],
+        [
+          "M",
+          "bench/verify.py"
+        ],
+        [
+          "A",
+          "docs/assets/banner.png"
+        ],
+        [
+          "A",
+          "docs/assets/social.png"
+        ],
+        [
+          "M",
+          "docs/host-experiment.md"
+        ],
+        [
+          "M",
+          "docs/index.html"
+        ],
+        [
+          "A",
+          "docs/install.md"
+        ],
+        [
+          "A",
+          "docs/install/index.html"
+        ],
+        [
+          "M",
+          "docs/integration.md"
+        ],
+        [
+          "A",
+          "docs/prior-art.md"
+        ],
+        [
+          "M",
+          "docs/protocol.md"
+        ],
+        [
+          "M",
+          "docs/report-preview.png"
+        ],
+        [
+          "M",
+          "docs/reproducing.md"
+        ],
+        [
+          "M",
+          "docs/results.md"
+        ],
+        [
+          "A",
+          "docs/share/glyphwire-linkedin.pdf"
+        ],
+        [
+          "A",
+          "docs/share/index.html"
+        ],
+        [
+          "A",
+          "docs/share/linkedin.txt"
+        ],
+        [
+          "A",
+          "docs/stability.md"
+        ],
+        [
+          "M",
+          "docs/vocabulary.png"
+        ],
+        [
+          "M",
+          "output/pdf/glyphwire-brief.pdf"
+        ],
+        [
+          "M",
+          "results/index.html"
+        ],
+        [
+          "M",
+          "scripts/check-dashboard.cjs"
+        ],
+        [
+          "A",
+          "scripts/check-install.cjs"
+        ],
+        [
+          "A",
+          "scripts/check-scored-views.py"
+        ],
+        [
+          "M",
+          "scripts/check-site.cjs"
+        ],
+        [
+          "M",
+          "scripts/package-release.py"
+        ],
+        [
+          "A",
+          "scripts/render-share.cjs"
+        ],
+        [
+          "M",
+          "tests/test_pages.py"
+        ]
+      ],
+      "expected": {
+        ".gitignore": "M",
+        "CHANGELOG.md": "A",
+        "Makefile": "M",
+        "README.md": "M",
+        "bench/dashboard.html": "M",
+        "bench/dashboard.py": "M",
+        "bench/pages.py": "M",
+        "bench/press.py": "A",
+        "bench/share/art.html": "A",
+        "bench/share/index.html": "A",
+        "bench/share/linkedin.txt": "A",
+        "bench/share/slides.html": "A",
+        "bench/share/style.css": "A",
+        "bench/site/brief.html": "M",
+        "bench/site/index.html": "M",
+        "bench/site/plots.js": "A",
+        "bench/site/print.css": "M",
+        "bench/site/report.js": "M",
+        "bench/site/studies.json": "M",
+        "bench/site/style.css": "M",
+        "bench/vendor/bundle.cjs": "A",
+        "bench/vendor/d3.min.js": "A",
+        "bench/vendor/package-lock.json": "A",
+        "bench/vendor/package.json": "A",
+        "bench/verify.py": "M",
+        "docs/assets/banner.png": "A",
+        "docs/assets/social.png": "A",
+        "docs/host-experiment.md": "M",
+        "docs/index.html": "M",
+        "docs/install.md": "A",
+        "docs/install/index.html": "A",
+        "docs/integration.md": "M",
+        "docs/prior-art.md": "A",
+        "docs/protocol.md": "M",
+        "docs/report-preview.png": "M",
+        "docs/reproducing.md": "M",
+        "docs/results.md": "M",
+        "docs/share/glyphwire-linkedin.pdf": "A",
+        "docs/share/index.html": "A",
+        "docs/share/linkedin.txt": "A",
+        "docs/stability.md": "A",
+        "docs/vocabulary.png": "M",
+        "output/pdf/glyphwire-brief.pdf": "M",
+        "results/index.html": "M",
+        "scripts/check-dashboard.cjs": "M",
+        "scripts/check-install.cjs": "A",
+        "scripts/check-scored-views.py": "A",
+        "scripts/check-site.cjs": "M",
+        "scripts/package-release.py": "M",
+        "scripts/render-share.cjs": "A",
+        "tests/test_pages.py": "M"
+      }
+    },
+    {
+      "base": "314b3d048042a444d2f32c387d10970229949dfa",
+      "head": "e84d166e3938dd94aaa4c5b4fef1c64c3af583bf",
+      "delivered": [
+        [
+          "M",
+          "PLAN.md"
+        ],
+        [
+          "A",
+          "bench/batch_fixture.py"
+        ],
+        [
+          "M",
+          "bench/codex_client.py"
+        ],
+        [
+          "A",
+          "bench/delivery.py"
+        ],
+        [
+          "A",
+          "results/client-delivery.json"
+        ],
+        [
+          "M",
+          "scripts/check-clients.py"
+        ],
+        [
+          "A",
+          "scripts/check-vibe-skill.py"
+        ],
+        [
+          "A",
+          "tests/test_delivery.py"
+        ]
+      ],
+      "expected": {
+        "PLAN.md": "M",
+        "bench/batch_fixture.py": "A",
+        "bench/codex_client.py": "M",
+        "bench/delivery.py": "A",
+        "results/client-delivery.json": "A",
+        "scripts/check-clients.py": "M",
+        "scripts/check-vibe-skill.py": "A",
+        "tests/test_delivery.py": "A"
+      }
+    },
+    {
+      "base": "e84d166e3938dd94aaa4c5b4fef1c64c3af583bf",
+      "head": "08a2568ea39885927f6858fe1ccb62c79fbc1008",
+      "delivered": [
+        [
+          "A",
+          "glyphwire/_version.py"
+        ],
+        [
+          "M",
+          "glyphwire/cli.py"
+        ],
+        [
+          "M",
+          "glyphwire/config.py"
+        ],
+        [
+          "M",
+          "glyphwire/fixture.py"
+        ],
+        [
+          "M",
+          "glyphwire/install.py"
+        ],
+        [
+          "M",
+          "glyphwire/symbols.py"
+        ],
+        [
+          "M",
+          "pyproject.toml"
+        ],
+        [
+          "M",
+          "tests/test_config.py"
+        ],
+        [
+          "M",
+          "uv.lock"
+        ]
+      ],
+      "expected": {
+        "glyphwire/_version.py": "A",
+        "glyphwire/cli.py": "M",
+        "glyphwire/config.py": "M",
+        "glyphwire/fixture.py": "M",
+        "glyphwire/install.py": "M",
+        "glyphwire/symbols.py": "M",
+        "pyproject.toml": "M",
+        "tests/test_config.py": "M",
+        "uv.lock": "M"
+      }
+    },
+    {
+      "base": "08a2568ea39885927f6858fe1ccb62c79fbc1008",
+      "head": "f89c55aa503a99a81f533497a82a0cbf5559fc83",
+      "delivered": [
+        [
+          "M",
+          "CHANGELOG.md"
+        ],
+        [
+          "M",
+          "Makefile"
+        ],
+        [
+          "M",
+          "README.md"
+        ],
+        [
+          "M",
+          "bench/delivery.py"
+        ],
+        [
+          "A",
+          "bench/delivery_report.py"
+        ],
+        [
+          "M",
+          "bench/share/index.html"
+        ],
+        [
+          "M",
+          "bench/site/index.html"
+        ],
+        [
+          "A",
+          "docs/delivery.md"
+        ],
+        [
+          "M",
+          "docs/index.html"
+        ],
+        [
+          "M",
+          "docs/install.md"
+        ],
+        [
+          "M",
+          "docs/install/index.html"
+        ],
+        [
+          "M",
+          "docs/reproducing.md"
+        ],
+        [
+          "M",
+          "docs/share/index.html"
+        ],
+        [
+          "M",
+          "results/client-delivery.json"
+        ],
+        [
+          "M",
+          "scripts/check-clients.py"
+        ],
+        [
+          "M",
+          "scripts/check-install.cjs"
+        ]
+      ],
+      "expected": {
+        "CHANGELOG.md": "M",
+        "Makefile": "M",
+        "README.md": "M",
+        "bench/delivery.py": "M",
+        "bench/delivery_report.py": "A",
+        "bench/share/index.html": "M",
+        "bench/site/index.html": "M",
+        "docs/delivery.md": "A",
+        "docs/index.html": "M",
+        "docs/install.md": "M",
+        "docs/install/index.html": "M",
+        "docs/reproducing.md": "M",
+        "docs/share/index.html": "M",
+        "results/client-delivery.json": "M",
+        "scripts/check-clients.py": "M",
+        "scripts/check-install.cjs": "M"
+      }
+    },
+    {
+      "base": "f89c55aa503a99a81f533497a82a0cbf5559fc83",
+      "head": "b4ed4066d465a38276f4e405f770e592d1473124",
+      "delivered": [
+        [
+          "M",
+          "PLAN.md"
+        ],
+        [
+          "A",
+          "bench/native.py"
+        ],
+        [
+          "A",
+          "bench/native_run.py"
+        ],
+        [
+          "A",
+          "bench/native_score.py"
+        ],
+        [
+          "A",
+          "bench/native_tool.py"
+        ],
+        [
+          "A",
+          "docs/native-protocol.md"
+        ],
+        [
+          "A",
+          "tests/test_native.py"
+        ]
+      ],
+      "expected": {
+        "PLAN.md": "M",
+        "bench/native.py": "A",
+        "bench/native_run.py": "A",
+        "bench/native_score.py": "A",
+        "bench/native_tool.py": "A",
+        "docs/native-protocol.md": "A",
+        "tests/test_native.py": "A"
+      }
+    },
+    {
+      "base": "b4ed4066d465a38276f4e405f770e592d1473124",
+      "head": "2a1f7eb10a3aa270ba252110913ab600c1783a8d",
+      "delivered": [
+        [
+          "M",
+          "PLAN.md"
+        ],
+        [
+          "A",
+          "bench/native_report.py"
+        ],
+        [
+          "M",
+          "bench/native_run.py"
+        ],
+        [
+          "M",
+          "bench/native_score.py"
+        ],
+        [
+          "A",
+          "bench/navigate.py"
+        ],
+        [
+          "A",
+          "bench/navigate_run.py"
+        ],
+        [
+          "A",
+          "bench/navigate_tool.py"
+        ],
+        [
+          "A",
+          "docs/navigation-protocol.md"
+        ],
+        [
+          "M",
+          "tests/test_native.py"
+        ],
+        [
+          "A",
+          "tests/test_navigation.py"
+        ]
+      ],
+      "expected": {
+        "PLAN.md": "M",
+        "bench/native_report.py": "A",
+        "bench/native_run.py": "M",
+        "bench/native_score.py": "M",
+        "bench/navigate.py": "A",
+        "bench/navigate_run.py": "A",
+        "bench/navigate_tool.py": "A",
+        "docs/navigation-protocol.md": "A",
+        "tests/test_native.py": "M",
+        "tests/test_navigation.py": "A"
+      }
+    },
+    {
+      "base": "2a1f7eb10a3aa270ba252110913ab600c1783a8d",
+      "head": "2d2da391135b5cac457cb8d994013246c6438cba",
+      "delivered": [
+        [
+          "M",
+          "docs/install.md"
+        ],
+        [
+          "M",
+          "docs/install/index.html"
+        ],
+        [
+          "M",
+          "scripts/check-install.cjs"
+        ]
+      ],
+      "expected": {
+        "docs/install.md": "M",
+        "docs/install/index.html": "M",
+        "scripts/check-install.cjs": "M"
+      }
+    },
+    {
+      "base": "2d2da391135b5cac457cb8d994013246c6438cba",
+      "head": "152171b341ba10fa1e09a0f8a4c921ad28034a4b",
+      "delivered": [
+        [
+          "A",
+          "docs/diagnostics-protocol.md"
+        ]
+      ],
+      "expected": {
+        "docs/diagnostics-protocol.md": "A"
+      }
+    },
+    {
+      "base": "152171b341ba10fa1e09a0f8a4c921ad28034a4b",
+      "head": "85486a62c06fb8bd25e71756727b72f7e2a84ea0",
+      "delivered": [
+        [
+          "A",
+          "bench/diagnostics.py"
+        ],
+        [
+          "A",
+          "bench/diagnostics_run.py"
+        ],
+        [
+          "A",
+          "bench/diagnostics_tool.py"
+        ],
+        [
+          "M",
+          "bench/native_report.py"
+        ],
+        [
+          "A",
+          "examples/edit-select.json"
+        ],
+        [
+          "M",
+          "glyphwire/cli.py"
+        ],
+        [
+          "M",
+          "glyphwire/compact.py"
+        ],
+        [
+          "M",
+          "glyphwire/config.py"
+        ],
+        [
+          "M",
+          "glyphwire/delta.py"
+        ],
+        [
+          "M",
+          "glyphwire/diagnostics.py"
+        ],
+        [
+          "A",
+          "glyphwire/distinguish.py"
+        ],
+        [
+          "A",
+          "glyphwire/fields.py"
+        ],
+        [
+          "M",
+          "glyphwire/fixture.py"
+        ],
+        [
+          "M",
+          "scripts/check-package.py"
+        ],
+        [
+          "M",
+          "tests/test_config.py"
+        ],
+        [
+          "M",
+          "tests/test_diagnostics.py"
+        ],
+        [
+          "A",
+          "tests/test_distinguish.py"
+        ],
+        [
+          "A",
+          "tests/test_fields.py"
+        ],
+        [
+          "A",
+          "tests/test_selection_edit.py"
+        ]
+      ],
+      "expected": {
+        "bench/diagnostics.py": "A",
+        "bench/diagnostics_run.py": "A",
+        "bench/diagnostics_tool.py": "A",
+        "bench/native_report.py": "M",
+        "examples/edit-select.json": "A",
+        "glyphwire/cli.py": "M",
+        "glyphwire/compact.py": "M",
+        "glyphwire/config.py": "M",
+        "glyphwire/delta.py": "M",
+        "glyphwire/diagnostics.py": "M",
+        "glyphwire/distinguish.py": "A",
+        "glyphwire/fields.py": "A",
+        "glyphwire/fixture.py": "M",
+        "scripts/check-package.py": "M",
+        "tests/test_config.py": "M",
+        "tests/test_diagnostics.py": "M",
+        "tests/test_distinguish.py": "A",
+        "tests/test_fields.py": "A",
+        "tests/test_selection_edit.py": "A"
+      }
+    },
+    {
+      "base": "85486a62c06fb8bd25e71756727b72f7e2a84ea0",
+      "head": "fec26c016e5cf3467cb3e8176177bb60732581a4",
+      "delivered": [
+        [
+          "M",
+          "CHANGELOG.md"
+        ],
+        [
+          "M",
+          "Makefile"
+        ],
+        [
+          "M",
+          "PLAN.md"
+        ],
+        [
+          "M",
+          "README.md"
+        ],
+        [
+          "M",
+          "bench/batch_fixture.py"
+        ],
+        [
+          "A",
+          "bench/check_diagnostics.py"
+        ],
+        [
+          "M",
+          "bench/delivery.py"
+        ],
+        [
+          "M",
+          "bench/delivery_report.py"
+        ],
+        [
+          "A",
+          "bench/native_page.py"
+        ],
+        [
+          "A",
+          "bench/native_site/index.html"
+        ],
+        [
+          "A",
+          "bench/native_site/inspect.js"
+        ],
+        [
+          "A",
+          "bench/native_site/lint.js"
+        ],
+        [
+          "A",
+          "bench/native_site/report.js"
+        ],
+        [
+          "A",
+          "bench/native_site/style.css"
+        ],
+        [
+          "A",
+          "bench/open_client.py"
+        ],
+        [
+          "A",
+          "bench/provider_fixtures.py"
+        ],
+        [
+          "M",
+          "bench/share/index.html"
+        ],
+        [
+          "M",
+          "bench/share/linkedin.txt"
+        ],
+        [
+          "M",
+          "bench/site/index.html"
+        ],
+        [
+          "M",
+          "bench/site/plots.js"
+        ],
+        [
+          "A",
+          "bench/summary.py"
+        ],
+        [
+          "A",
+          "bench/summary_site/index.html"
+        ],
+        [
+          "A",
+          "bench/summary_site/style.css"
+        ],
+        [
+          "A",
+          "bench/verified_edits.py"
+        ],
+        [
+          "M",
+          "docs/delivery.md"
+        ],
+        [
+          "A",
+          "docs/diagnostics.md"
+        ],
+        [
+          "A",
+          "docs/edit-selection.md"
+        ],
+        [
+          "M",
+          "docs/index.html"
+        ],
+        [
+          "M",
+          "docs/install.md"
+        ],
+        [
+          "M",
+          "docs/install/index.html"
+        ],
+        [
+          "M",
+          "docs/integration.md"
+        ],
+        [
+          "M",
+          "docs/native-protocol.md"
+        ],
+        [
+          "A",
+          "docs/native-results.md"
+        ],
+        [
+          "A",
+          "docs/native/index.html"
+        ],
+        [
+          "A",
+          "docs/navigation.md"
+        ],
+        [
+          "M",
+          "docs/prior-art.md"
+        ],
+        [
+          "M",
+          "docs/protocol.md"
+        ],
+        [
+          "M",
+          "docs/reproducing.md"
+        ],
+        [
+          "M",
+          "docs/results.md"
+        ],
+        [
+          "M",
+          "docs/share/index.html"
+        ],
+        [
+          "M",
+          "docs/share/linkedin.txt"
+        ],
+        [
+          "M",
+          "docs/stability.md"
+        ],
+        [
+          "A",
+          "docs/summary/README.md"
+        ],
+        [
+          "A",
+          "docs/summary/benchmarks.csv"
+        ],
+        [
+          "A",
+          "docs/summary/cover.png"
+        ],
+        [
+          "A",
+          "docs/summary/glyphwire-results.xlsx"
+        ],
+        [
+          "A",
+          "docs/summary/glyphwire-summary.pdf"
+        ],
+        [
+          "A",
+          "docs/summary/index.html"
+        ],
+        [
+          "A",
+          "examples/ruff_lookup.py"
+        ],
+        [
+          "M",
+          "glyphwire/_version.py"
+        ],
+        [
+          "M",
+          "glyphwire/cli.py"
+        ],
+        [
+          "M",
+          "glyphwire/diagnostics.py"
+        ],
+        [
+          "M",
+          "pyproject.toml"
+        ],
+        [
+          "M",
+          "results/client-delivery.json"
+        ],
+        [
+          "A",
+          "results/client-pilot.json"
+        ],
+        [
+          "A",
+          "results/gemini-legacy.json"
+        ],
+        [
+          "A",
+          "results/menu-only-edits.json"
+        ],
+        [
+          "A",
+          "results/native-cli/environment.json"
+        ],
+        [
+          "A",
+          "results/native-cli/observations.jsonl"
+        ],
+        [
+          "A",
+          "results/native-cli/summary.json"
+        ],
+        [
+          "A",
+          "results/native-diagnostics/environment.json"
+        ],
+        [
+          "A",
+          "results/native-diagnostics/observations.jsonl"
+        ],
+        [
+          "A",
+          "results/native-diagnostics/summary.json"
+        ],
+        [
+          "A",
+          "results/native-navigation/direct.jsonl"
+        ],
+        [
+          "A",
+          "results/native-navigation/environment.json"
+        ],
+        [
+          "A",
+          "results/native-navigation/observations.jsonl"
+        ],
+        [
+          "A",
+          "results/native-navigation/summary.json"
+        ],
+        [
+          "A",
+          "results/verified-edits.json"
+        ],
+        [
+          "M",
+          "scripts/check-clients.py"
+        ],
+        [
+          "M",
+          "scripts/check-dashboard.cjs"
+        ],
+        [
+          "M",
+          "scripts/check-install.cjs"
+        ],
+        [
+          "A",
+          "scripts/check-native.cjs"
+        ],
+        [
+          "M",
+          "scripts/check-site.cjs"
+        ],
+        [
+          "A",
+          "scripts/check-summary.cjs"
+        ],
+        [
+          "M",
+          "scripts/package-release.py"
+        ],
+        [
+          "M",
+          "tests/test_delivery.py"
+        ],
+        [
+          "M",
+          "tests/test_diagnostics.py"
+        ],
+        [
+          "M",
+          "tests/test_fields.py"
+        ],
+        [
+          "A",
+          "tests/test_ruff_lookup.py"
+        ],
+        [
+          "A",
+          "tests/test_summary.py"
+        ],
+        [
+          "A",
+          "tests/test_workbook.py"
+        ],
+        [
+          "M",
+          "uv.lock"
+        ]
+      ],
+      "expected": {
+        "CHANGELOG.md": "M",
+        "Makefile": "M",
+        "PLAN.md": "M",
+        "README.md": "M",
+        "bench/batch_fixture.py": "M",
+        "bench/check_diagnostics.py": "A",
+        "bench/delivery.py": "M",
+        "bench/delivery_report.py": "M",
+        "bench/native_page.py": "A",
+        "bench/native_site/index.html": "A",
+        "bench/native_site/inspect.js": "A",
+        "bench/native_site/lint.js": "A",
+        "bench/native_site/report.js": "A",
+        "bench/native_site/style.css": "A",
+        "bench/open_client.py": "A",
+        "bench/provider_fixtures.py": "A",
+        "bench/share/index.html": "M",
+        "bench/share/linkedin.txt": "M",
+        "bench/site/index.html": "M",
+        "bench/site/plots.js": "M",
+        "bench/summary.py": "A",
+        "bench/summary_site/index.html": "A",
+        "bench/summary_site/style.css": "A",
+        "bench/verified_edits.py": "A",
+        "docs/delivery.md": "M",
+        "docs/diagnostics.md": "A",
+        "docs/edit-selection.md": "A",
+        "docs/index.html": "M",
+        "docs/install.md": "M",
+        "docs/install/index.html": "M",
+        "docs/integration.md": "M",
+        "docs/native-protocol.md": "M",
+        "docs/native-results.md": "A",
+        "docs/native/index.html": "A",
+        "docs/navigation.md": "A",
+        "docs/prior-art.md": "M",
+        "docs/protocol.md": "M",
+        "docs/reproducing.md": "M",
+        "docs/results.md": "M",
+        "docs/share/index.html": "M",
+        "docs/share/linkedin.txt": "M",
+        "docs/stability.md": "M",
+        "docs/summary/README.md": "A",
+        "docs/summary/benchmarks.csv": "A",
+        "docs/summary/cover.png": "A",
+        "docs/summary/glyphwire-results.xlsx": "A",
+        "docs/summary/glyphwire-summary.pdf": "A",
+        "docs/summary/index.html": "A",
+        "examples/ruff_lookup.py": "A",
+        "glyphwire/_version.py": "M",
+        "glyphwire/cli.py": "M",
+        "glyphwire/diagnostics.py": "M",
+        "pyproject.toml": "M",
+        "results/client-delivery.json": "M",
+        "results/client-pilot.json": "A",
+        "results/gemini-legacy.json": "A",
+        "results/menu-only-edits.json": "A",
+        "results/native-cli/environment.json": "A",
+        "results/native-cli/observations.jsonl": "A",
+        "results/native-cli/summary.json": "A",
+        "results/native-diagnostics/environment.json": "A",
+        "results/native-diagnostics/observations.jsonl": "A",
+        "results/native-diagnostics/summary.json": "A",
+        "results/native-navigation/direct.jsonl": "A",
+        "results/native-navigation/environment.json": "A",
+        "results/native-navigation/observations.jsonl": "A",
+        "results/native-navigation/summary.json": "A",
+        "results/verified-edits.json": "A",
+        "scripts/check-clients.py": "M",
+        "scripts/check-dashboard.cjs": "M",
+        "scripts/check-install.cjs": "M",
+        "scripts/check-native.cjs": "A",
+        "scripts/check-site.cjs": "M",
+        "scripts/check-summary.cjs": "A",
+        "scripts/package-release.py": "M",
+        "tests/test_delivery.py": "M",
+        "tests/test_diagnostics.py": "M",
+        "tests/test_fields.py": "M",
+        "tests/test_ruff_lookup.py": "A",
+        "tests/test_summary.py": "A",
+        "tests/test_workbook.py": "A",
+        "uv.lock": "M"
+      }
+    }
+  ]
+}

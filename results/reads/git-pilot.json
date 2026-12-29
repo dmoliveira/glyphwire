@@ -1,0 +1,54 @@
+{
+  "issue": "Mixed answer types in one ReadMenu. The constructor rejected the menu, deferring even on valid inputs. Same path inventory as git.json.",
+  "sources": {
+    "accepted": 0,
+    "unsupported": 64,
+    "empty": 0,
+    "entries": 693,
+    "reordered": 0
+  },
+  "methods": {
+    "paths": {
+      "correct": 0,
+      "wrong": 0,
+      "necessary": 0,
+      "avoidable": 64
+    },
+    "tests": {
+      "correct": 0,
+      "wrong": 0,
+      "necessary": 0,
+      "avoidable": 64
+    },
+    "added_py": {
+      "correct": 0,
+      "wrong": 0,
+      "necessary": 0,
+      "avoidable": 64
+    },
+    "changed_py": {
+      "correct": 0,
+      "wrong": 0,
+      "necessary": 37,
+      "avoidable": 27
+    }
+  },
+  "faults": {
+    "omitted": {
+      "rejected": 64,
+      "accepted": 0
+    },
+    "changed": {
+      "rejected": 64,
+      "accepted": 0
+    },
+    "duplicate": {
+      "rejected": 64,
+      "accepted": 0
+    },
+    "invented": {
+      "rejected": 64,
+      "accepted": 0
+    }
+  }
+}
