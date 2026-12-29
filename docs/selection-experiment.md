@@ -21,3 +21,13 @@ Every format uses the same two messages, descriptions, order, syntax constraints
 | wire | `RA` | `CA` | `H` |
 
 The primary result uses all 48 requests, candidate **wire** against **brief**. Report all other arms, in particular **bare**, which is a strong baseline when the host already knows the operation. Report per-family selection and absent-target errors separately. Use the [same quality and latency gate](experiment.md) and local model. Measure both orders and cluster the bootstrap by distinct request. A speedup relative to English alone is insufficient to recommend a special vocabulary over bare IDs or terse verbs. Never use model selection to grant permission.
+
+## Instruction-only replication
+
+The masked shortlist run motivated a direct check of instruction following. Commit this comparison before its first inference call. Reuse the 48 questions with a different seed for distractors and menu order. These are repeated requests, not a new set of topics. The host receives free-form text for every arm. Apply the same one-retry parser and the same paired gate. Keep any malformed replies in the logs.
+
+```sh
+python -m bench.live --layout selection --n 20 --seed 2671 --arms brief bare skill wire --free --out results/instructions
+```
+
+The primary comparison is still **wire against brief** over all requests. Include **bare** as a strong shortest-ID control. **skill** additionally prepends the full checked-in SKILL.md, including front matter and a newline, to the same system menu as **wire** on every call. This deliberately measures the cost of repeated instructions under a local chat template. It makes no assumption about what a Codex session caches. The two shortlists use different distractors, so cross-run differences cannot be attributed solely to disabling the grammar.

@@ -68,7 +68,13 @@ def render(config, rows, results):
         "The second sweep reverses the first order.",
         "",
         (
-            "The candidate **wire** applies the measured request filter. **brief** sends minified JSON objects "
+            "The **wire** arm uses fixed codes beside each option with no output mask. **skill** places the entire "
+            "skill file before the same menu, **bare** uses just an ID, and **brief** uses terse verbs. "
+            "These are new menus for the previously tested requests. One formatting retry is allowed."
+            if config.get("layout") == "selection"
+            and "skill" in config["arms"]
+            and not config["constrained"]
+            else "The candidate **wire** applies the measured request filter. **brief** sends minified JSON objects "
             "and **columns** builds JSON columns directly. Only tool content varies. Every arm emits the same ID or STOP. "
             "The tool has already run. Only subsequent model calls count toward turns and tools."
             if config.get("layout") == "records"

@@ -77,9 +77,11 @@ def run(args):
 
     if args.layout != "menu" and set(args.arms).intersection({"letters", "brief_table"}):
         raise ValueError("bound layout requires --arms english json brief wire or a subset")
-    permitted = {"records": records.ARMS, "selection": selection.ARMS, "delta": deltas.ARMS}.get(
-        args.layout, ARMS
-    )
+    permitted = {
+        "records": records.ARMS,
+        "selection": (*selection.ARMS, "skill"),
+        "delta": deltas.ARMS,
+    }.get(args.layout, ARMS)
     if not set(args.arms).issubset(permitted):
         raise ValueError("arm incompatible with profile")
     cases = generate_cases(args.layout, args.n, args.seed, args.families, args.start)
@@ -192,7 +194,9 @@ def main():
         nargs="+",
         choices=(*FAMILIES, "edit", "unsupported", "source", "help", "absent", "checks", "offices"),
     )
-    p.add_argument("--arms", nargs="+", choices=[*ARMS, "alpha", "code", "bare", "columns"])
+    p.add_argument(
+        "--arms", nargs="+", choices=[*ARMS, "alpha", "code", "bare", "columns", "skill"]
+    )
     p.add_argument(
         "--cache", action="store_true", help="reuse prefixes only after turn one in a session"
     )

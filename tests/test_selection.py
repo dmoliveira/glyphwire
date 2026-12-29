@@ -66,3 +66,12 @@ class SelectionTest(unittest.TestCase):
         result = Router(task, "wire", Fake(["RA?", "H"]), len, layout="selection").run()
         self.assertTrue(result["passed"])
         self.assertEqual(result["turns"], 2)
+
+    def test_skill_is_in_band(self):
+        task = cases(1, 2671, ["source"], 0)[0]
+        client = Fake([encode(task.expected)])
+        result = Router(task, "skill", client, len, layout="selection", constrained=False).run()
+        self.assertTrue(result["passed"])
+        self.assertEqual(result["trace"][0]["constraint_bytes"], 0)
+        self.assertTrue(client.history[0][0]["content"].startswith("---\nname: glyphwire"))
+        self.assertIn("Match the request", client.history[0][0]["content"])

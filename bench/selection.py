@@ -2,6 +2,7 @@
 
 import random
 from functools import partial
+from pathlib import Path
 
 from glyphwire import Action, Selection
 
@@ -135,8 +136,13 @@ class Router(Agent):
             return Selection(t.context, t.mapping)
 
         selection = issue()
-        if self.arm == "wire":
+        if self.arm in ("wire", "skill"):
             body = selection.request(t.request)
+            if self.arm == "skill":
+                # Pay for the whole raw file in each independent model session.
+                skill = Path(__file__).resolve().parents[1] / "skills" / "glyphwire" / "SKILL.md"
+                system = body["messages"][0]
+                system["content"] = skill.read_text() + "\n" + system["content"]
         else:
             show = bare if self.arm == "bare" else partial(render, style=self.arm)
             body = selection._render(t.request, show)
@@ -148,7 +154,7 @@ class Router(Agent):
                 if audit["stop"] != "stop":
                     raise ValueError("truncated")
                 text = raw.strip(" \r\t\n")
-                if self.arm == "wire":
+                if self.arm in ("wire", "skill"):
                     action = selection.accept(text)
                 elif self.arm == "bare":
                     action = HOLD if text == "STOP" else Action(t.context, text)
