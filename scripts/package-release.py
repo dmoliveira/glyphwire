@@ -1,0 +1,93 @@
+"""Package only reviewed files. No upload or tag mutation."""
+
+import argparse
+import hashlib
+import tomllib
+from pathlib import Path
+from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
+
+VERSION = tomllib.loads(Path("pyproject.toml").read_text())["project"]["version"]
+DIST = Path("dist")
+
+
+def archive(name, contents):
+    dest = DIST / name
+    with ZipFile(dest, "w") as stream:
+        for key, data in sorted(contents.items()):
+            info = ZipInfo(key)
+            info.create_system = 3
+            info.external_attr = 0o100644 << 16
+            stream.writestr(info, data, compress_type=ZIP_DEFLATED, compresslevel=9)
+    with ZipFile(dest) as stream:
+        if stream.testzip() or not contents or set(stream.namelist()) != set(contents):
+            raise ValueError("bad archive")
+    return dest
+
+
+def installers():
+    texts = {"SKILL.md", "agents/openai.yaml"}
+    skill = {f"glyphwire/{p}": (Path("skills/glyphwire") / p).read_bytes() for p in texts}
+    license_bytes = Path("LICENSE").read_bytes()
+    skillzip = archive("glyphwire-skill.zip", {**skill, "glyphwire/LICENSE": license_bytes})
+    parts = {p.as_posix(): p.read_bytes() for p in Path("glyphwire").glob("*.py")}
+    parts.update({f"glyphwire/skill_data/{p}": skill[f"glyphwire/{p}"] for p in texts})
+    launcher = archive(
+        "glyphwire.pyz",
+        {
+            **parts,
+            "__main__.py": b"from glyphwire.cli import main\nraise SystemExit(main())\n",
+            "LICENSE": license_bytes,
+        },
+    )
+    return [launcher, skillzip]
+
+
+def release(assets):
+    wheel = DIST / f"glyphwire-{VERSION}-py3-none-any.whl"
+    with ZipFile(wheel) as z:
+        files = set(z.namelist())
+        expected = {p.as_posix() for p in Path("glyphwire").glob("*.py")}
+        expected.update(
+            ["glyphwire/skill_data/SKILL.md", "glyphwire/skill_data/agents/openai.yaml"]
+        )
+        meta = f"glyphwire-{VERSION}.dist-info/"
+        if {f for f in files if not f.startswith(meta)} != expected:
+            raise ValueError("unexpected distribution contents")
+        if z.read(meta + "licenses/LICENSE") != Path("LICENSE").read_bytes():
+            raise ValueError("license mismatch")
+        for name in expected:
+            source = Path(name.replace("glyphwire/skill_data/", "skills/glyphwire/"))
+            if z.read(name) != source.read_bytes():
+                raise ValueError(f"wheel {name} out of date")
+        if not z.read(meta + "METADATA").rstrip().endswith(Path("README.md").read_bytes().rstrip()):
+            raise ValueError("stale package description")
+    images = {
+        f"glyphwire-{i:02}.png": (DIST / f"slides/glyphwire-{i:02}.png").read_bytes()
+        for i in range(1, 9)
+    }
+    assets.extend(
+        [
+            wheel,
+            archive("glyphwire-linkedin-images.zip", images),
+            DIST / "glyphwire-report.zip",
+            Path("docs/share/glyphwire-linkedin.pdf"),
+            Path("docs/share/linkedin.txt"),
+            Path("docs/assets/social.png"),
+            Path("output/pdf/glyphwire-brief.pdf"),
+        ]
+    )
+    entries = []
+    for f in sorted(assets, key=lambda p: p.name):
+        entries.append(hashlib.sha256(f.read_bytes()).hexdigest() + "  " + f.name + "\n")
+        print(f, f.stat().st_size)
+    (DIST / "SHA256SUMS").write_text("".join(entries))
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--installers-only", action="store_true")
+    args = p.parse_args()
+    DIST.mkdir(exist_ok=True)
+    assets = installers()
+    if not args.installers_only:
+        release(assets)

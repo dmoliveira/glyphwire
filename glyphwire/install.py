@@ -1,5 +1,6 @@
 """Install an explicit skill without editing user configuration or running a host."""
 
+from importlib.resources import files as package_files
 from pathlib import Path
 
 SHARED = (
@@ -30,7 +31,7 @@ MARKER = ".glyphwire-managed"
 
 
 def resource_root():
-    installed = Path(__file__).with_name("skill_data")
+    installed = package_files("glyphwire").joinpath("skill_data")
     if installed.is_dir():
         return installed
     return Path(__file__).resolve().parents[1] / "skills" / "glyphwire"
@@ -61,8 +62,11 @@ def _status(root, host, expected):
     if _link(dest):
         # The source checkout carries a checked-in link. Never remove or follow other links.
         try:
-            if host == ".agents" and dest.resolve(strict=True) == resource_root().resolve(
-                strict=True
+            source = resource_root()
+            if (
+                host == ".agents"
+                and isinstance(source, Path)
+                and dest.resolve(strict=True) == source.resolve(strict=True)
             ):
                 return "bundled"
         except (OSError, RuntimeError):
