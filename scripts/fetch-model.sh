@@ -12,7 +12,12 @@ case "${1:-instruct}" in
     rev=f86cb2c1fa58255f8052cc32aeede1b7482d4361
     file=qwen2.5-coder-1.5b-instruct-q4_k_m.gguf
     hash=cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046 ;;
-  *) echo "usage: $0 [instruct|coder]" >&2; exit 2 ;;
+  smol)
+    repo=HuggingFaceTB/SmolLM2-1.7B-Instruct-GGUF
+    rev=2d4a76a30b4af41ecd395c35725ac11688d4cfe4
+    file=smollm2-1.7b-instruct-q4_k_m.gguf
+    hash=decd2598bc2c8ed08c19adc3c8fdd461ee19ed5708679d1c54ef54a5a30d4f33 ;;
+  *) echo "usage: $0 [instruct|coder|smol]" >&2; exit 2 ;;
 esac
 mkdir -p .local/models
 cd .local/models

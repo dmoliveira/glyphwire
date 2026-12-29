@@ -75,3 +75,10 @@ The first finite-menu trial exposed a false preview with a missing target. Keep 
 3. After freezing the Ruff study, add a standalone exact-name lookup control. Validate the 24 original files against the syntax tree without model calls. This post-study check is separate from the model comparisons.
 4. Replay the complete snapshot twice in a private notebook and verify the tables, installed wheel, standalone CLI, release downloads and public Pages assets. Leave external notebook publication on hold.
 5. Check the spreadsheet against all 760 CSV rows, all nine vocabulary settings and the six log components. Keep a separate record of the default-wait client pilot. Verify the notebook once more in a clean Linux guest and compare the hashes of all 64 study files.
+
+## Verified reads and small reply menus
+
+1. Keep 0.3.0 as the historical comparison. Separate a registered question from a model's guess at the question. State the conditions for answering and the tests for claiming a low error rate before collecting new results.
+2. Implement read-only exact predicates, uncertain filters, result agreement and explicit deferral. Use a one-shot CLI, Python and a startup snapshot served over stdio. Keep prior compaction paths unchanged.
+3. Check the decision against independent exhaustive queries, fault injections, the prior small-model losses and real tool records. Separately test a small vocabulary for routing with two model families. Retain all mistakes and measure coverage, abstentions, overhead and both orders.
+4. Publish the limits alongside the results, reproducible inputs, comparisons and installer checks. Keep the notebook private while the independent replication criteria remain open.
