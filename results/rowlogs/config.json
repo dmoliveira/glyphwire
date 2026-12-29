@@ -1,0 +1,35 @@
+{
+  "layout": "rowlogs",
+  "seed": 9571,
+  "n": 12,
+  "start": 0,
+  "families": [
+    "incident",
+    "routine",
+    "repeats",
+    "sequence"
+  ],
+  "arms": [
+    "brief",
+    "rtk",
+    "engine",
+    "trim",
+    "template",
+    "wire"
+  ],
+  "cycles": 1,
+  "constrained": true,
+  "cache": false,
+  "expected": 576,
+  "cases_sha256": "c5b13166ca6bf022c87ba4a19f55becf068b2c0d8aff550d928b7f048b565314",
+  "model": "Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+  "build": "b13368-7b923e60a",
+  "ctx": 8192,
+  "platform": "Darwin 25.4.0 arm64",
+  "python": "3.12.16",
+  "tiktoken": "0.14.0",
+  "temperature": 0,
+  "generation_seed": 72,
+  "max_tokens": 96,
+  "started": "2026-12-29T03:46:18+00:00"
+}
