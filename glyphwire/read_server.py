@@ -10,6 +10,7 @@ from ._stdio import serve_tool
 from ._version import VERSION
 from .contracts import ReadContract
 from .phrases import PhraseBook
+from .read_grammar import ReadGrammar
 from .reads import ReadMenu, checked_read
 
 NAME = "verified_read"
@@ -88,8 +89,9 @@ def call(menu, method, params):
 
 
 def run(args):
+    wording = args.book if args.book is not None else args.grammar
     if args.demo or args.example is not None:
-        if any(x is not None for x in (args.book, args.expect, args.contract)):
+        if any(x is not None for x in (wording, args.expect, args.contract)):
             raise ValueError("run examples separately")
         import json
 
@@ -101,10 +103,10 @@ def run(args):
             )
         )
         return
-    if (args.book is None) != (args.ask is None) or (
-        args.book is not None and args.contract is not None
+    if (wording is None) != (args.ask is None) or (
+        wording is not None and args.contract is not None
     ):
-        raise ValueError("use --book and --ask together with a menu")
+        raise ValueError("use --book or --grammar with --ask and a menu")
     if (args.receipt or args.expect is not None) and args.contract is None:
         raise ValueError("expected a contract")
     if args.receipt and args.expect is not None:
@@ -123,8 +125,9 @@ def run(args):
         raise ValueError("a contract already binds one question")
     contract = ReadContract(json_file(args.contract)[1]) if args.contract is not None else None
     data = load(sys.stdin.buffer.read(MAX_BYTES + 1).decode())
-    if args.book is not None:
-        result = PhraseBook(json_file(args.book)[1]).resolve(ReadMenu(data), args.ask)
+    if wording is not None:
+        matcher = PhraseBook if args.book is not None else ReadGrammar
+        result = matcher(json_file(wording)[1]).resolve(ReadMenu(data), args.ask)
     elif contract is not None:
         if args.receipt:
             print(contract.receipt(data))

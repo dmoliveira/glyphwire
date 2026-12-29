@@ -53,3 +53,9 @@ Score all entries and separately report those with no normalized match in traini
 Repeat the same frozen test of replies with SmolLM2 1.7B Q4 if local resources permit. Report it separately on the same cases with its own tokenizer. Do not pool repetitions or model families as additional distinct questions.
 
 The first pass stopped before reporting because the Stack Overflow control uses single quotes for the YAML version. The importer now accepts both version headers. No example text, scoring or classifier changed.
+
+### Frozen CI comparison
+
+In addition to the seen populations use three seeds, 200 base histories per seed, and 20 variations per history. Each history has three to nine jobs, two to six attempts, and one of four target outcomes. Compare an established question, a recombination and an unregistered synonym. The remaining 17 variations require a hold. Ten change the request. Seven have incomplete or changed data. Expected results are computed from the scenario and the last attempt number. Methods get the words, the delivery, the independently selected build and the host's reference, never the expected answer. In all groups a missing result counts as correct only for a supported question with a confirmed empty match.
+
+Compare exact bodies and the previous factored phrase list with the new matcher under the same history checks. Show the old list and the new matcher without these extra data checks too. Use no statistical extrapolation from the variants. In particular, the additional terms and the patterns were co-designed for this dialect. Enumerate all possible small expansions of 128 additional overlapping grammars. The experiment is about correctness under a contract. It cannot validate that every phrasing has the same meaning to different users.

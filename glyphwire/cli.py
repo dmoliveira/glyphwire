@@ -48,7 +48,11 @@ def main(argv=None):
         metavar="RECEIPT",
         help="require an independently stored producer receipt for --contract",
     )
-    read.add_argument(
+    wording = read.add_mutually_exclusive_group()
+    wording.add_argument(
+        "--grammar", metavar="FILE.json", help="reviewed term combinations for --ask"
+    )
+    wording.add_argument(
         "--book", metavar="FILE.json", help="approved whole questions and registered keys for --ask"
     )
     read_mode = read.add_mutually_exclusive_group()
@@ -71,14 +75,14 @@ def main(argv=None):
     read_mode.add_argument(
         "--ask",
         metavar="QUESTION",
-        help="match an original request exactly in --book and read the menu from stdin",
+        help="match the whole request against --book or --grammar and read the menu from stdin",
     )
     read_mode.add_argument(
         "--demo", action="store_true", help="run five local read checks without a model or files"
     )
     read_mode.add_argument(
         "--example",
-        choices=("query", "menu", "book", "contract", "delivery"),
+        choices=("query", "menu", "book", "grammar", "contract", "delivery"),
         help="print one editable JSON example",
     )
     diagnostic = commands.add_parser(

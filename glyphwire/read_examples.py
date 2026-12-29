@@ -29,6 +29,22 @@ def examples():
             "Which job timed out?": ["timeout"],
             "Which job was skipped?": ["skipped"],
         },
+        "grammar": {
+            "terms": {
+                "ask": ["which", "what", "please tell me which"],
+                "job": ["job", "task"],
+                "failure": ["failed", "returned exit code 1"],
+                "current": ["is still failing"],
+                "timeout": ["timed out", "exceeded its time limit"],
+                "skip": ["was skipped"],
+            },
+            "rules": [
+                {"match": ["ask", "job", "failure"], "keys": ["failed", "failed_latest"]},
+                {"match": ["ask", "job", "current"], "keys": ["failed_latest"]},
+                {"match": ["ask", "job", "timeout"], "keys": ["timeout"]},
+                {"match": ["ask", "job", "skip"], "keys": ["skipped"]},
+            ],
+        },
         "contract": {
             "index": "attempt",
             "expected": events,

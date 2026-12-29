@@ -9,6 +9,7 @@ from .delta import EditSlot
 from .guide import guide
 from .lookup import checked_table, lookup
 from .phrases import PhraseBook
+from .read_grammar import ReadGrammar
 from .reads import ReadMenu, checked_read
 from .records import columns, counter, optimize, pack, preprocess, restore, select, unpack
 from .reply import ReadReply
@@ -22,6 +23,7 @@ __all__ = [
     "CalibratedMenu",
     "PhraseBook",
     "ReadContract",
+    "ReadGrammar",
     "ReadReply",
     "ReadMenu",
     "checked_read",
