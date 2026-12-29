@@ -21,7 +21,7 @@ class Rowwise(unittest.TestCase):
         self.assertEqual(expand_compact(result.text, "rows"), dump(rows))
         for proposal in row_choices(rows):
             self.assertEqual(restore_rows(proposal), dump(rows))
-        for lab in ("keyed", "trace"):
+        for lab in ("keyed", "trace", "rows", "lines"):
             with self.assertRaises(ValueError):
                 policies([f"checks={lab}"])
 
@@ -109,3 +109,20 @@ class Rowwise(unittest.TestCase):
                 expand_compact(bad, "lines")
         for raw in ("aaa*\nbbb*\n", "abc\ndef", "A\r\nB\r\n", "a b\nc\n"):
             self.assertEqual(compact(raw, len, format="lines").text, raw)
+
+    def test_guarded_records(self):
+        rows = [
+            dict(id=f"item{i}", service=f"node{i}", workers=i, team="fabrikam") for i in range(16)
+        ]
+        raw = dump(rows)
+        compacted = compact(raw, len, format="guarded")
+        self.assertEqual(compacted.kind, "rows")
+        self.assertEqual(expand_compact(compacted.text, compacted.kind), raw)
+        for source in [
+            [{**r, "status": 409} for r in rows],
+            [{**r, "status": "429"} for r in rows],
+            [{**r, "team": r["service"]} for r in rows],
+        ]:
+            raw = dump(source)
+            self.assertEqual(compact(raw, len, format="guarded").text, raw)
+            self.assertNotEqual(compact(raw, len, format="rows").text, raw)

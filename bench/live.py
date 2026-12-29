@@ -51,7 +51,7 @@ def stamp():
 
 
 def runner(layout):
-    if layout == "host":
+    if layout in ("host", "guarded"):
         from .host import ThroughClient
 
         return ThroughClient
@@ -69,7 +69,7 @@ def runner(layout):
 
 
 def generate_cases(layout, n, seed, families, start):
-    if layout == "host":
+    if layout in ("host", "guarded"):
         from .host import cases
 
         return cases(n, seed, families, start)
@@ -99,6 +99,7 @@ def run(args, *, client=None, metadata=None):
         raise ValueError("bound layout requires --arms english json brief wire or a subset")
     permitted = {
         **controls.ARMS,
+        "guarded": ("brief", "wide", "wire"),
         "guided": selection.GUIDED,
         "repository": navigation.ARMS,
         "records": records.ARMS,

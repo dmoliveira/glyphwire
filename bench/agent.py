@@ -84,6 +84,7 @@ class Agent:
                 "rowlogs",
                 "labellogs",
                 "host",
+                "guarded",
             )
             else (arm, "delta")
         )

@@ -11,8 +11,8 @@ from .labels import labelled, restore_labels
 from .records import MAX_COLUMNS, MAX_ROWS, Choice, _columns
 from .rowwise import line_table, restore_lines, restore_rows, row_choices
 
-FORMATS = ("json", "jsonl", "log", "rows")
-LAB = ("keyed", "trace", "lines", "labels")  # Replay only. Never enable on a live tool adapter.
+FORMATS = ("json", "jsonl", "log", "guarded", "labels")
+LAB = ("keyed", "trace", "lines", "rows")  # Replay only. Never enable on a live tool adapter.
 KINDS = ("tree", "minified", "jsonl", "runs", "keyed", "pattern", "rows", "lines", "labels")
 _TABLE = {"columns", "rows"}
 
@@ -173,10 +173,10 @@ def compact(raw: str, count: Callable[[str], int], minimum=8, *, format="json") 
                     options.append(("pattern", pattern(raw)))
                 except ValueError:
                     pass
-        elif format == "rows":
+        elif format in ("rows", "guarded"):
             value = _parse(raw)
             original = dump(value)
-            options = [("rows", text) for text in row_choices(value)]
+            options = [("rows", text) for text in row_choices(value, guarded=format == "guarded")]
         else:
             jsonl = format == "jsonl"
             value = _lines(raw) if jsonl else _parse(raw)

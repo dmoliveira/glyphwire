@@ -76,6 +76,10 @@ def render(config, rows, results):
             "**wire** wraps the same fixture with the row adapter. Time includes the warm client, subprocess round trip, encoding, local Qwen decision and validation. "
             "The benchmark drives the tool call. No hosted model or Codex agent planner was involved."
             if config.get("layout") == "host"
+            else "A new Codex MCP client run compares direct **brief**, unrestricted rows **wide** and **wire**. "
+            "The candidate requires a constant column and at most one numeric column outside the ID. It keeps other tables unchanged. "
+            "Time includes the MCP round trip and local Qwen decision. The benchmark initiates each read without a hosted planner."
+            if config.get("layout") == "guarded"
             else "Fresh logs. **wire** keeps changing field labels next to their values. **brief** is the original. "
             "**lines** repeats the prior row template. RTK OSS log, Engine and trim-2 are independent controls. "
             "Timing excludes conversion and there is no recovery call."
@@ -188,6 +192,7 @@ def render(config, rows, results):
                 "rowlogs",
                 "labellogs",
                 "host",
+                "guarded",
             )
             else "## Regressions against JSON rows"
             if config.get("layout") == "records"

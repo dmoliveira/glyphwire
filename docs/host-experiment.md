@@ -17,10 +17,33 @@ Use seed 11471, four families (builds, delivery, staff, metrics), 12 tasks per f
 
 ```sh
 python -m bench.host --smoke --out runs/host-smoke
-python -m bench.host --out runs/host
+python -m bench.host --original --baseline-cli .local/ref-21/bin/glyphwire --out runs/host
 python -m bench.audit runs/host
 python -m bench.report runs/host
 python -m bench.focus runs/host
 ```
 
 The smoke command needs the installed CLI with the tokens extra and Codex CLI on PATH. In a checkout, activate the environment from `make setup` first. Only the full live run also needs [the local model server](reproducing.md).
+
+## Experiment 22 · Limit the schema, then test fresh requests
+
+Experiment 21 lost both sweeps on `metrics-03`. A selection of a row containing 409 for a query seeking 429 counted as an unsafe proposal. A warm transport did save time, but that trade fails the original rule.
+
+Freeze a new `guarded` mode. Require at least one constant field and at most one numeric field outside the ID. Integer and float fields and simple decimal strings count. Booleans are separate. Rejecting the candidate keeps the original tool text byte-for-byte. The rule sees no query, expected answer or family. This is a heuristic. It does not certify accuracy.
+
+Repeat the same two-sweep protocol on new data with seed 12829. Include the direct and previous unrestricted results as simultaneous controls. All three arms make 96 calls. The direct control is primary. The second comparison measures the cost of keeping more context. Use the original decision rule on both. Retain every failure and all four families. We expect exactly 72 eligible pairs, with the 24 numeric metrics pairs passed through unchanged. The unrestricted policy is outside the public tool adapter.
+
+For both live host trials the old CLI comes from the original snapshot, installed in a second environment. Do this in a full clone with Git history, with the main environment activated. To reproduce experiment 21, run its commands above after creating the reference environment.
+
+```sh
+mkdir -p .local/baseline-21
+git archive e5990a51bd23fa81547cbd5764b53cd71dfd6145 glyphwire skills pyproject.toml LICENSE README.md | tar -x -C .local/baseline-21
+uv venv --python 3.12 .local/ref-21
+uv pip install --python .local/ref-21/bin/python ".local/baseline-21[tokens]"
+python -m bench.host --baseline-cli .local/ref-21/bin/glyphwire --out runs/guarded
+python -m bench.audit runs/guarded
+python -m bench.report runs/guarded
+python -m bench.focus runs/guarded --base wide
+```
+
+Windows virtual environments use `Scripts` instead of `bin`. No reference environment is needed to replay the archived results.

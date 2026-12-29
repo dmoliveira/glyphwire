@@ -37,7 +37,7 @@ def _number(s, limit):
     return int(s)
 
 
-def row_choices(rows):
+def row_choices(rows, *, guarded=False):
     """Keep IDs next to their values. Hoist only universally equal columns."""
     if type(rows) is not list or not 2 <= len(rows) <= MAX_ROWS or type(rows[0]) is not dict:
         raise ValueError("expected a table")
@@ -57,6 +57,19 @@ def row_choices(rows):
     fixed = {
         i: field[0] for i, field in enumerate(zip(*matrix, strict=True)) if len(set(field)) == 1
     }
+    if guarded:
+        # Use only the data. Never look at a question or a family name.
+        numeric = {
+            k
+            for k in keys[1:]
+            if any(
+                type(r[k]) in (int, float)
+                or (type(r[k]) is str and r[k].lstrip("+-").replace(".", "", 1).isdecimal())
+                for r in rows
+            )
+        }
+        if len(numeric) > 1 or not fixed:
+            raise ValueError("keep numeric or fully varying records in their original form")
     # The header count detects missing rows. Zero-based positions recover source key order.
     for sep in DELIMITERS:
         if any(sep in v for row in matrix for v in row):
