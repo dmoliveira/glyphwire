@@ -156,9 +156,11 @@ def request(t, arm, count):
 
 
 class Extractor(Agent):
+    prepare = staticmethod(request)
+
     def solve(self):
         t = self.task
-        self.history, self.packet = request(t, self.arm, self.count)
+        self.history, self.packet = self.prepare(t, self.arm, self.count)
         self.sessions.append([])
         allowed = {s: Action("choose", s) for s in t.ids}
         allowed["STOP"] = HOLD

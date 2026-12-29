@@ -2,6 +2,7 @@
 
 from .actions import Action, Offers, decode, encode
 from .catalog import Catalog
+from .compact import compact, expand_compact
 from .delta import EditSlot
 from .guide import guide
 from .records import columns, counter, optimize, pack, preprocess, restore, select, unpack
@@ -21,6 +22,8 @@ __all__ = [
     "bind",
     "one_token_ids",
     "columns",
+    "compact",
+    "expand_compact",
     "counter",
     "decode",
     "encode",

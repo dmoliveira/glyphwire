@@ -68,7 +68,11 @@ def render(config, rows, results):
         "The second sweep reverses the first order.",
         "",
         (
-            "**Wire** asks for the two-letter code before the separator and gives a short format example. "
+            "The candidate **wire** runs the opt-in typed filter. **brief** sends the original minified JSON, JSON Lines or raw log. "
+            "Both use the same ID grammar and STOP. A tiny unmodified payload is the negative control. "
+            "Tool data is already available before the measured decision."
+            if config.get("layout") == "transfer"
+            else "**Wire** asks for the two-letter code before the separator and gives a short format example. "
             "**Brief** and **bare** use the same guidance adapted to their replies. **Plain** uses the original "
             "menu and **skill** prepends the entire skill to that original. No output masks are used."
             if config.get("layout") == "guided"
@@ -145,7 +149,9 @@ def render(config, rows, results):
         lines.append("")
     lines.extend(
         [
-            "## Regressions against JSON rows"
+            "## Regressions against unfiltered results"
+            if config.get("layout") == "transfer"
+            else "## Regressions against JSON rows"
             if config.get("layout") == "records"
             else "## Regressions against terse verbs",
             "",

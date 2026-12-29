@@ -12,7 +12,7 @@ from pathlib import Path
 from glyphwire._json import dump
 from glyphwire.records import counter
 
-from . import confirmation, deltas, navigation, records, selection
+from . import confirmation, deltas, navigation, records, selection, variety
 from .agent import Agent, message
 from .languages import ARMS
 from .local import Local
@@ -51,6 +51,8 @@ def stamp():
 
 
 def runner(layout):
+    if layout == "transfer":
+        return variety.Transfer
     if layout == "records":
         return records.Extractor
     if layout in ("selection", "repository", "guided"):
@@ -59,6 +61,8 @@ def runner(layout):
 
 
 def generate_cases(layout, n, seed, families, start):
+    if layout == "transfer":
+        return variety.cases(n, seed, families, start)
     if layout == "repository":
         return navigation.cases(n, seed, families, start)
     if layout == "records":
@@ -83,6 +87,7 @@ def run(args):
         "guided": selection.GUIDED,
         "repository": navigation.ARMS,
         "records": records.ARMS,
+        "transfer": ("brief", "wire"),
         "selection": (*selection.ARMS, "skill"),
         "delta": deltas.ARMS,
     }.get(args.layout, ARMS)
@@ -188,6 +193,7 @@ def main():
             "records",
             "repository",
             "guided",
+            "transfer",
         ],
         default="menu",
     )
@@ -200,6 +206,7 @@ def main():
         nargs="+",
         choices=(
             *FAMILIES,
+            *variety.FAMILIES,
             "edit",
             "unsupported",
             "source",
@@ -230,6 +237,9 @@ def main():
     if args.layout == "repository":
         args.families = args.families or ["navigate", "unlisted"]
         args.arms = args.arms or list(navigation.ARMS)
+    if args.layout == "transfer":
+        args.families = args.families or list(variety.FAMILIES)
+        args.arms = args.arms or ["brief", "wire"]
     if args.layout == "records":
         args.families = args.families or ["checks", "offices"]
         args.arms = args.arms or list(records.ARMS)

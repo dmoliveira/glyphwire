@@ -5,6 +5,7 @@ from dataclasses import dataclass
 from json import JSONDecoder
 
 from ._json import MAX_BYTES, dump, load
+from .compact import compact
 from .records import optimize
 
 
@@ -41,7 +42,9 @@ class FilteredRequest:
     saved: int = 0
 
 
-def filter_request(body: bytes, *, tools: set[str], count: Callable[[str], int], minimum=8):
+def filter_request(
+    body: bytes, *, tools: set[str], count: Callable[[str], int], minimum=8, format=None
+):
     """Filter only host-authenticated named tool records. Never forward data."""
     unchanged = FilteredRequest(body)
     if not tools or len(body) > MAX_BYTES:
@@ -66,7 +69,11 @@ def filter_request(body: bytes, *, tools: set[str], count: Callable[[str], int],
             or type(msg.get("content")) is not str
         ):
             continue
-        result = optimize(msg["content"], count, minimum)
+        result = (
+            optimize(msg["content"], count, minimum)
+            if format is None
+            else compact(msg["content"], count, minimum, format=format)
+        )
         if result.before <= result.after:
             continue
         _, i, j = next(span for span in _members(src, start) if span[0] == "content")
