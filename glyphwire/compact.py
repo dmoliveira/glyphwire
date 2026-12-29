@@ -7,11 +7,12 @@ from itertools import groupby
 
 from ._json import MAX_BYTES, check_text, dump, load
 from .factor import factor, pattern, unfactor, unpattern
+from .fields import fields, restore_fields
 from .labels import labelled, restore_labels
 from .records import MAX_COLUMNS, MAX_ROWS, Choice, _columns
 from .rowwise import line_table, restore_lines, restore_rows, row_choices
 
-FORMATS = ("json", "jsonl", "log", "labels")
+FORMATS = ("json", "jsonl", "log", "labels", "fields")
 LAB = (
     "keyed",
     "trace",
@@ -19,7 +20,18 @@ LAB = (
     "rows",
     "guarded",
 )  # Replay only. Never enable on a live tool adapter.
-KINDS = ("tree", "minified", "jsonl", "runs", "keyed", "pattern", "rows", "lines", "labels")
+KINDS = (
+    "tree",
+    "minified",
+    "jsonl",
+    "runs",
+    "keyed",
+    "pattern",
+    "rows",
+    "lines",
+    "labels",
+    "fields",
+)
 _TABLE = {"columns", "rows"}
 
 
@@ -135,6 +147,8 @@ def expand_compact(text: str, kind: str) -> str:
     if kind == "lines":
         return restore_lines(text)
     packet = _parse(text)
+    if kind == "fields":
+        return restore_fields(packet)
     if kind == "keyed":
         return unfactor(packet)
     if kind == "pattern":
@@ -179,6 +193,10 @@ def compact(raw: str, count: Callable[[str], int], minimum=8, *, format="json") 
                     options.append(("pattern", pattern(raw)))
                 except ValueError:
                     pass
+        elif format == "fields":
+            value = _parse(raw)
+            original = dump(value)
+            options = [("fields", fields(value))]
         elif format in ("rows", "guarded"):
             value = _parse(raw)
             original = dump(value)

@@ -16,10 +16,31 @@ def dialect(host):
     return host if host in HOSTS else ALIASES.get(host, host)
 
 
-def render(host, name, tools, server, *, demo=False, use_path=False, symbols=None, required=False):
+def render(
+    host,
+    name,
+    tools,
+    server,
+    *,
+    demo=False,
+    use_path=False,
+    symbols=None,
+    required=False,
+    startup_wait=None,
+):
     host = dialect(host)
+    if startup_wait is not None:
+        if type(startup_wait) not in (int, float) or not 0 <= startup_wait <= 60:
+            raise ValueError("--startup-wait must be in 0..60 seconds")
+        if symbols is not None:
+            raise ValueError("--symbols does not use a tokenizer")
     if required and host not in ("codex", "codex-app"):
         raise ValueError("--required is specific to Codex")
+    if host == "gemini" and "_" in name:
+        # Gemini prefixes names as mcp_SERVER_TOOL and splits on the next underscore.
+        raise ValueError(
+            "Gemini server names must avoid underscores for tool permissions. Use a hyphen."
+        )
     if host == "deepseek" and len(name) > 32:
         raise ValueError("DeepSeek Harness names are limited to 32 characters")
     if host not in HOSTS or not re.fullmatch(r"[A-Za-z0-9_-]{1,64}", name):
@@ -48,10 +69,14 @@ def render(host, name, tools, server, *, demo=False, use_path=False, symbols=Non
                 raise ValueError("use --demo alone or specify both --tool and a server")
             tools = ["checks=json"]
             server = ["--", *entry, "fixture"]
+            if host == "gemini":
+                server.append("--object")
         if not tools or len(server) < 2 or server[0] != "--" or not server[1]:
             raise ValueError("supply --tool and the server after --, or choose --demo")
         modes = policies(tools)
         flags = [arg for key, value in modes.items() for arg in ("--tool", f"{key}={value}")]
+        if startup_wait is not None:
+            flags += ["--startup-wait", str(startup_wait)]
         cmd = [*entry, "mcp", *flags, *server]
         permitted = ["checks", "original"] if demo else list(modes)
     if any(any(ord(c) < 32 or ord(c) == 127 for c in arg) for arg in cmd):

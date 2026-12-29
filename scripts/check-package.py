@@ -62,6 +62,27 @@ def exercise(py, tmp, full):
     for cmd in launchers:
         check(run(*cmd, "--version").strip() == f"glyphwire {VERSION}", "version")
         check("RB" in run(*cmd, "demo"), "scripted demo")
+        sample = (ROOT / "examples/edit-select.json").read_bytes()
+        reply = subprocess.check_output(
+            [*cmd, "edit-select"], cwd=project, env=env, input=sample, timeout=30
+        )
+        proposal = json.loads(reply)
+        check(
+            proposal
+            == {
+                "status": "preview",
+                "reply": "age>=18",
+                "source": "def eligible(age):\n    return age >= 18\n",
+            },
+            "local selection",
+        )
+        demo = json.loads(run(*cmd, "config", "--host", "gemini", "--demo", "--startup-wait", "15"))
+        args = demo["mcpServers"]["glyphwire"]["args"]
+        check(
+            args[-2:] == ["fixture", "--object"]
+            and args[args.index("--startup-wait") + 1] == "15.0",
+            "Gemini demo",
+        )
         before = set(project.rglob("*")) | set(home.rglob("*"))
         check(run(*cmd, "install", "all", "--dry-run").count("would install") == 3, "dry run")
         check(
@@ -123,6 +144,15 @@ def exercise(py, tmp, full):
             ],
             check=True,
             timeout=300,
+        )
+        wrapped = json.loads(run(str(cli), "selftest", "--host", "gemini"))
+        check(
+            wrapped["before"] == 185
+            and wrapped["after"] == 102
+            and wrapped["restored"]
+            and wrapped["config_host"] == "gemini"
+            and wrapped["client_launched"] is False,
+            "object selftest",
         )
         result = json.loads(run(str(cli), "selftest"))
         check(

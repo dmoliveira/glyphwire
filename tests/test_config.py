@@ -73,6 +73,19 @@ class ConfigChecks(unittest.TestCase):
                 render(short, "demo", None, [], demo=True),
             )
 
+    def test_gemini_alias_boundary(self):
+        for host in ("gemini", "gemini-cli"):
+            with self.assertRaisesRegex(ValueError, "hyphen"):
+                render(host, "project_api", None, [], demo=True)
+            entry = json.loads(render(host, "project-api", ["find_symbol=json"], ["--", "server"]))
+            self.assertEqual(list(entry["mcpServers"]), ["project-api"])
+            self.assertIn("find_symbol=json", entry["mcpServers"]["project-api"]["args"])
+            self.assertNotIn("trust", entry["mcpServers"]["project-api"])
+        self.assertIn(
+            "project_api",
+            json.loads(render("claude", "project_api", None, [], demo=True))["mcpServers"],
+        )
+
     def test_invalid(self):
         for args in [
             ("test", [], []),
@@ -103,3 +116,19 @@ class ConfigChecks(unittest.TestCase):
             self.assertEqual(data["command"], sys.executable)
             self.assertEqual(data["args"][-1], "fixture")
             self.assertEqual(list(Path(tmp).iterdir()), [])
+
+    def test_bridge_wait_is_opt_in(self):
+        def arguments(*, value=None):
+            text = render("codex", "checks", None, [], demo=True, required=True, startup_wait=value)
+            return tomllib.loads(text)["mcp_servers"]["checks"]["args"]
+
+        self.assertNotIn("--startup-wait", arguments())
+        for n in (0, 0.25, 15, 60):
+            args = arguments(value=n)
+            pos = args.index("--startup-wait")
+            self.assertEqual(args[pos + 1 : pos + 3], [str(n), "--"])
+        for bad in (True, "1", 60.1, -1, float("inf"), float("nan")):
+            with self.assertRaises(ValueError):
+                arguments(value=bad)
+        with self.assertRaisesRegex(ValueError, "tokenizer"):
+            render("claude", "lookup", None, [], symbols=["a.py"], startup_wait=5)

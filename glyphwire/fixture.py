@@ -6,7 +6,7 @@ import sys
 from ._version import VERSION
 
 
-def call(message):
+def call(message, *, envelope=False):
     method = message["method"]
     params = message.get("params", {})
     if method == "initialize":
@@ -41,18 +41,20 @@ def call(message):
             }
             for i in range(12)
         ]
-        return {"content": [{"type": "text", "text": json.dumps(rows, separators=(",", ":"))}]}
+        # Some MCP clients infer structuredContent from JSON text and require an object.
+        data = {"checks": rows} if envelope else rows
+        return {"content": [{"type": "text", "text": json.dumps(data, separators=(",", ":"))}]}
     raise KeyError("unknown method")
 
 
-def main():
+def main(*, envelope=False):
     for line in sys.stdin:
         msg = json.loads(line)
         if "id" not in msg:
             continue
         reply = {"jsonrpc": "2.0", "id": msg["id"]}
         try:
-            reply["result"] = call(msg)
+            reply["result"] = call(msg, envelope=envelope)
         except KeyError:
             reply["error"] = {"code": -32601, "message": "Unknown method"}
         print(json.dumps(reply, separators=(",", ":")), flush=True)

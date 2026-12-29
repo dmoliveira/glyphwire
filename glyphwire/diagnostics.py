@@ -5,10 +5,11 @@ import math
 import subprocess
 import tempfile
 import time
+import tomllib
 
 from ._json import MAX_BYTES, dump
 from .compact import compact, expand_compact
-from .config import render
+from .config import dialect, render
 from .fixture import call
 
 
@@ -65,7 +66,7 @@ def _frames():
         yield msg
 
 
-def verify_exchange(raw, count):
+def verify_exchange(raw, count, *, envelope=False):
     """Check the control bytes and restore the modified result independently."""
     if len(raw) > MAX_BYTES:
         raise ValueError("unexpected fixture size")
@@ -76,14 +77,17 @@ def verify_exchange(raw, count):
     for req, reply in zip(requests, replies, strict=True):
         if type(reply) is not dict or reply.get("id") != req["id"] or reply.get("jsonrpc") != "2.0":
             raise ValueError("fixture request mismatch")
-        if req != requests[-1] and reply.get("result") != call(req):
+        if req != requests[-1] and reply.get("result") != call(req, envelope=envelope):
             raise ValueError("fixture control changed")
     original, filtered = [r["result"]["content"][0]["text"] for r in replies[-2:]]
+    records = json.loads(original)
+    if envelope:
+        records = records["checks"]
     before, after = count(original), count(filtered)
     if (
         after >= before
         or expand_compact(filtered, "tree") != original
-        or [r["test_id"] for r in json.loads(original) if r["test_status"] == "failed"] != [7]
+        or [r["test_id"] for r in records if r["test_status"] == "failed"] != [7]
     ):
         raise ValueError("fixture failed to shrink or restore")
     return {
@@ -98,18 +102,35 @@ def verify_exchange(raw, count):
     }
 
 
-def selftest(count):
-    spec = json.loads(render("generic", "glyphwire", None, [], demo=True))["mcpServers"][
-        "glyphwire"
-    ]
-    cmd = [spec["command"], *spec["args"]]
-    # Give the first tokenizer load extra time on a crowded machine. Do not
-    # change the command sent to the fixture, or the default client timeout.
-    pos = cmd.index("--")
-    cmd[pos:pos] = ["--startup-wait", "60"]
+def _demo_command(host):
+    """Read back only a freshly generated demonstration entry. Ignore external settings."""
+    text = render(host, "glyphwire", None, [], demo=True, startup_wait=60)
+    if host in ("codex", "codex-app"):
+        spec = tomllib.loads(text)["mcp_servers"]["glyphwire"]
+    elif host == "vibe":
+        spec = tomllib.loads(text)["mcp_servers"][0]
+    elif host == "deepseek":
+        spec = json.loads(text)[0]["insert"][0]["config"]
+    elif host == "opencode":
+        return json.loads(text)["mcp"]["servers"]["glyphwire"]["command"]
+    else:
+        key = "servers" if host == "vscode" else "mcpServers"
+        spec = json.loads(text)[key]["glyphwire"]
+        if host == "cline-cli":
+            spec = spec["transport"]
+    return [spec["command"], *spec["args"]]
+
+
+def selftest(count, *, host=None):
+    # Give tokenization 60 seconds in the diagnostic, independently of client defaults.
+    name = dialect(host) if host is not None else "generic"
+    cmd = _demo_command(name)
     request = "".join(dump(r) + "\n" for r in _frames()).encode()
     with tempfile.TemporaryDirectory(prefix="gw-sample-") as scratch:
         response = subprocess.run(
             cmd, input=request, cwd=scratch, capture_output=True, timeout=105, check=True
         )
-    return verify_exchange(response.stdout, count)
+    result = verify_exchange(response.stdout, count, envelope=name == "gemini")
+    if host is not None:
+        result.update(config_host=name, client_launched=False)
+    return result

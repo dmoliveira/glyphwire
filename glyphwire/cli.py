@@ -6,7 +6,7 @@ from ._version import VERSION
 from .actions import Action, decode, encode
 from .compact import FORMATS, KINDS, compact, expand_compact
 from .config import HOSTS, dialect, render
-from .delta import edit_frame
+from .delta import edit_frame, select_frame
 from .demo import demo
 from .install import CHOICES, run
 from .lookup import lookup
@@ -35,8 +35,14 @@ def main(argv=None):
     commands.add_parser(
         "lookup", help="return a unique ID for an exact typed predicate, without a model"
     )
-    commands.add_parser(
+    diagnostic = commands.add_parser(
         "selftest", help="verify an installed MCP bridge and restore sample data with no model"
+    )
+    diagnostic.add_argument(
+        "--host",
+        choices=HOSTS,
+        type=dialect,
+        help="test the demo command from a generated configuration without launching the host",
     )
     meter = commands.add_parser(
         "measure",
@@ -62,7 +68,12 @@ def main(argv=None):
             "--user", action="store_true", help="apply to the user home instead of one project"
         )
         cmd.add_argument("--dry-run", action="store_true", help="show paths and make no changes")
-    commands.add_parser("fixture", help="run the read-only demonstration MCP server over stdio")
+    fixture_cmd = commands.add_parser(
+        "fixture", help="run the read-only demonstration MCP server over stdio"
+    )
+    fixture_cmd.add_argument(
+        "--object", action="store_true", help="wrap the synthetic array in a checks object"
+    )
     symbols = commands.add_parser(
         "symbols",
         help="find an exact name in explicit Python files or serve find_symbol over stdio",
@@ -82,6 +93,12 @@ def main(argv=None):
         "--required",
         action="store_true",
         help="Codex only: wait for this server at startup and fail if unavailable",
+    )
+    config.add_argument(
+        "--startup-wait",
+        type=float,
+        metavar="SECONDS",
+        help="configure the bridge's first-result tokenizer wait (0..60 seconds, default 5)",
     )
     config.add_argument("--name", default="glyphwire", help="server name in the host config")
     config.add_argument("--tool", action="append", help="eligible NAME=FORMAT, repeatable")
@@ -128,6 +145,9 @@ def main(argv=None):
         "operation", choices=["read", "search", "patch", "test", "finding", "choose"]
     )
     vocab.add_argument("--encoding", action="append", choices=["o200k_base", "cl100k_base"])
+    commands.add_parser(
+        "edit-select", help="check a trusted expression menu and preview a unique passing edit"
+    )
     for name in ("encode", "decode", "pack", "columns", "unpack", "edit-prompt", "edit-preview"):
         commands.add_parser(name)
     for name in ("filter", "stream", "request", "compact"):
@@ -162,7 +182,7 @@ def main(argv=None):
     if args.command == "fixture":
         from .fixture import main as fixture
 
-        fixture()
+        fixture(envelope=args.object)
         return 0
     if args.command == "symbols":
         from .symbols import run as serve_symbols
@@ -182,6 +202,7 @@ def main(argv=None):
                     args.server,
                     demo=args.demo,
                     required=args.required,
+                    startup_wait=args.startup_wait,
                     symbols=args.symbols,
                     use_path=args.use_path,
                 )
@@ -214,7 +235,7 @@ def main(argv=None):
             from .diagnostics import selftest
 
             try:
-                print(dump(selftest(counter())))
+                print(dump(selftest(counter(), host=args.host)))
             except (
                 subprocess.SubprocessError,
                 ValueError,
@@ -322,6 +343,8 @@ def main(argv=None):
             output = dump(menu_frame(load(data), prompt_only=args.prompt_only))
         elif args.command == "resolve":
             output = dump(menu_frame(load(data), resolve=True, allow_echo=args.allow_echo))
+        elif args.command == "edit-select":
+            output = dump(select_frame(load(data)))
         elif args.command in ("edit-prompt", "edit-preview"):
             output = dump(edit_frame(load(data), review=args.command == "edit-preview"))
         elif args.command == "encode":

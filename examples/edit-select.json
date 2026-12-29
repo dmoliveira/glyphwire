@@ -1,0 +1,1 @@
+{"ref":"B","line":2,"source":"def eligible(age):\n    return age > 18\n","current":"def eligible(age):\n    return age > 18\n","choices":["age>18","age>=18","age<18","age<=18"],"checks":[[16,false],[17,false],[18,true],[19,true]]}

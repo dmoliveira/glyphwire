@@ -49,3 +49,30 @@ class DiagnosticsTests(unittest.TestCase):
         changed[0]["test_status"] = "failed"
         control["text"] = dump(changed)
         self.assertRaises(ValueError, verify_exchange, encode(), len)
+
+    def test_generated_configuration_roundtrips(self):
+        from glyphwire.config import HOSTS
+        from glyphwire.diagnostics import _demo_command
+
+        base = _demo_command("generic")
+        self.assertEqual(base[base.index("--startup-wait") + 1], "60")
+        for host in HOSTS:
+            with self.subTest(host=host):
+                self.assertEqual(
+                    _demo_command(host), base + (["--object"] if host == "gemini" else [])
+                )
+        with self.assertRaises(ValueError):
+            _demo_command("user-provided-command")
+
+    def test_object_control_cannot_be_swapped_for_array(self):
+        replies = [
+            {"jsonrpc": "2.0", "id": q["id"], "result": call(q, envelope=True)}
+            for q in _frames()
+            if "id" in q
+        ]
+        sample = replies[-1]["result"]["content"][0]
+        sample["text"] = compact(sample["text"], len).text
+        raw = "\n".join(map(dump, replies)).encode()
+        self.assertEqual(verify_exchange(raw, len, envelope=True)["failed_test_id"], 7)
+        with self.assertRaises(ValueError):
+            verify_exchange(raw, len)

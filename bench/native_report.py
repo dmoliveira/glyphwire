@@ -6,7 +6,7 @@ import json
 import math
 from pathlib import Path
 
-from . import native, navigate
+from . import diagnostics, native, navigate
 from .delivery import require
 from .git_tool import REV
 from .live import signature
@@ -16,6 +16,7 @@ from .stats import compare, matched, pairs, percentile, totals
 
 DEFAULT = Path("results/native-cli")
 NAVIGATION = Path("results/native-navigation")
+DIAGNOSTICS = Path("results/native-diagnostics")
 CONTRASTS = (
     ("raw", "labels"),
     ("tsv", "labels"),
@@ -25,6 +26,11 @@ CONTRASTS = (
 )
 NAV_CONTRASTS = (("index", "installed"), ("text", "installed"), ("literal", "installed"))
 SCOPES = ("all", "24", "48")
+LAYOUTS = {
+    native: ("native-cli-v1", DEFAULT, CONTRASTS, SCOPES),
+    navigate: ("native-navigation-v1", NAVIGATION, NAV_CONTRASTS, ("all",)),
+    diagnostics: ("native-diagnostics-v1", DIAGNOSTICS, diagnostics.CONTRASTS, ("all", "18", "36")),
+}
 FIELDS = set(
     """task_id rep pos arm prompt_sha256 packet_sha256 elapsed_seconds cli_ms
     exit_code finished cli_turns tool_calls reply reply_sha256 trace""".split()
@@ -35,7 +41,7 @@ STEPS = set("evidence input output cached prefill_ms decode_ms".split())
 def read_run(path, study=native):
     config = json.loads((path / "environment.json").read_text())
     protocol = dict(
-        layout="native-cli-v1" if study is native else "native-navigation-v1",
+        layout=LAYOUTS[study][0],
         arms=list(study.ARMS),
         seed=study.SEED,
         cases_sha256=signature(study.cases()),
@@ -47,6 +53,8 @@ def read_run(path, study=native):
     )
     if study is navigate:
         protocol["revision"] = REV
+    if study is diagnostics:
+        protocol.update(ruff=diagnostics.RUFF, wait=15)
     require(
         all(config.get(key) == value for key, value in protocol.items()), "study settings differ"
     )
@@ -74,7 +82,7 @@ def read_run(path, study=native):
 def comparisons(rows, scope, study=native):
     subset = [row for row in rows if scope == "all" or row["family"] == scope]
     out = {}
-    for base, candidate in CONTRASTS if study is native else NAV_CONTRASTS:
+    for base, candidate in LAYOUTS[study][2]:
         records = pairs(subset, base, candidate)
         require(len(records) == len(subset) // len(study.ARMS), "missing paired observation")
         out[base + "-" + candidate] = compare(records)
@@ -125,17 +133,16 @@ def report(path, rows, study=native):
         **({"direct": direct_summary(path)} if study is navigate else {}),
         "sha256": {name: hashlib.sha256((path / name).read_bytes()).hexdigest() for name in files},
         "summary": summary,
-        "comparisons": {
-            scope: comparisons(rows, scope, study)
-            for scope in (SCOPES if study is native else ("all",))
-        },
+        "comparisons": {scope: comparisons(rows, scope, study) for scope in LAYOUTS[study][3]},
     }
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("path", nargs="?", type=Path)
-    parser.add_argument(
+    workload = parser.add_mutually_exclusive_group()
+    workload.add_argument("--diagnostics", action="store_true", help="verify the Ruff study")
+    workload.add_argument(
         "--navigation", action="store_true", help="verify the code-navigation study"
     )
     action = parser.add_mutually_exclusive_group()
@@ -149,8 +156,8 @@ def main():
         "--export", type=Path, help="create a new directory of inputs for evaluate_efficiency.py"
     )
     args = parser.parse_args()
-    study = navigate if args.navigation else native
-    args.path = args.path or (NAVIGATION if args.navigation else DEFAULT)
+    study = diagnostics if args.diagnostics else navigate if args.navigation else native
+    args.path = args.path or LAYOUTS[study][1]
     cfg, rows = read_run(args.path, study)
     content = report(args.path, rows, study)
     dest = args.path / "summary.json"
@@ -160,7 +167,7 @@ def main():
         require(json.loads(dest.read_text()) == content, "summary differs from the observations")
     if args.export:
         args.export.mkdir(parents=True, exist_ok=False)
-        for base, candidate in CONTRASTS if study is native else NAV_CONTRASTS:
+        for base, candidate in LAYOUTS[study][2]:
             data = matched(pairs(rows, base, candidate))
             (args.export / f"{base}-{candidate}.json").write_text(json.dumps(data, indent=2) + "\n")
     print(f"{cfg['client']}, {cfg['model']}, {len(rows)} attempts")

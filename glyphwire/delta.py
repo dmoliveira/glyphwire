@@ -1,11 +1,13 @@
 """A typed edit slot for one simple return expression. No execution or file I/O."""
 
+import keyword
 import operator
 import re
 from dataclasses import dataclass
 
 from ._json import MAX_INT, check_text, dump
 from .actions import Action
+from .distinguish import distinguishing_input
 
 CODES = {
     ">=": "GE",
@@ -33,6 +35,36 @@ INVERSE = {v: k for k, v in CODES.items()}
 NUMBER = r"(0|[1-9][0-9]{0,2})"
 OP = "(" + "|".join(re.escape(k) for k in CODES) + ")"
 EXPRESSION = re.compile(r"([ \t]*return +)([a-zA-Z_][a-zA-Z_0-9]*)( +)" + OP + r"( +)" + NUMBER)
+
+
+def _checks(checks):
+    if type(checks) is not list or not 1 <= len(checks) <= 4096:
+        raise ValueError("supply 1 to 4096 trusted examples")
+    out = []
+    for pair in checks:
+        if type(pair) not in (tuple, list) or len(pair) != 2:
+            raise ValueError("expected an input and output")
+        value, expected = pair
+        if (
+            type(value) is not int
+            or abs(value) > MAX_INT
+            or type(expected) not in (bool, int)
+            or abs(expected) > MAX_INT
+        ):
+            raise ValueError("expected a bounded integer input and integer or boolean output")
+        out.append((value, expected))
+    return out
+
+
+def _matches(parts, checks):
+    _, _, _, op, _, literal = parts
+    fn = FUNCTIONS[op]
+    n = int(literal)
+    for value, expected in checks:
+        actual = fn(value, n)
+        if type(actual) is not type(expected) or actual != expected:
+            return False
+    return True
 
 
 def _spans(source):
@@ -155,19 +187,61 @@ class EditSlot:
         text = self.preview(current, proposal)
         if text == current:
             raise ValueError("no change")
-        if type(checks) is not list or not 1 <= len(checks) <= 4096:
-            raise ValueError("supply 1 to 4096 trusted examples")
-        _, _, _, op, _, literal = EXPRESSION.fullmatch(proposal.text).groups()
-        for pair in checks:
-            if type(pair) not in (tuple, list) or len(pair) != 2:
-                raise ValueError("expected an input and output")
-            value, expected = pair
-            if type(value) is not int or abs(value) > MAX_INT or type(expected) not in (bool, int):
-                raise ValueError("expected an integer input and integer or boolean output")
-            actual = FUNCTIONS[op](value, int(literal))
-            if type(actual) is not type(expected) or actual != expected:
-                raise ValueError("proposal failed an independent check")
+        parts = EXPRESSION.fullmatch(proposal.text).groups()
+        if not _matches(parts, _checks(checks)):
+            raise ValueError("proposal failed an independent check")
         return text
+
+    def select_preview(self, current: str, choices: list[str], checks: list) -> dict:
+        """Check a host-supplied menu without executing code. Never write a change."""
+        if type(current) is not str or self.source != current:
+            raise ValueError("stale source snapshot")
+        if keyword.iskeyword(self.variable):
+            raise ValueError("expected a Python variable")
+        if type(choices) is not list or not 1 <= len(choices) <= 26:
+            raise ValueError("supply 1 to 26 expressions")
+        # Validate the entire menu before reporting any success, including a hold.
+        menu = {}
+        for reply in choices:
+            action = self.propose_expression(reply)
+            if action.op != "patch" or reply in menu:
+                raise ValueError("expected distinct edits, no control words")
+            menu[reply] = action
+        tests = _checks(checks)
+        if _matches(self.parts, tests):
+            return {"status": "held"}
+        passing = [
+            reply
+            for reply, action in menu.items()
+            if _matches(EXPRESSION.fullmatch(action.text).groups(), tests)
+        ]
+        if not passing:
+            return {"status": "no-match"}
+        if len(passing) > 1:
+            return {"status": "ambiguous", "matches": len(passing)}
+        reply = passing[0]
+        # Do not assume the host remembered every possible rule. Ask for
+        # evidence, without extending the authorized menu or proposing a rival.
+        parts = EXPRESSION.fullmatch(menu[reply].text).groups()
+        witness = distinguishing_input(parts[3], int(parts[5]), tests, FUNCTIONS)
+        if witness is not None:
+            return {"status": "needs-check", "input": witness}
+        return {"status": "preview", "reply": reply, "source": self.preview(current, menu[reply])}
+
+
+def select_frame(payload) -> dict:
+    """A trusted host supplies the source, current snapshot, choices and tests."""
+    if type(payload) is not dict or set(payload) != {
+        "source",
+        "ref",
+        "line",
+        "current",
+        "choices",
+        "checks",
+    }:
+        raise ValueError("invalid edit selection")
+    slot = EditSlot(payload["source"], payload["ref"], payload["line"])
+    return slot.select_preview(payload["current"], payload["choices"], payload["checks"])
 
 
 def edit_frame(payload, *, review: bool) -> dict:
