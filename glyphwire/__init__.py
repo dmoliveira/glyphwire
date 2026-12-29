@@ -11,6 +11,7 @@ from .lookup import checked_table, lookup
 from .phrases import PhraseBook
 from .reads import ReadMenu, checked_read
 from .records import columns, counter, optimize, pack, preprocess, restore, select, unpack
+from .reply import ReadReply
 from .request import filter_request
 from .selection import Selection
 from .slots import Slots
@@ -21,6 +22,7 @@ __all__ = [
     "CalibratedMenu",
     "PhraseBook",
     "ReadContract",
+    "ReadReply",
     "ReadMenu",
     "checked_read",
     "EditSlot",

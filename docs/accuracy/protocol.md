@@ -29,3 +29,15 @@ Use all 400 earlier questions as regression tests. Freeze a new cohort and promp
 ## Borrowed ideas and limits
 
 [Building a Semantic Parser Overnight](https://aclanthology.org/P15-1129/) motivates composing a small set of meanings and surface forms. Here people specify finite alternatives directly. [CheckList](https://aclanthology.org/2020.acl-main.442/) and [contrast sets](https://aclanthology.org/2020.findings-emnlp.117/) motivate changing one feature of a valid request and checking the changed behavior. [Selective QA](https://aclanthology.org/2020.acl-main.503/) motivates reporting error and coverage separately on unfamiliar wording. The [prior protocol](../read-protocol.md) explains the connection to certain answers under uncertainty. These are engineering adaptations, with no claim of a new general language model or a universal error bound.
+
+### Frozen model run
+
+[Generator and prompts](../../bench/finish_cases.py) · [Collector](../../bench/finish_run.py)
+
+Replay the 400 previous lookup questions as a regression cohort. Separately take 200 new lookups from each of three fixed seeds. Use the real Codex MCP client locally with one trusted test tool, a fixed lookup chosen by the application, the same user request in every path and no hosted inference. A pinned local Qwen2.5 Coder 1.5B Q4 model generates the last message for the first two paths. Use one constrained generation per model path, no retry, temperature zero and no prompt cache. Hold an invalid response. The direct path uses zero model turns. All paths receive the same bytes from MCP. The tool verifies the query, run, inventory and expected content. Exclude separately recorded preparation, process startup and warm-up.
+
+1. Copy. Use the original 0.4.0 instruction, JSON result, ID vocabulary and STOP for absence. Score a literal agreement check separately in replay on the exact same generations.
+2. Reference. Keep the value in the host. Send just the status as tool content and ask for A to show a confirmed answer, M to report a confirmed absence or H to hold. Consume the request exactly once. This tests one small status protocol and its prompt together.
+3. Direct. Return the typed tool result directly after decoding. This is also the recommended path when no model turn is required.
+
+Use the same shuffled complete blocks and opposite second-sweep order as the previous experiment. Verify task identities, grammar, prompt, token accounting, timings and final replies on replay. Count system and tool messages. Include a trivial always-A control offline. No unresolved tool result is sent to a model. Separately test the host’s handling of stale input and mismatches under all reply codes. This task omits tool selection, free-form generation and permission decisions.
