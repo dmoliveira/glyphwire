@@ -1,0 +1,28 @@
+I made a tool call slower. The log task took 56% less time.
+
+I started Glyphwire with a question. Could an AI agent reply “RB” instead of “Read file B” and save time?
+
+That worked for a small menu of choices. The bigger gain came from changing what the agent reads.
+
+I sent 48 synthetic log queries through the Codex MCP client twice, reversing the order. A local Qwen3 4B model had to find the right ID or say there was no match. Glyphwire moved repeated information into a header and kept the changing labels beside their values.
+
+• Total tokens fell from 97,344 to 32,094.
+• Total time fell from 161.27 to 71.00 seconds, including the tool call and conversion.
+• Both formats got 96 of 96 right.
+
+I repeated it on Qwen2.5 Coder 1.5B. The same inputs produced 58/96 in both formats, with four losses and four gains.
+
+On mixed coding tasks, both agents scored 56/80. The compact version lost eight correct answers, gained eight others and needed ten extra model calls. An accuracy average hid all of that.
+
+What if the model chooses and calls the tool too? I ran 48 CI questions twice using the OpenAI Agents SDK with local Qwen3 4B. Both formats scored 96/96. Across all turns, Glyphwire used 23.9% fewer tokens and took 8.7% less time. It finished sooner on 57 attempts and later on 39.
+
+Seven of 29 primary comparisons passed every check. The report lets you open individual pairs, see what changed and compare against simple alternatives like CSV.
+
+These are controlled tests on two local models from one family. The benchmark initiated the Codex reads. I haven’t measured the speed of a hosted Codex model or a full developer session.
+
+Explore the data https://dmoliveira.github.io/glyphwire/
+Try the open-source CLI and MCP adapter https://github.com/dmoliveira/glyphwire
+
+Which tool output would you test next?
+
+#AIEngineering #AIAgents #OpenSource

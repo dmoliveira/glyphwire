@@ -7,6 +7,7 @@ from pathlib import Path
 from glyphwire import counter, one_token_ids
 
 from .audit import audit, read_run
+from .controls import check_controls
 from .dashboard import SUITES, build
 from .echo import analyze as analyze_echo
 from .focus import focus
@@ -14,6 +15,7 @@ from .navigation import READ_IDS
 from .offline import costs
 from .preprocess import FORMATS, summarize
 from .report import analyze, render
+from .transfer_counts import probe as tool_probe
 
 
 def check(path, expected, *, text=False):
@@ -77,6 +79,30 @@ def verify(root):
     for name in ["o200k_base", "cl100k_base"]:
         if evidence["counts"][name] != costs(counter(name)):
             raise ValueError(f"tokenizer probe changed for {name}")
+    transfer = tool_probe()
+    check(root / "transfer-counts.json", transfer)
+    cfg, _, trial = read_run(root / "transfer")
+    if cfg["cases_sha256"] != transfer["cases_sha256"]:
+        raise ValueError("tool probe and scored cases differ")
+    packets = {
+        r["task"]: r["packet"] for r in transfer["observations"] if r["encoding"] == "o200k_base"
+    }
+    for row in trial:
+        expected_packet = "raw" if row["arm"] == "brief" else packets[row["task_id"]]
+        if row["packet"] != expected_packet:
+            raise ValueError("scored packet differs from the tool probe")
+    _, _, selective = read_run(root / "selective")
+    earlier = {(r["task_id"], r["rep"]): r for r in selective if r["arm"] == "brief"}
+    other = {(r["task_id"], r["rep"]): r for r in selective if r["arm"] == "alltools"}
+    for row in selective:
+        if row["arm"] != "wire":
+            continue
+        source = other if row["family"] in ("events", "logs") else earlier
+        match = source[row["task_id"], row["rep"]]
+        if row["trace"][0]["prompt_sha256"] != match["trace"][0]["prompt_sha256"]:
+            raise ValueError("selective policy changed a prompt unexpectedly")
+    for name in ("grids", "journal", "rowgrids", "rowlogs", "labellogs"):
+        check_controls(name)
     check(root / "index.html", build(root), text=True)
     print(
         count,

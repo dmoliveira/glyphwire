@@ -1,0 +1,122 @@
+<section class="page forest cover">
+<h2>Do fewer tokens<br>mean <em>faster<br>AI agents?</em></h2>
+<p class="lead">I sent the same log queries through a real Codex MCP client in two formats.</p>
+<div class="feature">
+<div class="giant">__LOG_SAVING__ <em>fewer tokens</em></div>
+<div class="token-rail"><i style="width:__LOG_REMAIN__%"></i></div>
+<div class="measure"><span>48 log queries, tested twice</span><b>96 / 96 correct</b></div>
+</div>
+<p class="minor">Local Qwen3 4B. Synthetic logs. Both formats got every answer right.</p>
+</section>
+<section class="page">
+<h2>Can an agent reply<br>with <em>two letters?</em></h2>
+<p class="lead">The host offers a small menu. You still ask your question in plain English.</p>
+<div class="block menu">
+<div class="kicker">Which file handles billing?</div>
+<div class="menu-row"><b>RA</b> src/cart.py</div>
+<div class="menu-row on"><b>RB</b> src/billing.py</div>
+<div class="menu-row"><b>H</b> No match or no permission</div>
+<div class="pairline"><span>Example reply</span><code>RB</code></div>
+</div>
+<p class="lead"><span class="highlight">23 of 26</span> read codes fit one token across three tokenizers.</p>
+<p class="minor" style="margin-top:30px">The menu also costs tokens. The host checks each request before it acts.</p>
+</section>
+<section class="page">
+<h2>What does <em>faster</em><br>mean here?</h2>
+<p class="lead">The model answered 48 routing questions twice. Each reply had to fit a grammar.</p>
+<div class="speed">
+<div class="kicker">Total time &nbsp; / &nbsp; Correct out of 96</div>
+__ROUTE_BARS__
+</div>
+<p class="lead">Codes saved <b class="highlight">48.4%</b> of elapsed time against full English sentences. Against terse commands the saving was <b class="highlight">17.5%</b>.</p>
+<p class="minor" style="margin-top:30px">Bare IDs saved another 24 tokens in total and got two fewer answers right.</p>
+</section>
+<section class="page forest">
+<h2>One simple win.<br><em>Send field names once.</em></h2>
+<p class="lead">The tool returned many rows with identical keys. The filter put the keys in a header.</p>
+<div class="block matrixdemo">
+<div><div class="kicker">Repeated fields</div><code><b>id</b> A &nbsp; <b>state</b> ok<br><b>id</b> B &nbsp; <b>state</b> ok<br><b>id</b> C &nbsp; <b>state</b> fail</code></div>
+<strong>→</strong><div><div class="kicker">Columns</div><code><b>id &nbsp; state</b><br>A &nbsp;&nbsp; ok<br>B &nbsp;&nbsp; ok<br>C &nbsp;&nbsp; fail</code></div>
+</div>
+<div class="totals"><div><b>__TABLE_SAVING__</b><span>fewer total tokens<br>28,862 → 17,846</span></div><div><b>23.4%</b><span>less total time<br>41.77 s → 31.99 s</span></div></div>
+<p class="minor note-rule">All 48 answers stayed correct. At the 95th percentile, the wait rose from 1.24 to 1.58 seconds.</p>
+</section>
+<section class="page melon">
+<h2>Two agents got<br><em>56 out of 80.</em></h2>
+<p class="lead">A tie hid eight correct answers that the compact agent lost.</p>
+<div class="points" role="img" aria-label="80 matched pairs. 48 both passed, 16 both failed, eight lost and eight gained.">__POINTS__</div>
+<div class="pointkey">
+<span><i></i>48 both passed</span><span><i class="neither"></i>16 both failed</span>
+<span><i class="bad"></i>8 lost successes</span><span><i class="gain"></i>8 new successes</span>
+</div>
+<p class="lead note-rule">The compact agent also made ten extra model calls and used <b>8.85% more tokens.</b></p>
+<p class="minor" style="margin-top:32px">Each square compares both agents on the same task in the same sweep.</p>
+</section>
+<section class="page">
+<h2>What if every value<br><em>can be restored?</em></h2>
+<p class="lead">I tried six kinds of tool data. All could be restored.</p>
+<div class="smallchart">
+<div class="line-label"><span>Tokens saved</span><span>Correct out of 32</span></div>
+__TOOL_BARS__
+</div>
+<p class="lead">The filter saved <b class="highlight">40.7%</b> of total tokens. Correct answers fell from <b>188 to 180</b> out of 192.</p>
+<p class="minor" style="margin-top:26px">All eight new mistakes were false matches.</p>
+</section>
+<section class="page forest two">
+<h2>So I narrowed<br><em>the rule.</em></h2>
+<p class="lead">On fresh cases, I filtered event streams and repeated logs. Four tools kept their original text.</p>
+<div class="block">
+<div class="kicker">Same 144 cases twice &nbsp; / &nbsp; correct</div>
+<div class="measure"><span>Original results</span><b>284 / 288</b></div>
+<div class="measure"><span>Filter all six tools</span><b>272 / 288</b></div>
+<div class="measure"><span>Filter only two</span><b>284 / 288</b></div>
+</div>
+<div class="totals"><div><b>25.5%</b><span>fewer total tokens<br>than the original</span></div><div><b>0</b><span>previously correct<br>answers lost</span></div></div>
+<p class="minor note-rule">The timing result was inconclusive. The 95% interval for time saved ran from −3.7% to +11.0%.</p>
+</section>
+<section class="page trial">
+<h2>Keep each ID<br><em>next to its values.</em></h2>
+<p class="lead">Separating IDs and values lost 46 correct answers. I tried 48 fresh tables, twice each.</p>
+<div class="smallchart">
+<div class="line-label"><span>Total tokens</span><span>Correct out of 96</span></div>
+__ROW_BARS__
+</div>
+<p class="lead">New rows moved constants into the header and used <b class="highlight">61.4% fewer tokens</b> than compact JSON.</p>
+<p class="minor">The time difference with CSV was inconclusive. This test excluded conversion time.</p>
+</section>
+<section class="page forest two">
+<h2>Does it pay for<br><em>the extra step?</em></h2>
+<p class="lead">The benchmark called the tool. Local Qwen3 4B answered 48 log queries twice. Time includes the Codex MCP call.</p>
+<div class="block">
+<div class="measure"><span>Original logs</span><b>__LOG_RAW__ s</b></div>
+<div class="measure"><span>Glyphwire</span><b>__LOG_TIME__ s</b></div>
+</div>
+<div class="totals"><div><b>__LOG_FASTER__</b><span>less total time<br>with the adapter</span></div><div><b>96 / 96</b><span>correct answers<br>in both formats</span></div></div>
+<p class="minor note-rule">The same logs on Qwen2.5 Coder 1.5B scored 58/96 both ways. Four correct answers were lost and four gained.</p>
+</section>
+<section class="page two">
+<h2>Now let the model<br><em>call the tool.</em></h2>
+<p class="lead">Local Qwen3 4B chose a tool, read a CI log and reported a failed job or stopped. I used the OpenAI Agents SDK.</p>
+<div class="block">
+<div class="kicker">Total tokens &nbsp; / &nbsp; Correct out of 96</div>
+__CI_ROWS__
+</div>
+<div class="totals"><div><b>__CI_SAVING__</b><span>fewer tokens<br>than original logs</span></div><div><b>__CI_TURNS__</b><span>model turns with<br>Glyphwire</span></div></div>
+<p class="minor note-rule">__CI_TIMING__</p>
+</section>
+<section class="page glow">
+<h2>Try it on one<br><em>tool you own.</em></h2>
+<p class="lead">I made Glyphwire open source so you can run the comparison on your own workload.</p>
+<ol class="steps">
+<li><b>01</b>Start with a read-only task.</li>
+<li><b>02</b>Include cases with no correct choice.</li>
+<li><b>03</b>Count the instructions and retries.</li>
+<li><b>04</b>Check every answer that changed.</li>
+</ol>
+<div class="link-box">
+<div class="kicker">Interactive report &amp; source</div>
+<a href="https://dmoliveira.github.io/glyphwire/">dmoliveira.github.io/glyphwire</a>
+<a href="https://github.com/dmoliveira/glyphwire">github.com/dmoliveira/glyphwire</a>
+</div>
+<p class="minor">Two local Qwen models · Synthetic tasks + Git<br>Hosted coding assistant speed remains untested.</p>
+</section>

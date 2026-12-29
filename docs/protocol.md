@@ -87,6 +87,18 @@ The default adapter uses the literal identifier immediately followed by an opera
 
 The other layout is a compact JSON object with `columns` and `rows`. The `columns(rows)` encoder constructs it directly, with the same bounds and scalar type checks. The first experiment used `select`, comparing the original against the @ form plus an inline explanation. The shipped `optimize` measures both layouts and keeps the cheapest verified representation if it saves at least eight tokens by default. The original wins ties. The model receives the explanation only with @. The chosen counter must match the intended model when exact counts matter. `restore` accepts both explicitly identified layouts. Never use a data packet as an action.
 
+## Explicit tool contracts
+
+The [result filter](../glyphwire/compact.py) checks a maximum 1 MiB of UTF-8 input and requires a measured saving of at least eight content tokens by default. The original wins ties. Every changed representation must decode successfully. The caller records the selected mode outside the payload. Never guess a mode from a leading character.
+
+- `json` recognizes structured JSON and repeated ordered keys. It compares minification and a recursive `columns` and `rows` table. The recovery target is canonical JSON data in original order. Whitespace and numeric spelling may change. Duplicate keys, ambiguous pre-existing tables, unsupported numbers and excessive nesting are rejected or passed through.
+- `jsonl` requires one object per line. Recovery preserves the records and order, with canonical whitespace. `log` checks a run-length representation of consecutive identical input lines. Log recovery must be byte-exact.
+- `labels` additionally considers a header beginning `@N once` or `@N repeat`. N is the total number of original lines. An optional `time=YYYY-MM-DDTHH:MM:` stores a common literal prefix. Each `index:value` stores one constant word at a zero-based position. Variable words keep their original order and field labels. A run starts with `Kx` in repeat mode. Only equally wide, printable lines separated by LF, with one space between terms, qualify. Expansion is bounded by 4,096 lines, 128 fields and 1 MiB. The decoder re-encodes to check canonical form.
+- `lookup` is opt-in for MCP only. The tool must already receive a `where` dictionary with exactly one field and a string, safe integer or Boolean. The table must have unique, nonempty string IDs and consistent ordered keys. Only one exact, type-matched hit enables row packing. IDs remain next to their values. Missing and ambiguous results stay untouched. The standalone `lookup` command resolves the ID without a model.
+- The unrestricted `rows`, `guarded`, `lines`, `keyed` and `trace` candidates are for offline comparisons. The live adapter rejects these policies. A single match cannot guarantee the model will choose the right row.
+
+The stdio bridge tracks up to 1,024 pending JSON-RPC request IDs. It rewrites only the text value in a successful, single-block plain-text result for an explicitly selected call. Cancellations, errors, other methods, additional fields and unknown calls pass through. Ambiguous framing disables further changes on this connection. The executable and its arguments come from the operator only. There is no shell or model-selected command. The child environment and the server’s own permissions still apply.
+
 ## Boundaries
 
 - Never infer permission, file identity or a positive test result from the model’s reply. Bind offers to request identity and re-check scope and state outside the model. Decline prohibited or ambiguous actions.

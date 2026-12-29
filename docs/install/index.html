@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a2b27">
+<meta name="description" content="Get the Glyphwire agent skill, Python CLI or optional tool filter. Preview the files a project install will create.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://dmoliveira.github.io/glyphwire/install/">
+<meta property="og:title" content="Install Glyphwire · A smaller vocabulary for AI agents">
+<meta property="og:description" content="An opt-in project skill and CLI for visible agent messages. Start with a local demo.">
+<meta property="og:image" content="https://dmoliveira.github.io/glyphwire/assets/social.png">
+<meta property="og:url" content="https://dmoliveira.github.io/glyphwire/install/">
+<meta property="og:type" content="website">
+<title>Install Glyphwire · Project skill and CLI</title>
+<style>
+:root{--ink:#102f2b;--deep:#0a2b27;--lime:#cbf580;--peach:#ffb17f;--cream:#f6f6ee;--muted:#4b635a;--rule:#c6d3c7;--teal:#096958;--mono:Menlo,Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--cream);font:17px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{width:min(1160px,89%);margin:auto}
+header,footer,.intro{background:var(--deep);color:var(--cream)}
+header{border-bottom:1px solid #35534b}
+header .wrap,footer .wrap,.brand,header nav,.between,.copy,.flex{display:flex;align-items:center;justify-content:space-between;gap:22px}
+header .wrap{height:75px}
+.brand{font-size:24px;letter-spacing:-.055em;font-weight:640;gap:10px}
+header nav,footer{font-size:14px}
+header svg,.intro em,header nav a:hover,footer a{color:var(--lime)}
+h1,h2,h3,pre,p{margin:0}
+a{color:var(--teal);text-decoration:none;font-weight:550}
+header a{color:inherit}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+button,a,select{touch-action:manipulation}
+button,select{font:inherit;cursor:pointer;color:inherit}
+button{border:0;background:none;padding:0}
+:focus-visible{outline:3px solid #df8337;outline-offset:3px}
+.intro .wrap{display:grid;grid-template-columns:1.16fr 1fr;gap:8%;padding:59px 0 68px;align-items:center}
+.cap,label{display:block;font:600 12px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.09em;color:var(--teal)}
+.intro .cap{color:var(--lime)}
+h1,h2,h3{font-weight:570;line-height:1.07;letter-spacing:-.055em;text-wrap:balance}
+h1{font-size:clamp(52px,5.6vw,84px);margin:20px 0}
+em{font:italic 1.025em/1 Georgia,serif;letter-spacing:-.05em}
+.intro p{color:#c6d9ce;max-width:48ch;font-size:18px}
+.terminal,.box{border-radius:16px}
+.terminal{background:#133c35;border:1px solid #396356;padding:24px 28px;min-width:0}
+.terminal .cap{color:#a8cebb;font-weight:500}
+.terminal code{color:var(--lime)}
+.terminal .time{font:14px var(--mono);color:var(--peach)}
+.terminal pre{padding-top:17px}
+.terminal .terminal-reply{display:flex;align-items:center;gap:16px;border-top:1px solid #497266;margin-top:20px;padding-top:18px;font-size:14px;color:#d2e0d6}
+.terminal-reply b{color:var(--lime);font:45px/1 var(--mono);letter-spacing:-.055em}
+h2{font-size:clamp(38px,4.2vw,55px);margin:13px 0 20px}
+h3{font-size:25px;letter-spacing:-.035em;margin:12px 0}
+p{color:var(--muted)}
+.panel{display:grid;grid-template-columns:.92fr 1.22fr;gap:7%;padding:64px 0}
+.panel>*,.box,.ways>*,.example>*{min-width:0}
+select{width:100%;color:var(--ink);background:#fffef8;border-radius:8px;padding:13px;border:1px solid #99b4a8;margin-top:7px;font-size:16px}
+label{margin-top:21px}
+#readiness,.fine{font-size:14px}
+#readiness{margin-top:19px}
+#readiness a{display:inline-flex;margin-top:5px}
+.box{background:#fffef9;padding:28px;border:1px solid var(--rule);box-shadow:0 14px 28px -26px #103d2e44}
+#dest{font:14px/1.6 var(--mono);color:var(--teal);overflow-wrap:anywhere;margin-bottom:15px}
+.steps{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:16px}
+.steps button,.copy{font-size:14px;border:1px solid var(--rule);border-radius:7px;padding:8px 13px;font-weight:540}
+.steps button[aria-pressed=true],.copy{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.steps button:hover,.copy:hover{background:#dcebd3;color:var(--ink)}
+.copy{flex-shrink:0;border-radius:22px;padding:10px 18px}
+pre,code{font:15px/1.58 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;tab-size:2}
+pre{font-size:15px}
+.dark{background:#0e332e;color:#f2f9e9;padding:19px 21px;border-radius:10px}
+#commands{min-height:117px;line-height:1.7}
+.tools{margin:14px 0}
+.note{background:#e8eee2;padding:16px 19px;border-radius:9px}
+#status{font-size:13px;color:var(--teal)}
+#detail{font-size:15px;margin-bottom:14px}
+section+section .wrap:not(.panel){padding:56px 0}
+.try{background:#e6ebe1}
+.example{display:grid;grid-template-columns:1fr 1.15fr;gap:6%;align-items:center}
+.example .dark{padding:22px 25px}
+.example .between{margin-top:18px}
+.example button{color:var(--lime);font-size:14px}
+.ways{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4%;margin:32px 0 12px}
+.ways>article{border-top:1px solid #a9bbae;padding:13px 0}
+.ways p{font-size:16px}
+.ways a{display:inline-block;margin-top:14px;font-size:15px}
+footer .wrap{padding:30px 0;flex-wrap:wrap;gap:14px}
+footer .flex{flex-wrap:wrap;gap:20px}
+[hidden]{display:none!important}
+@media(max-width:900px){.wrap{width:91%}.intro .wrap,.panel,.example{gap:4%}.box{padding:20px}.steps button{font-size:13px;padding:8px 10px}.terminal{padding:20px}.terminal pre,pre,#dest{font-size:14px}}
+@media(max-width:740px){.intro .wrap,.panel,.ways,.example{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}.intro .wrap,.panel,section+section .wrap:not(.panel){padding-block:40px}h1{font-size:clamp(42px,12vw,64px)}.brand{font-size:21px}.brand svg{width:29px}header .wrap{height:64px;gap:8px}header nav{gap:12px;font-size:13px}header nav a:nth-child(2){display:none}.terminal pre,.dark pre,#commands{font-size:13px}.box{padding:16px}.tools{gap:5px}.note{padding:13px}.steps button{font-size:12px;padding:9px 10px}.example .dark,.dark{padding:17px}footer .flex{gap:10px 18px}.copy{font-size:13px}.ways>article{padding-bottom:0}.ways{gap:23px}.intro p{font-size:16px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="../"><svg width="35" height="33" viewBox="0 0 36 34" fill="none" aria-hidden="true"><path d="M6 6H30L6 28H30M6 17H30" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="6" r="4" fill="#ffb17f"/><circle cx="30" cy="28" r="4" fill="#ffb17f"/></svg>Glyphwire</a><nav><a href="../">Report</a><a href="../share/">Share</a><a href="https://github.com/dmoliveira/glyphwire">GitHub ↗</a></nav></div></header>
+<main>
+<section class="intro"><div class="wrap">
+<div><div class="cap">v0.2.0 &nbsp; / &nbsp; Open source · MIT</div><h1>Give your agent<br><em>a small menu.</em></h1>
+<p>Start with one read-only choice. The skill teaches the agent how to reply. A separate, optional filter can shrink repeated tool data.</p></div>
+<div class="terminal"><div class="between"><span class="cap">Local demo</span><span class="time">No API key</span></div>
+<pre><code>$ glyphwire demo</code>
+
+Which file handles billing?
+RA  |  src/cart.py
+RB  |  src/billing.py
+H   |  none of these</pre>
+<div class="terminal-reply"><b>RB</b><span>Scripted proposal to read file B.<br>The demo opens neither file.</span></div></div>
+</div></section>
+<section><div class="wrap panel">
+<div><div class="cap">01 &nbsp; / &nbsp; Setup</div><h2>Choose your host.</h2>
+<p>Run the commands in your project root. The installer leaves host configuration and global hooks alone.</p>
+<label for="host">Agent or editor</label>
+<select id="host">
+<option value="codex">Codex CLI</option><option value="codex-app">Codex app</option><option value="claude">Claude Code</option>
+<option value="antigravity">Antigravity</option><option value="cursor">Cursor</option><option value="copilot">GitHub Copilot</option>
+<option value="deepseek">DeepSeek Harness</option><option value="muse">Muse Code</option>
+<option value="opencode">OpenCode</option><option value="gemini">Gemini CLI</option>
+<option value="cline">Cline</option><option value="vibe">Mistral Vibe</option>
+<option value="shared">Other Agent Skills hosts</option><option value="all">All project locations</option>
+</select>
+<label for="method">Installation method</label>
+<select id="method">
+<option value="uv">uv · CLI, skill and token filters</option>
+<option value="uvx">uvx · skill only, run once</option>
+<option value="pyz">Python 3.11+ · standalone download</option>
+<option value="pip">pip · active Python 3.11+ environment</option>
+</select>
+<div id="readiness"><p id="verified"></p><a href="https://github.com/dmoliveira/glyphwire/blob/main/docs/install.md#host-coverage">Host documentation and checks ↗</a></div>
+</div>
+<div class="box">
+<div class="cap">Project files</div><div id="dest"></div>
+<div class="steps" role="group" aria-label="Operation"><button data-op="install" aria-pressed="true">Install</button><button data-op="preview" aria-pressed="false">Preview</button><button data-op="doctor" aria-pressed="false">Check</button><button data-op="uninstall" aria-pressed="false">Remove</button></div>
+<p id="detail"></p>
+<div id="fetch" class="fine" hidden><a href="https://github.com/dmoliveira/glyphwire/releases/download/v0.2.0/glyphwire.pyz" download>Download glyphwire.pyz ↓</a> · Run from the same folder.</div>
+<pre class="dark" id="commands" tabindex="0"></pre><div class="between tools"><button id="copy" class="copy">Copy commands</button><span id="status" role="status"></span></div>
+<p class="note fine" id="note"></p>
+<details id="nodeChoice" style="margin-top:20px"><summary style="cursor:pointer">Use Node.js for the skill only</summary>
+<p class="fine">Requires Node 22.20+ and Git. Run in a fresh project and review before confirming. This installer manages its own copy. <a href="https://github.com/dmoliveira/glyphwire/blob/main/docs/install.md#nodejs-skill-only">Read limitations ↗</a></p>
+<pre class="dark" id="nodeInstall" tabindex="0"></pre></details>
+<div class="fine" style="margin-top:15px"><a href="https://docs.astral.sh/uv/getting-started/installation/">Get uv ↗</a> &nbsp; · &nbsp; <a href="https://github.com/dmoliveira/glyphwire/releases/tag/v0.2.0">All downloads and checksums ↗</a></div>
+</div>
+</div></section>
+<noscript><a href="https://github.com/dmoliveira/glyphwire/blob/main/docs/install.md">Read the installation guide without JavaScript</a></noscript>
+<section class="try"><div class="wrap example">
+<div><div class="cap">02 &nbsp; / &nbsp; Try a choice</div><h2>Ask for one code.</h2><p>Reload your project or start a new session. Select the Glyphwire skill explicitly in your host and paste this example. Expect <code>RB</code>. The host must validate any proposal before acting.</p></div>
+<div class="dark"><pre id="prompt">Use the Glyphwire skill. Do not open files or run tools.
+Reply with one code from this menu.
+
+RA | src/cart.py
+RB | src/billing.py
+H  | none of these or no permission
+
+Which file handles billing?</pre><div class="between"><span id="pstatus" class="fine" role="status"></span><button id="copyPrompt">Copy prompt ↗</button></div></div>
+</div></section>
+<section id="adapter"><div class="wrap example">
+<div><div class="cap">03 &nbsp; / &nbsp; Try the adapter</div><h2>Check a real tool call.</h2><p>With the full CLI, verify a local server and print a demo entry for <strong id="clientName"></strong>. Expect failed test ID 7 and 183 → 100 tokens. No model or API key is needed.</p>
+<p class="fine" id="clientHelp"></p>
+<details style="margin-top:18px"><summary style="cursor:pointer">Find a Python name locally</summary>
+<p class="fine">Use your own file and name. No API account or tokenizer is needed. The server reads only the chosen files at startup. Restart after edits.</p>
+<pre id="symbolDemo" class="dark" tabindex="0"></pre>
+<a href="https://github.com/dmoliveira/glyphwire/blob/main/docs/symbol-tool.md">Scope and examples ↗</a></details></div>
+<div><div class="dark"><pre id="mcpDemo" tabindex="0"></pre><div class="between tools"><span id="mstatus" class="fine" role="status"></span><button class="copy" id="copyMcp">Copy demo ↗</button></div></div>
+<p class="fine" style="margin-top:18px">These commands print configuration. Review it before merging it with your settings. No project permissions change. <a href="https://github.com/dmoliveira/glyphwire/blob/main/docs/install.md#local-mcp-servers">Host setup and real tool examples ↗</a></p></div>
+</div></section>
+<section><div class="wrap"><div class="cap">04 &nbsp; / &nbsp; Go further</div><h2>Choose what to change.</h2>
+<div class="ways">
+<article><h3>Just the skill</h3><p>Without Python, extract the skill folder into your host’s skills directory. Manual copies stay outside installer management. See the guide for explicit invocation settings.</p><a href="https://github.com/dmoliveira/glyphwire/releases/download/v0.2.0/glyphwire-skill.zip">Download the skill ZIP ↓</a></article>
+<article><h3>Filter tool data</h3><p>Use the Python API or wrap an existing local MCP server. Choose allowed names and data formats explicitly. Keep the original result for review.</p><a href="https://github.com/dmoliveira/glyphwire/blob/main/docs/install.md#local-mcp-servers">Set up a stdio wrapper ↗</a></article>
+<article><h3>Measure the effect</h3><p>The skill adds instruction tokens. No install can guarantee a saving. Test on your tasks with a plain baseline, including cases where the answer should be no.</p><a href="../#evidence">Explore the measured pairs ↗</a></article>
+</div>
+</div></section>
+</main>
+<footer><div class="wrap"><strong>Glyphwire · v0.2.0</strong><div class="flex"><a href="../">Report</a><a href="../share/">Share results</a><a href="https://buy.stripe.com/8x200i8bSgVe3Vl3g8bfO00">Support via Stripe ↗</a></div></div></footer>
+<script>
+const $=id=>document.getElementById(id);
+const wheel="https://github.com/dmoliveira/glyphwire/releases/download/v0.2.0/glyphwire-0.2.0-py3-none-any.whl";
+const spec='"glyphwire[tokens] @ '+wheel+'"';
+const choices=document.querySelectorAll("[data-op]");
+let op="install";
+function update(){
+ const host=$("host").value,method=$("method").value;
+ const shared=!["claude","cline"].includes(host);
+ const dirs=host==="all"?[".agents",".claude",".cline"]:[shared?".agents":"."+host];
+ $("dest").textContent=dirs.map(d=>d+"/skills/glyphwire/").join("  ·  ");
+ $("verified").textContent=({
+   codex:"Codex CLI 0.180.0 found the skill, called both MCP tools and returned an exact match after restoration.",
+   "codex-app":"Shares the Codex project skill and TOML config. The desktop UI has not been tested.",
+   claude:"Claude Code 2.1.358 connected to the demo. The skill requires explicit invocation.",
+   gemini:"Gemini CLI 0.74.1 enabled the skill and connected to the demo in a trusted temporary project.",
+   antigravity:"Antigravity CLI 1.6.4 registered the stdio server as enabled. Editor behavior remains untested.",
+   copilot:"GitHub Copilot CLI 1.0.129 found the project skill and registered both demo tools.",
+   cursor:"The local cursor-agent command listed both tools. The installed binary identifies as Grok 2.0.21. Cursor desktop remains untested.",
+   opencode:"OpenCode 2.6.7 found the project skill and connected to the demo using its v2 configuration.",
+   muse:"Muse Code 1.5.5 validated and listed the skill and registered the server.",
+   deepseek:"The official DeepSeek Harness filesystem provider 0.4.0-rc.1 found and loaded the skill. The full harness remains untested.",
+   all:"This writes three directories. Several hosts share a location and may show duplicate skills.",
+   shared:"Check that your host reads project skills from .agents/skills/."
+ })[host]||"Project path checked against the host documentation. Live discovery remains untested.";
+ const prefix=method==="uvx"?"uvx --from "+wheel+" glyphwire":method==="pyz"?"python3 glyphwire.pyz":method==="pip"?"python -m glyphwire":"glyphwire";
+ const install=method==="uv"?"uv tool install "+spec:method==="pip"?"python -m pip install "+spec:"";
+ const command=op==="preview"?"install":op;
+ const lines=[];
+ if(install&&op==="install")lines.push(install);
+ if(op==="install"&&method!=="uvx")lines.push(prefix+" demo");
+ const invoke=op==="preview"&&method==="uv"?"uvx --from "+wheel+" glyphwire":prefix;
+ lines.push(invoke+" "+command+" "+host+(op==="preview"?" --dry-run":""));
+ if(op==="install"&&method!=="uvx")lines.push(prefix+" doctor "+host);
+ $("commands").textContent=lines.join("\n");
+ $("fetch").hidden=method!=="pyz";
+ $("detail").textContent=({install:method==="uvx"?"Use uv to run the installer without keeping a CLI on your PATH.":method==="pyz"?"The standalone file includes the installer and demo. Use uv or pip for the optional token filters.":method==="pip"?"Use a virtual environment. The token counter downloads vocabulary data on first use.":"Requires uv. The token counter downloads vocabulary data on first use.",preview:method==="pip"?"After installing the package in this environment, show the plan without writing skill files.":"Preview the skill paths without writing any project files.",doctor:"Check file contents after installation. This cannot confirm the editor loaded the skill.",uninstall:"Remove only unmodified installer-managed skill files. This leaves the Python tool installed."})[op];
+ $("note").textContent=shared?"The .agents copy is shared. Removing it affects every host using this directory. Choose one target unless you need more.":host==="claude"?"The Claude copy disables model invocation. Call /glyphwire explicitly.":"The Cline copy uses its native project skills directory. Check the host’s skill settings after reloading.";
+ choices.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.op===op)));
+ $("status").textContent="";
+ $("mstatus").textContent="";
+ const generic=["all","shared","vibe","deepseek"].includes(host);
+ const dialect=generic?"generic":host;
+ const run=method==="pip"?"python -m glyphwire":"glyphwire";
+ const needInstall=(method==="pyz"||method==="uvx")?"uv tool install "+spec+"\n":"";
+ $("clientName").textContent=generic?"a generic stdio client":$("host").selectedOptions[0].textContent;
+ $("clientHelp").textContent=(needInstall?"The skill alone has no filter. The first line installs the full CLI with uv. ":"After the installation above, run this once. ")+(generic?"Check your host’s MCP schema before use. ":"")+"The tokenizer may download public vocabulary files.";
+ const symbolRun=method==="pyz"?"python3 glyphwire.pyz":method==="uvx"?"uvx --from "+wheel+" glyphwire":run;
+ $("symbolDemo").textContent=symbolRun+" symbols --name Cart src/cart.py"+(method==="uvx"?"":"\n"+symbolRun+" config --host "+dialect+" --name project_api --symbols src/cart.py");
+ const nodeTarget=({codex:"codex","codex-app":"codex",cursor:"cursor",copilot:"github-copilot",antigravity:"antigravity",opencode:"opencode",gemini:"gemini-cli"})[host];
+ $("nodeChoice").hidden=!nodeTarget||op!=="install";
+ $("nodeInstall").textContent=nodeTarget?"npx skills@1.13.0 add dmoliveira/glyphwire --project --skill glyphwire --agent "+nodeTarget+" --copy --no-telemetry":"";
+ $("mcpDemo").textContent=needInstall+run+" selftest\n"+run+" config --host "+dialect+" --demo";
+}
+async function copy(source,status){
+ const node=$(source);
+ try{await navigator.clipboard.writeText(node.textContent);$(status).textContent="Copied."}catch{const sel=getSelection();sel.removeAllRanges();sel.selectAllChildren(node);$(status).textContent="Selected. Use Copy."}
+}
+$("copyMcp").onclick=()=>copy("mcpDemo","mstatus");
+$("copy").onclick=()=>copy("commands","status");$("copyPrompt").onclick=()=>copy("prompt","pstatus");
+$("method").onchange=$("host").onchange=update;
+choices.forEach(b=>b.onclick=()=>{op=b.dataset.op;update()});
+if([...$("host").options].some(o=>o.value===location.hash.slice(1)))$("host").value=location.hash.slice(1);
+update();
+</script>
+</body></html>

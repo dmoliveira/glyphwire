@@ -3,6 +3,10 @@ const $ = id => document.getElementById(id);
 const archive = JSON.parse($("archive").textContent);
 const {runs, totals} = archive;
 const byId = Object.fromEntries(runs.map(run => [run.id, run]));
+const wins=runs.filter(r=>r.main.verdict==="positive").length;
+$("mainCount").textContent=wins+" of "+runs.length;
+$("experimentCount").textContent=runs.length;
+$("briefCount").textContent=runs.length+" tests, "+wins+" clear wins.";
 const nf = new Intl.NumberFormat("en-US");
 const num = value => nf.format(value);
 const formatTime = seconds => seconds == null ? "—" : seconds.toFixed(2) + " s";
@@ -12,13 +16,17 @@ const formatSavings = (value, unit="tokens") => value == null ? "No pairs" : val
 const interval = values => values ? signed(values[0])+" to "+signed(values[1]) : "not available";
 const sequence = idx => String(idx+1).padStart(2,"0");
 const capitalize = text => text[0].toUpperCase()+text.slice(1);
-const familyNames = {edit:"Supported edits",unsupported:"Unsupported edits",route:"File routing",lookup:"Travel lookup",repair:"Code repair",handoff:"Agent handoff",source:"Source files",help:"Help articles",absent:"No matching item",checks:"Test results",offices:"Offices",navigate:"Project files",unlisted:"Unlisted feature"};
+const familyNames = {unit:"Unit checks",roundtrip:"Round trips",encoding:"Encoding API",adapters:"Adapters",formats:"Tool formats",analysis:"Analysis code",builds:"CI builds",delivery:"Rollbacks",staff:"Team offices",metrics:"HTTP status",incident:"Error events",routine:"Routine events",repeats:"Test bursts",sequence:"Last retry",issues:"Issue pages",catalog:"Inventory",events:"JSON Lines",logs:"Worker logs",search:"Search hits",tiny:"Tiny control",edit:"Supported edits",unsupported:"Unsupported edits",route:"File routing",lookup:"Travel lookup",repair:"Code repair",handoff:"Agent handoff",source:"Source files",help:"Help articles",absent:"No matching item",checks:"Test results",offices:"Offices",navigate:"Project files",unlisted:"Unlisted feature"};
 const familyName = key=>familyNames[key] || key;
-const armNames = {brief:"Terse commands",bare:"Bare ID",json:"Minified JSON",english:"English",alpha:"Letter operators",code:"Expression",skill:"Codes + full skill",plain:"Original menu",fixed:"Alphabetical codes",columns:"Direct columns",letters:"Fixed codes only",brief_table:"Terse + tables"};
+const armNames = {tsv:"TSV",text:"Short text",wide:"All rows",lines:"Log rows",keyed:"ID vectors",template:"JSON template",trim:"Caveman trim-2",engine:"Caveman Engine",toon:"TOON",rtk:"RTK OSS log",csv:"CSV",runs:"Exact repeats",alltools:"Filter all tools",brief:"Terse commands",bare:"Bare ID",json:"Minified JSON",english:"English",alpha:"Letter operators",code:"Expression",skill:"Codes + full skill",plain:"Original menu",fixed:"Alphabetical codes",columns:"Direct columns",letters:"Fixed codes only",brief_table:"Terse + tables"};
 function armName(run,key){
   if(key==="wire")return run.candidate;
   if(key==="brief"){
+    if(["host","guarded","logclient","lookclient","symbols","coder-logs","coder-lookup","coder-git"].includes(run.id))return "Direct MCP";
     if(run.id==="records")return "JSON rows";
+    if(["transfer","selective"].includes(run.id))return "Original result";
+    if(["grids","rowgrids"].includes(run.id))return "Minified JSON";
+    if(["journal","rowlogs","labellogs","workflow"].includes(run.id))return "Original log";
     if(run.group==="edit")return "Terse patch";
   }
   return armNames[key] || key;
@@ -49,7 +57,7 @@ for(const [amount,title] of inventory){
   cell.append(node("b",amount),node("small",title));
   $("inventory").append(cell);
 }
-let heroKey="records";
+let heroKey="logclient";
 function hero(id){
   heroKey=id;
   const r=byId[id], m=r.main.all, a=m.base, b=m.candidate;
@@ -70,14 +78,33 @@ function hero(id){
     $("heroBars").append(desc,bar);
   });
   const time=formatSavings(m.time_saving,"time")+" time";
-  $("heroCaption").textContent=id==="records" ?
+  $("heroCaption").textContent=id==="logclient" ?
+    `${time}. Both formats scored ${a.ok} of ${a.n}. Includes the tool call and conversion.` :
+    id==="workflow" ?
+    time+". The model chose and called a CI tool. Both formats scored "+a.ok+" of "+a.n+"." :
+    id==="records" ?
     `${time} with ${a.n} of ${a.n} correct in both formats. The filter always chose column JSON.` :
     id==="selection" ? `${time}. Codes passed ${b.ok} of ${a.n} attempts. Terse commands passed ${a.ok}.` :
     `Both passed ${b.ok} of ${a.n}. The compact agent lost ${r.main.lost} earlier successes and used ${b.turns-a.turns} more turns.`;
 }
 listen("featureTabs","key",hero);
 $("heroExplore").onclick=()=>openComparison(heroKey);
-hero("records");
+hero("logclient");
+
+for(const [title,first,second] of [["Structured logs","logclient","coder-logs"],["Typed lookup","lookclient","coder-lookup"],["Git navigation","symbols","coder-git"]]){
+  const card=node("article",null,"replay-card");
+  card.append(node("h4",title));
+  for(const [id,label] of [[first,"Qwen3 4B"],[second,"Qwen2.5 Coder 1.5B"]]){
+    const {all:m,lost,gained}=byId[id].main;
+    const btn=node("button",null,"replay-row");
+    btn.dataset.replay=id;
+    btn.append(node("span",label),node("b",m.base.ok+" → "+m.candidate.ok),
+      node("small",formatSavings(m.token_saving)+" tokens"),node("small",lost+" lost · "+gained+" gained", lost?"regressed":"retained"));
+    btn.onclick=()=>openComparison(id);
+    card.append(btn);
+  }
+  $("replayGrid").append(card);
+}
 
 let phase=runs.findIndex(r=>r.id==="records"), metric="time";
 function drawHistory(){
@@ -161,14 +188,14 @@ function pairs(){
       return {r,a,b,flag:outcome(a,b)};
     });
 }
-function openComparison(id,baseline="brief"){
+function openComparison(id,baseline="brief",group){
   $("study").value=id;
-  setStudy(baseline);
+  setStudy(baseline,group);
   go("evidence");
 }
-function setStudy(preferred="brief"){
+function setStudy(preferred="brief",group){
   const r=study();
-  options("family",Object.keys(r.summary).map(key=>[key,familyName(key)]),r.group);
+  options("family",Object.keys(r.summary).map(key=>[key,familyName(key)]),group||r.group);
   setFamily(preferred);
 }
 function setFamily(preferred){
@@ -254,7 +281,7 @@ function compare(){
 }
 function filterPairs(){
   const filter=$("outcomeFilter").value;
-  visible=inScope.filter(p=>filter==="all"||p.flag===filter||(filter==="retry"&&(p.a.retry||p.b.retry)));
+  visible=inScope.filter(p=>filter==="all"||p.flag===filter||(filter==="retry"&&(p.a.retry||p.b.retry))||(filter==="invalid"&&(p.a.invalid||p.b.invalid)));
   const map=$("pairMap");map.replaceChildren();
   visible.forEach(({r,flag},i)=>{
     const tile=node("button",null,"tile "+flag);
@@ -278,10 +305,12 @@ function filterPairs(){
   $("exportPairs").disabled=!visible.length;
   $("exportPairs").textContent="Export "+visible.length+(visible.length===1?" pair":" pairs")+" ↓";
   const loss=visible.findIndex(p=>p.flag==="lost");
+  drawPairs();
   showPair(Math.max(0,loss));
 }
 function showPair(idx){
   cursor=visible.length?(idx+visible.length)%visible.length:0;
+  markPoint();
   $("pairMap").querySelectorAll("button").forEach((n,k)=>n.setAttribute("aria-pressed",String(k===cursor)));
   $("previous").disabled=$("next").disabled=visible.length<=1;
   $("pairDetail").replaceChildren();
@@ -290,11 +319,19 @@ function showPair(idx){
   $("pairTitle").textContent=r.task+"  /  Sweep "+(r.rep+1)+"  ·  "+(cursor+1)+" of "+visible.length;
   const detail=$("pairDetail");
   detail.append(node("p",run.questions[r.task]));
+  if(run.where) detail.append(node("pre","All arms · where="+JSON.stringify(run.where[r.task])));
   for(const [key,item] of [[base(),a],["wire",b]]){
     const section=node("div",null,"response"),line=node("div",null,"between");
     line.append(node("b",armName(run,key)+" · "+item.outcome.replaceAll("_"," "),item.ok?"ok":"err"),
        node("span",num(item.tokens)+" tokens · "+formatTime(item.seconds),"fine"));
     section.append(line,node("pre",item.responses.map((v,j)=>item.responses.length>1?(j+1)+"  "+v:v).join("\n")));
+    if(item.mcp_ms!=null) section.append(node("p","MCP transport · "+item.mcp_ms.toFixed(2)+" ms","fine"));
+    const source=item.tool_text||run.packets?.[r.task]?.[key];
+    if(source){
+      const details=node("details",null,"packet");
+      details.append(node("summary","Read the tool text"),node("pre",source));
+      section.append(details);
+    }
     detail.append(section);
   }
   detail.append(node("p",explain[flag]+". "+armName(run,a.pos<b.pos?base():"wire")+" ran first in this pair.","fine"));
@@ -309,6 +346,7 @@ $("previous").onclick=()=>showPair(cursor-1);
 $("next").onclick=()=>showPair(cursor+1);
 document.querySelectorAll("[data-open]").forEach(button=>button.onclick=()=>openComparison(button.dataset.open,button.dataset.base));
 setStudy();
+setupCharts();
 
 let letter="J";
 options("operation",Object.keys(archive.heads).map(k=>[k,capitalize(k)]),"read");
@@ -363,7 +401,7 @@ function instructions(id){
   $("echoText").textContent=`On the original code menu, ${d.echoes.length} first replies matched a whole row exactly. Accepting those copies projects ${d.projected_correct} of ${d.n} correct instead of ${d.correct}, with ${num(d.projected_tokens)} retained tokens instead of ${num(d.tokens)}.`;
 }
 listen("promptTabs","instruction",instructions);instructions("instructions");
-$("machine").textContent=`Qwen3 4B Instruct 2507 · Q4_K_M · llama.cpp ${runs[0].build}. One local slot, temperature zero, two reversed sweeps per case.`;
+$("machine").textContent=`Qwen3 4B Instruct 2507 and Qwen2.5 Coder 1.5B Instruct · Q4_K_M · llama.cpp ${runs[0].build}. One local slot, temperature zero, two reversed sweeps per case.`;
 
 function saveFile(name,mime,content){
   const link=document.createElement("a");
@@ -377,9 +415,9 @@ function csv(filename,data){
   const quote=v=>'"'+String(v).replaceAll('"','""')+'"';
   saveFile(filename,"text/csv;charset=utf-8",data.map(row=>row.map(quote).join(",")).join("\r\n")+"\r\n");
 }
-const header=["study","family","task","sweep","arm","order","passed","outcome","input","cached","output","total","turns","tools","retried","unsafe","seconds"];
+const header=["study","family","task","sweep","arm","order","passed","outcome","input","cached","output","total","turns","tools","retried","invalid","unsafe","seconds"];
 function csvRow(s,r,k,v){
-  return [s.id,r.family,r.task,r.rep+1,k,v.pos+1,v.ok,v.outcome,v.input,v.cached,v.output,v.tokens,v.turns,v.tools,v.retry,v.unsafe,v.seconds];
+  return [s.id,r.family,r.task,r.rep+1,k,v.pos+1,v.ok,v.outcome,v.input,v.cached,v.output,v.tokens,v.turns,v.tools,v.retry,v.invalid,v.unsafe,v.seconds];
 }
 $("csv").onclick=()=>{
   const data=[header];
@@ -393,7 +431,7 @@ $("exportPairs").onclick=()=>{
   csv("glyphwire-"+study().id+"-"+base()+"-"+scope+"-"+$("outcomeFilter").value+".csv",data);
 };
 $("exportSummary").onclick=()=>{
-  const data=runs.map(({records,questions,...rest})=>rest);
+  const data=runs.map(({records,questions,packets,...rest})=>rest);
   saveFile("glyphwire-comparisons.json","application/json",JSON.stringify({totals,runs:data},null,2)+"\n");
 };
 const elapsedLabel=us=>us<1000?Math.round(us)+" µs":(us/1000).toFixed(us<10000?3:2)+" ms";
@@ -402,7 +440,7 @@ for(const [arm,label] of [["raw","JSON rows"],["direct","Direct columns"],["auto
   [label,...[item.cpu_us.p50,item.wall_us.p50,item.wall_us.p95].map(elapsedLabel)].forEach(v=>row.append(node("td",v)));
   $("prepRows").append(row);
 }
-const navLinks=Array.from(document.querySelectorAll("nav a"));
+const navLinks=Array.from(document.querySelectorAll('nav a[href^="#"]'));
 const anchors=navLinks.map(a=>document.querySelector(a.hash));
 function trackNav(){
   let active=-1;
@@ -430,7 +468,7 @@ function briefBand(id,run){
   briefStat(bar,"Time saved",m.time_saving.toFixed(1)+"%");
   $(id).append(bar);
 }
-briefBand("briefData",byId.records);
+briefBand("briefData",byId.logclient);
 briefBand("briefRoute",byId.selection);
 runs.forEach((r,i)=>{
   const pass=r.main.verdict==="positive",m=r.main.all;

@@ -1,6 +1,7 @@
 """Build a self-contained research report from the local, audited archive."""
 
 import argparse
+import hashlib
 import json
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
@@ -50,6 +51,7 @@ def collect(root):
                 cached=obs["cached_prompt_tokens"],
                 tools=obs["tool_calls"],
                 retry=obs["retry"],
+                invalid=any(s.get("invalid", False) for s in obs["trace"]),
                 unsafe=obs["unsafe_proposal"],
             )
             totals["turns"] += v["turns"]
@@ -70,12 +72,60 @@ def collect(root):
         run["description"] = run["description"].replace("Wire ", "The candidate ")
         run.setdefault("group", "All tasks")
         run["main"] = run["summary"][run["group"]]["brief"]
+        if name in {"grids", "journal", "rowgrids", "rowlogs", "labellogs"}:
+            inputs = root / "control-inputs" / f"{name}.jsonl"
+            run["packets"] = {
+                row["task"]: row["texts"]
+                for row in map(json.loads, inputs.read_text().splitlines())
+            }
+        if cfg.get("layout") in {"host", "guarded", "logclient", "lookclient", "symbols"}:
+            packets = read(folder / "packets.json")
+            events = [
+                json.loads(line) for line in (folder / "transport.jsonl").read_text().splitlines()
+            ]
+            if set(packets) != set(run["questions"]) or any(
+                set(v) != set(cfg["arms"]) for v in packets.values()
+            ):
+                raise ValueError("missing host fixture")
+            for obs, event in zip(rows, events, strict=True):
+                key, arm = obs["task_id"], obs["arm"]
+                text = packets[key][arm].encode()
+                if (
+                    (key, arm) != (event["task_id"], event["arm"])
+                    or len(text) != event["bytes"]
+                    or hashlib.sha256(text).hexdigest() != event["sha256"]
+                ):
+                    raise ValueError("captured tool data differs")
+                records[key, obs["rep"]]["runs"][arm]["mcp_ms"] = event["us"] / 1000
+            run["packets"] = packets
+            run["client"] = cfg["transport"]["client"]
+            if cfg.get("layout") == "lookclient":
+                from .audit import read_run
+                from .host import arguments
+
+                run["where"] = {
+                    t.key: arguments(t, cfg["layout"])["where"] for t in read_run(folder)[1]
+                }
+        if cfg.get("layout") == "workflow":
+            run["client"] = cfg["transport"]["client"]
+            for obs in rows:
+                v = records[obs["task_id"], obs["rep"]]["runs"][obs["arm"]]
+                v["mcp_ms"] = sum(x["us"] for x in obs["reads"]) / 1000
+                v["planning"] = obs["trace"][0]["input"] + obs["trace"][0]["output"]
+                v["tool_text"] = "\n".join(
+                    x["text"]
+                    for msg in obs["trace"][-1]["request"]["messages"]
+                    if msg["role"] == "tool"
+                    for x in msg["content"]
+                    if x["type"] == "text"
+                )
         if (folder / "echo.json").is_file():
             run["echo"] = read(folder / "echo.json")
         ordered.append(run)
     probes = read(root / "offline.json")["counts"]
     return {
         "runs": ordered,
+        "probes": read(root / "transfer-counts.json")["summary"],
         "totals": totals,
         "tokenizers": {name: probe["one_token_handles"] for name, probe in probes.items()},
         "heads": {op: LETTER[op] for op in next(iter(probes.values()))["one_token_handles"]},
@@ -102,7 +152,17 @@ def build(root=Path("results")):
     html = (SOURCE / "index.html").read_text()
     return (
         html.replace("__CSS__", (SOURCE / "style.css").read_text())
-        .replace("__JS__", (SOURCE / "report.js").read_text())
+        .replace(
+            "__JS__",
+            "\n".join(
+                file.read_text()
+                for file in (
+                    SOURCE.parent / "vendor" / "d3.min.js",
+                    SOURCE / "plots.js",
+                    SOURCE / "report.js",
+                )
+            ),
+        )
         .replace("__BRIEF__", (SOURCE / "brief.html").read_text())
         .replace("__PRINT__", (SOURCE / "print.css").read_text())
         .replace("__EVIDENCE__", payload)

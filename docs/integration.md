@@ -70,6 +70,8 @@ Compile once for a known tokenizer. Only use these IDs for new bindings. `bind` 
 
 ### Optional Codex skill
 
+Run `glyphwire install codex` from the target project. `glyphwire doctor codex` checks the installed files. The [host guide](install.md) covers the other targets and how to remove the project copy. A loader can discover the skill without the model following the requested format. Require a trusted host to validate and bind each reply.
+
 The repository links `.agents/skills/glyphwire` to [a short instruction file](../skills/glyphwire/SKILL.md). Its [policy](../skills/glyphwire/agents/openai.yaml) disables implicit invocation. In a Codex session opened in this checkout, an explicit test is possible with this prompt.
 
 ```text
@@ -115,6 +117,28 @@ payload_for_your_client = result.body
 `saved` estimates only the transformed content at the selected tokenizer. It excludes provider wrappers and any prompt cache. The filter includes its inline legend when one is necessary. It tries a standard JSON column table and a line format, checks the decoded value and chooses only a measured improvement. See [the protocol](protocol.md) for exact type limits and the distinction between data and byte equality. Do not send compressed output to a tool expecting its original schema. Recompute transport length and sign only the final request when applicable.
 
 If your integration cannot embed Python, `glyphwire stream` processes newline-delimited JSON **strings**, one tool result per string. Each output line is also a JSON string. This keeps the tokenizer loaded. Treat an oversized or malformed frame as a transport failure. Never discard raw evidence or use saved token counts as a correctness test. A provider with a warm cached prefix can see higher uncached work if you rewrite earlier history. Transform new tool results once, keep the encoded prefix stable and measure cache hits.
+
+## Local tools, chat adapters and exact lookups
+
+The [MCP quickstart](install.md#local-mcp-servers) includes a local demo and commands to generate per-host entries. The adapter runs between an existing client and one explicitly configured stdio server. Choose the policy for each tool. Use `glyphwire measure --format labels < jobs.log` to estimate the content change before deploying it. Measure the host’s actual token usage after deployment.
+
+A chat gateway can send a bounded, complete JSON envelope through `glyphwire request --tool jobs --format labels` before submitting it to the provider. The CLI accepts stdin and returns the adapted envelope on stdout. For a warm long-running process, use the Python interface directly. Keep user messages and instructions unchanged. Neither interface signs requests, hosts a proxy, modifies stored transcripts or changes a model’s internal computation.
+
+When the task is equality, avoid inference altogether.
+
+```sh
+printf '%s\n' '{"rows":[{"id":"A","status_code":409},{"id":"B","status_code":429}],"where":{"status_code":429}}' | glyphwire lookup
+```
+
+This returns `{"id":"B"}`. A missing result returns `{"id":null}`. Ambiguous or malformed input produces a nonzero exit. If an existing MCP tool accepts the condition and still needs to show the whole table, `--tool entries=lookup` changes the representation only after finding one matching row. It does not filter out other rows or introduce a new argument.
+
+For operational logs, compare `--format log` for exact adjacent repeats with `--format labels` for stable fields. `glyphwire compact --format labels --stats` prints only the data on stdout and mode and counts on stderr. Save the returned mode for `glyphwire expand --kind labels` or `--kind runs`. If the result is `small` or `unsupported` the original data was used. Retain the original separately if you need exact byte provenance.
+
+### Ask a narrow question first
+
+For a literal top-level Python name in explicitly selected files, use [`find_symbol`](symbol-tool.md). The direct command returns the same JSON as the optional MCP tool. If an ordinary source or database query already supplies the needed result, avoid asking the model to reproduce it. A compact answer is only meaningful within the agreed scope.
+
+The [CI loop](workflow.md) uses a real Python Agents SDK runner and a local model. Its two named tools expose generated test logs only. [The application code](../bench/loop.py) shows how to use the same model and schemas with either a direct stdio command or the selected Glyphwire wrapper. The SDK is an optional test dependency.
 
 ## Exchange public work state
 

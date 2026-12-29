@@ -13,6 +13,86 @@ SUITES = [
         "Ten new cases per family. The host binds reply labels to each choice. All formats get the record optimizer.",
     ),
     (
+        "transfer",
+        "Six tool settings",
+        "Wire compacts only the named tool result. Both arms answer with an ID or STOP. The tiny control stays unchanged. Each family has 16 distinct synthetic cases, including four without a match.",
+    ),
+    (
+        "selective",
+        "Two-tool allowlist",
+        "Wire filters only the named event stream and worker log. The original result and filter-all controls answer the same fresh cases. Preparation is included.",
+    ),
+    (
+        "grids",
+        "Tables, first design",
+        "Wire separates vectors of IDs and values. Test the same 48 tables with CSV, TOON, minified JSON, Caveman Engine and ordinary columns. Conversion precedes the clock.",
+    ),
+    (
+        "journal",
+        "Logs, first design",
+        "Wire factors common pieces into a JSON template. Compare original logs, exact repeats, RTK OSS log and two Caveman components. Conversion precedes the clock. No recovery call.",
+    ),
+    (
+        "rowgrids",
+        "Tables, revised",
+        "Wire keeps IDs beside their values and can move only constant columns into the header. New cases use the same schemas. Conversion precedes the clock.",
+    ),
+    (
+        "rowlogs",
+        "Logs, revised",
+        "Wire writes a common line pattern followed by one row per observation or run. New logs use the same schemas. Conversion precedes the clock. No recovery call.",
+    ),
+    (
+        "labellogs",
+        "Logs with labels",
+        "Wire preserves all changing name=value pairs and shares constant terms. Compare with the original, the previous layout, RTK OSS log and two Caveman components. Conversion precedes the clock. No recovery call.",
+    ),
+    (
+        "host",
+        "Codex MCP client",
+        "A real Codex app server reads a synthetic table directly or through the unrestricted row adapter. The timer includes MCP, conversion and the local Qwen decision. No hosted planner.",
+    ),
+    (
+        "guarded",
+        "Codex MCP retest",
+        "Wire keeps fully varying and number-heavy tables unchanged. Compare a direct MCP call and the previous unrestricted row mode in one fresh run. Time includes MCP, conversion and the local Qwen decision.",
+    ),
+    (
+        "logclient",
+        "Codex MCP logs",
+        "A Codex app server reads a structured log. Qwen3 4B chooses an ID or stops. The clock includes the tool call and the cost of preserving labels on each line.",
+    ),
+    (
+        "lookclient",
+        "Codex MCP lookup",
+        "All three arms ask for a full table with the same explicit field and value. The new adapter changes the layout only on a unique match. The clock includes MCP, conversion and the local model.",
+    ),
+    (
+        "symbols",
+        "Git code navigation",
+        "Each tool call runs git grep on a pinned repository revision through the Codex MCP client. Wire wraps a JSON symbol index. Compare direct JSON and short text. The timer includes Git, transport and local inference.",
+    ),
+    (
+        "coder-logs",
+        "Coder 1.5B · Logs",
+        "Replay the labelled log test using Qwen2.5 Coder 1.5B. The Codex client, tool outputs and request text are identical to experiment 23. Compare scores within the same checkpoint.",
+    ),
+    (
+        "coder-lookup",
+        "Coder 1.5B · Lookup",
+        "Replay the typed lookup using Qwen2.5 Coder 1.5B. This repeats experiment 24 with the same task order, conditions and three tool outputs.",
+    ),
+    (
+        "coder-git",
+        "Coder 1.5B · Git",
+        "Replay Git navigation using Qwen2.5 Coder 1.5B. Compare against direct JSON and short text on the same source revision and client path as experiment 25.",
+    ),
+    (
+        "workflow",
+        "Agent-selected CI logs",
+        "The local model picks one of two read-only CI tools in the Python OpenAI Agents SDK. Compare original log lines, TSV and the labels adapter. Timing includes planning, the call, follow-ups and validation.",
+    ),
+    (
         "selection",
         "Read-only shortlist",
         "A file or help topic is chosen from an explicit menu. Wire copies a two-letter command such as RA. The bare control uses only the item ID. Missing targets require a hold.",

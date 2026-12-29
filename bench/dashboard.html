@@ -128,12 +128,12 @@ a{color:var(--teal);text-underline-offset:3px}footer{border-top:1px solid var(--
 const $=id=>document.getElementById(id);
 const suites=JSON.parse($("data").textContent);
 const fmt=n=>n.toLocaleString("en-US"), num=n=>n===null?"—":n.toFixed(3), pct=n=>n===null?"—":(n>0?"+":"")+n.toFixed(1)+"%";
-const label={plain:"Original menu",fixed:"Fixed codes",skill:"Codes + skill",columns:"Direct columns",bare:"Bare ID",wire:"Wire",brief:"Terse verbs",json:"Minified JSON",english:"English",alpha:"Letter codes",code:"Expression",letters:"Fixed codes",brief_table:"Terse + table"};
+const label={tsv:"TSV",text:"Short text",wide:"All rows",lines:"Log rows",keyed:"ID vectors",template:"JSON template",trim:"Caveman trim-2",engine:"Caveman Engine",toon:"TOON",rtk:"RTK OSS log",csv:"CSV",runs:"Exact repeats",alltools:"Filter all tools",plain:"Original menu",fixed:"Fixed codes",skill:"Codes + skill",columns:"Direct columns",bare:"Bare ID",wire:"Wire",brief:"Terse verbs",json:"Minified JSON",english:"English",alpha:"Letter codes",code:"Expression",letters:"Fixed codes",brief_table:"Terse + table"};
 const node=(tag,txt,c)=>{const n=document.createElement(tag);if(txt!==undefined)n.textContent=txt;if(c)n.className=c;return n};
 const options=(id,rows,preferred)=>{const el=$(id);el.replaceChildren(...rows.map(([k,v])=>new Option(v,k)));if(rows.some(r=>r[0]===preferred))el.value=preferred};
 const suite=()=>suites.find(s=>s.id===$("run").value), family=()=>$("family").value, base=()=>$("base").value;
 let view="all";
-function experiment(){const s=suite();label.brief=s.id==="records"?"JSON rows":"Terse verbs";options("family",Object.keys(s.summary).map(k=>[k,k[0].toUpperCase()+k.slice(1)]),"All tasks");view="all";$("filter").value="any";$("base").replaceChildren();familyChange()}
+function experiment(){const s=suite();label.brief=s.id==="records"?"JSON rows":["grids","rowgrids"].includes(s.id)?"Minified JSON":["journal","rowlogs","labellogs","workflow"].includes(s.id)?"Original log":["host","guarded","logclient","lookclient","symbols","coder-logs","coder-lookup","coder-git"].includes(s.id)?"Direct MCP":["transfer","selective"].includes(s.id)?"Original result":"Terse verbs";options("family",Object.keys(s.summary).map(k=>[k,k[0].toUpperCase()+k.slice(1)]),"All tasks");view="all";$("filter").value="any";$("base").replaceChildren();familyChange()}
 function familyChange(){const s=suite();const arms=Object.keys(s.summary[family()]);const prior=base();options("base",arms.map(k=>[k,label[k]]),arms.includes(prior)?prior:"brief");render()}
 function metric(title,a,b,caption,detail,pretty){
  const n=node("article",undefined,"metric");n.append(node("div",title,"label"),node("div",caption,"figure"));

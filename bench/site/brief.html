@@ -4,15 +4,15 @@
 <div class="brief-hero">
 <div class="cap">Agent communication &nbsp; / &nbsp; Findings</div>
 <h2>When does a smaller<br>vocabulary <em>save time?</em></h2>
-<p>Two designs kept every baseline success while reducing both total tokens and elapsed time. The general coding agent lost correct answers.</p>
+<p>Compact logs and short commands saved time on narrow tasks. The mixed coding agent lost correct answers.</p>
 <div id="briefStats"></div>
 </div>
 <div class="brief-section">
-<div class="cap">01 &nbsp; / &nbsp; Repeated tool data</div>
-<h3>Send each field name once.</h3>
-<p>On 24 tables tested twice, input processing fell from 36.79 to 25.84 seconds. The automatic filter always chose the same JSON as the direct encoder. Use columns for known schemas.</p>
+<div class="cap">01 &nbsp; / &nbsp; Codex MCP client</div>
+<h3>Keep each changing value beside its label.</h3>
+<p>On 48 synthetic log queries tested twice, local Qwen3 4B got 96/96 in both formats. Total time fell from 161.27 to 71.00 seconds, including the Codex tool call and conversion.</p>
 <div id="briefData"></div>
-<p class="brief-note">95% interval for time saved, 15.5% to 30.5%. The 95th percentile per request rose from 1.24 to 1.58 seconds.</p>
+<p class="brief-note">95% interval for time saved, 47.7% to 62.2%. The benchmark initiated the reads. On the same inputs, Qwen2.5 Coder 1.5B scored 58/96 both ways, losing four successes.</p>
 </div>
 <div class="brief-section">
 <div class="cap">02 &nbsp; / &nbsp; Read-only routing</div>
@@ -25,31 +25,25 @@
 <div class="cap">03 &nbsp; / &nbsp; Mixed agent</div><h3>A tie can hide lost answers.</h3>
 <p>Both agents passed 56 of 80 held-out attempts. Compact messages lost eight successes and gained eight others. The agent made ten extra model calls and spent 8.85% more tokens. Keep the original instructions and independent checks.</p>
 </div>
-<div class="imprint end"><span>Private research &nbsp; / &nbsp; Qwen3 4B Instruct 2507</span><span>01 &nbsp; / &nbsp; 02</span></div>
+<div class="imprint end"><span>dmoliveira.github.io/glyphwire &nbsp; / &nbsp; Local inference</span><span>01 &nbsp; / &nbsp; 02</span></div>
 </section>
 <section class="sheet">
 <div class="imprint"><b>Glyphwire</b><span>Research brief &nbsp; / &nbsp; 29 Dec 2026</span></div>
 <div class="brief-lead">
 <div class="cap">Agent communication &nbsp; / &nbsp; Experiment log</div>
-<h2>Thirteen tests, two clear wins.</h2>
-<p>Controls use terse commands, except JSON rows for tool data. Edits use supported tasks. Positive savings mean lower totals. Compare within rows as workloads vary.</p>
+<h2 id="briefCount"></h2>
+<p>Controls use terse commands or original data. Edits cover supported tasks. Compare within rows.</p>
 </div>
 <table class="brief-table">
 <thead><tr><th>Experiment</th><th>Pairs</th><th>Correct</th><th>Tokens saved</th><th>Time saved</th><th>All checks</th></tr></thead>
 <tbody id="briefRows"></tbody></table>
-<p class="brief-note">Correct attempts show baseline → candidate. Each task ran twice with the format order reversed. A failed attempt may end early and appear fast. Attempts across studies include reused questions.</p>
-<div class="brief-grid">
-<div><div class="cap">What failed to transfer</div>
-<h3>Code edits</h3><p>Compact expressions tied full patches on 72 development attempts. On fresh wording they scored 40 of 72 against 58 for full patches. No proposal changed a file.</p></div>
-<div><div class="cap">Cost of teaching</div>
-<h3>Prompt alone</h3><p>The full skill raised correct selections from 52 to 82 of 96 and cut retries from 42 to 4, costing 28% more tokens. Strict parsing rejected copies of entire menu rows.</p></div>
-</div>
+<p class="brief-note">Correct attempts show baseline → candidate. Tasks ran twice in opposing orders. Some studies reuse questions. A failed attempt can end early.</p>
 <div class="brief-method">
 <div class="cap">How to read the evidence</div>
-<p>A win preserves each success, adds no unsafe proposals and uses no extra turns at equal or better outcomes. Tokens and elapsed time must fall on all pairs and on paired successes, with positive lower bounds in both 95% timing intervals. We resampled tasks 4,000 times, keeping both orders together.</p>
-<p>One local Q4_K_M model ran on a busy Apple Silicon Mac. Time includes prompts, simulated tools and retries, excluding startup. Results cover visible messages. They cannot establish a universal speedup.</p>
-<p><strong>Source</strong> &nbsp; Glyphwire archive in results/ &nbsp; · &nbsp; Run <code>make proof</code> to recompute the main comparisons.</p>
+<p>A win keeps every success with no new unsafe proposals or extra turns at equal or better outcomes. Tokens and elapsed time must fall overall and on paired successes, with positive lower bounds on both 95% time intervals. We resampled tasks 4,000 times, retaining both orders.</p>
+<p>Two local Q4_K_M models ran on a shared Mac. Tests 1–25 and 29 used Qwen3 4B. Tests 26–28 repeated 23–25 with Qwen2.5 Coder 1.5B. Time excludes startup, and 16–20 exclude conversion. Tests 21–28 include the Codex MCP client. In 29 the local model chose the tool.</p>
+<p><a href="https://dmoliveira.github.io/glyphwire/"><strong>dmoliveira.github.io/glyphwire</strong></a> &nbsp; · &nbsp; Run <code>make proof</code> to recompute the main comparisons.</p>
 </div>
-<div class="imprint end"><span>Private research &nbsp; / &nbsp; Methods and evidence</span><span>02 &nbsp; / &nbsp; 02</span></div>
+<div class="imprint end"><span>dmoliveira.github.io/glyphwire &nbsp; / &nbsp; Methods and evidence</span><span>02 &nbsp; / &nbsp; 02</span></div>
 </section>
 </div>

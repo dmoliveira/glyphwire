@@ -4,14 +4,47 @@ Use the smallest language that preserves the **decision**. In these tests the mo
 
 The [interactive report](index.html) follows the experiments in order. Open it locally after cloning, or start with the [two-page brief](../output/pdf/glyphwire-brief.pdf). The [pair list](../results/index.html) lets you scan several responses at once. The tables below give the original comparisons, including failures. Each study links its raw observations, configuration, aggregate metrics, p50/p95/p99 wall times, regression list and per-order breakdown.
 
-The 13 scored runs contain **3,684 attempts** and **4,942 model calls**. They consumed 963,044 prompt tokens including cached input and 32,730 completion tokens. These are inventory totals, not independent cases or a pooled comparison. They exclude warm-ups, separate demos and early prompt pilots.
+The 29 scored runs contain **10,020 attempts** and **11,566 model calls**. They consumed 4,215,868 prompt tokens including cached input and 52,170 completion tokens. The inventory counts every format and repeated sweep. It excludes warm-ups, separate demos and early pilots. **7 of 29** primary comparisons passed every check. Several studies reuse questions, so this is a development record. There is no pooled speed claim.
 
 ## How to read the evidence
 
-- We used Qwen3 4B Instruct 2507 Q4_K_M on one local llama.cpp slot, temperature zero. Each query ran in independent sessions under two opposite format orders. Repetitions test order sensitivity. E.g., 96 attempts per format means 48 questions asked twice.
+- We used Qwen3 4B Instruct 2507 for 1–25 and 29 and Qwen2.5 Coder 1.5B for 26–28. Both used Q4_K_M on one local llama.cpp slot at temperature zero. Each query ran in independent sessions under two opposite format orders. Repetitions test order sensitivity. E.g., 96 attempts per format means 48 questions asked twice.
 - Time is the sum of per-task elapsed time, including in-band menus, local transport, validation and retries. The model and tokenizer were warm. The laptop was under heavy concurrent load. Compare arms **within** a study only. 95% intervals resample task IDs with both orders together. They describe the tested cases and conditions.
 - Total tokens include prompt, repeated history, cached prompt tokens and output. The candidate must reduce total tokens and elapsed time on all attempts and on paired successes. We also reject lost baseline successes, extra turns on equal or better outcomes, and newly unsafe proposals. Both timing intervals must exclude zero for a positive result. Unsafe counts a proposal that should have been held or an attempted success claim after a failed test. No live filesystem edit or external action followed a proposal.
 - The results do not establish universal quality equivalence or cost savings on a hosted model. All work was local, with synthetic inputs or a small source index from this repository. The [protocol](experiment.md) and [reproduction commands](reproducing.md) specify what is measured.
+
+## New workloads and complete client paths
+
+Each row compares a candidate against its primary original representation. A positive percentage means fewer total tokens or less time. Negative time saved means the candidate took longer. Click a study for all controls, percentiles and the paired-success results.
+
+| Study | Correct | Lost / gained | Tokens saved | Time saved | Decision |
+|---|---:|---:|---:|---:|---|
+| 14 · [Six tool settings](../results/transfer/report.md) | 188 → 180 of 192 | 8 / 0 | +40.7% | +12.4% | failed |
+| 15 · [Only two tools](../results/selective/report.md) | 284 → 284 of 288 | 0 / 0 | +25.5% | +4.0% | inconclusive |
+| 16 · [ID vectors](../results/grids/report.md) | 96 → 50 of 96 | 46 / 0 | +57.3% | +34.9% | failed |
+| 17 · [Log templates](../results/journal/report.md) | 94 → 86 of 96 | 8 / 0 | +62.8% | +50.2% | failed |
+| 18 · [IDs with values](../results/rowgrids/report.md) | 96 → 96 of 96 | 0 / 0 | +61.4% | +33.4% | positive |
+| 19 · [Rows of values](../results/rowlogs/report.md) | 88 → 88 of 96 | 6 / 6 | +75.8% | +38.1% | failed |
+| 20 · [Keep log labels](../results/labellogs/report.md) | 90 → 92 of 96 | 0 / 2 | +67.3% | +55.2% | positive |
+| 21 · [Real MCP client](../results/host/report.md) | 96 → 94 of 96 | 2 / 0 | +60.7% | +42.7% | failed |
+| 22 · [Numeric guard](../results/guarded/report.md) | 96 → 94 of 96 | 2 / 0 | +48.9% | +25.4% | failed |
+| 23 · [Structured logs](../results/logclient/report.md) | 96 → 96 of 96 | 0 / 0 | +67.0% | +56.0% | positive |
+| 24 · [Typed lookup](../results/lookclient/report.md) | 96 → 96 of 96 | 0 / 0 | +45.3% | +28.8% | positive |
+| 25 · [Git navigation](../results/symbols/report.md) | 92 → 92 of 96 | 4 / 4 | +31.3% | +23.9% | failed |
+| 26 · [1.5B · Logs](../results/coder-logs/report.md) | 58 → 58 of 96 | 4 / 4 | +66.7% | +36.9% | failed |
+| 27 · [1.5B · Lookup](../results/coder-lookup/report.md) | 42 → 34 of 96 | 20 / 12 | +45.0% | +27.6% | failed |
+| 28 · [1.5B · Git](../results/coder-git/report.md) | 46 → 48 of 96 | 10 / 12 | +31.0% | -99.8% | failed |
+| 29 · [CI agent loop](../results/workflow/report.md) | 96 → 96 of 96 | 0 / 0 | +23.9% | +8.7% | positive |
+
+### What the controls change
+
+- **14–15** include preprocessing. A blanket change lost eight prior successes. Restricting the policy to logs and event streams avoided new losses on fresh cases. The time interval still included zero.
+- **16–20** time a model decision after each conversion. Separating IDs and values lost 46 correct answers. Restoring their proximity preserved all 96 decisions on new tables. In the log test, named fields scored 92/96 versus 90/96 for Caveman Engine and trim-2, and 58/96 for the RTK OSS log command. The candidate used 36.6% fewer tokens than trim-2 and **60.2% more** than RTK. The earlier line template was smaller still than the named format and scored 92/96, with different answers. These compare specific [components and versions](prior-art.md), independently of broader workflow claims.
+- **21–25** use a real [Codex MCP client](host-experiment.md), then a local Qwen3 4B decision. The [Git test](git-experiment.md) runs a read-only command per call. In 23, direct and adapted named logs scored 96/96. In 24, explicit lookup checked the condition before choosing a format. A direct predicate is simpler when only the ID is needed.
+- **26–28** repeat the exact tasks and first prompts on [Qwen2.5 Coder 1.5B](replication.md). All three lost prior successes. On Git the model used 31% fewer tokens and took 99.8% more time. Short text outscored both JSON forms.
+- **29** lets a local model choose a test tool, send a build number and answer through a real [Agents SDK loop](workflow.md). The time includes planning, the MCP round trip, follow-up inference and validation. These are generated CI fixtures with deliberate faults, not public production traces.
+
+An [exact-name test](symbol-tool.md) also checks 78 source locations and 38 replies through two clients. It has no model calls and contributes no attempts to the table.
 
 ## Where the time went
 

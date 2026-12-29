@@ -32,18 +32,14 @@
   .brief-callout {background:#faebdf;padding:15px 20px;border-radius:9px;margin:21px 0 13px}
   .brief-callout .cap {color:var(--red)}
   .brief-callout h3 {font-size:22px}
-  .brief-lead {margin:19px 0 14px}
+  .brief-lead {margin:12px 0 9px}
   .brief-table {background:transparent;margin-bottom:10px;border-bottom:1px solid var(--rule)}
-  .brief-table td,.brief-table th {font-size:12px;padding:5px 9px}
-  .brief-table td:first-child {font:550 13px/1.28 var(--sans)}
+  .brief-table td,.brief-table th {font-size:11px;padding:1.5px 8px;line-height:1.25}
+  .brief-table td:first-child {font:550 11.5px/1.15 var(--sans)}
   .brief-table th {background:var(--deep);color:var(--light);font-size:12px;padding-block:9px}
   .brief-table tr {color:var(--ink)!important}
   .brief-table .clear {background:#def1dc;color:var(--teal)!important;font-weight:650}
   .brief-table td.bad {color:var(--red)}
-  .brief-grid {display:grid;grid-template-columns:1fr 1fr;gap:30px;margin:18px 0 16px}
-  .brief-grid>div {border-top:2px solid #528b76;padding-top:11px}
-  .brief-grid h3 {font-size:21px;letter-spacing:-.03em}
-  .brief-grid p {font-size:13px}
   .brief-method {background:#eff2ec;padding:15px 18px;border-radius:9px;margin-bottom:10px}
   .brief-method p {font-size:12px;line-height:1.42;margin-top:7px}
   .brief-method code {font-size:12px}

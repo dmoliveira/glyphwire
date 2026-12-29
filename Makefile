@@ -20,7 +20,7 @@ test:
 
 lint:
 	$(VENV)/ruff check .
-	$(VENV)/ruff format --check glyphwire bench examples tests
+	$(VENV)/ruff format --check glyphwire bench examples tests scripts
 
 counts:
 	$(VENV)/python -m bench.offline
@@ -37,6 +37,21 @@ live-smoke:
 proof:
 	$(PYTHON) -m bench.focus results/selection
 	$(PYTHON) -m bench.focus results/records
+	$(PYTHON) -m bench.focus results/transfer
+	$(PYTHON) -m bench.focus results/selective
+	$(PYTHON) -m bench.focus results/rowgrids --base csv
+	$(PYTHON) -m bench.focus results/rowlogs --base trim
+	$(PYTHON) -m bench.focus results/labellogs --base trim
+	$(PYTHON) -m bench.focus results/host
+	$(PYTHON) -m bench.focus results/logclient
+	$(PYTHON) -m bench.focus results/lookclient
+	$(PYTHON) -m bench.focus results/symbols
+	$(PYTHON) -m bench.focus results/symbols --base text
+	$(PYTHON) -m bench.focus results/coder-logs
+	$(PYTHON) -m bench.focus results/coder-lookup
+	$(PYTHON) -m bench.focus results/coder-git
+	$(PYTHON) -m bench.focus results/workflow
+	$(PYTHON) -m bench.focus results/workflow --base tsv
 	$(PYTHON) -m bench.focus results/holdout
 
 reports:
@@ -52,13 +67,19 @@ dashboard:
 
 site:
 	$(PYTHON) -m bench.pages --bundle dist/glyphwire-report.zip
+	$(PYTHON) -m bench.press
 
 site-check:
 	$(PYTHON) -m bench.pages --check
+	$(PYTHON) -m bench.press --check
 
 verify:
 	$(VENV)/python -m bench.verify
+	$(VENV)/python -m bench.replication
+	$(VENV)/python -m bench.exact --check
+	$(VENV)/python scripts/check-scored-views.py
 	$(VENV)/python -m bench.pages --check
+	$(VENV)/python -m bench.press --check
 
 replay:
 	$(VENV)/python -m bench.audit $(patsubst %/config.json,%,$(wildcard results/*/config.json))

@@ -15,7 +15,7 @@ python3 -m bench.echo results/instructions
 
 `make demo` uses scripted replies, including a boundary-checked edit preview. `make proof` recomputes paired outcomes, task-level timing intervals and the quality gate from recorded observations. It does not re-time model calls. To look at individual attempts without Python, open [the report](index.html) locally in a browser or use the [compact pair list](../results/index.html). Both work offline without a server.
 
-## Static report and private bundle
+## Static report and public bundle
 
 The [two-page brief](../output/pdf/glyphwire-brief.pdf) covers the main decisions, all primary comparisons and the test method. The interactive report embeds the underlying observations and can also print the same brief. A local browser can open `docs/index.html` directly. On macOS the following commands rebuild the report, verify it and open it.
 
@@ -26,7 +26,7 @@ open docs/index.html
 ```
 
 - `make site` uses Python's standard library and the project code. It writes `docs/index.html`, `docs/.nojekyll` and `dist/glyphwire-report.zip`. The ZIP contains only the HTML and the marker at the root. Extract it to view the report offline or use the extracted contents as a static site. Building the files never publishes them.
-- Keep the bundle private. It contains the benchmark requests, recorded replies and per-attempt metrics. It needs no account, third-party scripts, web fonts, analytics or remote requests. The HTML contains all its data, including rows hidden by a filter.
+- The released bundle is public. Review and remove any sensitive data before sharing your own runs. It contains the benchmark requests, recorded replies and per-attempt metrics. It needs no account, third-party scripts, web fonts, analytics or remote requests. The HTML contains all its data, including rows hidden by a filter.
 - Select a study in **Progress** and choose **Inspect the matched results**. In **Compare**, change the baseline and family. Open the verdict explanation for failed checks and input versus output time. Use the outcome filter or arrow keys to browse individual pairs.
 - **Export CSV** downloads one measurement row per attempt. The pair export uses two rows per visible pair, including any outcome filter. Numeric totals above the squares use the full comparison scope. Both CSV files omit prose. The JSON download in **Methods** includes the summary statistics for each baseline and task family, with timing intervals.
 - The history, sources and print layout live in `bench/site/`. The generator reads the studies in order, rejects an incomplete archive and embeds escaped JSON in the HTML. When adding an experiment, register its folder in `bench/dashboard.py`, update `bench/site/studies.json`, review the written conclusions and refresh the reference tests and brief. `make reports` regenerates derived comparisons and both viewers. Browser rendering is separate.
@@ -61,9 +61,48 @@ The [vendored evaluator](../scripts/NOTICE.md) may exit 1 to signal a regression
 
 For an installable CLI and library, use `uv build --wheel` at the repository root. Install the resulting wheel in a project environment. The base package has no mandatory runtime dependencies. The `tokens` extra enables token counting and the automatic filter. The research harness, skill, scripts and evidence stay in the checkout.
 
+## Client checks
+
+Use an installed wheel with the `tokens` extra or activate the environment from `make setup`. First run `glyphwire selftest`, then `glyphwire vocab read`. These commands prepare or verify the tokenizer cache. No account or model is needed. The client tests use synthetic data, fresh temporary projects and temporary homes with a small environment allowlist. Installed third-party CLIs may perform their own background network checks. They receive no model task.
+
+Run only the clients you have. The first command tests the two clients selected here. Omit `muse` or `codex` to narrow it. The second command also takes one or more individual names.
+
+```sh
+. .venv/bin/activate
+export TIKTOKEN_CACHE_DIR="$PWD/.local/bpe"
+python scripts/check-hosts.py --mcp codex muse
+python scripts/check-clients.py claude gemini copilot muse antigravity opencode cursor
+python -m bench.host --smoke --layout logclient
+python -m bench.host --smoke --layout lookclient
+```
+
+The `cursor` check runs `cursor-agent` and prints the actual version. The `antigravity` check uses `agy`. OpenCode v2 uses a password-protected process on a temporary loopback port and waits for project initialization. `--cli /path/to/glyphwire` selects a different installation. The [matrix](install.md#host-coverage) distinguishes discovery from registration and tool execution. The smoke runs do not start an inference server or submit a Codex turn.
+
+These additional checks use the official JavaScript SDK and the DeepSeek skill filesystem package. Node and npm are required. The dependencies stay outside the wheel.
+
+```sh
+npm install --prefix .local/sdk --ignore-scripts --no-fund --no-audit @modelcontextprotocol/sdk@1.32.3
+NODE_PATH="$PWD/.local/sdk/node_modules" node scripts/check-mcp-sdk.cjs .venv/bin/glyphwire
+npm install --prefix .local/dsh --ignore-scripts --no-fund --no-audit @deepseek-ai/dsh-skill-filesystem@0.4.0-rc.1
+node scripts/check-deepseek.mjs .local/dsh .venv/bin/glyphwire
+```
+
+The SDK check initializes, pings, discovers both tools, waits for a tokenizer, sends 32 overlapping requests, compares the response IDs and verifies the unfiltered result after decoding. The provider check loads the skill without running a model.
+
+For an additional test on a real Git snapshot, use a full clone and the same JavaScript SDK. This starts both an isolated Codex MCP client and an SDK client. Each must recover the expected missing, ambiguous and unique locations. The offline check only requires the archive and the two counters. The live command takes an installed CLI path.
+
+```sh
+python -m bench.symbols --check-source
+NODE_PATH="$PWD/.local/sdk/node_modules" python -m bench.exact --cli .venv/bin/glyphwire --out runs/symbol-tool.json
+python -m bench.exact --check
+python -m bench.replication
+```
+
+See [exact symbol lookup](symbol-tool.md) and [two-checkpoint verification](replication.md) for the expected evidence.
+
 ## Local inference
 
-The archived experiments used Qwen3 4B Instruct 2507, Q4_K_M, with llama.cpp build `b13368-7b923e60a` on a shared Apple Silicon Mac. The [download script](../scripts/fetch-model.sh) pins the [GGUF repository](https://huggingface.co/unsloth/Qwen3-4B-Instruct-2507-GGUF), revision, filename and checksum. The first download is about 2.5 GB. Review the model's license before use. The repository contains no weights, server keys or private user data.
+Experiments 1–25 and the CI loop used Qwen3 4B Instruct 2507, Q4_K_M. Experiments 26–28 used Qwen2.5 Coder 1.5B Instruct, Q4_K_M. Both ran with llama.cpp build `b13368-7b923e60a` on a shared Apple Silicon Mac. The [download script](../scripts/fetch-model.sh) pins the [GGUF repository](https://huggingface.co/unsloth/Qwen3-4B-Instruct-2507-GGUF), revision, filename and checksum. The first download is about 2.5 GB. Review the model's license before use. The repository contains no weights, server keys or private user data.
 
 Install [llama.cpp](https://github.com/ggml-org/llama.cpp/tree/master/tools/server) with `llama-server` on the path, and use a separate terminal for the server. The recorded server used Metal, one slot, 8,192 context tokens, no web UI, no reasoning channel, no prompt reuse by default and a loopback-only API key stored in `.local/bench.key`. The script runs in the foreground until interrupted.
 
@@ -105,6 +144,34 @@ python -m bench.live --layout repository --n 24 --seed 3267 --out runs/repositor
 python -m bench.live --layout guided --free --n 20 --seed 9059 --out runs/guided
 ```
 
+### Tool transfer, reference formats and native clients
+
+Run the following settings separately. [Control preparation](component-experiment.md), [row revision](row-experiment.md) and [label revision](label-experiment.md) explain how the checked-in input text was derived. Replaying the saved comparisons does not require the external encoders. The first five component tests time the decision on already prepared input. The live transport tests include conversion.
+
+```sh
+python -m bench.transfer_counts --out runs/transfer-counts.json
+python -m bench.live --layout transfer --n 16 --seed 4099 --out runs/transfer
+python -m bench.live --layout selective --n 24 --start 20 --seed 7307 --out runs/selective
+python -m bench.live --layout grids --n 12 --seed 4751 --out runs/grids
+python -m bench.live --layout journal --n 12 --seed 6151 --out runs/journal
+python -m bench.live --layout rowgrids --n 12 --seed 8407 --out runs/rowgrids
+python -m bench.live --layout rowlogs --n 12 --seed 9571 --out runs/rowlogs
+python -m bench.live --layout labellogs --n 12 --seed 10837 --out runs/labellogs
+python -m bench.host --layout logclient --out runs/logclient
+python -m bench.symbols --check-source
+python -m bench.host --layout symbols --out runs/symbols
+```
+
+The Git test uses a full clone and a [fixed source revision](git-experiment.md). `git grep` runs inside every timed tool request. The audit compares frozen indexes and needs no Git history. For the original and unrestricted adapters in tests 21, 22 and 24, build the two isolated [reference environments](host-experiment.md#experiment-22--limit-the-schema-then-test-fresh-requests) first. The unsuccessful modes are deliberately excluded from the released bridge.
+
+```sh
+python -m bench.host --layout host --baseline-cli .local/ref-21/bin/glyphwire --out runs/host
+python -m bench.host --layout guarded --cli .local/ref-22/bin/glyphwire --baseline-cli .local/ref-21/bin/glyphwire --out runs/guarded
+python -m bench.host --layout lookclient --baseline-cli .local/ref-21/bin/glyphwire --out runs/lookclient
+```
+
+Follow [the smaller model protocol](replication.md) after stopping the first server. Keep separate directories for the two checkpoints.
+
 After any run, audit and report it. Replace `runs/selection` below with the run you want to inspect. To build a local comparison viewer for your own runs, generate a report per directory using the same directory names as above. The viewer includes each registered suite that has a summary.
 
 ```sh
@@ -115,15 +182,42 @@ python -m bench.dashboard --root runs
 
 The saved preparation microbenchmark uses `python -m bench.preprocess --cycles 5 --out runs/preparation.json`. The two echo replays use `python -m bench.echo runs/instructions` and `python -m bench.echo runs/guided`. Neither command generates new model completions.
 
+### Additional local runs
+
+The [second checkpoint](replication.md) repeats logs, typed lookups and Git with the exact task order and tool responses. The [CI workflow](workflow.md) uses the optional Python Agents SDK to let a local model choose and call its tool. Both tests have separate replay and live commands. Keep the two GGUF servers on distinct ports or run them sequentially.
+
+## Browser checks and release assets
+
+The report embeds a licensed subset of D3. To rebuild the checked-in chart library, run `(cd bench/vendor && npm ci --ignore-scripts --no-fund --no-audit && node bundle.cjs)` with Node and npm. Rebuilding this bundle is optional.
+
+```sh
+npm install --prefix .local/ui --ignore-scripts --no-fund --no-audit playwright@1.66.1
+.local/ui/node_modules/.bin/playwright install chromium
+export NODE_PATH="$PWD/.local/ui/node_modules"
+make dashboard site
+.venv/bin/python scripts/check-scored-views.py
+node scripts/check-dashboard.cjs
+```
+
+The independent Python check recomputes counts, failures, phase timings and tail percentiles from raw observations. It fails on any disagreement with the embedded chart data. The report uses no external scripts or web fonts.
+
 The optional browser test targets both saved viewers. From a checkout with Playwright and Chromium available to Node, run `node scripts/check-dashboard.cjs`. It checks all comparisons in both scopes, keyboard selection, outcome filters, downloads, print layout and narrow screens. It rejects outbound HTTP requests. To refresh the checked-in PDF and preview on a machine with the same fonts, run the following and visually inspect both pages. Browser timestamps can change PDF bytes even if the content is identical.
 
 ```sh
 GLYPHWIRE_QA=1 node scripts/check-dashboard.cjs
+GLYPHWIRE_QA=1 node scripts/render-share.cjs
 cp .local/site-overview.png docs/report-preview.png
+cp .local/site-words.png docs/vocabulary.png
+uv build --wheel --python 3.12
+python scripts/package-release.py
+python scripts/check-package.py --full 3.11 3.12 3.13 3.14 3.15
+pdfinfo docs/share/glyphwire-linkedin.pdf
 pdfinfo output/pdf/glyphwire-brief.pdf
 ```
 
-The HTML report itself has no dependency on Node or a PDF renderer.
+The package test uses `uv` in disposable homes with spaces in their paths. It checks an offline wheel, a standalone zipapp with no site packages, dry run, installation and removal, a shadow module and a symbol server launched outside the project. With `--full` it installs the optional counter from binary wheels and runs the real MCP demo. This may download the requested Python versions, dependencies and first-use token tables.
+
+Review all eleven portrait slides and both brief pages after rendering. The HTML report itself has no dependency on Node or a PDF renderer. The release script verifies the wheel inventory and emits checksums alongside the local archives. It does not upload anything.
 
 ## Measurement limits
 

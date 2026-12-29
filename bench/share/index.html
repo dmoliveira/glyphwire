@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a2b27">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; img-src data:">
+<title>Glyphwire · Eleven slides on compact agent messages</title>
+<meta name="description" content="A short visual walkthrough of what worked and where token savings changed correct answers.">
+<link rel="canonical" href="https://dmoliveira.github.io/glyphwire/share/">
+<meta property="og:title" content="Glyphwire · Do fewer tokens mean faster agents?">
+<meta property="og:type" content="website">
+<meta property="og:description" content="A visual walkthrough of 29 local experiments, from two-letter replies to a filter that lost eight correct answers.">
+<meta property="og:url" content="https://dmoliveira.github.io/glyphwire/share/">
+<meta property="og:image" content="https://dmoliveira.github.io/glyphwire/assets/social.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Local Qwen3 4B used 67% fewer tokens on synthetic logs through Codex MCP, with 96 of 96 correct in both formats.">
+<meta name="twitter:card" content="summary_large_image">
+<style>__STYLE__</style>
+</head>
+<body>
+<header><a href="../" class="brand">__LOGO__ Glyphwire</a><div><a href="../">Full report</a><a href="../install/">Install ↗</a></div></header>
+<main>
+<div class="reader">
+<div class="viewport" id="frame">
+<div class="slides" id="deck">
+__SLIDES__
+</div>
+</div>
+<div class="pager"><button id="prev" aria-label="Previous page">←</button><div id="progress" role="group" aria-label="Choose a page"></div><span aria-live="polite" id="counter"></span><button id="next" aria-label="Next page">→</button></div>
+</div>
+<aside>
+<div class="kicker">Glyphwire &nbsp; / &nbsp; Research notes</div>
+<h1>Share the <em>results.</em></h1>
+<p>Eleven pages on the trade-off between shorter messages, speed and correct answers. Read the slides here or upload the PDF as a LinkedIn document.</p>
+<a class="primary" download href="glyphwire-linkedin.pdf">Download the carousel <span>PDF ↓</span></a>
+<div class="more"><a href="../assets/social.png" download>Cover image ↓</a><a href="https://github.com/dmoliveira/glyphwire/releases/download/v0.2.0/glyphwire-linkedin-images.zip">All ten PNGs ↓</a><a href="https://github.com/dmoliveira/glyphwire/releases/download/v0.2.0/glyphwire-brief.pdf">Research brief ↓</a></div>
+<div class="draft"><div><label for="post">Suggested post</label><a download href="linkedin.txt">Save text ↓</a></div>
+<textarea id="post" spellcheck="false" rows="7">__POST__</textarea>
+<div><button class="copy" id="copy">Copy post</button><span id="status" role="status">Edit before you copy.</span></div></div>
+<p class="source">Source <a href="https://github.com/dmoliveira/glyphwire">dmoliveira/glyphwire</a> · MIT &nbsp; / &nbsp; <a href="https://buy.stripe.com/8x200i8bSgVe3Vl3g8bfO00">Support via Stripe ↗</a></p>
+</aside>
+</main>
+<script>
+const $=id=>document.getElementById(id),slides=Array.from($("deck").children);
+let current=0;
+function render(i){
+ current=Math.max(0,Math.min(slides.length-1,i));
+ slides.forEach((el,n)=>{el.classList.toggle("active",current===n);$("progress").children[n].setAttribute("aria-pressed",String(current===n))});
+ $("prev").disabled=current===0;$("next").disabled=current===slides.length-1;
+ $("counter").textContent=(current+1)+" / "+slides.length;
+}
+slides.forEach((_,i)=>{const b=document.createElement("button");b.setAttribute("aria-label","Show page "+(i+1));b.onclick=()=>render(i);$("progress").append(b)});
+$("next").onclick=()=>render(current+1);$("prev").onclick=()=>render(current-1);
+addEventListener("keydown",e=>{if(e.target.tagName==="TEXTAREA"||e.altKey||e.ctrlKey||e.metaKey)return;
+ if(e.key==="ArrowRight")render(current+1);if(e.key==="ArrowLeft")render(current-1)});
+let start;
+$("frame").addEventListener("touchstart",e=>{start=e.touches[0]},{passive:true});
+$("frame").addEventListener("touchend",e=>{if(!start)return;const end=e.changedTouches[0],dx=end.clientX-start.clientX,dy=end.clientY-start.clientY;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5)render(current+(dx<0?1:-1));start=null},{passive:true});
+$("copy").onclick=async()=>{try{await navigator.clipboard.writeText($("post").value);$("status").textContent="Copied."}catch{ $("post").select();$("status").textContent="Text selected. Use Copy."}};
+$("post").oninput=()=>{$("status").textContent="Edits stay in this tab."};
+function size(){const width=$("frame").getBoundingClientRect().width;
+ $("deck").style.setProperty("--scale",width/1080)}
+new ResizeObserver(size).observe($("frame"));size();render(0);
+</script>
+</body></html>

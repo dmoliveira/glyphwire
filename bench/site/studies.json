@@ -117,5 +117,149 @@
     "goal": "Can one short example replace a full skill on fresh menus?",
     "result": "The short cue reached 62 correct attempts, above the original menu’s 44 but below terse commands at 66 and the full skill at 78. It lost 18 successes against terse commands.",
     "decision": "Prefer a constrained decoder for bounded choices. Keep the original workflow available."
+  },
+  "transfer": {
+    "name": "Six tool settings",
+    "phase": "Wider test",
+    "candidate": "Typed filter",
+    "example": "3 × identical log line",
+    "goal": "Will the gain from simple tables carry over to six tool types?",
+    "result": "Every payload could be reconstructed. The filter still lost eight correct answers, four in search and four on issue pages. All were guesses on missing targets.",
+    "decision": "Test an allowlist that touches only two line-oriented sources. Keep four tools unchanged."
+  },
+  "selective": {
+    "name": "Only two tools",
+    "phase": "Fresh cases",
+    "candidate": "Two-tool filter",
+    "example": "events + logs",
+    "goal": "Can a narrower policy protect quality?",
+    "result": "Filtering every tool gave 272 correct answers. Original data and selective filtering both reached 284. The two-tool policy saved 25.5% of tokens. Time saved ranged from −3.7% to +11.0% in the 95% interval.",
+    "decision": "Keep eligibility narrow. Timing is unresolved. The 95th percentile increased from 1.82 to 2.02 seconds."
+  },
+  "grids": {
+    "name": "ID vectors",
+    "phase": "Other formats",
+    "candidate": "ID vectors",
+    "example": "default + exceptions",
+    "goal": "What if each field appears as a separate vector, with changes keyed by ID?",
+    "result": "The packet used 57.3% fewer tokens than minified JSON. Correct answers dropped from 96 to 50. Both CSV and TOON preserved all 96. Reconstructing the table did not protect the model’s associations.",
+    "decision": "Reject this for live adapters. Put each ID next to its values, then retest on a different seed."
+  },
+  "journal": {
+    "name": "Log templates",
+    "phase": "Other tools",
+    "candidate": "JSON template",
+    "example": "line + rows",
+    "goal": "Can one template carry the variable parts of each log line?",
+    "result": "The template lost eight successes. RTK log produced the smallest packets but passed 58 of 96. Both Caveman components matched the original total of 94. This one-response experiment did not allow recovery calls.",
+    "decision": "Keep every value in order. Try ordinary text rows with fewer brackets on fresh logs."
+  },
+  "rowgrids": {
+    "name": "IDs with values",
+    "phase": "Fresh tables",
+    "candidate": "New rows",
+    "example": "id team office",
+    "goal": "Can a visible row prevent ID mix-ups?",
+    "result": "New rows and compact JSON both scored 96/96. CSV and TOON got 92. New rows used 36.3% fewer tokens than CSV and 39.4% fewer than TOON. The timing difference with CSV was uncertain.",
+    "decision": "Include real MCP transport in a fresh comparison. The clock here excluded encoding."
+  },
+  "rowlogs": {
+    "name": "Rows of values",
+    "phase": "Fresh logs",
+    "candidate": "Log rows",
+    "example": "00Z I mailbox retry",
+    "goal": "Does a short line of values work for logs too?",
+    "result": "Original and compact logs each scored 88/96. Six answers improved and six got worse. Caveman trim-2 reached 90. The smallest summaries came from RTK at 56/96.",
+    "decision": "Exclude this template from live adapters. Test keeping each changing label beside its value."
+  },
+  "labellogs": {
+    "name": "Keep log labels",
+    "phase": "Fresh logs",
+    "candidate": "Named fields",
+    "example": "worker=I event=retry",
+    "goal": "Can the model follow a sequence if field labels stay in each line?",
+    "result": "The new format kept every original success. It got 92/96, both Caveman components got 90 and RTK got 58. It used 36.6% fewer tokens than trim-2 and 60.2% more than RTK.",
+    "decision": "Offer this only for named, structured logs. The previous template got the same total but four different answers right. Test recovery separately."
+  },
+  "host": {
+    "name": "Real MCP client",
+    "phase": "Client trial",
+    "candidate": "All rows",
+    "example": "entries=rows",
+    "goal": "Are the savings large enough to pay for another process?",
+    "result": "Time fell 42.7% with conversion and the real MCP call. On one absent query in both orders, the model chose G with status 409 when the requested code was 429. That fails the quality check.",
+    "decision": "Keep the unrestricted format out of live adapters. Try preserving number-heavy tables exactly."
+  },
+  "guarded": {
+    "name": "Numeric guard",
+    "phase": "Client retest",
+    "candidate": "Numeric guard",
+    "example": "keep dense numbers",
+    "goal": "Does preserving fully varying or number-heavy tables solve the regression?",
+    "result": "The adapter kept all 24 metrics inputs untouched but the model guessed a rollback ID twice on a missing target. Direct JSON got 96 of 96. Both adapters got 94.",
+    "decision": "Reject this rule for live use. Test named log fields and exact lookups as separate contracts."
+  },
+  "logclient": {
+    "name": "Structured logs",
+    "phase": "Codex MCP",
+    "candidate": "Named logs",
+    "example": "jobs=labels",
+    "goal": "Does a shorter log still save time after paying for the adapter and the tool call?",
+    "result": "Both formats got 96/96 right. Tokens fell from 97,344 to 32,094. The tool call itself got slower, but the local model saved enough time to cut the total from 161.27 to 71.00 seconds.",
+    "decision": "Try this on a read-only stream of repeated records. Time a direct control and count any extra calls needed to recover details."
+  },
+  "lookclient": {
+    "name": "Typed lookup",
+    "phase": "Codex MCP",
+    "candidate": "Checked rows",
+    "example": "where={\"stage\":\"rollback\"}",
+    "goal": "What happens if a tool receives an explicit field and value?",
+    "result": "Both direct and checked results got 96/96 right. The adapter kept 24 missing cases unchanged and reformatted 72 unique hits. Unrestricted rows were faster but guessed twice. The checked p99 rose from 2.37 to 2.55 seconds.",
+    "decision": "Use the direct lookup if you only need an ID. Compact a whole table only if a model still needs the contents. This test supplied the condition to every arm."
+  },
+  "symbols": {
+    "name": "Git navigation",
+    "phase": "Codex MCP",
+    "candidate": "Compact JSON",
+    "example": "git grep",
+    "goal": "Can a model choose a symbol from an index built by Git on every request?",
+    "result": "JSON and compact JSON scored 92/96, but four answers got worse and four improved. The model guessed twice on the absent restore_events symbol. Short text used fewer tokens than both and scored 90/96.",
+    "decision": "Leave code indexes alone by default. Resolve exact names in the host when the scope is complete. Check semantic choices against source."
+  },
+  "coder-logs": {
+    "name": "1.5B · Logs",
+    "phase": "Coder rerun",
+    "candidate": "Named logs",
+    "example": "Qwen2.5 Coder",
+    "goal": "Do the named logs preserve every correct decision on a smaller coding model?",
+    "result": "Time fell 36.9% and tokens fell 66.7%. Both formats scored 58/96. The shorter logs lost four previously correct answers and gained four others. Both arms guessed on every missing case.",
+    "decision": "Check against the exact model and data you plan to use. Treat a missing match as a condition the host should check independently."
+  },
+  "coder-lookup": {
+    "name": "1.5B · Lookup",
+    "phase": "Coder rerun",
+    "candidate": "Checked rows",
+    "example": "Qwen2.5 Coder",
+    "goal": "Does a unique-match check guarantee a smaller model will choose the right ID?",
+    "result": "Scores fell from 42/96 to 34/96. Twenty answers got worse and twelve improved. All three arms reported matches for every missing target. Reducing time by 27.6% cannot offset those errors.",
+    "decision": "When a predicate is explicit, use a direct check. Do not ask a model to repeat a deterministic lookup."
+  },
+  "coder-git": {
+    "name": "1.5B · Git",
+    "phase": "Coder rerun",
+    "candidate": "Compact JSON",
+    "example": "Qwen2.5 Coder",
+    "goal": "Does the model still benefit from a smaller Git index?",
+    "result": "Compact JSON used 31.0% fewer tokens but took 99.8% more time. The score rose from 46/96 to 48/96 with ten prior successes lost. Short text used the fewest tokens and scored 56/96.",
+    "decision": "Use exact symbol lookup for named definitions. Compare with short text before adopting any broader index format."
+  },
+  "workflow": {
+    "name": "CI agent loop",
+    "phase": "Agent SDK",
+    "candidate": "Named logs",
+    "example": "unit_log(build)",
+    "goal": "If the model also decides which tool to call, how much of the saving remains?",
+    "result": "Both log formats scored 96/96. Total time fell 8.7% (95% interval 4.1% to 13.5%). The agent finished sooner in 57 pairs and later in 39. All 26,736 saved tokens came from the second turn.",
+    "decision": "TSV kept every cell and scored 86/96. For build 5466, the model returned shard 8 instead of job G. If the goal is simply a list of failed jobs, query the CI system directly."
   }
 }

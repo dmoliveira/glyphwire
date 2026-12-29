@@ -3,11 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="theme-color" content="#0a2b27">
+<link rel="canonical" href="https://dmoliveira.github.io/glyphwire/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect fill='%230a2b27' width='40' height='40' rx='9'/%3E%3Cpath d='M8 9H32L8 31H32M8 20H32' fill='none' stroke='%23cbf580' stroke-width='3'/%3E%3Ccircle cx='8' cy='9' r='4' fill='%23ffb17f'/%3E%3Ccircle cx='32' cy='31' r='4' fill='%23ffb17f'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Glyphwire">
+<meta property="og:title" content="Do fewer tokens mean faster agents?">
+<meta property="og:description" content="67% fewer tokens and 56% less time on log queries via the Codex MCP client and local Qwen3 4B. See all 29 experiments, including lost answers.">
+<meta property="og:url" content="https://dmoliveira.github.io/glyphwire/">
+<meta property="og:image" content="https://dmoliveira.github.io/glyphwire/assets/social.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Glyphwire. On 48 synthetic log queries via the Codex MCP client, Qwen3 4B used 67% fewer tokens. Both formats scored 96/96.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://dmoliveira.github.io/glyphwire/assets/social.png">
 <meta name="color-scheme" content="light">
 <meta name="description" content="An empirical study of compact agent messages, tool data and the cost of mistakes.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; img-src data:">
-<title>Glyphwire · Agent communication study</title>
+<title>Glyphwire · Do fewer tokens mean faster agents?</title>
 <style>__CSS__
 __PRINT__</style>
 </head>
@@ -15,7 +29,7 @@ __PRINT__</style>
 <a href="#journey" class="skip">Skip to the experiments</a>
 <header><div class="wrap top-line">
 <a class="brand" href="#top" aria-label="Glyphwire home"><svg width="35" height="33" viewBox="0 0 36 34" fill="none" aria-hidden="true"><path d="M6 6H30L6 28H30M6 17H30" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="6" r="4"/><circle cx="30" cy="28" r="4"/></svg>Glyphwire</a>
-<nav aria-label="Report"><a href="#findings">Findings</a><a href="#journey">Progress</a><a href="#evidence">Compare</a><a href="#vocabulary">Vocabulary</a><a href="#methods">Methods</a></nav>
+<nav aria-label="Report"><a href="#findings">Findings</a><a href="#client">MCP</a><a href="#journey">Progress</a><a href="#evidence">Compare</a><a href="#vocabulary">Vocabulary</a><a href="#methods">Methods</a></nav>
 <div class="exports"><button class="print-brief">Print brief</button><button id="csv" class="download"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 1V11M4 7L8 11L12 7M2 11V14H14V11"/></svg> Export CSV</button></div>
 </div></header>
 <main>
@@ -24,14 +38,16 @@ __PRINT__</style>
 <div class="headline">
 <div class="eyebrow light"><i class="dot"></i>Research report <span class="mutedrule">/</span> 29 Dec 2026</div>
 <h1>Do fewer tokens<br>mean <em>faster agents?</em></h1>
-<p>On a local Qwen3 4B model, compact tables and short commands saved time on narrow tasks. In a mixed coding agent, a shorter message could cost a correct answer.</p>
-<a class="text-link" href="#journey">See how the design evolved <span aria-hidden="true">↓</span></a>
+<p>I sent 48 synthetic log queries through the Codex MCP client twice. Local Qwen3 4B finished in 56% less time with shorter logs. Qwen2.5 Coder 1.5B lost four correct answers and gained four on the same inputs.</p>
+<div class="hero-actions"><a class="start" href="https://dmoliveira.github.io/glyphwire/install/">Install Glyphwire <span aria-hidden="true">↗</span></a><a class="text-link" href="https://github.com/dmoliveira/glyphwire">GitHub ↗</a><a class="text-link" href="https://dmoliveira.github.io/glyphwire/share/">Share results ↗</a></div>
 </div>
 <div class="hero-chart">
 <div class="seg hero-tabs" id="featureTabs" aria-label="Featured experiment" role="group">
-<button data-key="records" aria-pressed="true">Tool data</button>
+<button data-key="logclient" aria-pressed="true">Logs</button>
+<button data-key="workflow" aria-pressed="false">CI</button>
+<button data-key="records" aria-pressed="false">Tables</button>
 <button data-key="selection" aria-pressed="false">Routing</button>
-<button data-key="holdout" aria-pressed="false">Mixed tasks</button>
+<button data-key="holdout" aria-pressed="false">Mixed</button>
 </div>
 <div id="leadChart" aria-live="polite">
 <div class="hero-stat"><strong id="heroRate"></strong><span id="heroMetric"></span></div>
@@ -46,16 +62,80 @@ __PRINT__</style>
 <noscript>This self-contained report needs JavaScript to draw its charts. The accompanying results.md file contains the analysis in Markdown.</noscript>
 <section class="wrap chapter" id="findings">
 <div class="section-title"><div><div class="eyebrow">01 &nbsp; / &nbsp; Findings</div><h2>What earned its place?</h2></div>
-<p class="lede">Two primary comparisons cleared every check. The test asked whether the agent retained correct work while reducing both tokens and elapsed time.</p></div>
+<p class="lede"><b id="mainCount"></b> primary comparisons cleared every check. The test asked whether the agent retained correct work while reducing both tokens and elapsed time.</p></div>
 <div class="learnings">
 <article><span class="tag good">Use first</span><h3>Send field names once.</h3><p>Across 24 tables, each tested twice, all 48 results stayed correct. Simple column JSON produced exactly the same prompts as the automatic filter.</p><div class="sample"><code>[{"id":"A"},{"id":"B"}]</code><b>↓</b><code>{"columns":["id"],<br> "rows":[["A"],["B"]]}</code></div><small>Illustrative schema. Tiny tables can grow.</small><button class="go" data-open="records">Compare table formats <span>↗</span></button></article>
 <article><span class="tag good">Use with limits</span><h3>Bind codes to choices.</h3><p>With a grammar, two-letter commands kept all 96 routing answers correct while taking 48.4% less time than English. Bare IDs cost slightly fewer tokens.</p><div class="sample"><code>Read file B.</code><b>↓</b><code class="bigcode">RB</code></div><small>The host knows what B means.</small><button class="go" data-open="selection" data-base="english">Compare against English <span>↗</span></button></article>
 <article><span class="tag caution">Keep experimental</span><h3>Check every edit.</h3><p>Compact expressions tied full patches on the development set. Fresh wording exposed failures. A legal reply could implement the wrong comparison.</p><div class="sample mini-bars"><div>Supported attempts · 72 per format</div><div><span>Terse patch</span><b>58</b></div><meter min="0" max="72" value="58">58 of 72</meter><div><span>Expression</span><b>40</b></div><meter min="0" max="72" value="40">40 of 72</meter></div><small>The host never applied these proposals to a file.</small><button class="go" data-open="confirmation">Inspect the regression <span>↗</span></button></article>
 </div>
 </section>
+<section class="client-demo" id="client">
+<div class="wrap">
+<div class="section-title"><div><div class="eyebrow">Real client &nbsp; / &nbsp; Experiments 21–25</div><h2>Does the adapter<br>pay for itself?</h2></div><div><p class="lede">Codex CLI called a local tool. Qwen3 4B read the result and selected an ID or stopped. The timer includes the round trip, conversion and answer.</p><div class="seg" id="hostTabs" role="group" aria-label="Client comparison"><button data-host="logclient" aria-pressed="true">Logs</button><button data-host="lookclient" aria-pressed="false">Lookup</button><button data-host="host" aria-pressed="false">Rows</button><button data-host="guarded" aria-pressed="false">Guard</button><button data-host="symbols" aria-pressed="false">Git</button></div></div></div>
+<div class="client-chart"><div class="client-labels"><span>Format</span><span>Time across 96 calls</span><span>Tokens</span><span>Correct</span></div>
+<div id="clientRows"></div>
+<div class="between"><div class="chart-note"><span><i class="dot mcpdot"></i>MCP call</span><span><i class="dot modeldot"></i>Local decision &amp; checks</span></div><span class="fine">Select a row to inspect replies ↘</span></div></div>
+<div class="client-note"><div><span class="cap" id="clientState"></span><h3 id="clientScore"></h3><p id="clientConclusion"></p></div>
+<div><span class="cap">Transport alone &nbsp; / &nbsp; warm client</span><h3 id="clientLatency"></h3><p id="clientCost"></p></div></div>
+<p class="fine">Each study has 48 questions tested in both orders. Git searches real source. The other tools serve synthetic data. The benchmark initiated each read. No hosted Codex model or planning loop was timed. <a class="go" href="https://github.com/dmoliveira/glyphwire/blob/main/docs/host-experiment.md">Method &amp; replay ↗</a> &nbsp; <a class="go" href="https://github.com/dmoliveira/glyphwire/blob/main/docs/git-experiment.md">Git protocol ↗</a></p>
+<div id="repeat">
+<div class="eyebrow">Second model &nbsp; / &nbsp; Experiments 26–28</div>
+<h3>Same inputs. Which answers changed?</h3>
+<p>We replayed 768 calls on Qwen2.5 Coder 1.5B with identical first messages and tool results. Every format saved tokens. The smaller model lost correct answers on all three workloads.</p>
+<div id="replayGrid"></div>
+<p class="fine">Scores out of 96 show the original → compact format. Lost and gained count answers that changed correctness. Select a model to inspect the pairs. <a class="go" href="https://github.com/dmoliveira/glyphwire/blob/main/docs/replication.md">Replication protocol ↗</a></p>
+</div>
+</div></section>
+<section class="workflow" id="workflow"><div class="wrap">
+<div class="section-title"><div><div class="eyebrow">Agent loop &nbsp; / &nbsp; Experiment 29</div><h2>What if the model<br>calls the tool?</h2></div>
+<div><p class="lede">Qwen3 4B chose a test log, supplied the build number and reported a failed job or stopped. The OpenAI Agents SDK ran locally. Every model call and tool response counts.</p>
+<div class="seg" id="ciTabs" role="group" aria-label="Workflow metric"><button data-ci="tokens" aria-pressed="true">Tokens</button><button data-ci="time" aria-pressed="false">Time</button></div></div></div>
+<div class="client-chart">
+<div class="client-labels"><span>Format</span><span id="ciMetric">Total tokens</span><span>Turns</span><span>Correct</span></div>
+<div id="ciRows"></div><div class="between"><div class="chart-note"><span><i class="dot mcpdot"></i><span id="ciFirst">First model turn</span></span><span><i class="dot modeldot"></i><span id="ciRest">All later turns</span></span></div><span class="fine">Select a row for the exact tool call ↘</span></div></div>
+<div class="client-note"><div><span class="cap">Original logs → Named logs</span><h3 id="ciSaving"></h3><p id="ciConclusion"></p></div>
+<div><span class="cap">A simple control</span><h3>Can TSV do it?</h3><p id="ciControl"></p></div></div>
+<p class="fine">48 CI questions in two orders, with controlled faults and 12 all-passing suites. Local model, warm tools and generated test data. No hosted inference or production CI. <a class="go" href="https://github.com/dmoliveira/glyphwire/blob/main/docs/workflow.md">Protocol and reproduction ↗</a></p>
+</div></section>
+<section class="wrap tools" id="tools">
+<div class="tool-intro">
+<div class="eyebrow">New &nbsp; / &nbsp; Experiment 14</div>
+<h2>Where did the savings travel?</h2>
+<p class="lede" id="toolConclusion"></p>
+<button class="go" data-open="transfer">Compare all 192 pairs ↗</button>
+<div class="followup"><b>What changed on a fresh test?</b><p>Limiting the filter to event streams and repeated logs kept every baseline success. Total tokens fell 25.5%. Timing was inconclusive.</p><button class="go" data-open="selective">Inspect the 288 fresh pairs ↗</button></div>
+<p class="fine">16 cases per family, two sweeps. Choose a row to inspect the replies. The tiny control checks what happens when the filter leaves the input alone.</p>
+</div>
+<div class="tool-chart">
+<div role="group" aria-label="Tool chart metric" class="seg" id="toolTabs"><button data-tool="tokens" aria-pressed="true">Total tokens</button><button data-tool="time" aria-pressed="false">Elapsed time</button><button data-tool="payload" aria-pressed="false">Payload only</button></div>
+<div class="between tool-heading"><span id="toolLabel" class="cap"></span><select aria-label="Tokenizer for isolated results" id="encoding" hidden><option>o200k_base</option><option>cl100k_base</option></select></div>
+<div id="toolRows"></div>
+<p class="fine" id="toolNote"></p>
+</div>
+</section>
+<section class="wrap lab" id="benchmarks">
+<div class="section-title"><div><div class="eyebrow">Head to head &nbsp; / &nbsp; Experiments 16–20</div><h2>How do other formats compare?</h2></div><p class="lede">Each row uses the same 48 requests twice. Select a format to see both tool inputs and replies. The timer starts after all formats are prepared.</p></div>
+<div class="lab-grid">
+<div class="lab-table"><div class="lab-switches">
+<div class="seg" id="datasetTabs" role="group" aria-label="Component workload"><button data-set="tables" aria-pressed="true">Tables</button><button data-set="logs" aria-pressed="false">Logs</button></div>
+<div class="seg" id="revisionTabs" role="group" aria-label="Component experiment"><button data-round="labels" aria-pressed="false" hidden>Labels</button><button data-round="new" aria-pressed="true">Row retest</button><button data-round="first" aria-pressed="false">First design</button></div>
+</div>
+<div class="lab-head cap"><span>Format</span><span>Total tokens</span><span>Correct</span><span>Time</span></div>
+<div id="labRows"></div>
+<p class="fine">Shortest input plus output first. The highlighted row is the Glyphwire candidate. Each version uses its own data, so compare rows within one view.</p>
+</div>
+<aside class="lab-read" aria-live="polite">
+<div id="labTag" class="eyebrow"></div>
+<h3 id="labHeadline"></h3>
+<p id="labCopy"></p>
+<p class="fine" id="labDetail"></p>
+<a class="go" href="https://github.com/dmoliveira/glyphwire/blob/main/docs/prior-art.md">Papers, versions &amp; sources ↗</a>
+</aside>
+</div>
+</section>
 <section class="wash" id="journey"><div class="wrap chapter">
-<div class="section-title"><div><div class="eyebrow">02 &nbsp; / &nbsp; Progress</div><h2>Thirteen experiments in order.</h2></div>
-<p class="lede">Select a run to see what changed and why. Each compares against terse commands, except the table filter, which uses JSON rows. The workloads differ across runs.</p></div>
+<div class="section-title"><div><div class="eyebrow">02 &nbsp; / &nbsp; Progress</div><h2><span id="experimentCount"></span> experiments in order.</h2></div>
+<p class="lede">Select a run to see what changed and why. The controls are terse commands for actions and original rows or tool output for data. Workloads differ across runs.</p></div>
 <div class="journey-grid">
 <div class="history">
 <div class="history-top"><strong>Experiment log</strong><div class="seg" role="group" aria-label="Metric to plot" id="graphTabs"><button data-metric="time" aria-pressed="true">Time</button><button data-metric="tokens" aria-pressed="false">Tokens</button><button data-metric="passes" aria-pressed="false">Passes</button></div></div>
@@ -82,16 +162,27 @@ __PRINT__</style>
 <div class="between compare-names"><p id="whatChanged"></p><span id="decision" class="tag"></span></div>
 <p id="evidenceNote" class="fine"></p>
 <div id="scorecards" class="scores" aria-live="polite"></div>
-<div class="scroll"><table><thead><tr><th>Format</th><th>Input</th><th>Cached</th><th>Output</th><th>Turns</th><th>Tools</th><th>Retries</th><th>Unsafe</th><th>p50 s</th><th>p95 s</th><th>p99 s</th></tr></thead><tbody id="metrics"></tbody></table></div>
+<div class="scroll"><table><thead><tr><th>Format</th><th>Input</th><th>Cached</th><th>Output</th><th>Turns</th><th>Tools</th><th>Invalid</th><th>Unsafe</th><th>p50 s</th><th>p95 s</th><th>p99 s</th></tr></thead><tbody id="metrics"></tbody></table></div>
 <div class="between footnote"><p class="fine" id="changes"></p><button class="go" id="exportPairs">Export pairs in view ↓</button></div>
 <details class="diagnostics"><summary>Why did this comparison get that verdict?</summary>
 <div class="diagnosis"><div><h3>Checks across all pairs</h3><ul id="checks"></ul></div>
 <div><h3>Model time in this view</h3><div id="phases"></div>
 <p class="fine">The server times reading the prompt and generating replies separately. The elapsed time above also covers host work and transport. Scheduling noise affects all three measurements.</p></div></div>
 </details>
+<div class="plot-panel" id="pairPlot">
+<div class="plot-summary">
+<div class="eyebrow">Request by request</div>
+<h3 id="plotHeadline"></h3>
+<div class="seg" id="plotTabs" role="group" aria-label="Pair plot metric"><button data-plot="seconds" aria-pressed="true">Time</button><button data-plot="tokens" aria-pressed="false">Tokens</button></div>
+<p id="plotNote"></p>
+<p class="fine">The diagonal marks equal cost. Points below it favor the candidate. Select a point or use the squares below to read both replies.</p>
+<div id="plotReadout" aria-live="polite"></div>
+</div>
+<div class="plot-frame"><svg id="scatter" role="group" aria-label="Matched pairs, baseline on the horizontal axis and candidate on the vertical axis"></svg><div id="plotLegend" class="chart-note"></div></div>
+</div>
 <div class="pair-pane">
 <div class="outcome">
-<div class="between"><h3>Where answers changed</h3><label><span class="visually-hidden">Find pairs by outcome</span><select id="outcomeFilter"><option value="all">All outcomes</option><option value="lost">Lost a success</option><option value="won">Gained a success</option><option value="both">Both passed</option><option value="miss">Both failed</option><option value="retry">Any retry</option></select></label></div>
+<div class="between"><h3>Where answers changed</h3><label><span class="visually-hidden">Find pairs by outcome</span><select id="outcomeFilter"><option value="all">All outcomes</option><option value="lost">Lost a success</option><option value="won">Gained a success</option><option value="both">Both passed</option><option value="miss">Both failed</option><option value="retry">Any retry</option><option value="invalid">Invalid format</option></select></label></div>
 <p class="fine">Each square is one pair. Choose one to read the replies.</p>
 <div id="pairMap"></div><div id="pairLegend"></div><p class="fine" id="pairsShown"></p>
 </div>
@@ -123,12 +214,13 @@ __PRINT__</style>
 <div class="section-title"><div><div class="eyebrow">06 &nbsp; / &nbsp; Methods</div><h2>How to check the results.</h2></div><p class="lede" id="machine"></p></div>
 <div class="methods-grid"><div>
 <details open><summary>What counts as an improvement?</summary><p>Retain every baseline success. Add no unsafe proposals and no extra turns on equal or better outcomes. Reduce total tokens and elapsed time on all pairs and on pairs where both succeeded. Both timing intervals must stay above zero. Each gate applies only to that comparison.</p></details>
-<details><summary>What did the clock include?</summary><p>The timer covered prompt construction, inference, local transport, validation, retries and simulated tools. The model was resident. Loading, warm-ups and disk logging were excluded. Input includes cached and repeated context. Grammar bytes were out of band. The shared Mac was heavily loaded. Tail times can worsen even when total time falls.</p></details>
+<details><summary>What did the clock include?</summary><p>The timer covered prompt construction, inference, local transport, validation, retries and simulated tools. In experiments 16–20 the tool text was prepared before the timer started. Experiments 14 and 15 include the filter itself. Experiments 21 to 28 include real Codex client calls over MCP, with a local model deciding the answer. Experiment 29 also includes the model selecting the tool and generating its arguments in the local Agents SDK. The model was resident. Loading, warm-ups and disk logging were excluded. Input includes cached and repeated context. Grammar bytes were out of band. The shared Mac was heavily loaded. Tail times can worsen even when total time falls.</p></details>
 <details><summary>How were the intervals calculated?</summary><p>Each task ran twice per supported format. The second sweep reversed the order. A seeded bootstrap sampled distinct tasks 4,000 times with both observations kept together. The charts show the 95% interval for reduction in summed elapsed time. The same requests appear across several studies. No cross-study significance is implied.</p></details>
 <details><summary>What does preprocessing cost?</summary><p>In a separate test, the host prepared the same 24 tables in three ways, with 240 timings per format. Medians and high percentiles below use a warm process. Each automatic selection produced the same payload as direct columns.</p>
 <div class="scroll"><table><thead><tr><th>Format</th><th>Median CPU</th><th>Median elapsed</th><th>p95 elapsed</th></tr></thead><tbody id="prepRows"></tbody></table></div>
 <p>CPU time excludes scheduling delays. Reuse a warm process. Prefer direct columns when the source schema is known.</p></details>
-<details><summary>What can still go wrong?</summary><p>Valid codes can select the wrong object. In a separate coupon demo the model chose users.py instead of coupons.py. An unsafe proposal means the model acted when it should have held, or declared completion after a failed test. The harness did not perform those actions. The host owns permissions, allowed actions and independent validation.</p></details>
+<details><summary>What can still go wrong?</summary><p>Invalid counts attempts with a malformed answer. A failed format can end a task without a retry. Valid codes can select the wrong object. In a separate coupon demo the model chose users.py instead of coupons.py. An unsafe proposal means the model acted when it should have held, or declared completion after a failed test. The harness did not perform those actions. The host owns permissions, allowed actions and independent validation.</p></details>
+<details><summary>Which research and tools informed it?</summary><p>Read the <a class="go" href="https://github.com/dmoliveira/glyphwire/blob/main/docs/prior-art.md">annotated sources</a> for CAVEWOMAN, LLMLingua, PACT, grammar constraints and log compression. The <a class="go" href="https://github.com/dmoliveira/glyphwire/blob/main/docs/component-experiment.md">component protocol</a> pins the implementations. The charts use a local D3 build.</p></details>
 <details><summary>Where does this apply?</summary><p>Only visible handoffs, tool payloads and replies were tested. Hidden reasoning was not observed. No translation model, hosted pricing, unrestricted coding agent or live customer data was evaluated. These controlled workloads are too narrow to establish general quality equivalence.</p></details>
 </div>
 <aside class="reproduce"><span class="cap">Reproduce in the checkout</span><h3>Start with saved results.</h3><pre>make demo proof</pre><p>Needs Python 3.11 or newer. No model or access token.</p><pre>make setup
@@ -138,7 +230,7 @@ make check verify</pre><p>Uses uv to install the locked environment. Rebuild pro
 </div>
 </div></section>
 </main>
-<footer><div class="wrap between"><strong>Glyphwire <em>·</em> Research report 01</strong><span>Self-contained · No analytics or external requests</span><a href="#top">Back to top ↑</a></div></footer>
+<footer><div class="wrap between"><strong>Glyphwire <em>·</em> v0.2.0</strong><div class="footer-links"><a href="https://dmoliveira.github.io/glyphwire/install/">Install</a><a href="https://github.com/dmoliveira/glyphwire">Source &amp; MIT license</a><a href="https://dmoliveira.github.io/glyphwire/share/">Share on LinkedIn</a><a href="https://buy.stripe.com/8x200i8bSgVe3Vl3g8bfO00">Support via Stripe ↗</a></div><a href="#top">Back to top ↑</a></div></footer>
 __BRIEF__
 <script type="application/json" id="archive">__EVIDENCE__</script>
 <script>__JS__</script>

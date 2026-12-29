@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a2b27">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; img-src data:">
+<title>Glyphwire · Eleven slides on compact agent messages</title>
+<meta name="description" content="A short visual walkthrough of what worked and where token savings changed correct answers.">
+<link rel="canonical" href="https://dmoliveira.github.io/glyphwire/share/">
+<meta property="og:title" content="Glyphwire · Do fewer tokens mean faster agents?">
+<meta property="og:type" content="website">
+<meta property="og:description" content="A visual walkthrough of 29 local experiments, from two-letter replies to a filter that lost eight correct answers.">
+<meta property="og:url" content="https://dmoliveira.github.io/glyphwire/share/">
+<meta property="og:image" content="https://dmoliveira.github.io/glyphwire/assets/social.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Local Qwen3 4B used 67% fewer tokens on synthetic logs through Codex MCP, with 96 of 96 correct in both formats.">
+<meta name="twitter:card" content="summary_large_image">
+<style>:root{--ink:#0b2d28;--dark:#0a2b27;--lime:#cbf580;--orange:#ffae7c;--cream:#f7f7ef;--green:#096958;--red:#aa4528;--rule:#bdcdc2;--mono:Menlo,Consolas,"Liberation Mono",monospace;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:#eff1e8;color:var(--ink);font:17px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+header,main{width:min(1200px,90%);margin:auto}
+a{color:inherit;text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:5px}
+button{color:inherit;border:0;background:none;font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid #e48138;outline-offset:3px}
+header,.brand,header>div,.pager,#progress,.primary,.more,.draft>div,.top,.foot,.measure,.pairline,.subsection,.cardmark,.totals,.pointkey,.mini-row,.line-label,.menu-row{display:flex;align-items:center;justify-content:space-between}
+header{padding:22px 0;border-bottom:1px solid var(--rule);margin-bottom:38px}
+header>div{gap:24px;color:var(--green);font-size:15px;font-weight:550}
+.brand,.cardmark{font-size:26px;letter-spacing:-.055em;font-weight:650;gap:.35em}
+.brand svg,.cardmark svg{width:1.1em;height:1.05em;flex-shrink:0}
+.brand svg,.page:not(.forest) .cardmark svg{color:var(--green)}
+main{display:grid;grid-template-columns:1.12fr 1fr;align-items:start;gap:7%;margin-bottom:55px}
+.reader,aside{min-width:0}
+.reader{width:100%;margin:auto;max-width:max(490px,calc((100vh - 200px)*.8))}
+.viewport{width:100%;position:relative;aspect-ratio:4/5;overflow:hidden;border-radius:10px;box-shadow:0 1px 3px #17352b19,0 21px 45px -18px #12382738}
+.slides{transform:scale(var(--scale,1));transform-origin:left top;width:1080px;position:absolute;inset:0 auto auto 0}
+.pager{gap:14px;padding-top:21px}
+.pager>button{border:1px solid #acbeb0;border-radius:50%;height:44px;width:44px;font-size:22px}
+.pager>button:disabled{opacity:.4;cursor:default}
+.pager>button:hover:enabled{background:#d5e3ce}
+#progress{justify-content:center;margin-left:auto}
+#progress button{padding:15px 4px}
+#progress button:after{content:"";display:block;width:9px;height:9px;border-radius:30px;background:#bacabf}
+#progress button[aria-pressed=true]:after{width:24px;background:var(--green)}
+#counter{margin-right:auto;font:13px var(--mono)}
+aside{align-self:center;color:#496458}
+.kicker,.eyeline{font:600 12px/1.4 var(--mono);color:var(--green);text-transform:uppercase;letter-spacing:.1em}
+h1,h2,p{margin:0}
+h1{font-size:clamp(41px,4.65vw,69px);font-weight:570;letter-spacing:-.065em;color:var(--ink);line-height:1.08;margin:16px 0}
+em{font:italic 1.02em/1 Georgia,"Times New Roman",serif;letter-spacing:-.05em;color:var(--green)}
+.primary{padding:16px 22px;color:var(--cream);background:var(--ink);border-radius:10px;font-weight:560;margin-top:24px}
+.primary:hover,.copy:hover{background:var(--green);text-decoration:none}
+.primary span{color:var(--lime);font:14px var(--mono)}
+.more{gap:12px;flex-wrap:wrap}
+.more,.draft a,.source a{color:var(--green);font-size:14px;font-weight:550}
+.more{padding:13px 0 21px}
+.draft{padding-block:18px;border-block:1px solid var(--rule)}
+.draft label{font-weight:590;color:var(--ink)}
+textarea{display:block;border:1px solid #c0ccc1;background:#fffffa;padding:14px;width:100%;max-width:100%;border-radius:9px;resize:vertical;margin:12px 0 15px;line-height:1.5;color:var(--ink);font:15px/1.5 var(--sans)}
+.copy{font:560 14px var(--sans);background:var(--ink);color:var(--cream);padding:11px 21px;border-radius:22px}
+#status,.source,.source a{font-size:13px}
+.source{margin-top:18px}
+@media(max-width:925px){main{gap:4.5%;grid-template-columns:1fr 1fr}aside{font-size:16px}.more,.draft a,.source a{font-size:13px}.reader{margin-top:0;position:sticky;top:22px}}
+@media(max-width:745px){header{margin-bottom:24px;padding:15px 0}.brand{font-size:21px}header>div{font-size:13px;gap:13px}main{display:flex;flex-direction:column;gap:38px;max-width:540px}.reader{position:static;max-width:100%}.pager{gap:6px}.pager>button{height:38px;width:38px}#progress button{padding:12px 3px}.primary{font-size:15px}h1{font-size:44px}#status{max-width:55%}}
+@media(max-width:365px){.brand{font-size:18px}header>div{font-size:12px;gap:9px}#progress button{padding:12px 2px}#counter{font-size:11px}}
+/* The same vector page drives the phone viewer, print file and PNG exports. */
+.page{width:1080px;height:1350px;position:relative;flex-direction:column;display:none;overflow:hidden;padding:62px 76px 60px;background:var(--cream);color:var(--ink);font:40px/1.28 var(--sans);letter-spacing:-.024em;font-variant-numeric:tabular-nums}
+.page.active{display:flex}
+.page.forest{color:var(--cream);background:radial-gradient(ellipse at right bottom,#16483d 0,#0a2b27 72%)}
+.page.melon{background:#ffdfc8}
+.page.glow{background:var(--lime)}
+.top{padding-bottom:30px;border-bottom:2px solid #a6baae}
+.cardmark{font-size:41px;gap:12px}
+.eyeline,.page .kicker{font-size:24px;letter-spacing:.06em}
+.foot{border-top:2px solid #a6baae;padding-top:24px;color:var(--green);font:24px/1.35 var(--mono);letter-spacing:-.01em;margin-top:auto}
+.foot span:last-child{display:flex;align-items:center;gap:15px}
+.foot i{display:inline-block;width:18px;height:18px;border-radius:50%;background:var(--green)}
+.forest .foot,.forest .top{border-color:#50746a}
+.forest .foot{color:#bedacd}
+.forest .foot i{background:var(--orange)}
+.forest .kicker,.forest .eyeline,.forest svg,.forest em{color:var(--lime)}
+.melon .foot,.melon .top{border-color:#d19f7e}
+.melon em,.melon .foot,.melon .eyeline,.melon .kicker{color:#943e26}
+.melon .foot i{background:var(--red)}
+.glow .top,.glow .foot{border-color:#8eb45e}
+.page h2{font-size:90px;line-height:1.015;letter-spacing:-.062em;font-weight:565;margin:48px 0 26px}
+.page h2 em{font-size:1.04em}
+.page .lead{font-size:39px;line-height:1.27;letter-spacing:-.032em}
+.page .minor{font-size:33px;line-height:1.34;color:#3e5b50;letter-spacing:-.02em}
+.page.forest .minor{color:#c9dfd2}
+.page .strong{font-weight:620}
+.page .small{font-size:30px}
+.page code{font:normal .94em var(--mono);letter-spacing:-.03em}
+.page .block{padding:38px 42px;background:#e5ece1;border-radius:24px;margin-block:38px}
+.forest .block{background:#153f36;border:2px solid #40635a}
+.page .kicker{margin-bottom:23px}
+.cover h2{font-size:116px;margin-top:76px}
+.cover .lead{color:#cbe0d3;max-width:840px}
+.cover .feature{margin:42px 0 33px}
+.cover .giant{font-size:161px;line-height:1;letter-spacing:-.075em;font-weight:565;color:var(--lime)}
+.cover .giant em{margin-left:16px;font-size:72px;letter-spacing:-.04em;white-space:nowrap}
+.cover .token-rail{margin:38px 0 28px}
+.token-rail{display:block;background:#31564c;position:relative;height:50px}
+.token-rail:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(2.5% - 6px),#0f332c calc(2.5% - 6px) 2.5%)}
+.token-rail i{display:block;background:var(--lime);height:100%}
+.cover .measure{font:32px var(--mono);color:var(--cream)}
+.cover .measure b{font-weight:550;color:var(--lime)}
+.page .menu{background:var(--dark);color:var(--cream);padding:33px 46px 30px;margin:32px 0 30px}
+.menu .kicker{color:#b4cdc0}
+.menu-row{justify-content:flex-start;gap:36px;font:37px/1.32 var(--mono);padding:11px 20px;border-radius:12px;letter-spacing:-.035em}
+.menu-row b{width:73px}
+.menu-row.on{background:var(--lime);color:var(--ink)}
+.menu .pairline{margin-top:22px;border-top:1px solid #52786b;padding-top:21px;font-size:31px;color:#b4cdc0}
+.menu .pairline code{font-size:44px;color:var(--lime)}
+.speed{margin:42px 0 33px}
+.speed .measure{font-weight:550;font-size:36px;margin-bottom:11px}
+.speed .measure span:last-child{font:33px var(--mono)}
+.speed .rail{background:#dde5db;height:30px;margin-bottom:26px;border-radius:5px}
+.speed .rail i{display:block;background:#7f9e92;border-radius:inherit;height:100%}
+.speed .rail:last-child i{background:var(--green)}
+.speed .measure:nth-last-child(2){color:var(--green)}
+.highlight{color:var(--green);font-weight:630}
+.forest .highlight{color:var(--lime)}
+.matrixdemo{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:24px;padding:38px 36px!important}
+.matrixdemo>div{min-width:0}
+.matrixdemo .kicker{font-size:21px;color:#cadfd1}
+.matrixdemo code{display:block;font-size:30px;line-height:1.52}
+.matrixdemo code b{color:var(--orange);font-weight:550}
+.matrixdemo strong{font-size:48px;font-weight:500;color:var(--lime)}
+.totals{gap:42px;align-items:flex-start;margin-bottom:36px}
+.totals>div{flex:1;line-height:1.12}
+.totals b{font-size:72px;letter-spacing:-.065em;display:block;margin-bottom:11px;font-weight:600}
+.totals span{font-size:32px;letter-spacing:-.03em}
+.forest .totals b{color:var(--lime)}
+.points{display:grid;grid-template-columns:repeat(16,1fr);gap:10px;margin:37px 0 24px}
+.points i,.pointkey i{display:block;aspect-ratio:1;border-radius:7px;background:#155b4d}
+.points .bad,.pointkey .bad{background:#bb4729}
+.points .gain,.pointkey .gain{background:#6964a5}
+.points .neither,.pointkey .neither{background:#e9bda2;border:2px solid #cb9f82}
+.pointkey{display:grid;grid-template-columns:1fr 1fr;gap:14px 30px;margin-bottom:34px}
+.pointkey span{display:flex;align-items:center;gap:15px;font-size:33px;font-weight:490}
+.pointkey i{width:30px}
+.smallchart{margin:28px 0 26px}
+.smallchart .line-label{color:var(--green);text-transform:uppercase;font:23px var(--mono);letter-spacing:.025em;margin-bottom:17px}
+.mini-row{display:grid;grid-template-columns:211px minmax(0,1fr) 133px 157px;gap:23px;border-top:2px solid var(--rule);font-size:34px;min-height:67px}
+.mini-row .rail{height:27px;background:#e1e8df}
+.mini-row .rail i{display:block;height:100%;background:var(--green)}
+.mini-row b,.mini-row code{text-align:right;font-size:32px}
+.mini-row code{letter-spacing:-.07em}
+.mini-row.regressed code{color:var(--red);font-weight:700}
+.note-rule{padding-left:29px;border-left:6px solid var(--green)}
+.melon .note-rule{border-color:var(--red)}
+.forest .note-rule{border-color:var(--orange)}
+.two .totals{margin:28px 0 28px}
+.two .totals b{font-size:74px}
+.two .measure{padding:15px 0;gap:15px;font-size:36px;border-block-start:2px solid #55746d}
+.two .measure b{color:var(--lime);font:35px var(--mono);letter-spacing:-.045em}
+.two:not(.forest) .measure b,.two:not(.forest) .totals b{color:var(--green)}
+.two .block{padding:30px 40px 18px;margin-block:30px}
+.glow h2{font-size:96px}
+.trial .mini-row{min-height:73px;grid-template-columns:235px minmax(0,1fr) 139px 145px}
+.trial .mini-row:last-child{color:var(--green);font-weight:700}
+.trial .mini-row:last-child .rail i{background:var(--green)}
+.trial .rail i{background:#87a99a}
+.trial h2{font-size:84px}
+.trial .lead+.minor{margin-top:24px}
+.steps{list-style:none;padding:0;margin:32px 0}
+.steps li{border-top:2px solid #8eb45e;display:flex;align-items:baseline;gap:30px;padding-block:14px;font-size:40px}
+.steps b{font:26px var(--mono);color:var(--green)}
+.link-box{font-size:36px;font-weight:590;letter-spacing:-.035em;padding:27px 40px;background:var(--ink);color:var(--cream);border-radius:20px}
+.link-box .kicker{color:var(--lime);margin:0 0 8px}
+.link-box a{display:block}
+.page .link-box+.minor{font-size:30px;color:#174c3c;margin-top:21px}
+@page{size:1080px 1350px;margin:0}
+@media print{
+ :root{--sans:"Helvetica Neue",Helvetica,Arial,sans-serif}
+ *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ body,main,.reader,.viewport,.slides{position:static;display:block;transform:none;width:1080px;max-width:none;height:auto;aspect-ratio:auto;overflow:visible;box-shadow:none;border-radius:0;margin:0;padding:0}
+ header,aside,.pager{display:none!important}
+ .page{display:flex;break-inside:avoid}
+ .page+.page{break-before:page}
+}
+</style>
+</head>
+<body>
+<header><a href="../" class="brand"><svg width="40" height="38" viewBox="0 0 40 38" aria-hidden="true">
+<path d="M7 7H33L7 31H33M7 19H33" stroke="currentColor" fill="none" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="7" cy="7" r="4.8" fill="#f69861"/><circle cx="33" cy="31" r="4.8" fill="#f69861"/></svg> Glyphwire</a><div><a href="../">Full report</a><a href="../install/">Install ↗</a></div></header>
+<main>
+<div class="reader">
+<div class="viewport" id="frame">
+<div class="slides" id="deck">
+<section class="page forest cover" aria-label="Page 1 of 11"><div class="top"><div class="cardmark"><svg width="40" height="38" viewBox="0 0 40 38" aria-hidden="true">
+<path d="M7 7H33L7 31H33M7 19H33" stroke="currentColor" fill="none" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="7" cy="7" r="4.8" fill="#f69861"/><circle cx="33" cy="31" r="4.8" fill="#f69861"/></svg> Glyphwire</div><div class="eyeline">Agent communication</div></div><div class="sheet-body">
+<h2>Do fewer tokens<br>mean <em>faster<br>AI agents?</em></h2>
+<p class="lead">I sent the same log queries through a real Codex MCP client in two formats.</p>
+<div class="feature">
+<div class="giant">67.0% <em>fewer tokens</em></div>
+<div class="token-rail"><i style="width:32.970%"></i></div>
+<div class="measure"><span>48 log queries, tested twice</span><b>96 / 96 correct</b></div>
+</div>
+<p class="minor">Local Qwen3 4B. Synthetic logs. Both formats got every answer right.</p></div><div class="foot"><a href="https://dmoliveira.github.io/glyphwire/">dmoliveira.github.io/glyphwire</a><span><i></i>01 / 11</span></div></section>
+<section class="page" aria-label="Page 2 of 11"><div class="top"><div class="cardmark"><svg width="40" height="38" viewBox="0 0 40 38" aria-hidden="true">
+<path d="M7 7H33L7 31H33M7 19H33" stroke="currentColor" fill="none" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="7" cy="7" r="4.8" fill="#f69861"/><circle cx="33" cy="31" r="4.8" fill="#f69861"/></svg> Glyphwire</div><div class="eyeline">The vocabulary</div></div><div class="sheet-body">
+<h2>Can an agent reply<br>with <em>two letters?</em></h2>
+<p class="lead">The host offers a small menu. You still ask your question in plain English.</p>
+<div class="block menu">
+<div class="kicker">Which file handles billing?</div>
+<div class="menu-row"><b>RA</b> src/cart.py</div>
+<div class="menu-row on"><b>RB</b> src/billing.py</div>
+<div class="menu-row"><b>H</b> No match or no permission</div>
+<div class="pairline"><span>Example reply</span><code>RB</code></div>
+</div>
+<p class="lead"><span class="highlight">23 of 26</span> read codes fit one token across three tokenizers.</p>
+<p class="minor" style="margin-top:30px">The menu also costs tokens. The host checks each request before it acts.</p></div><div class="foot"><a href="https://dmoliveira.github.io/glyphwire/">dmoliveira.github.io/glyphwire</a><span><i></i>02 / 11</span></div></section>
+<section class="page" aria-label="Page 3 of 11"><div class="top"><div class="cardmark"><svg width="40" height="38" viewBox="0 0 40 38" aria-hidden="true">
+<path d="M7 7H33L7 31H33M7 19H33" stroke="currentColor" fill="none" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="7" cy="7" r="4.8" fill="#f69861"/><circle cx="33" cy="31" r="4.8" fill="#f69861"/></svg> Glyphwire</div><div class="eyeline">Routing</div></div><div class="sheet-body">
+<h2>What does <em>faster</em><br>mean here?</h2>
+<p class="lead">The model answered 48 routing questions twice. Each reply had to fit a grammar.</p>
+<div class="speed">
+<div class="kicker">Total time &nbsp; / &nbsp; Correct out of 96</div>
+<div class="measure"><span>English sentences</span><span>107.58 s · 96/96</span></div><div class="rail"><i style="width:100.000%"></i></div><div class="measure"><span>Terse commands</span><span>67.33 s · 92/96</span></div><div class="rail"><i style="width:62.586%"></i></div><div class="measure"><span>Two-letter codes</span><span>55.54 s · 96/96</span></div><div class="rail"><i style="width:51.623%"></i></div>
+</div>
+<p class="lead">Codes saved <b class="highlight">48.4%</b> of elapsed time against full English sentences. Against terse commands the saving was <b class="highlight">17.5%</b>.</p>
+<p class="minor" style="margin-top:30px">Bare IDs saved another 24 tokens in total and got two fewer answers right.</p></div><div class="foot"><a href="https://dmoliveira.github.io/glyphwire/">dmoliveira.github.io/glyphwire</a><span><i></i>03 / 11</span></div></section>
+<section class="page forest" aria-label="Page 4 of 11"><div class="top"><div class="cardmark"><svg width="40" height="38" viewBox="0 0 40 38" aria-hidden="true">
+<path d="M7 7H33L7 31H33M7 19H33" stroke="currentColor" fill="none" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="7" cy="7" r="4.8" fill="#f69861"/><circle cx="33" cy="31" r="4.8" fill="#f69861"/></svg> Glyphwire</div><div class="eyeline">Tool tables</div></div><div class="sheet-body">
+<h2>One simple win.<br><em>Send field names once.</em></h2>
+<p class="lead">The tool returned many rows with identical keys. The filter put the keys in a header.</p>
+<div class="block matrixdemo">
+<div><div class="kicker">Repeated fields</div><code><b>id</b> A &nbsp; <b>state</b> ok<br><b>id</b> B &nbsp; <b>state</b> ok<br><b>id</b> C &nbsp; <b>state</b> fail</code></div>
+<strong>→</strong><div><div class="kicker">Columns</div><code><b>id &nbsp; state</b><br>A &nbsp;&nbsp; ok<br>B &nbsp;&nbsp; ok<br>C &nbsp;&nbsp; fail</code></div>
+</div>
+<div class="totals"><div><b>38.2%</b><span>fewer total tokens<br>28,862 → 17,846</span></div><div><b>23.4%</b><span>less total time<br>41.77 s → 31.99 s</span></div></div>
+<p class="minor note-rule">All 48 answers stayed correct. At the 95th percentile, the wait rose from 1.24 to 1.58 seconds.</p></div><div class="foot"><a href="https://dmoliveira.github.io/glyphwire/">dmoliveira.github.io/glyphwire</a><span><i></i>04 / 11</span></div></section>
+<section class="page melon" aria-label="Page 5 of 11"><div class="top"><div class="cardmark"><svg width="40" height="38" viewBox="0 0 40 38" aria-hidden="true">
+<path d="M7 7H33L7 31H33M7 19H33" stroke="currentColor" fill="none" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="7" cy="7" r="4.8" fill="#f69861"/><circle cx="33" cy="31" r="4.8" fill="#f69861"/></svg> Glyphwire</div><div class="eyeline">Mixed tasks</div></div><div class="sheet-body">
+<h2>Two agents got<br><em>56 out of 80.</em></h2>
+<p class="lead">A tie hid eight correct answers that the compact agent lost.</p>
+<div class="points" role="img" aria-label="80 matched pairs. 48 both passed, 16 both failed, eight lost and eight gained."><i class="both"></i><i class="both"></i><i class="bad"></i><i class="bad"></i><i class="bad"></i><i class="bad"></i><i class="bad"></i><i class="bad"></i><i class="both"></i><i class="both"></i><i class="both"></i><i class="both"></i><i class="neither"></i><i class="neither"></i><i class="both"></i><i class="both"></i><i class="gain"></i><i class="gain"></i><i class="bad"></i><i class="bad"></i><i class="both"></i><i class="both"></i><i class="both"></i><i class="both"></i><i class="both"></i><i class="both"></i><i class="neither"></i><i class="neither"></i><i class="both"></i><i class="both"></i><i class="both"></i><i class="both"></i><i class="both"></i><i class="both"></i><i class="neither"></i><i class="neither"></i><i class="both"></i><i class="both"></i><i class="both"></i><i class="both"></i><i class="gain"></i><i class="gain"></i><i class="both"></i><i class="both"></i><i class="both"></i><i class="both"></i><i class="both"></i><i class="both"></i><i class="neither"></i><i class="neither"></i><i class="neither"></i><i class="neither"></i><i class="neither"></i><i class="neither"></i><i class="both"></i><i class="both"></i><i class="gain"></i><i class="gain"></i><i class="gain"></i><i class="gain"></i><i class="both"></i><i class="both"></i><i class="both"></i><i class="both"></i><i class="both"></i><i class="both"></i><i class="both"></i><i class="both"></i><i class="both"></i><i class="both"></i><i class="both"></i><i class="both"></i><i class="neither"></i><i class="neither"></i><i class="both"></i><i class="both"></i><i class="both"></i><i class="both"></i><i class="neither"></i><i class="neither"></i></div>
+<div class="pointkey">
+<span><i></i>48 both passed</span><span><i class="neither"></i>16 both failed</span>
+<span><i class="bad"></i>8 lost successes</span><span><i class="gain"></i>8 new successes</span>
+</div>
+<p class="lead note-rule">The compact agent also made ten extra model calls and used <b>8.85% more tokens.</b></p>
+<p class="minor" style="margin-top:32px">Each square compares both agents on the same task in the same sweep.</p></div><div class="foot"><a href="https://dmoliveira.github.io/glyphwire/">dmoliveira.github.io/glyphwire</a><span><i></i>05 / 11</span></div></section>
+<section class="page" aria-label="Page 6 of 11"><div class="top"><div class="cardmark"><svg width="40" height="38" viewBox="0 0 40 38" aria-hidden="true">
+<path d="M7 7H33L7 31H33M7 19H33" stroke="currentColor" fill="none" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="7" cy="7" r="4.8" fill="#f69861"/><circle cx="33" cy="31" r="4.8" fill="#f69861"/></svg> Glyphwire</div><div class="eyeline">Six tool settings</div></div><div class="sheet-body">
+<h2>What if every value<br><em>can be restored?</em></h2>
+<p class="lead">I tried six kinds of tool data. All could be restored.</p>
+<div class="smallchart">
+<div class="line-label"><span>Tokens saved</span><span>Correct out of 32</span></div>
+<div class="mini-row"><div>Worker logs</div><div class="rail"><i style="width:64.072%"></i></div><b>64.1%</b><code>32 → 32</code></div><div class="mini-row"><div>JSON Lines</div><div class="rail"><i style="width:46.029%"></i></div><b>46.0%</b><code>32 → 32</code></div><div class="mini-row regressed"><div>Issue pages</div><div class="rail"><i style="width:35.975%"></i></div><b>36.0%</b><code>28 → 24</code></div><div class="mini-row regressed"><div>Search hits</div><div class="rail"><i style="width:30.303%"></i></div><b>30.3%</b><code>32 → 28</code></div><div class="mini-row"><div>Inventory</div><div class="rail"><i style="width:23.03%"></i></div><b>23.0%</b><code>32 → 32</code></div><div class="mini-row"><div>Tiny object</div><div class="rail"><i style="width:0.0%"></i></div><b>0.0%</b><code>32 → 32</code></div>
+</div>
+<p class="lead">The filter saved <b class="highlight">40.7%</b> of total tokens. Correct answers fell from <b>188 to 180</b> out of 192.</p>
+<p class="minor" style="margin-top:26px">All eight new mistakes were false matches.</p></div><div class="foot"><a href="https://dmoliveira.github.io/glyphwire/">dmoliveira.github.io/glyphwire</a><span><i></i>06 / 11</span></div></section>
+<section class="page forest two" aria-label="Page 7 of 11"><div class="top"><div class="cardmark"><svg width="40" height="38" viewBox="0 0 40 38" aria-hidden="true">
+<path d="M7 7H33L7 31H33M7 19H33" stroke="currentColor" fill="none" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="7" cy="7" r="4.8" fill="#f69861"/><circle cx="33" cy="31" r="4.8" fill="#f69861"/></svg> Glyphwire</div><div class="eyeline">A fresh test</div></div><div class="sheet-body">
+<h2>So I narrowed<br><em>the rule.</em></h2>
+<p class="lead">On fresh cases, I filtered event streams and repeated logs. Four tools kept their original text.</p>
+<div class="block">
+<div class="kicker">Same 144 cases twice &nbsp; / &nbsp; correct</div>
+<div class="measure"><span>Original results</span><b>284 / 288</b></div>
+<div class="measure"><span>Filter all six tools</span><b>272 / 288</b></div>
+<div class="measure"><span>Filter only two</span><b>284 / 288</b></div>
+</div>
+<div class="totals"><div><b>25.5%</b><span>fewer total tokens<br>than the original</span></div><div><b>0</b><span>previously correct<br>answers lost</span></div></div>
+<p class="minor note-rule">The timing result was inconclusive. The 95% interval for time saved ran from −3.7% to +11.0%.</p></div><div class="foot"><a href="https://dmoliveira.github.io/glyphwire/">dmoliveira.github.io/glyphwire</a><span><i></i>07 / 11</span></div></section>
+<section class="page trial" aria-label="Page 8 of 11"><div class="top"><div class="cardmark"><svg width="40" height="38" viewBox="0 0 40 38" aria-hidden="true">
+<path d="M7 7H33L7 31H33M7 19H33" stroke="currentColor" fill="none" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="7" cy="7" r="4.8" fill="#f69861"/><circle cx="33" cy="31" r="4.8" fill="#f69861"/></svg> Glyphwire</div><div class="eyeline">Table retest</div></div><div class="sheet-body">
+<h2>Keep each ID<br><em>next to its values.</em></h2>
+<p class="lead">Separating IDs and values lost 46 correct answers. I tried 48 fresh tables, twice each.</p>
+<div class="smallchart">
+<div class="line-label"><span>Total tokens</span><span>Correct out of 96</span></div>
+<div class="mini-row"><div>JSON</div><div class="rail"><i style="width:100.000%"></i></div><b>69,806</b><code>96/96</code></div><div class="mini-row"><div>TOON</div><div class="rail"><i style="width:63.794%"></i></div><b>44,532</b><code>92/96</code></div><div class="mini-row"><div>CSV</div><div class="rail"><i style="width:60.631%"></i></div><b>42,324</b><code>92/96</code></div><div class="mini-row"><div>ID vectors</div><div class="rail"><i style="width:42.681%"></i></div><b>29,794</b><code>48/96</code></div><div class="mini-row"><div>New rows</div><div class="rail"><i style="width:38.647%"></i></div><b>26,978</b><code>96/96</code></div>
+</div>
+<p class="lead">New rows moved constants into the header and used <b class="highlight">61.4% fewer tokens</b> than compact JSON.</p>
+<p class="minor">The time difference with CSV was inconclusive. This test excluded conversion time.</p></div><div class="foot"><a href="https://dmoliveira.github.io/glyphwire/">dmoliveira.github.io/glyphwire</a><span><i></i>08 / 11</span></div></section>
+<section class="page forest two" aria-label="Page 9 of 11"><div class="top"><div class="cardmark"><svg width="40" height="38" viewBox="0 0 40 38" aria-hidden="true">
+<path d="M7 7H33L7 31H33M7 19H33" stroke="currentColor" fill="none" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="7" cy="7" r="4.8" fill="#f69861"/><circle cx="33" cy="31" r="4.8" fill="#f69861"/></svg> Glyphwire</div><div class="eyeline">Codex MCP client</div></div><div class="sheet-body">
+<h2>Does it pay for<br><em>the extra step?</em></h2>
+<p class="lead">The benchmark called the tool. Local Qwen3 4B answered 48 log queries twice. Time includes the Codex MCP call.</p>
+<div class="block">
+<div class="measure"><span>Original logs</span><b>161.27 s</b></div>
+<div class="measure"><span>Glyphwire</span><b>71.00 s</b></div>
+</div>
+<div class="totals"><div><b>56.0%</b><span>less total time<br>with the adapter</span></div><div><b>96 / 96</b><span>correct answers<br>in both formats</span></div></div>
+<p class="minor note-rule">The same logs on Qwen2.5 Coder 1.5B scored 58/96 both ways. Four correct answers were lost and four gained.</p></div><div class="foot"><a href="https://dmoliveira.github.io/glyphwire/">dmoliveira.github.io/glyphwire</a><span><i></i>09 / 11</span></div></section>
+<section class="page two" aria-label="Page 10 of 11"><div class="top"><div class="cardmark"><svg width="40" height="38" viewBox="0 0 40 38" aria-hidden="true">
+<path d="M7 7H33L7 31H33M7 19H33" stroke="currentColor" fill="none" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="7" cy="7" r="4.8" fill="#f69861"/><circle cx="33" cy="31" r="4.8" fill="#f69861"/></svg> Glyphwire</div><div class="eyeline">Local agent loop</div></div><div class="sheet-body">
+<h2>Now let the model<br><em>call the tool.</em></h2>
+<p class="lead">Local Qwen3 4B chose a tool, read a CI log and reported a failed job or stopped. I used the OpenAI Agents SDK.</p>
+<div class="block">
+<div class="kicker">Total tokens &nbsp; / &nbsp; Correct out of 96</div>
+<div class="measure"><span>Original</span><b>111,746 · 96/96</b></div><div class="measure"><span>TSV</span><b>96,528 · 86/96</b></div><div class="measure"><span>Glyphwire</span><b>85,010 · 96/96</b></div>
+</div>
+<div class="totals"><div><b>23.9%</b><span>fewer tokens<br>than original logs</span></div><div><b>192</b><span>model turns with<br>Glyphwire</span></div></div>
+<p class="minor note-rule">Total time fell 8.7%. The 95% interval for time saved was +4.1% to +13.5%.</p></div><div class="foot"><a href="https://dmoliveira.github.io/glyphwire/">dmoliveira.github.io/glyphwire</a><span><i></i>10 / 11</span></div></section>
+<section class="page glow" aria-label="Page 11 of 11"><div class="top"><div class="cardmark"><svg width="40" height="38" viewBox="0 0 40 38" aria-hidden="true">
+<path d="M7 7H33L7 31H33M7 19H33" stroke="currentColor" fill="none" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="7" cy="7" r="4.8" fill="#f69861"/><circle cx="33" cy="31" r="4.8" fill="#f69861"/></svg> Glyphwire</div><div class="eyeline">Your experiment</div></div><div class="sheet-body">
+<h2>Try it on one<br><em>tool you own.</em></h2>
+<p class="lead">I made Glyphwire open source so you can run the comparison on your own workload.</p>
+<ol class="steps">
+<li><b>01</b>Start with a read-only task.</li>
+<li><b>02</b>Include cases with no correct choice.</li>
+<li><b>03</b>Count the instructions and retries.</li>
+<li><b>04</b>Check every answer that changed.</li>
+</ol>
+<div class="link-box">
+<div class="kicker">Interactive report &amp; source</div>
+<a href="https://dmoliveira.github.io/glyphwire/">dmoliveira.github.io/glyphwire</a>
+<a href="https://github.com/dmoliveira/glyphwire">github.com/dmoliveira/glyphwire</a>
+</div>
+<p class="minor">Two local Qwen models · Synthetic tasks + Git<br>Hosted coding assistant speed remains untested.</p></div><div class="foot"><a href="https://dmoliveira.github.io/glyphwire/">dmoliveira.github.io/glyphwire</a><span><i></i>11 / 11</span></div></section>
+</div>
+</div>
+<div class="pager"><button id="prev" aria-label="Previous page">←</button><div id="progress" role="group" aria-label="Choose a page"></div><span aria-live="polite" id="counter"></span><button id="next" aria-label="Next page">→</button></div>
+</div>
+<aside>
+<div class="kicker">Glyphwire &nbsp; / &nbsp; Research notes</div>
+<h1>Share the <em>results.</em></h1>
+<p>Eleven pages on the trade-off between shorter messages, speed and correct answers. Read the slides here or upload the PDF as a LinkedIn document.</p>
+<a class="primary" download href="glyphwire-linkedin.pdf">Download the carousel <span>PDF ↓</span></a>
+<div class="more"><a href="../assets/social.png" download>Cover image ↓</a><a href="https://github.com/dmoliveira/glyphwire/releases/download/v0.2.0/glyphwire-linkedin-images.zip">All ten PNGs ↓</a><a href="https://github.com/dmoliveira/glyphwire/releases/download/v0.2.0/glyphwire-brief.pdf">Research brief ↓</a></div>
+<div class="draft"><div><label for="post">Suggested post</label><a download href="linkedin.txt">Save text ↓</a></div>
+<textarea id="post" spellcheck="false" rows="7">I made a tool call slower. The log task took 56% less time.
+
+I started Glyphwire with a question. Could an AI agent reply “RB” instead of “Read file B” and save time?
+
+That worked for a small menu of choices. The bigger gain came from changing what the agent reads.
+
+I sent 48 synthetic log queries through the Codex MCP client twice, reversing the order. A local Qwen3 4B model had to find the right ID or say there was no match. Glyphwire moved repeated information into a header and kept the changing labels beside their values.
+
+• Total tokens fell from 97,344 to 32,094.
+• Total time fell from 161.27 to 71.00 seconds, including the tool call and conversion.
+• Both formats got 96 of 96 right.
+
+I repeated it on Qwen2.5 Coder 1.5B. The same inputs produced 58/96 in both formats, with four losses and four gains.
+
+On mixed coding tasks, both agents scored 56/80. The compact version lost eight correct answers, gained eight others and needed ten extra model calls. An accuracy average hid all of that.
+
+What if the model chooses and calls the tool too? I ran 48 CI questions twice using the OpenAI Agents SDK with local Qwen3 4B. Both formats scored 96/96. Across all turns, Glyphwire used 23.9% fewer tokens and took 8.7% less time. It finished sooner on 57 attempts and later on 39.
+
+Seven of 29 primary comparisons passed every check. The report lets you open individual pairs, see what changed and compare against simple alternatives like CSV.
+
+These are controlled tests on two local models from one family. The benchmark initiated the Codex reads. I haven’t measured the speed of a hosted Codex model or a full developer session.
+
+Explore the data https://dmoliveira.github.io/glyphwire/
+Try the open-source CLI and MCP adapter https://github.com/dmoliveira/glyphwire
+
+Which tool output would you test next?
+
+#AIEngineering #AIAgents #OpenSource
+</textarea>
+<div><button class="copy" id="copy">Copy post</button><span id="status" role="status">Edit before you copy.</span></div></div>
+<p class="source">Source <a href="https://github.com/dmoliveira/glyphwire">dmoliveira/glyphwire</a> · MIT &nbsp; / &nbsp; <a href="https://buy.stripe.com/8x200i8bSgVe3Vl3g8bfO00">Support via Stripe ↗</a></p>
+</aside>
+</main>
+<script>
+const $=id=>document.getElementById(id),slides=Array.from($("deck").children);
+let current=0;
+function render(i){
+ current=Math.max(0,Math.min(slides.length-1,i));
+ slides.forEach((el,n)=>{el.classList.toggle("active",current===n);$("progress").children[n].setAttribute("aria-pressed",String(current===n))});
+ $("prev").disabled=current===0;$("next").disabled=current===slides.length-1;
+ $("counter").textContent=(current+1)+" / "+slides.length;
+}
+slides.forEach((_,i)=>{const b=document.createElement("button");b.setAttribute("aria-label","Show page "+(i+1));b.onclick=()=>render(i);$("progress").append(b)});
+$("next").onclick=()=>render(current+1);$("prev").onclick=()=>render(current-1);
+addEventListener("keydown",e=>{if(e.target.tagName==="TEXTAREA"||e.altKey||e.ctrlKey||e.metaKey)return;
+ if(e.key==="ArrowRight")render(current+1);if(e.key==="ArrowLeft")render(current-1)});
+let start;
+$("frame").addEventListener("touchstart",e=>{start=e.touches[0]},{passive:true});
+$("frame").addEventListener("touchend",e=>{if(!start)return;const end=e.changedTouches[0],dx=end.clientX-start.clientX,dy=end.clientY-start.clientY;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5)render(current+(dx<0?1:-1));start=null},{passive:true});
+$("copy").onclick=async()=>{try{await navigator.clipboard.writeText($("post").value);$("status").textContent="Copied."}catch{ $("post").select();$("status").textContent="Text selected. Use Copy."}};
+$("post").oninput=()=>{$("status").textContent="Edits stay in this tab."};
+function size(){const width=$("frame").getBoundingClientRect().width;
+ $("deck").style.setProperty("--scale",width/1080)}
+new ResizeObserver(size).observe($("frame"));size();render(0);
+</script>
+</body></html>

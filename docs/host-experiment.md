@@ -16,7 +16,7 @@ Use an empty temporary home and project. Start an ephemeral read-only thread. Ne
 Use seed 11471, four families (builds, delivery, staff, metrics), 12 tasks per family, 12 missing targets overall, and two reversed sweeps. Score **all 96 pairs**. Report lost and gained successes and extra turns even on a tie. Use the [existing decision rule](transfer-experiment.md#decision-rule), including both pooled and jointly correct attempts. Record tail latency separately. All decisions and input counts are from the local model. Do not extrapolate to a complete coding session. Replay verifies MCP data and prompts without contacting the app or loading the model.
 
 ```sh
-python -m bench.host --smoke --out runs/host-smoke
+python -m bench.host --smoke --layout logclient
 python -m bench.host --layout host --baseline-cli .local/ref-21/bin/glyphwire --out runs/host
 python -m bench.audit runs/host
 python -m bench.report runs/host

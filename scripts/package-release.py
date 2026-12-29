@@ -63,7 +63,7 @@ def release(assets):
             raise ValueError("stale package description")
     images = {
         f"glyphwire-{i:02}.png": (DIST / f"slides/glyphwire-{i:02}.png").read_bytes()
-        for i in range(1, 9)
+        for i in range(1, 12)
     }
     assets.extend(
         [
