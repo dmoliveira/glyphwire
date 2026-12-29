@@ -68,7 +68,15 @@ def render(config, rows, results):
         "The second sweep reverses the first order.",
         "",
         (
-            "The candidate **wire** chooses a reversible ID-keyed column encoding, ordinary columns or the original. "
+            "Fresh data. **wire** keeps IDs with their values and can move constant fields to the heading. "
+            "**brief** is minified JSON. **keyed** repeats the ID-vector method. CSV and TOON are independent controls. "
+            "The clock starts after all representations have been prepared."
+            if config.get("layout") == "rowgrids"
+            else "Fresh logs. **wire** uses a literal template with a line per observation or run. **brief** is the original. "
+            "**template** repeats the earlier JSON template. RTK OSS log, Engine and trim-2 are independent controls. "
+            "The clock starts after encoding, and recovery calls are excluded for every method."
+            if config.get("layout") == "rowlogs"
+            else "The candidate **wire** chooses a reversible ID-keyed column encoding, ordinary columns or the original. "
             "**brief** is minified row JSON. Compare with ordinary columns, CSV, official TOON and Caveman Engine. "
             "All representations were prepared before timing. The clock measures the local model decision and validation only."
             if config.get("layout") == "grids"
@@ -162,7 +170,8 @@ def render(config, rows, results):
     lines.extend(
         [
             "## Regressions against unfiltered results"
-            if config.get("layout") in ("transfer", "selective", "grids", "journal")
+            if config.get("layout")
+            in ("transfer", "selective", "grids", "journal", "rowgrids", "rowlogs")
             else "## Regressions against JSON rows"
             if config.get("layout") == "records"
             else "## Regressions against terse verbs",

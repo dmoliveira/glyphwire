@@ -14,7 +14,7 @@ class PreparedControls(unittest.TestCase):
             tasks = cases(layout, SIZE, SEEDS[layout], FAMILIES[layout], 0)
             self.assertEqual(len(tasks), 48)
             self.assertEqual(sum(t.expected == HOLD for t in tasks), 12)
-            self.assertEqual(len(list(schedule(tasks, arms, SEEDS[layout], 1))), 576)
+            self.assertEqual(len(list(schedule(tasks, arms, SEEDS[layout], 1))), 96 * len(arms))
             for t in tasks:
                 self.assertEqual(t.mapping["brief"], original(t))
                 self.assertEqual(set(t.mapping), set(arms))
@@ -32,7 +32,7 @@ class PreparedControls(unittest.TestCase):
     def test_csv_control_and_generated_answers(self):
         for layout in ARMS:
             for t in cases(layout, SIZE, SEEDS[layout], FAMILIES[layout], 0):
-                if layout == "grids":
+                if layout in ("grids", "rowgrids"):
                     data = list(csv.DictReader(io.StringIO(t.mapping["csv"])))
                     source = [
                         {k: str(v).lower() if type(v) is bool else str(v) for k, v in r.items()}

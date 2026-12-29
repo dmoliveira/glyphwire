@@ -60,24 +60,26 @@ def main():
     p.add_argument("--bin", type=Path, required=True, help="folder with rtk and cave-bench")
     p.add_argument("--toon", type=Path, required=True, help="official SDK dist/index.mjs")
     p.add_argument("--out", type=Path, required=True, help="new fixture directory")
+    p.add_argument("--layouts", nargs="+", choices=list(FAMILIES), default=list(FAMILIES))
     args = p.parse_args()
     folder = args.bin.resolve()
     args.out.mkdir(parents=True, exist_ok=False)
     count = counter()
-    for layout, families in FAMILIES.items():
+    for layout in args.layouts:
+        families = FAMILIES[layout]
         tasks = [example(f, i, SEEDS[layout]) for i in range(SIZE) for f in families]
         cave = pipe(
             [folder / "cave-bench"], [{"text": original(t), "query": t.request} for t in tasks]
         )
-        if layout == "grids":
+        if layout in ("grids", "rowgrids"):
             toon = pipe(["node", HERE / "toon.mjs", args.toon.resolve()], [t.rows for t in tasks])
         with (args.out / f"{layout}.jsonl").open("x") as stream:
             for i, (task, external) in enumerate(zip(tasks, cave, strict=True)):
-                if layout == "grids":
+                if layout in ("grids", "rowgrids"):
                     external["toon"] = toon[i]
                 else:
                     external["rtk"] = rtk(folder / "rtk", original(task))
-                texts = variants(task, external, count)
+                texts = variants(task, external, count, layout)
                 print(
                     dump(
                         dict(

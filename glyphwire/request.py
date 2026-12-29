@@ -5,7 +5,7 @@ from dataclasses import dataclass
 from json import JSONDecoder
 
 from ._json import MAX_BYTES, dump, load
-from .compact import compact
+from .compact import FORMATS, compact
 from .records import optimize
 
 
@@ -46,6 +46,8 @@ def filter_request(
     body: bytes, *, tools: set[str], count: Callable[[str], int], minimum=8, format=None
 ):
     """Filter only host-authenticated named tool records. Never forward data."""
+    if format is not None and format not in FORMATS:
+        raise ValueError("unsupported request format")
     unchanged = FilteredRequest(body)
     if not tools or len(body) > MAX_BYTES:
         return unchanged

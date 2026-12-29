@@ -243,6 +243,8 @@ def main():
             "fixed",
             "plain",
             "alltools",
+            "keyed",
+            "template",
             "csv",
             "toon",
             "engine",

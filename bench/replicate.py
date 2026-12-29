@@ -12,9 +12,10 @@ def digest(value):
     return hashlib.sha256(value.encode()).hexdigest()
 
 
-def compare(first, second):
+def compare(first, second, layouts=None):
     out = {}
-    for layout, arms in ARMS.items():
+    for layout in layouts or ARMS:
+        arms = ARMS[layout]
 
         def load(folder, name=layout):
             return [
@@ -43,8 +44,9 @@ if __name__ == "__main__":
     p.add_argument("second", type=Path)
     p.add_argument("--first", type=Path, default=ROOT)
     p.add_argument("--out", type=Path)
+    p.add_argument("--layouts", nargs="+", choices=list(ARMS))
     args = p.parse_args()
-    output = json.dumps(compare(args.first, args.second), indent=2) + "\n"
+    output = json.dumps(compare(args.first, args.second, args.layouts), indent=2) + "\n"
     if args.out:
         with args.out.open("x") as stream:
             stream.write(output)

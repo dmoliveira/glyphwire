@@ -27,7 +27,13 @@ ARMS = {
     "grids": ("brief", "columns", "csv", "toon", "engine", "wire"),
     "journal": ("brief", "runs", "rtk", "engine", "trim", "wire"),
 }
-SEEDS = {"grids": 4751, "journal": 6151}
+FAMILIES.update(rowgrids=FAMILIES["grids"], rowlogs=FAMILIES["journal"])
+ARMS.update(
+    rowgrids=("brief", "csv", "toon", "keyed", "wire"),
+    rowlogs=("brief", "rtk", "engine", "trim", "template", "wire"),
+)
+SEEDS = {"grids": 4751, "journal": 6151, "rowgrids": 8407, "rowlogs": 9571}
+REVISED = ("rowgrids", "rowlogs")
 SIZE = 12
 
 
@@ -145,16 +151,22 @@ def csv_table(t):
     return out.getvalue().removesuffix("\n")
 
 
-def variants(t, controls, count):
+def variants(t, controls, count, layout):
     """Only tool text varies. Test every round trip before model inference."""
     raw = original(t)
     grids = t.family in FAMILIES["grids"]
-    texts = {"brief": raw, "engine": controls["engine"]}
+    texts = {"brief": raw}
+    if layout != "rowgrids":
+        texts["engine"] = controls["engine"]
     if grids:
         texts.update(toon=controls["toon"], csv=csv_table(t))
     else:
         texts.update(rtk=controls["rtk"], trim=controls["trim"])
     modes = {"columns": "json", "wire": "keyed"} if grids else {"runs": "log", "wire": "trace"}
+    if layout == "rowgrids":
+        modes = {"keyed": "keyed", "wire": "rows"}
+    elif layout == "rowlogs":
+        modes = {"template": "trace", "wire": "lines"}
     for arm, mode in modes.items():
         result = compact(raw, count, format=mode)
         if expand_compact(result.text, result.kind) != raw or result.after > result.before:
@@ -192,7 +204,9 @@ def cases(layout, n, seed, families, start):
 def check_controls(layout):
     count = counter()
     for t in cases(layout, SIZE, SEEDS[layout], FAMILIES[layout], 0):
-        if set(t.mapping) != set(ARMS[layout]) or t.mapping != variants(t, t.mapping, count):
+        if set(t.mapping) != set(ARMS[layout]) or t.mapping != variants(
+            t, t.mapping, count, layout
+        ):
             raise ValueError("control packets changed")
 
 

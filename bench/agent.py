@@ -80,6 +80,8 @@ class Agent:
                 "selective",
                 "grids",
                 "journal",
+                "rowgrids",
+                "rowlogs",
             )
             else (arm, "delta")
         )

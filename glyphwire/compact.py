@@ -8,9 +8,11 @@ from itertools import groupby
 from ._json import MAX_BYTES, check_text, dump, load
 from .factor import factor, pattern, unfactor, unpattern
 from .records import MAX_COLUMNS, MAX_ROWS, Choice, _columns
+from .rowwise import line_table, restore_lines, restore_rows, row_choices
 
-FORMATS = ("json", "jsonl", "log", "keyed", "trace")
-KINDS = ("tree", "minified", "jsonl", "runs", "keyed", "pattern")
+FORMATS = ("json", "jsonl", "log", "rows", "lines")
+LAB = ("keyed", "trace")  # Replay only. Never enable on a live tool adapter.
+KINDS = ("tree", "minified", "jsonl", "runs", "keyed", "pattern", "rows", "lines")
 _TABLE = {"columns", "rows"}
 
 
@@ -119,6 +121,10 @@ def expand_compact(text: str, kind: str) -> str:
         return text
     if kind not in KINDS:
         raise ValueError("unknown compact format")
+    if kind == "rows":
+        return restore_rows(text)
+    if kind == "lines":
+        return restore_lines(text)
     packet = _parse(text)
     if kind == "keyed":
         return unfactor(packet)
@@ -141,19 +147,28 @@ def expand_compact(text: str, kind: str) -> str:
 
 def compact(raw: str, count: Callable[[str], int], minimum=8, *, format="json") -> Choice:
     """Optimize supported data if the measured saving warrants it. Never truncate."""
-    if type(minimum) is not int or minimum < 0 or format not in FORMATS:
+    if type(minimum) is not int or minimum < 0 or format not in FORMATS + LAB:
         raise ValueError("invalid format or minimum")
     check_text(raw)
     before = count(raw)
     try:
-        if format in ("log", "trace"):
+        if format in ("log", "trace", "lines"):
             original = raw
             options = [("runs", _runs(raw))]
+            if format == "lines":
+                try:
+                    options.append(("lines", line_table(raw)))
+                except ValueError:
+                    pass
             if format == "trace":
                 try:
                     options.append(("pattern", pattern(raw)))
                 except ValueError:
                     pass
+        elif format == "rows":
+            value = _parse(raw)
+            original = dump(value)
+            options = [("rows", text) for text in row_choices(value)]
         else:
             jsonl = format == "jsonl"
             value = _lines(raw) if jsonl else _parse(raw)
