@@ -96,3 +96,17 @@ After seeing a copy error in the first 400 fresh requests, we will try the direc
 ### Git follow-up after the first replay
 
 The first prototype mixed lists and counts in a single menu. The type check caught this error, leaving it with zero useful answers. Separating the two menu types returned 206 correct answers. A restriction on the first character of a path still caused 13 avoidable holds on four diffs containing dotfiles. Preserve both results. Try a host-only index of sorted byte paths, with integer slots for the evaluator and exact path recovery in the host. Explicitly reject control characters, invalid UTF-8 and unsafe path components. Retain both methods on the same 64 diffs. Test new paths with spaces, dotfiles and non-ASCII text in an isolated repository. This is a correction on observed failures, with no independent generalization claim.
+
+### Three unrelated histories, frozen before collecting change data
+
+After the same-project correction we fixed the evaluator at [a8c936f](https://github.com/dmoliveira/glyphwire/tree/a8c936f) and resolved these public release tags. We will evaluate the preceding 100 first-parent comparisons ending at each commit. The scope is fixed. Keep empty diffs, changes to unusual names and negative results. No vocabulary, threshold, query or implementation changes are allowed for this comparison.
+
+| Project | Last commit |
+|---|---|
+| [Requests v2.32.5](https://github.com/psf/requests/releases/tag/v2.32.5) | `b25c87d7cb8d6a18a37fa12442b5f883f9e41741` |
+| [Flask 3.1.2](https://github.com/pallets/flask/releases/tag/3.1.2) | `2c1b30d0503cfb064f1cb252e6614a06915a362a` |
+| [pytest 8.4.2](https://github.com/pytest-dev/pytest/releases/tag/8.4.2) | `bfae4224fd554d3d7f2c277a4cc092b6ec6af3ae` |
+
+Use the same four questions and compare the literal and indexed versions on identical inputs. Require no wrong replies, no accepted delivery faults and at least 95% of answerable requests answered correctly **in every project**. Report the number of nonzero counts and nonempty lists separately. A literal `tests/` question is about that exact directory, regardless of a project's test layout. Count an otherwise unambiguous answer lost to input size, list size, path policy or an empty diff as a missed answer. Only a difference between the broad and modified-only Python sets is a necessary hold. Use the same four alterations per nonempty comparison and reverse the record order as a control. A failure to collect a project prevents a positive verdict.
+
+Use temporary, public, read-only Git object data. Do not check out or run third-party code. Store revision IDs, aggregate results and the evaluator identities without file names, file bodies, commit messages or contributor information. These are 300 dependent, selected comparisons, not independent population samples. Report each project separately. No model calls, performance claims or field error estimates.
