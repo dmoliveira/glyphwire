@@ -51,3 +51,5 @@ Score all entries and separately report those with no normalized match in traini
 ### Second family
 
 Repeat the same frozen test of replies with SmolLM2 1.7B Q4 if local resources permit. Report it separately on the same cases with its own tokenizer. Do not pool repetitions or model families as additional distinct questions.
+
+The first pass stopped before reporting because the Stack Overflow control uses single quotes for the YAML version. The importer now accepts both version headers. No example text, scoring or classifier changed.

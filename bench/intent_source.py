@@ -37,7 +37,12 @@ def labels(data, part):
     current = None
     examples = []
     for n, line in enumerate(lines, 1):
-        if not line.strip() or line.strip() in ('version: "2.0"', "nlu:", "examples: |"):
+        if not line.strip() or line.strip() in (
+            'version: "2.0"',
+            "version: '2.0'",
+            "nlu:",
+            "examples: |",
+        ):
             continue
         if line.startswith("- "):
             if line.startswith("- intent: "):
