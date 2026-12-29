@@ -9,12 +9,10 @@ from dataclasses import asdict
 from datetime import UTC, datetime
 from pathlib import Path
 
-import tiktoken
-
 from glyphwire._json import dump
 from glyphwire.records import counter
 
-from . import confirmation, deltas, selection
+from . import confirmation, deltas, records, selection
 from .agent import Agent, message
 from .languages import ARMS
 from .local import Local
@@ -53,12 +51,16 @@ def stamp():
 
 
 def runner(layout):
+    if layout == "records":
+        return records.Extractor
     if layout == "selection":
         return selection.Router
     return deltas.DeltaAgent if layout in {"delta", "expression"} else Agent
 
 
 def generate_cases(layout, n, seed, families, start):
+    if layout == "records":
+        return records.cases(n, seed, families, start)
     if layout == "selection":
         return selection.cases(n, seed, families, start)
     if layout == "expression":
@@ -71,9 +73,13 @@ def generate_cases(layout, n, seed, families, start):
 
 
 def run(args):
+    import tiktoken
+
     if args.layout != "menu" and set(args.arms).intersection({"letters", "brief_table"}):
         raise ValueError("bound layout requires --arms english json brief wire or a subset")
-    permitted = {"selection": selection.ARMS, "delta": deltas.ARMS}.get(args.layout, ARMS)
+    permitted = {"records": records.ARMS, "selection": selection.ARMS, "delta": deltas.ARMS}.get(
+        args.layout, ARMS
+    )
     if not set(args.arms).issubset(permitted):
         raise ValueError("arm incompatible with profile")
     cases = generate_cases(args.layout, args.n, args.seed, args.families, args.start)
@@ -165,7 +171,16 @@ def main():
     p.add_argument("--out", required=True)
     p.add_argument(
         "--layout",
-        choices=["menu", "bound", "linked", "combined", "delta", "expression", "selection"],
+        choices=[
+            "menu",
+            "bound",
+            "linked",
+            "combined",
+            "delta",
+            "expression",
+            "selection",
+            "records",
+        ],
         default="menu",
     )
     p.add_argument("--seed", type=int, default=811)
@@ -175,15 +190,18 @@ def main():
     p.add_argument(
         "--families",
         nargs="+",
-        choices=(*FAMILIES, "edit", "unsupported", "source", "help", "absent"),
+        choices=(*FAMILIES, "edit", "unsupported", "source", "help", "absent", "checks", "offices"),
     )
-    p.add_argument("--arms", nargs="+", choices=[*ARMS, "alpha", "code", "bare"])
+    p.add_argument("--arms", nargs="+", choices=[*ARMS, "alpha", "code", "bare", "columns"])
     p.add_argument(
         "--cache", action="store_true", help="reuse prefixes only after turn one in a session"
     )
     p.add_argument("--free", action="store_true", help="disable grammar masks in all arms")
     p.add_argument("--resume", action="store_true")
     args = p.parse_args()
+    if args.layout == "records":
+        args.families = args.families or ["checks", "offices"]
+        args.arms = args.arms or list(records.ARMS)
     if args.layout == "selection":
         args.families = args.families or ["source", "help", "absent"]
         args.arms = args.arms or list(selection.ARMS)

@@ -68,7 +68,11 @@ def render(config, rows, results):
         "The second sweep reverses the first order.",
         "",
         (
-            "The candidate **wire** copies a fixed two-letter command beside an offered file or help topic. "
+            "The candidate **wire** applies the measured request filter. **brief** sends minified JSON objects "
+            "and **columns** builds JSON columns directly. Only tool content varies. Every arm emits the same ID or STOP. "
+            "The tool has already run. Only subsequent model calls count toward turns and tools."
+            if config.get("layout") == "records"
+            else "The candidate **wire** copies a fixed two-letter command beside an offered file or help topic. "
             "**bare** copies just the uppercase item ID. The other controls use terse verbs, English or JSON. "
             "All five may decline. An absent target requires a hold."
             if config.get("layout") == "selection"
@@ -127,7 +131,9 @@ def render(config, rows, results):
         lines.append("")
     lines.extend(
         [
-            "## Regressions against terse verbs",
+            "## Regressions against JSON rows"
+            if config.get("layout") == "records"
+            else "## Regressions against terse verbs",
             "",
             "Each entry identifies a task and which arm ran first. One task can appear in both orders.",
             "",
