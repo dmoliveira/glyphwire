@@ -10,6 +10,26 @@
 
 Can a coding agent answer `RB` instead of “Read file B”? Yes, if the host supplies a small menu and checks the answer. The bigger opportunity in these tests was changing **what the model reads**.
 
+## 🧭 When should an agent answer?
+
+[**The new study**](https://dmoliveira.github.io/glyphwire/reads/) starts with a retry. A job failed yesterday and passed today. “Which job failed?” can mean two things. Glyphwire checks both. If they disagree, it returns `defer` so the caller can clarify. An approved request, a complete snapshot and a deterministic answer let the host finish a read without a model call.
+
+| Approved language test | Correct replies | Wrong replies | Deferred | Answerable cases answered correctly |
+|---|---:|---:|---:|---:|
+| Familiar question forms | 5,690 | 0 | 1,810 | 100% |
+| Mixed wording and unsupported requests | 2,829 | 0 | 4,671 | 83.8% |
+| Hand-written challenge | 0 | 0 | 80 | 0% |
+
+The first two tests used 7,500 generated requests apiece. Both share wording with the 499 labeled examples. The phrase book declined **every** unfamiliar hand-written request, including 32 it could have answered with better language coverage. A calibrated SmolLM2 router gave 17 wrong replies on those 80 challenges. Use the [read guide](docs/reads/README.md) to bind a question and inspect the [limits](docs/read-protocol.md). Free-form model routing stays experimental.
+
+**Try five offline checks** with Python 3.11+ and [uv](https://docs.astral.sh/uv/getting-started/installation/). The first run downloads the wheel. No model, token counter, API key or project changes are needed.
+
+```sh
+uvx --from https://github.com/dmoliveira/glyphwire/releases/download/v0.4.0/glyphwire-0.4.0-py3-none-any.whl glyphwire read --demo
+```
+
+## 📊 The original 32 studies
+
 In a [local CI investigation](https://dmoliveira.github.io/glyphwire/#workflow), Qwen3 4B chose a tool, called it and read its output. Glyphwire saved **23.9% of total tokens and 8.7% of elapsed time** across 96 paired attempts. Both formats got all 96 right. The Python OpenAI Agents SDK ran the loop against generated test logs.
 
 On 48 separate synthetic log queries, each tested twice through the **Codex MCP client**, a local Qwen3 4B model got **96/96 correct** in both formats. Glyphwire cut total tokens by **67.0%** and elapsed time by **56.0%**, including the extra tool processing. The benchmark initiated each read. Hosted Codex inference and an autonomous development session remain unmeasured.
@@ -27,13 +47,13 @@ On 48 separate synthetic log queries, each tested twice through the **Codex MCP 
 From your project directory, use [uv](https://docs.astral.sh/uv/getting-started/installation/) to install the skill in one command. Substitute your host from the table below.
 
 ```sh
-uvx --from https://github.com/dmoliveira/glyphwire/releases/download/v0.3.0/glyphwire-0.3.0-py3-none-any.whl glyphwire install codex
+uvx --from https://github.com/dmoliveira/glyphwire/releases/download/v0.4.0/glyphwire-0.4.0-py3-none-any.whl glyphwire install codex
 ```
 
 **Want the tool filter too?** Install the CLI with its tokenizer and run a real local stdio test. The test needs no account or model. The first count can download the public tokenizer vocabulary.
 
 ```sh
-uv tool install "glyphwire[tokens] @ https://github.com/dmoliveira/glyphwire/releases/download/v0.3.0/glyphwire-0.3.0-py3-none-any.whl"
+uv tool install "glyphwire[tokens] @ https://github.com/dmoliveira/glyphwire/releases/download/v0.4.0/glyphwire-0.4.0-py3-none-any.whl"
 glyphwire selftest --host codex
 glyphwire config --host codex --demo
 ```
@@ -42,6 +62,7 @@ Expect `"status":"pass"`, 183 → 100 content tokens and failed test ID `7`. The
 
 | Choose the part you want | How to use it |
 |---|---|
+| Read an approved question | Run `glyphwire read --demo`. Generate a starter file with `glyphwire read --example menu`. [Bind the tool to one question](docs/reads/README.md). |
 | Teach a model to answer a menu | `glyphwire install codex`, reload the project, then explicitly invoke the skill. It adds instructions and can cost more than it saves. |
 | Shorten named tool results | `glyphwire config --host claude --tool jobs=labels -- /absolute/path/to/server`. Replace the example server and tool with ones you trust. |
 | Check your own data without showing its contents | `glyphwire measure --format labels < jobs.log` reports tokens and local conversion time. It never sends the log to a model. |
@@ -50,7 +71,7 @@ Expect `"status":"pass"`, 183 → 100 content tokens and failed test ID `7`. The
 | Resolve an exact condition | `glyphwire lookup` returns a unique row ID directly. No model call is needed. |
 | Find an exact Python name | [`glyphwire symbols --name Cart src/cart.py`](docs/symbol-tool.md) looks only at files you name. Use `config --host codex --symbols src/cart.py` for a read-only server. |
 
-**Other installation options** · [Node.js](docs/install.md#nodejs-skill-only) · [Copy commands by host](https://dmoliveira.github.io/glyphwire/install/) · [Standalone Python file](https://github.com/dmoliveira/glyphwire/releases/download/v0.3.0/glyphwire.pyz) · [Skill ZIP](https://github.com/dmoliveira/glyphwire/releases/download/v0.3.0/glyphwire-skill.zip) · [pip, removal and checksums](docs/install.md)
+**Other installation options** · [Node.js](docs/install.md#nodejs-skill-only) · [Copy commands by host](https://dmoliveira.github.io/glyphwire/install/) · [Standalone Python file](https://github.com/dmoliveira/glyphwire/releases/download/v0.4.0/glyphwire.pyz) · [Skill ZIP](https://github.com/dmoliveira/glyphwire/releases/download/v0.4.0/glyphwire-skill.zip) · [pip, removal and checksums](docs/install.md)
 
 ## 🧩 Host support
 
@@ -92,7 +113,7 @@ The table uses a warm Qwen3 4B Instruct 2507 Q4_K_M on a busy Apple Silicon Mac.
 
 [![Interactive Glyphwire research report with measured log savings and links to the individual pairs](docs/report-preview.png)](https://dmoliveira.github.io/glyphwire/)
 
-[Compare CSV, TOON, Caveman and RTK components](https://dmoliveira.github.io/glyphwire/#benchmarks) · [Research and attribution](docs/prior-art.md) · [Results and failures](docs/results.md) · [Offline report ZIP](https://github.com/dmoliveira/glyphwire/releases/download/v0.3.0/glyphwire-report.zip)
+[Compare CSV, TOON, Caveman and RTK components](https://dmoliveira.github.io/glyphwire/#benchmarks) · [Research and attribution](docs/prior-art.md) · [Results and failures](docs/results.md) · [Offline report ZIP](https://github.com/dmoliveira/glyphwire/releases/download/v0.4.0/glyphwire-report.zip)
 
 ### Fresh CLI processes
 

@@ -88,6 +88,19 @@ def call(menu, method, params):
 
 
 def run(args):
+    if args.demo or args.example is not None:
+        if any(x is not None for x in (args.book, args.expect, args.contract)):
+            raise ValueError("run examples separately")
+        import json
+
+        from .read_examples import demo, examples
+
+        print(
+            json.dumps(
+                demo() if args.demo else examples()[args.example], indent=2, ensure_ascii=False
+            )
+        )
+        return
     if (args.book is None) != (args.ask is None) or (
         args.book is not None and args.contract is not None
     ):

@@ -73,6 +73,14 @@ def main(argv=None):
         metavar="QUESTION",
         help="match an original request exactly in --book and read the menu from stdin",
     )
+    read_mode.add_argument(
+        "--demo", action="store_true", help="run five local read checks without a model or files"
+    )
+    read_mode.add_argument(
+        "--example",
+        choices=("query", "menu", "book", "contract", "delivery"),
+        help="print one editable JSON example",
+    )
     diagnostic = commands.add_parser(
         "selftest", help="verify an installed MCP bridge and restore sample data with no model"
     )

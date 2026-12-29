@@ -1,0 +1,73 @@
+"""Small, self-contained examples for the wheel and single-file installation."""
+
+from .contracts import ReadContract
+from .phrases import PhraseBook
+from .reads import ReadMenu
+
+
+def examples():
+    rows = [
+        {"job": "windows", "state": "passed", "latest": True},
+        {"job": "linux", "state": "failed", "latest": False},
+        {"job": "linux", "state": "failed", "latest": True},
+        {"job": "mac", "state": "timeout", "latest": False},
+        {"job": "mac", "state": "passed", "latest": True},
+    ]
+    queries = {
+        "failed": {"select": "job", "where": {"state": "failed"}, "optional": {"latest": True}},
+        "failed_latest": {"select": "job", "where": {"state": "failed", "latest": True}},
+        "skipped": {"select": "job", "where": {"state": "skipped"}},
+        "timeout": {"select": "job", "where": {"state": "timeout"}, "optional": {"latest": True}},
+    }
+    events = ["win-1", "linux-1", "linux-2"]
+    return {
+        "query": {"complete": True, "rows": rows[:3], "query": queries["failed"]},
+        "menu": {"complete": True, "rows": rows, "queries": queries},
+        "book": {
+            "Which job failed?": ["failed", "failed_latest"],
+            "Which job is still failing?": ["failed_latest"],
+            "Which job timed out?": ["timeout"],
+            "Which job was skipped?": ["skipped"],
+        },
+        "contract": {
+            "index": "attempt",
+            "expected": events,
+            "scope": {"run": 72},
+            "query": queries["failed"],
+        },
+        "delivery": {
+            "complete": True,
+            "rows": [
+                {"run": 72, "attempt": n, **row} for n, row in zip(events, rows[:3], strict=True)
+            ],
+        },
+    }
+
+
+def demo():
+    samples = examples()
+    book = PhraseBook(samples["book"])
+    menu = ReadMenu(samples["menu"])
+    contract = ReadContract(samples["contract"])
+    events = samples["delivery"]
+    trusted = contract.receipt(events)
+    output = {
+        text: book.resolve(menu, text)
+        for text in (
+            "Which job failed?",
+            "Which job was skipped?",
+            "Which job timed out?",
+            "Rerun the failed job.",
+        )
+    }
+    events["rows"][0]["state"] = "skipped"
+    output["Changed after collection"] = contract.verify(events, trusted)
+    if output != {
+        "Which job failed?": {"status": "answer", "value": "linux"},
+        "Which job was skipped?": {"status": "missing"},
+        "Which job timed out?": {"status": "defer", "reason": "scope"},
+        "Rerun the failed job.": {"status": "defer", "reason": "unrecognized"},
+        "Changed after collection": {"status": "defer", "reason": "receipt"},
+    }:
+        raise ValueError("demo answers changed")
+    return output

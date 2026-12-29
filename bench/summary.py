@@ -7,9 +7,7 @@ import json
 from html import escape
 from pathlib import Path
 
-from glyphwire._version import VERSION
-
-from .delivery_report import projected
+from .delivery_report import RECEIPT_VERSION, projected
 from .press import LOGO
 
 ROOT = Path("results")
@@ -403,7 +401,7 @@ def requests():
     mac = next(
         c
         for c in captures
-        if c["release"] == VERSION and c["platform"] == "macOS arm64" and c["run"] == 1
+        if c["release"] == RECEIPT_VERSION and c["platform"] == "macOS arm64" and c["run"] == 1
     )
     rows = []
     bars = []
@@ -483,7 +481,7 @@ def build():
         "UNCERTAIN": outcomes.count("inconclusive"),
         "FAILED": outcomes.count("failed"),
         **requests(),
-        "VER": VERSION,
+        "VER": RECEIPT_VERSION,
         "LOGO": LOGO,
         "CSS": (SOURCE / "style.css").read_text(),
         "STUDY_TABLE": comparison_table(data, STUDIES, "All tasks"),

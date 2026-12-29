@@ -15,7 +15,15 @@ def dump(data):
     return json.dumps(data, ensure_ascii=False, separators=(",", ":"))
 
 
-def gemini_reply(msg):
+def function(host, op="checks"):
+    if op not in ("checks", "verified_read"):
+        raise ValueError("unexpected tool")
+    base = {"gemini": GEMINI, **CHAT}.get(host, "mcp__glyphwire__checks")
+    return base.removesuffix("checks") + op
+
+
+def gemini_reply(msg, op="checks"):
+    target = function("gemini", op)
     parts = [p for m in msg["contents"] for p in m["parts"]]
     calls = [p["functionCall"] for p in parts if "functionCall" in p]
     results = [p["functionResponse"] for p in parts if "functionResponse" in p]
@@ -23,9 +31,9 @@ def gemini_reply(msg):
         raise ValueError("expected one Gemini function call and response")
     call, reply = calls[0], results[0]
     if (
-        call["name"] != GEMINI
+        call["name"] != target
         or call.get("args", {}) != {}
-        or reply["name"] != GEMINI
+        or reply["name"] != target
         or call["id"] != reply["id"]
         or reply["id"] != "gwtest"
     ):
@@ -42,8 +50,8 @@ def gemini_legacy_error(msg):
         raise ValueError("expected the array validation error")
 
 
-def gemini_text(msg):
-    reply = gemini_reply(msg)
+def gemini_text(msg, op="checks"):
+    reply = gemini_reply(msg, op)
     if set(reply) != {"output"}:
         raise ValueError("unexpected Gemini result")
     value = reply["output"]
@@ -72,11 +80,11 @@ def chat_text(msg, tool):
     return reply["content"]
 
 
-def gemini_events(last, *, rejected=False):
+def gemini_events(last, *, rejected=False, op="checks", final="ID 7"):
     part = (
-        {"text": "REJECTED" if rejected else "ID 7"}
+        {"text": "REJECTED" if rejected else final}
         if last
-        else {"functionCall": {"name": GEMINI, "args": {}, "id": "gwtest"}}
+        else {"functionCall": {"name": function("gemini", op), "args": {}, "id": "gwtest"}}
     )
     data = {
         "candidates": [
@@ -87,12 +95,12 @@ def gemini_events(last, *, rejected=False):
     return ("data: " + dump(data) + "\n\n").encode()
 
 
-def chat_events(tool, last, extra=False):
+def chat_events(tool, last, extra=False, final="ID 7"):
     main = dict(
         id="chatcmpl-ci", object="chat.completion.chunk", model="tester", created=1780000000
     )
     if extra or last:
-        answer = {"role": "assistant", "content": "Review checks" if extra else "ID 7"}
+        answer = {"role": "assistant", "content": "Review checks" if extra else final}
         finish = "stop"
     else:
         answer = {
@@ -115,7 +123,8 @@ def chat_events(tool, last, extra=False):
     return ("".join("data: " + dump(f) + "\n\n" for f in frames) + "data: [DONE]\n\n").encode()
 
 
-def configure(host, spec, url, home, project, env):
+def configure(host, spec, url, home, project, env, op="checks"):
+    target = function(host, op)
     if host in COPILOT_HOSTS:
         cfg = home / ".copilot"
         cfg.mkdir(exist_ok=True)
@@ -128,9 +137,9 @@ def configure(host, spec, url, home, project, env):
             COPILOT_PROVIDER_WIRE_API="completions",
             COPILOT_TELEMETRY_DISABLED="true",
         )
-        if "checks" not in spec["tools"]:
+        if op not in spec["tools"]:
             raise ValueError("missing Copilot demo tool")
-        spec.update(tools=["checks"], env={"TIKTOKEN_CACHE_DIR": env["TIKTOKEN_CACHE_DIR"]})
+        spec.update(tools=[op], env={"TIKTOKEN_CACHE_DIR": env["TIKTOKEN_CACHE_DIR"]})
         (cfg / "mcp-config.json").write_text(dump({"mcpServers": {"glyphwire": spec}}))
         return [
             "copilot",
@@ -143,8 +152,8 @@ def configure(host, spec, url, home, project, env):
             "--trust-folder",
             "--name",
             "Local demo",
-            "--allow-tool=glyphwire(checks)",
-            *(["--available-tools=" + COPILOT] if host == "copilot-only" else []),
+            f"--allow-tool=glyphwire({op})",
+            *(["--available-tools=" + target] if host == "copilot-only" else []),
             "-p",
         ]
     if host == "gemini":
@@ -154,14 +163,14 @@ def configure(host, spec, url, home, project, env):
             GEMINI_CLI_NO_UPDATE="1", GEMINI_API_KEY="loopback-fixture", GOOGLE_GEMINI_BASE_URL=url
         )
         spec.update(
-            includeTools=["checks"],
+            includeTools=[op],
             trust=True,
             env={"TIKTOKEN_CACHE_DIR": env["TIKTOKEN_CACHE_DIR"]},
         )
         settings = dict(
             mcpServers={"glyphwire": spec},
             security={"auth": {"selectedType": "gemini-api-key"}},
-            tools={"core": [GEMINI]},
+            tools={"core": [target]},
             telemetry={"enabled": False},
             model={"maxSessionTurns": 3},
         )
@@ -188,7 +197,7 @@ def configure(host, spec, url, home, project, env):
         providers={"gwfixture": provider},
         permissions=[
             {"action": "*", "resource": "*", "effect": "deny"},
-            {"action": OPEN, "resource": "*", "effect": "allow"},
+            {"action": target, "resource": "*", "effect": "allow"},
         ],
     )
     (project / "opencode.json").write_text(dump(settings))

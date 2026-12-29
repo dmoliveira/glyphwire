@@ -92,3 +92,21 @@ verify:
 
 replay:
 	$(VENV)/python -m bench.audit $(patsubst %/config.json,%,$(wildcard results/*/config.json))
+
+.PHONY: reads-quick reads-verify
+
+# Bounded examples and protocol checks. No network, model or optional tokenizer.
+reads-quick:
+	$(PYTHON) -m glyphwire read --demo
+	$(PYTHON) -m unittest -q tests.test_reads tests.test_read_server tests.test_read_receipts tests.test_read_experiments
+
+# Complete replay from retained observations. Use 'make setup' for Ruff and tiktoken.
+reads-verify: reads-quick
+	$(VENV)/python -m bench.read_audit
+	$(VENV)/python -m bench.read_inventory
+	$(VENV)/python -m bench.read_receipts
+	$(VENV)/python -m bench.read_vocabulary
+	$(VENV)/python -m bench.read_tools
+	$(VENV)/python -m bench.read_report
+	$(VENV)/python -m bench.read_paired_report
+	$(VENV)/python -m bench.read_page --check

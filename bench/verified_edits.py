@@ -262,7 +262,11 @@ def build(*, cli=None, receipt=None, choose=select_frame):
         jobs.append((task.key, body, result))
     if cli:
         receipt = measure(cli, jobs)
-    require(receipt["version"] == VERSION and receipt["model_calls"] == 0, "invalid environment")
+    # Archived measurements predate the read adapter.
+    require(
+        receipt["version"] == (VERSION if cli else "0.3.0") and receipt["model_calls"] == 0,
+        "invalid environment",
+    )
     for row, (task, _, result) in zip(receipt["runs"], jobs, strict=True):
         require(
             row["task"] == task and row["output_sha256"] == digest(dump(result)),

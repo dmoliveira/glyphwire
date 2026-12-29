@@ -49,19 +49,19 @@ def text_blocks(content):
     return [x["text"] for x in content if x.get("type") in ("text", "input_text")]
 
 
-def result(host, msg):
+def result(host, msg, op="checks"):
     """Only the result linked to our issued tool call counts. Ignore text in other messages."""
     if host == "gemini":
-        return [pf.gemini_text(msg)]
+        return [pf.gemini_text(msg, op)]
     if host in pf.CHAT:
-        return [pf.chat_text(msg, pf.CHAT[host])]
+        return [pf.chat_text(msg, pf.function(host, op))]
     if host == "codex":
         calls = [x for x in msg["input"] if x.get("type") == "function_call"]
         results = [x for x in msg["input"] if x.get("type") == "function_call_output"]
         require(len(calls) == len(results) == 1, "one function call and result required")
         item = calls[0]
         require(
-            item["name"] == "checks"
+            item["name"] == op
             and item["namespace"] == "mcp__glyphwire"
             and json.loads(item["arguments"]) == {}
             and item["call_id"] == results[0]["call_id"] == "call_ci",
@@ -75,7 +75,7 @@ def result(host, msg):
     require(len(calls) == len(results) == 1, "one tool use and result required")
     req, reply = calls[0], results[0]
     require(
-        req["name"] == TOOL
+        req["name"] == pf.function(host, op)
         and req["id"] == reply["tool_use_id"] == "toolu_gw"
         and req["input"] == {}
         and not reply.get("is_error"),
@@ -84,23 +84,23 @@ def result(host, msg):
     return text_blocks(reply["content"])
 
 
-def offered(host, msg):
+def offered(host, msg, op="checks"):
     if host == "gemini":
         return [
             f["name"] for tool in msg["tools"] for f in tool.get("functionDeclarations", [])
-        ] == [pf.GEMINI]
+        ] == [pf.function(host, op)]
     if host in pf.CHAT:
         names = [t["function"]["name"] for t in msg["tools"] if "function" in t]
         if host == "copilot":
-            return len(names) > 1 and names.count(pf.COPILOT) == 1
-        return names == [pf.CHAT[host]]
+            return len(names) > 1 and names.count(pf.function(host, op)) == 1
+        return names == [pf.function(host, op)]
     for entry in msg["tools"]:
         if host == "codex":
             if entry.get("name") == "mcp__glyphwire" and any(
-                item["name"] == "checks" for item in entry.get("tools", [])
+                item["name"] == op for item in entry.get("tools", [])
             ):
                 return True
-        elif entry.get("name") == TOOL:
+        elif entry.get("name") == pf.function(host, op):
             return True
     return False
 
@@ -108,7 +108,11 @@ def offered(host, msg):
 class Check:
     """Two main requests per test. Count any separate OpenCode request too."""
 
+    op = "checks"
+    prompt = PROMPT
+
     def __init__(self, host, mode, count, rows=12):
+        self.final = {"denied": "DENIED", "legacy-array": "REJECTED"}.get(mode, "ID 7")
         require(
             host in HOSTS
             and (
@@ -246,7 +250,7 @@ class Check:
         return self.n == 2
 
 
-def responses(model, answer, final):
+def responses(model, answer, final, op="checks"):
     rid = "resp_local001"
     response = {
         "id": rid,
@@ -271,7 +275,7 @@ def responses(model, answer, final):
             "id": "fc_001",
             "call_id": "call_ci",
             "namespace": "mcp__glyphwire",
-            "name": "checks",
+            "name": op,
             "arguments": "",
             "status": "in_progress",
         }
@@ -328,7 +332,7 @@ def responses(model, answer, final):
     yield {"type": "response.completed", "response": response}
 
 
-def anthropic(model, answer, final):
+def anthropic(model, answer, final, op="checks"):
     yield {
         "type": "message_start",
         "message": {
@@ -346,7 +350,7 @@ def anthropic(model, answer, final):
         block = dict(type="text", text="")
         delta = dict(type="text_delta", text=final)
     else:
-        block = dict(type="tool_use", id="toolu_gw", name="mcp__glyphwire__checks", input={})
+        block = dict(type="tool_use", id="toolu_gw", name=pf.function("claude", op), input={})
         delta = dict(type="input_json_delta", partial_json="{}")
     yield {"type": "content_block_start", "index": 0, "content_block": block}
     yield {"type": "content_block_delta", "index": 0, "delta": delta}
@@ -379,14 +383,17 @@ class Local(BaseHTTPRequestHandler):
             msg = json.loads(self.rfile.read(length))
             last = state.receive(msg)
             if state.host == "gemini":
-                payload = pf.gemini_events(last, rejected=state.mode == "legacy-array")
+                payload = pf.gemini_events(
+                    last, rejected=state.mode == "legacy-array", op=state.op, final=state.final
+                )
             elif state.host in pf.CHAT:
-                payload = pf.chat_events(pf.CHAT[state.host], last, last == "auxiliary")
+                payload = pf.chat_events(
+                    pf.function(state.host, state.op), last, last == "auxiliary", state.final
+                )
             else:
                 generate = responses if state.host == "codex" else anthropic
-                final = "DENIED" if state.mode == "denied" else "ID 7"
                 events = []
-                for seq, event in enumerate(generate(msg["model"], last, final)):
+                for seq, event in enumerate(generate(msg["model"], last, state.final, state.op)):
                     if state.host == "codex":
                         event["sequence_number"] = seq
                     events.append("event: " + event["type"] + "\ndata: " + dumps(event) + "\n\n")
@@ -407,25 +414,29 @@ def host_command(state, url, home, project, env, cli, run):
     """Only connect a local synthetic fixture configured in the disposable home."""
     host = state.host
     dialect = {"dsh": "deepseek", "copilot-only": "copilot"}.get(host, host)
-    target = (
-        ("--demo",)
-        if state.rows == 12
-        else (
-            "--tool",
-            "checks=json",
-            "--",
-            sys.executable,
-            "-I",
-            "-S",
-            str(Path(__file__).with_name("batch_fixture.py").resolve()),
-        )
-    )
-    if host == "gemini" and state.rows == 128:
-        target = (*target, "--object")
     flags = ["--required"] if host == "codex" else []
-    # This is a delivery assertion rather than a latency measurement. A busy host
-    # may need more than the production bridge's five-second tokenizer allowance.
-    config = run(cli, "config", "--host", dialect, "--startup-wait", "60", *flags, *target)
+    if state.op == "verified_read":
+        target = state.files(project)
+        config = run(cli, "config", "--host", dialect, *flags, *target)
+    else:
+        target = (
+            ("--demo",)
+            if state.rows == 12
+            else (
+                "--tool",
+                "checks=json",
+                "--",
+                sys.executable,
+                "-I",
+                "-S",
+                str(Path(__file__).with_name("batch_fixture.py").resolve()),
+            )
+        )
+        if host == "gemini" and state.rows == 128:
+            target = (*target, "--object")
+        # This is a delivery assertion rather than a latency measurement. A busy host
+        # may need more than the production bridge's five-second tokenizer allowance.
+        config = run(cli, "config", "--host", dialect, "--startup-wait", "60", *flags, *target)
     if host == "dsh":
         overlay = json.loads(config)
         spec = overlay[0]["insert"][0]["config"]
@@ -437,29 +448,35 @@ def host_command(state, url, home, project, env, cli, run):
     else:
         spec = json.loads(config)["mcpServers"]["glyphwire"]
     args = spec["command"] if host == "opencode" else spec["args"]
-    tail = ("--object" if host == "gemini" else "fixture") if state.rows == 12 else target[-1]
-    require(
-        args[-1] == tail and args.count("checks=json") == 1,
-        "demo expected",
-    )
-    if state.mode == "legacy-array":
-        # Reproduce the old fixture without changing a real server or its permissions.
-        require(args.pop() == "--object", "expected the object-wrapped demo")
-    if state.mode in ("control", "legacy-array"):
-        # Same host, tool name and adapter. Do not select the called tool for transformation.
-        args[args.index("checks=json")] = "original=json"
+    if state.op == "verified_read":
+        require(
+            args[-len(target) - 1 :] == ["read", "--serve", *target[1:]],
+            "expected a fixed snapshot",
+        )
+    else:
+        tail = ("--object" if host == "gemini" else "fixture") if state.rows == 12 else target[-1]
+        require(
+            args[-1] == tail and args.count("checks=json") == 1,
+            "demo expected",
+        )
+        if state.mode == "legacy-array":
+            # Reproduce the old fixture without changing a real server or its permissions.
+            require(args.pop() == "--object", "expected the object-wrapped demo")
+        if state.mode in ("control", "legacy-array"):
+            # Same host, tool name and adapter. Do not select the called tool for transformation.
+            args[args.index("checks=json")] = "original=json"
     if host in ("gemini", "opencode", *pf.COPILOT_HOSTS):
         run(cli, "install", dialect)
-        return [*pf.configure(host, spec, url, home, project, env), PROMPT]
+        return [*pf.configure(host, spec, url, home, project, env, state.op), state.prompt]
     if host == "codex":
         cmd = [spec["command"], *args]
         text = _config(
-            project, env, {"glyphwire": (cmd, "checks")}, required=spec["required"]
+            project, env, {"glyphwire": (cmd, state.op)}, required=spec["required"]
         ).replace("http://127.0.0.1:1", url)
         permission = "prompt" if state.mode == "denied" else "approve"
-        text += f'\n[mcp_servers.glyphwire.tools.checks]\napproval_mode="{permission}"\n'
+        text += f'\n[mcp_servers.glyphwire.tools.{state.op}]\napproval_mode="{permission}"\n'
         (Path(env["CODEX_HOME"]) / "config.toml").write_text(text)
-        return ["codex", "exec", "--ephemeral", "--sandbox", "read-only", "--json", PROMPT]
+        return ["codex", "exec", "--ephemeral", "--sandbox", "read-only", "--json", state.prompt]
     if host == "dsh":
         run(cli, "install", "deepseek")
         env.update(
@@ -481,7 +498,7 @@ def host_command(state, url, home, project, env, cli, run):
         cmd = ["dsh", "--profile", "headless", "--patch", str(patch)]
         tree = run(*cmd, "--dump-config")
         require(url in tree and "mcp-glyphwire" in tree, "local provider or tool absent")
-        return [*cmd, "--permission-mode", "read-only", "--approval-policy", "never", PROMPT]
+        return [*cmd, "--permission-mode", "read-only", "--approval-policy", "never", state.prompt]
 
     env.update(
         ANTHROPIC_BASE_URL=url,
@@ -497,20 +514,23 @@ def host_command(state, url, home, project, env, cli, run):
         "--tools",
         "",
         "--allowedTools",
-        TOOL,
+        pf.function(host, state.op),
         "--no-session-persistence",
         "--model",
         "local-fixture",
         "--permission-mode",
         "dontAsk",
         "-p",
-        PROMPT,
+        state.prompt,
     ]
 
 
 def check(host, mode, cli, rows=12):
-    count = counter()
-    state = Check(host, mode, count, rows)
+    return run_client(Check(host, mode, counter(), rows), cli)
+
+
+def run_client(state, cli):
+    host, mode, rows = state.host, state.mode, state.rows
     with tempfile.TemporaryDirectory() as tmp, HTTPServer(("127.0.0.1", 0), Local) as server:
         route = "/fixture/" + secrets.token_hex(20)
         url = f"http://127.0.0.1:{server.server_port}{route}"
@@ -580,8 +600,7 @@ def check(host, mode, cli, rows=12):
             thread.join(2)
         require(not state.error, state.error)
         require(state.n == 2 and p.returncode == 0, "expected two requests and clean client exit")
-        final = {"denied": "DENIED", "legacy-array": "REJECTED"}.get(mode, "ID 7")
-        require(final in p.stdout, "missing scripted reply")
+        require(state.final in p.stdout, "missing scripted reply")
         return dict(
             host=host,
             version=version,

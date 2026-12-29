@@ -6,12 +6,13 @@ import re
 from collections import Counter
 from pathlib import Path
 
-from glyphwire._version import VERSION
 from glyphwire.records import counter
 
 from . import provider_fixtures as pf
 from .delivery import BASE_HOSTS, HOSTS, Check, dumps, require
 
+# Keep the historical 90 observations tied to the version that produced them.
+RECEIPT_VERSION = "0.3.0"
 ROOT = Path(__file__).resolve().parents[1]
 ARCHIVE = ROOT / "results/client-delivery.json"
 SITE = ROOT / "docs/install/index.html"
@@ -85,7 +86,7 @@ def markdown(data):
         run = next(
             d
             for d in data
-            if d["release"] == VERSION and d["platform"] == platform and d["run"] == 1
+            if d["release"] == RECEIPT_VERSION and d["platform"] == platform and d["run"] == 1
         )
         for name in HOSTS if platform.startswith("macOS") else ("codex",):
             rows = sorted(
@@ -184,21 +185,21 @@ def project(data, count):
                 a - b == count(quoted(fixture.source)) - count(quoted(fixture.filtered)),
                 "unexpected text delta",
             )
-            if target == (VERSION, "macOS arm64", 1) and mode == "filtered":
+            if target == (RECEIPT_VERSION, "macOS arm64", 1) and mode == "filtered":
                 current.setdefault(name, {})[str(n)] = {
                     "base": a + first + extra,
                     "compact": b + first + extra,
                     "text": [count(fixture.source), count(fixture.filtered)],
                 }
     require(
-        (VERSION, "Debian 13 arm64", 1) in known and set(current) == set(HOSTS),
+        (RECEIPT_VERSION, "Debian 13 arm64", 1) in known and set(current) == set(HOSTS),
         "missing release checks",
     )
     require(
         known
         == {
             (release, platform, 1)
-            for release in ("0.2.0", "0.2.1", VERSION)
+            for release in ("0.2.0", "0.2.1", RECEIPT_VERSION)
             for platform in ("macOS arm64", "Debian 13 arm64")
         }
         | {("0.2.0", "macOS arm64", 2)},

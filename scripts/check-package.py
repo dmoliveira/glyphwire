@@ -62,6 +62,25 @@ def exercise(py, tmp, full):
     for cmd in launchers:
         check(run(*cmd, "--version").strip() == f"glyphwire {VERSION}", "version")
         check("RB" in run(*cmd, "demo"), "scripted demo")
+        offline = json.loads(run(*cmd, "read", "--demo"))
+        check(
+            len(offline) == 5
+            and offline["Which job failed?"] == {"status": "answer", "value": "linux"}
+            and offline["Changed after collection"] == {"status": "defer", "reason": "receipt"},
+            "offline reads",
+        )
+        menu = run(*cmd, "read", "--example", "menu")
+        book = project / "phrases file.json"
+        book.write_text(run(*cmd, "read", "--example", "book"))
+        result = subprocess.check_output(
+            [*cmd, "read", "--ask", "Which job failed?", "--book", str(book)],
+            text=True,
+            input=menu,
+            env=env,
+            cwd=project,
+            timeout=90,
+        )
+        check(json.loads(result) == offline["Which job failed?"], "exact phrase match")
         sample = (ROOT / "examples/edit-select.json").read_bytes()
         reply = subprocess.check_output(
             [*cmd, "edit-select"], cwd=project, env=env, input=sample, timeout=30
