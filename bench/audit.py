@@ -69,19 +69,42 @@ def audit(path):
     cfg, cases, rows = read_run(path)
     case_map = {t.key: t for t in cases}
     count = counter()
+    if cfg.get("layout") == "workflow":
+        from .workflow import ARMS, SEED, SUITES, verify_turns
+
+        plan = dict(
+            seed=SEED,
+            n=24,
+            start=0,
+            families=list(SUITES),
+            cycles=1,
+            arms=ARMS,
+            max_turns=3,
+            temperature=0,
+            generation_seed=72,
+            max_tokens=96,
+            constrained=False,
+            cache=False,
+        )
+        if any(cfg[key] != value for key, value in plan.items()):
+            raise ValueError("changed CI protocol")
+        samples = {str(t.build): t.rows for t in cases}
     for row in rows:
-        replay = Replay(row["trace"])
-        fresh = runner(cfg.get("layout", "menu"))(
-            case_map[row["task_id"]],
-            row["arm"],
-            replay,
-            count,
-            constrained=cfg["constrained"],
-            cache=cfg["cache"],
-            layout=cfg.get("layout", "menu"),
-        ).run()
-        if comparable(fresh) != comparable(row):
-            raise ValueError(f"replay mismatch at {row['index']}")
+        if cfg.get("layout") == "workflow":
+            verify_turns(case_map[row["task_id"]], row, samples, count)
+        else:
+            replay = Replay(row["trace"])
+            fresh = runner(cfg.get("layout", "menu"))(
+                case_map[row["task_id"]],
+                row["arm"],
+                replay,
+                count,
+                constrained=cfg["constrained"],
+                cache=cfg["cache"],
+                layout=cfg.get("layout", "menu"),
+            ).run()
+            if comparable(fresh) != comparable(row):
+                raise ValueError(f"replay mismatch at {row['index']}")
         if any(
             min(t["input"], t["output"], t["cached"], t["prefill_ms"], t["decode_ms"], t["wall_ms"])
             < 0

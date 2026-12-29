@@ -69,6 +69,10 @@ def runner(layout):
 
 
 def generate_cases(layout, n, seed, families, start):
+    if layout == "workflow":
+        from .workflow import cases
+
+        return cases(n, seed, families, start)
     if layout in ("host", "guarded", "logclient", "lookclient"):
         from .host import cases
 

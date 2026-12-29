@@ -14,3 +14,32 @@ The earlier [Codex client study](host-experiment.md) measured an important part 
 ## Environment
 
 The optional [pinned environment](../bench/loop-requirements.txt) is separate from the package. Only this live test needs the SDK. The archive and its replay require no hosted account.
+
+## Repeat locally
+
+Start the [pinned Qwen3 4B model](reproducing.md#local-inference) with `scripts/serve.sh` in a separate terminal. In the same checkout, set up the CLI and the additional packages in a dedicated environment. The separate loop process never reads a hosted API token. Use a clean shell without inherited access tokens. The only authentication this test needs is the temporary, local server key created by the launch script.
+
+```sh
+make setup
+export TIKTOKEN_CACHE_DIR="$PWD/.local/bpe"
+uv venv .local/loop --python 3.12
+uv pip install --only-binary :all: --python .local/loop/bin/python -r bench/loop-requirements.txt
+.local/loop/bin/python -m bench.loop --cli .venv/bin/glyphwire --smoke
+.local/loop/bin/python -m bench.loop --cli .venv/bin/glyphwire --out runs/workflow
+.venv/bin/python -m bench.audit runs/workflow
+.venv/bin/python -m bench.report runs/workflow --export runs/workflow-pairs.json
+.venv/bin/python -m bench.focus runs/workflow --base tsv
+.venv/bin/python scripts/evaluate_efficiency.py --input runs/workflow-pairs.json --brief --by-order
+```
+
+The check prints a synthetic warmup exchange and does not touch your working files. The scored command starts a new output folder, refuses to replace a previous run and flushes each attempt. Give both terminals the same `PORT` if you change it. The package versions reflect the macOS test system. Do not add these optional benchmark dependencies to the runtime package.
+
+- [Cases](../bench/workflow.py) exercise a one-time read menu and exact log recovery. Some tests receive a different, valid ID from the one expected. These deliberately mismatched examples produce the failed jobs. A deterministic fault plan checks the outcomes. The suite name and job results in each [fixture](../bench/ci_tool.py) are test data. The adapter sees no answer key.
+- [Runner](../bench/loop.py) uses tool schemas discovered before timing, with a fresh SDK run per attempt. Local server usage counts both prompt and completion tokens. A tool result appears in the subsequent model turn. The timeout and turn limit prevent unbounded calls. Stdio tools never evaluate model output. The command accepts only the local HTTP route used for completions. [Tracing is disabled](https://openai.github.io/openai-agents-python/tracing/).
+- [Audit](../bench/audit.py) recreates cases, schedule, tool schemas and response text including the adapter choice, checks tool-call arguments, reply correspondence and token totals, then re-grades. Each recorded model-visible request is also hashed. Timing and actual model tokenization are observations. No model, SDK or server is needed for replay.
+
+```sh
+.venv/bin/python -m bench.inspect_run results/workflow unit-00 --arm wire --json
+.venv/bin/python -m bench.focus results/workflow
+.venv/bin/python -m bench.focus results/workflow --base tsv
+```

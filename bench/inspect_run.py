@@ -22,6 +22,11 @@ class Recorder(Replay):
 
 def reconstruct(config, case, row, count):
     layout = config.get("layout", "menu")
+    if layout == "workflow":
+        from .workflow import cases, verify_turns
+
+        tasks = cases(config["n"], config["seed"], config["families"], config["start"])
+        return verify_turns(case, row, {str(t.build): t.rows for t in tasks}, count)
     client = Recorder(row["trace"])
     result = runner(layout)(
         case,

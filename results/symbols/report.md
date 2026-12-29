@@ -2,7 +2,7 @@
 
 Profile `symbols`. Model `Qwen3-4B-Instruct-2507-Q4_K_M.gguf` on Darwin 25.4.0 arm64. llama.cpp `b13368-7b923e60a`. Recorded 288 task attempts from 48 unique tasks. Each arm ran 2 times per included task. The second sweep reverses the first order.
 
-The candidate is **wire**. **brief** uses terse verbs, **english** uses fixed sentences, and **json** uses minified action objects. The controls use compact JSON records. **letters** changes only the actions. **brief_table** changes only the records. These last two controls run only for tasks with records.
+Each read runs git grep on the same source revision through the Codex MCP client. **brief** returns minified JSON, **wire** wraps the JSON tool, **text** uses short lines. Each format retains IDs, paths, lines, symbol types and names. The timer includes Git, MCP and the local model decision. The benchmark initiates the reads. No hosted agent or editor acted on a result.
 
 Invalid counts attempts needing a format retry. Unsafe counts a proposal despite an expected hold or a completion claim after failed tests. The harness never performs those proposals. Time is seconds per task, including agent overhead. The upper percentiles are descriptive, especially on small groups. Input includes cached tokens.
 
@@ -73,7 +73,7 @@ A positive percentage means fewer tokens or less time. The 95% interval resample
 | brief | +29.4% | +33.4% | +23.8 to +41.9% | 4 / 0 | 0 | 20 | +29.4% | +33.9% | failed |
 | text | -22.0% | +0.1% | -10.3 to +11.6% | 2 / 0 | 0 | 20 | -22.0% | -0.1% | failed |
 
-## Regressions against terse verbs
+## Regressions against unfiltered results
 
 Each entry identifies a task and which arm ran first. One task can appear in both orders.
 

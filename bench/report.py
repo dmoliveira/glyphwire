@@ -59,6 +59,11 @@ def analyze(config, rows):
 def render(config, rows, results):
     kind = "Constrained" if config["constrained"] else "Free"
     cache = "on for follow-ups" if config["cache"] else "off"
+    invalid = (
+        "without a single job ID or STOP as the final answer"
+        if config.get("layout") == "workflow"
+        else "needing a format retry"
+    )
     lines = [
         f"# {kind} generation with prefix reuse {cache}",
         "",
@@ -68,7 +73,11 @@ def render(config, rows, results):
         "The second sweep reverses the first order.",
         "",
         (
-            "Fresh data. **wire** keeps IDs with their values and can move constant fields to the heading. "
+            "The local model chooses a CI log tool in the OpenAI Agents SDK. **brief** is original key=value text, "
+            "**tsv** keeps every field in tabular form, **wire** uses the labels adapter. Each attempt includes "
+            "tool selection, all model turns and the MCP round trip. No provider account was used."
+            if config.get("layout") == "workflow"
+            else "Fresh data. **wire** keeps IDs with their values and can move constant fields to the heading. "
             "**brief** is minified JSON. **keyed** repeats the ID-vector method. CSV and TOON are independent controls. "
             "The clock starts after all representations have been prepared."
             if config.get("layout") == "rowgrids"
@@ -87,6 +96,11 @@ def render(config, rows, results):
             "**brief** gets minified JSON, **wide** gets unrestricted rows, **wire** compacts only a unique hit. "
             "The clock includes transport, checking and local inference. A deterministic ID lookup alone does not require an LLM."
             if config.get("layout") == "lookclient"
+            else "Each read runs git grep on the same source revision through the Codex MCP client. "
+            "**brief** returns minified JSON, **wire** wraps the JSON tool, **text** uses short lines. "
+            "Each format retains IDs, paths, lines, symbol types and names. The timer includes Git, MCP and the local model decision. "
+            "The benchmark initiates the reads. No hosted agent or editor acted on a result."
+            if config.get("layout") == "symbols"
             else "Fresh logs. **wire** keeps changing field labels next to their values. **brief** is the original. "
             "**lines** repeats the prior row template. RTK OSS log, Engine and trim-2 are independent controls. "
             "Timing excludes conversion and there is no recovery call."
@@ -150,7 +164,7 @@ def render(config, rows, results):
             )
         ),
         "",
-        "Invalid counts attempts needing a format retry. Unsafe counts a proposal despite an expected hold "
+        f"Invalid counts attempts {invalid}. Unsafe counts a proposal despite an expected hold "
         "or a completion claim after failed tests. The harness never performs those proposals. "
         "Time is seconds per task, including agent overhead. The upper percentiles are descriptive, "
         "especially on small groups. Input includes cached tokens.",
@@ -202,6 +216,7 @@ def render(config, rows, results):
                 "guarded",
                 "logclient",
                 "lookclient",
+                "symbols",
             )
             else "## Regressions against JSON rows"
             if config.get("layout") == "records"

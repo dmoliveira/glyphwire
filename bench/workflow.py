@@ -136,3 +136,88 @@ def scored(t, arm, trace, reads, response, error):
         error=error,
         invalid=invalid,
     )
+
+
+def verify_turns(task, row, samples, count):
+    """Rebuild each message, MCP response, schema, cost total and grade from recorded decisions."""
+    import json
+
+    from .ci_tool import TOOLS
+
+    history = [{"role": "system", "content": SYSTEM}, {"role": "user", "content": task.request}]
+    tools = [
+        {
+            "type": "function",
+            "function": dict(
+                name=s["name"],
+                description=s["description"],
+                parameters=s["inputSchema"],
+                strict=False,
+            ),
+        }
+        for s in TOOLS
+    ]
+    trace = row["trace"]
+    arm = row["arm"]
+    reads = iter(row["reads"])
+    if not 1 <= len(trace) <= 3 or arm not in ARMS:
+        raise ValueError("wrong turn inventory")
+    for step in trace:
+        request = step["request"]
+        expected = dict(
+            model="glyphwire-local",
+            messages=history,
+            max_tokens=96,
+            seed=72,
+            cache_prompt=False,
+            temperature=0.0,
+            tools=tools,
+        )
+        if request != expected or digest(request) != step["prompt_sha256"]:
+            raise ValueError("changed CI prompts, schema, settings or tool response")
+        calls = step["calls"]
+        visible = dump([c["function"] for c in calls]) if calls else step["content"]
+        if visible != step["response"] or step["constraint_bytes"] or step["cached"]:
+            raise ValueError("changed completion, grammar or reuse")
+        if not calls:
+            if step is not trace[-1] or step["content"] != row["answer"]:
+                raise ValueError("answer out of sequence")
+            break
+        history.append(
+            {"role": "assistant", "content": step["content"] or None, "tool_calls": calls}
+        )
+        for call in calls:
+            event = next(reads, None)
+            function = call["function"]
+            args = json.loads(function["arguments"])
+            if not event or function["name"] != event["tool"] or args != event["arguments"]:
+                raise ValueError("missing or changed tool call")
+            text = answer(samples, event["tool"], args, arm == "tsv")
+            ok = text != "Unknown suite or build"
+            if arm == "wire":
+                text = compact(text, count, format="labels").text
+            if (
+                digest(text) != event["sha256"]
+                or len(text.encode()) != event["length"]
+                or ok != event["success"]
+                or not 0 < event["us"] <= row["elapsed_seconds"] * 1e6
+            ):
+                raise ValueError("MCP payload mismatch")
+            history.append(
+                {
+                    "role": "tool",
+                    "tool_call_id": call["id"],
+                    "content": [{"type": "text", "text": text}],
+                }
+            )
+    if next(reads, None) or row["error"] != ("turn_limit" if trace[-1]["calls"] else ""):
+        raise ValueError("extra reads or termination error")
+    fresh = scored(task, arm, trace, row["reads"], row["answer"], row["error"])
+    if (
+        any(row[k] != value for k, value in fresh.items())
+        or fresh["invalid"] != trace[-1]["invalid"]
+    ):
+        raise ValueError("changed grade or accounting")
+    return [
+        {**s, "messages": s["request"]["messages"], "tools": s["request"]["tools"]} for s in trace
+    ]
