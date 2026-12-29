@@ -52,7 +52,7 @@ def main(argv=None):
         action="append",
         required=True,
         metavar="NAME[=FORMAT]",
-        help="allow one tool and format (json, jsonl or log)",
+        help="allow one tool and format (" + ", ".join(FORMATS) + ")",
     )
     bridge.add_argument("--encoding", default="o200k_base", choices=["o200k_base", "cl100k_base"])
     bridge.add_argument("--minimum", default=8, type=int)
@@ -76,7 +76,7 @@ def main(argv=None):
     for name in ("encode", "decode", "pack", "columns", "unpack", "edit-prompt", "edit-preview"):
         commands.add_parser(name)
     for name in ("filter", "stream", "request", "compact"):
-        cmd = commands.add_parser(name, help="compress explicitly selected JSON tool data")
+        cmd = commands.add_parser(name, help="compress explicitly selected tool data")
         if name in ("request", "compact", "stream"):
             cmd.add_argument(
                 "--format",

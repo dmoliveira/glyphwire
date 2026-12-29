@@ -6,10 +6,11 @@ from decimal import Decimal, InvalidOperation
 from itertools import groupby
 
 from ._json import MAX_BYTES, check_text, dump, load
+from .factor import factor, pattern, unfactor, unpattern
 from .records import MAX_COLUMNS, MAX_ROWS, Choice, _columns
 
-FORMATS = ("json", "jsonl", "log")
-KINDS = ("tree", "minified", "jsonl", "runs")
+FORMATS = ("json", "jsonl", "log", "keyed", "trace")
+KINDS = ("tree", "minified", "jsonl", "runs", "keyed", "pattern")
 _TABLE = {"columns", "rows"}
 
 
@@ -119,6 +120,10 @@ def expand_compact(text: str, kind: str) -> str:
     if kind not in KINDS:
         raise ValueError("unknown compact format")
     packet = _parse(text)
+    if kind == "keyed":
+        return unfactor(packet)
+    if kind == "pattern":
+        return unpattern(packet)
     if kind == "runs":
         return _unroll(packet)
     if kind == "minified":
@@ -141,9 +146,14 @@ def compact(raw: str, count: Callable[[str], int], minimum=8, *, format="json") 
     check_text(raw)
     before = count(raw)
     try:
-        if format == "log":
+        if format in ("log", "trace"):
             original = raw
             options = [("runs", _runs(raw))]
+            if format == "trace":
+                try:
+                    options.append(("pattern", pattern(raw)))
+                except ValueError:
+                    pass
         else:
             jsonl = format == "jsonl"
             value = _lines(raw) if jsonl else _parse(raw)
@@ -156,6 +166,11 @@ def compact(raw: str, count: Callable[[str], int], minimum=8, *, format="json") 
                 options.append(("minified", original))
             elif not jsonl:
                 options = [("minified", original)]
+            if format == "keyed":
+                try:
+                    options.append(("keyed", factor(value, count)))
+                except ValueError:
+                    pass
         measured = [
             (count(text), kind, text)
             for kind, text in options

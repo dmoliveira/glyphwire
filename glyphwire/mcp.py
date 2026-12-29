@@ -20,7 +20,7 @@ def policies(items):
         if not sep:
             mode = "json"
         if not name.strip() or name in result or mode not in FORMATS:
-            raise ValueError("expected one NAME=json, NAME=jsonl or NAME=log per tool")
+            raise ValueError("expected one NAME=FORMAT per tool")
         result[name] = mode
     return result
 
