@@ -98,3 +98,29 @@ class SelectionTest(unittest.TestCase):
                     request = Selection(task.context, task.mapping).instruct(task.request)
                     self.assertEqual(set(request), {"messages"})
                     self.assertEqual(client.history[0], request["messages"])
+
+    def test_exact_echo_is_explicit_single_use(self):
+        def menu():
+            return Selection("read", {"B": "tax.py", "A": "src/cart.py"})
+
+        phrase = "RB | tax.py"
+        with self.assertRaises(ValueError):
+            menu().accept(phrase)
+        session = menu()
+        self.assertEqual(session.accept(phrase, allow_echo=True), Action("read", "B"))
+        with self.assertRaises(ValueError):
+            session.accept("RB")
+        self.assertEqual(menu().accept("H | none of these", allow_echo=True), Action("hold"))
+        for bad in [
+            "RA | tax.py",
+            "RB | src/cart.py",
+            "RB|tax.py",
+            "RB | tax.py.",
+            "RB | tax.py\nTA",
+            "approve RB | tax.py",
+        ]:
+            session = menu()
+            with self.assertRaises(ValueError):
+                session.accept(bad, allow_echo=True)
+            with self.assertRaises(ValueError):
+                session.accept("RA")

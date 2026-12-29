@@ -62,5 +62,16 @@ class Selection:
             "grammar": "root ::= " + " | ".join(dump(code) for code in labels),
         }
 
-    def accept(self, reply: str) -> Action:
+    def accept(self, reply: str, *, allow_echo=False) -> Action:
+        """Optionally accept an exact, entire offered row as an alternate spelling.
+
+        This never searches for codes in arbitrary text. Use only for trusted,
+        read-only menus. Even an invalid echo consumes this offer.
+        """
+        if allow_echo and type(reply) is str and len(reply) <= 520:
+            for action, name in zip(self.actions, self.descriptions, strict=True):
+                code = encode(action)
+                if reply == f"{code} | {name}":
+                    reply = code
+                    break
         return self._offers.accept(reply)
