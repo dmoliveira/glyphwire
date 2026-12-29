@@ -97,3 +97,10 @@ The first finite-menu trial exposed a false preview with a missing target. Keep 
 - Verify the public release files, installation, upgrade, seven CLI configurations and browser downloads against the tag. Replay the downloaded example against the 13 new first-parent comparisons and the complete 0.3.0 to 0.4.0 change. Keep these release checks separate from the earlier benchmarks.
 - Put the five real CLI demo results before installation on Pages. Make the one-shot command copyable. Expose a verified-read configuration example for each host and distinguish transport evidence from model performance. Leave the published wheel, tagged benchmarks and release assets unchanged.
 - Compare the preview with the downloaded executable, check the real host commands and repeat the mobile, keyboard, visual and online installation tests.
+
+## Lower the error rate without hiding holds
+
+1. Keep the 0.4.0 failures intact. Add a full-question grammar with explicit alternatives and a checked, single-use reply that points to a host answer. Neither mechanism is permission to act. Preserve the literal phrase path and compare direct display.
+2. Freeze the acceptance rules and the evaluation code before scoring new language and model cases. Use previous challenges for development only. Check new phrases, corrupt evidence and complete counterexamples. Evaluate transfer on independently collected repository questions without reading their text or using gold entity tags to predict.
+3. Compare copying a result with a host-held answer on the actual local model and Codex MCP client if resources allow. Track lost answers, additional turns and failed cases, including any regressions against the simplest control.
+4. Publish the observed limits, reproducible checks and practical installation examples. Keep the notebook and any social posts on hold.
