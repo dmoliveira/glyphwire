@@ -1,0 +1,35 @@
+{
+  "layout": "logclient",
+  "seed": 13907,
+  "n": 12,
+  "start": 0,
+  "families": [
+    "incident",
+    "routine",
+    "repeats",
+    "sequence"
+  ],
+  "arms": [
+    "brief",
+    "wire"
+  ],
+  "cycles": 1,
+  "constrained": true,
+  "cache": false,
+  "expected": 192,
+  "cases_sha256": "6295e60dea26665d8b606001a4d2c5658caf922114b97b0b45c6b2599428d5e6",
+  "model": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+  "build": "b13368-7b923e60a",
+  "ctx": 8192,
+  "platform": "Darwin 25.4.0 arm64",
+  "python": "3.12.16",
+  "tiktoken": "0.14.0",
+  "temperature": 0,
+  "generation_seed": 72,
+  "max_tokens": 96,
+  "transport": {
+    "client": "codex-cli 0.180.0",
+    "adapter": "glyphwire 0.2.0"
+  },
+  "started": "2026-12-29T05:16:54+00:00"
+}

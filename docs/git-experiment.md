@@ -25,3 +25,11 @@ python -m bench.audit runs/symbols
 python -m bench.report runs/symbols
 python -m bench.focus runs/symbols --base text
 ```
+
+## Outcome
+
+[Qwen3 4B scored 92/96](../results/symbols/report.md) with either JSON representation. The compact version reduced tokens from 55,488 to 38,112 and elapsed time by 23.9%. Four answers changed from correct to incorrect and four improved. The compact model guessed a location for the absent `restore_events` on both sweeps. It made two new unsafe proposals. No extra turns occurred.
+
+Short text used 30,720 tokens and scored 90/96. The compact version cost 24.1% more tokens and 0.8% more time, with the 95% time interval spanning zero. This control shows why a comparison against only JSON would overstate the result. In the [second checkpoint test](replication.md), short text scored higher than either JSON form.
+
+The [exact-name tool](symbol-tool.md) takes another approach for the subset of questions with a known identifier. It reports a location only for a unique match in explicitly selected files. Responsibility questions still need search and judgment.
