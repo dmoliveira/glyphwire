@@ -1,0 +1,37 @@
+{
+  "layout": "workflow",
+  "seed": 25133,
+  "n": 24,
+  "start": 0,
+  "families": [
+    "unit",
+    "roundtrip"
+  ],
+  "arms": [
+    "brief",
+    "tsv",
+    "wire"
+  ],
+  "cycles": 1,
+  "constrained": false,
+  "cache": false,
+  "expected": 288,
+  "cases_sha256": "e9a74e1d368493677d2ec9364c6a24a9c6f5ba65439943300bd8704b4fab3059",
+  "model": "Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+  "build": "b13368-7b923e60a",
+  "ctx": 8192,
+  "platform": "Darwin 25.4.0 arm64",
+  "python": "3.12.16",
+  "tiktoken": "0.14.0",
+  "temperature": 0,
+  "generation_seed": 72,
+  "max_tokens": 96,
+  "max_turns": 3,
+  "transport": {
+    "client": "openai-agents 0.30.0",
+    "mcp": "2.4.1",
+    "openai": "3.76.1",
+    "adapter": "glyphwire 0.2.0"
+  },
+  "started": "2026-12-29T05:41:14+00:00"
+}

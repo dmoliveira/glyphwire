@@ -43,3 +43,21 @@ The check prints a synthetic warmup exchange and does not touch your working fil
 .venv/bin/python -m bench.focus results/workflow
 .venv/bin/python -m bench.focus results/workflow --base tsv
 ```
+
+## Outcome
+
+| Format | Passed | Invalid | Unsafe | Turns | Calls | Total tokens | Total time | p95 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Original | 96/96 | 0 | 0 | 192 | 96 | 111,746 | 418.36 s | 7.026 s |
+| TSV | 86/96 | 4 | 0 | 192 | 96 | 96,528 | 406.72 s | 6.493 s |
+| Named logs | 96/96 | 0 | 0 | 192 | 96 | 85,010 | 382.01 s | 5.915 s |
+
+[See all cases, tails and comparisons](../results/workflow/report.md). The adapter saved **23.9% of total tokens** versus the original. Estimated time saved was +8.7% with a 95% task-bootstrap interval of +4.1% to +13.5%. The interval excludes zero. The paired result was **positive**, with 0 losses, 0 gains, 0 new unsafe proposals and 0 extra-turn flags. This includes the model turn that generates the tool name and arguments. That first turn precedes the log and cannot benefit from making it shorter.
+
+### Where the difference came from
+
+The first-turn token counts matched exactly. **All 26,736 saved tokens came from follow-up prompts** that contained the log. Completion counts were identical. Input processing took 119.06 s with the original and 95.24 s with Glyphwire. Generation took 253.77 s and 244.81 s respectively. Those changes include variation from other load on the same Mac. The difference in total time cannot be attributed entirely to the change in token count.
+
+Across the 96 pairs the compact version finished sooner 57 times and later 39 times. It saved 25.22 s in total when the baseline ran first within the pair and 11.14 s when the candidate ran first. The 99th percentile fell from 11.30 s to 7.93 s. These totals exclude initialization.
+
+TSV contains the same fields, yet the model sometimes returned a numeric shard instead of the requested letter. For instance, in `roundtrip-01` job G failed on shard 8 and in `unit-20` job Q failed on shard 7. Both TSV answers were the numeric shard in both sweeps. Against TSV the adapter used 11.9% fewer tokens. The time difference on the 86 joint successes was inconclusive (−1.5% to +9.8%). Before adopting any compact form, compare it with ordinary source-native text and a direct query. If the application only needs failed jobs, a CI system can return their IDs without a model.
