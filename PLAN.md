@@ -91,3 +91,9 @@ The first finite-menu trial exposed a false preview with a missing target. Keep 
 - The fresh model-copy comparison failed the zero-loss rule. Keep the original failed attempt in both orders, the checked-copy replay and both direct baselines.
 - Preserve the Git prototype failure and same-history correction. The frozen path index met the criteria separately on Requests, Flask and pytest. Keep the zero and empty results visible.
 - Ship the bounded reader with CLI, Python and MCP examples. Keep free-form routing experimental and notebook publication on hold. Revisit a model-selected programming workflow on independent hardware before a broader claim.
+
+## After the 0.4.0 release
+
+- Verify the public release files, installation, upgrade, seven CLI configurations and browser downloads against the tag. Replay the downloaded example against the 13 new first-parent comparisons and the complete 0.3.0 to 0.4.0 change. Keep these release checks separate from the earlier benchmarks.
+- Put the five real CLI demo results before installation on Pages. Make the one-shot command copyable. Expose a verified-read configuration example for each host and distinguish transport evidence from model performance. Leave the published wheel, tagged benchmarks and release assets unchanged.
+- Compare the preview with the downloaded executable, check the real host commands and repeat the mobile, keyboard, visual and online installation tests.

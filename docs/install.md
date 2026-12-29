@@ -6,6 +6,12 @@ A **skill** teaches the agent how to reply to an explicit menu. A **tool adapter
 
 ## Try a verified read
 
+Preview [five outputs from the CLI](https://dmoliveira.github.io/glyphwire/install/#demo) before setup. With [uv](https://docs.astral.sh/uv/getting-started/installation/), run all five in one command.
+
+```sh
+uvx --from https://github.com/dmoliveira/glyphwire/releases/download/v0.4.0/glyphwire-0.4.0-py3-none-any.whl glyphwire read --demo
+```
+
 After downloading [the standalone CLI](https://github.com/dmoliveira/glyphwire/releases/download/v0.4.0/glyphwire.pyz), run `python3 glyphwire.pyz read --demo`. Or use the wheel below and run `glyphwire read --demo`. The read path uses the Python standard library. It works offline and installs nothing into the client. It checks for a missing match, conflicting attempts, an unknown question and a changed source. See the [read guide](reads/README.md) to set up a real snapshot before connecting a host.
 
 ## Get started
@@ -57,6 +63,48 @@ npx skills@1.13.0 add dmoliveira/glyphwire --project --skill glyphwire --agent c
 The project-copy test covered `codex`, `claude-code`, `cursor`, `github-copilot`, `antigravity`, `opencode` and `gemini-cli`. A copy check establishes file placement only. This separate installer manages its own copy and lockfile. Use that same installer to update or remove the copy. Do not install over it with Glyphwire. This method tracks the default branch. For a pinned release use the wheel or ZIP above.
 
 For Claude Code, prefer `glyphwire install claude`. It adds the explicit-only YAML setting that a generic skills copy omits. The Node command installs only the skill. The measured MCP filter requires the full Python package.
+
+## Public release checks
+
+[Try the five cases](https://dmoliveira.github.io/glyphwire/install/#demo) · [Release 0.4.0](https://github.com/dmoliveira/glyphwire/releases/tag/v0.4.0) · [Published checksums](https://github.com/dmoliveira/glyphwire/releases/download/v0.4.0/SHA256SUMS) · [Tested revision](https://github.com/dmoliveira/glyphwire/tree/05782578eda013968a0996a6f4d4c308f9407b3f)
+
+We downloaded the published files with no GitHub sign-in. These checks cover installation, reproducibility and delivery. See the [model experiments](reads/reproduce.md) for answer quality, token counts and timings.
+
+| What we checked | Result |
+|---|---|
+| Release downloads | All 24 files matched the published manifest. The downloaded manifest matched the build. |
+| Clean source checkouts on macOS and Debian 13 | 229 tests passed on each. Both replayed the recorded experiments. The Debian guest ran on the same physical Mac. |
+| Wheel and standalone file | Python 3.11–3.15 on macOS and 3.12–3.13 on Debian, including project paths with spaces. |
+| Upgrade from 0.3.0 | Managed skill files were preserved. Installation and removal refused to overwrite a local edit. |
+| Installed command-line clients | All [21 verified-read results](../results/reads/clients.jsonl) reproduced across six clients and a second Copilot configuration. A local responder requested each read and inspected the next request. |
+| Host configurations | 15 local configuration formats passed a self-test. Each runs the configured command directly. See [host coverage](#host-coverage) for evidence of actual client behavior. |
+| Public report | The new [read study](https://dmoliveira.github.io/glyphwire/reads/) passed browser and download checks in Chromium, Firefox and WebKit at 11 widths from 320 to 1440 pixels. |
+
+We also checked the [downloadable Git example](https://github.com/dmoliveira/glyphwire/releases/download/v0.4.0/glyphwire-read-examples.zip) against each of the 13 first-parent changes since 0.3.0 and the combined change. Of 56 questions, 42 answers matched an independent Git diff and 14 were held. In every comparison, “changed Python files” meant different sets depending on whether additions counted. Four more checks held for a symbolic revision, a short ID, a missing object and an empty comparison. These checks overlap and are separate from the [three-project experiment](reads/reproduce.md#frozen-test-on-three-other-projects).
+
+### Try the installer example
+
+Choose your host on the [setup page](https://dmoliveira.github.io/glyphwire/install/#setup). Open **Try one verified question**. Read the commands before copying them into Bash or zsh. This example creates a new `gw-demo` directory and prints one local MCP entry. The `uvx` skill-only option uses the standalone download for this separate server.
+
+The demo binds one read-only tool to a question about a sample build. The host can call `verified_read` with `{}`. It should return `{"status":"answer","value":"linux"}`. The example stores the producer reference in the configuration. Keep trusted references independent from real deliveries. Remove any demo registration before deleting the example files.
+
+After publication we ran **120 checks** on macOS, covering 15 installer selections × four installation methods × Bash and zsh. These selections include shared locations. They do not represent 15 distinct native clients. Each generated entry returned the expected job, rejected additional arguments, held a changed source after restarting and left existing sample files intact on a second run. Chromium, Firefox and WebKit each checked all 240 setup combinations, the five displayed replies and five copy controls.
+
+### Repeat the checks
+
+Use a full checkout of `main` containing these post-release checks. Run from its root. The commands below use the local development install for both CLI paths and rebuild the standalone file. To check a release download, pass `--kit /path/to/glyphwire-read-examples.zip` to the [Git test](../scripts/check-git-kit.py). The test compares the ZIP member with the pinned source before running the pinned source.
+
+```sh
+make setup
+.venv/bin/python scripts/check-git-kit.py
+.venv/bin/python scripts/package-release.py --installers-only
+npm install --prefix .local/read-tools --no-audit --no-fund playwright@1.66.1
+export NODE_PATH="$PWD/.local/read-tools/node_modules"
+.local/read-tools/node_modules/.bin/playwright install chromium
+.venv/bin/python scripts/check-bound-install.py
+```
+
+The [shell test](../scripts/check-bound-install.py) compares the displayed commands with fixed templates and executes only the templates in temporary directories. Use `--shell bash` or `--shell zsh` to exercise one shell. To use separate environments, pass `--cli-bin` with a directory containing the installed CLI, `--python-bin` with the pip environment’s `bin` directory and `--pyz` with the standalone release file. The checks use no provider credentials. They cannot prove an agent will choose the right tool.
 
 ## Host coverage
 
