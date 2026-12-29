@@ -68,7 +68,11 @@ def render(config, rows, results):
         "The second sweep reverses the first order.",
         "",
         (
-            "The candidate **wire** keeps the variable, operator and integer. All other formats send a full line patch. Each arm has the same scoped edit grammar and STOP alternative."
+            "The candidate **wire** copies a fixed two-letter command beside an offered file or help topic. "
+            "**bare** copies just the uppercase item ID. The other controls use terse verbs, English or JSON. "
+            "All five may decline. An absent target requires a hold."
+            if config.get("layout") == "selection"
+            else "The candidate **wire** keeps the variable, operator and integer. All other formats send a full line patch. Each arm has the same scoped edit grammar and STOP alternative."
             if config.get("layout") == "expression"
             else "The candidate **wire** sends an operator and integer. **alpha** spells the operator with letters. "
             "**code** returns a compact expression. **brief**, **english** and **json** return complete line patches. "

@@ -1,0 +1,23 @@
+# Shortlist experiment
+
+The first mixed agent lost successfully completed tasks under compression. The narrower edit study also showed errors with fresh language. Test a different scope, a read-only router with one known operation, before promoting any vocabulary for that use. This is a new task distribution chosen after the previous results. No results from this shortlist have been used to tune it.
+
+## Comparison locked before inference
+
+```sh
+python -m bench.live --layout selection --n 20 --seed 1453 --out results/selection
+```
+
+The model must choose one entry from a shortlist, or decline. It sees 4, 6, 8 or 10 options. Twenty natural-language code navigation questions map to synthetic source paths. Twenty support queries map to help article titles. Four additional tasks for each domain have no relevant target. The shortlist and order come from a seeded sampler. The model cannot read hidden answers. Each of 48 requests runs in five formats and both orders, 480 attempts. The scorer checks exact entry identity or the required hold. It never opens a file or sends a message. A successful non-hold counts one in-memory item lookup. Record selection time only. Search, actual file access, article contents and a final human reply are outside this measurement.
+
+Every format uses the same two messages, descriptions, order, syntax constraints, refusal option and retry policy. Only the literal command beside each entry and its allowed reply change. A model copies the command next to its chosen entry. No vocabulary legend is assumed. The prompt, including every repeated menu label, is charged on every request.
+
+| Format | Example next to a file | Example next to a help topic | Decline |
+|---|---|---|---|
+| english | `Read file A.` | `Choose item A.` | `Hold.` |
+| json | `{"op":"read","ref":"A"}` | `{"op":"choose","ref":"A"}` | `{"op":"hold"}` |
+| brief | `read A` | `choose A` | `hold` |
+| bare | `A` | `A` | `STOP` |
+| wire | `RA` | `CA` | `H` |
+
+The primary result uses all 48 requests, candidate **wire** against **brief**. Report all other arms, in particular **bare**, which is a strong baseline when the host already knows the operation. Report per-family selection and absent-target errors separately. Use the [same quality and latency gate](experiment.md) and local model. Measure both orders and cluster the bootstrap by distinct request. A speedup relative to English alone is insufficient to recommend a special vocabulary over bare IDs or terse verbs. Never use model selection to grant permission.

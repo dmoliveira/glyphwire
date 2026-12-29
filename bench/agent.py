@@ -67,7 +67,7 @@ class Agent:
     def __init__(self, task, arm, client, count, *, constrained=True, cache=False, layout="menu"):
         self.task, self.client, self.count = task, client, count
         self.style, self.format = (
-            ARMS[arm] if layout not in ("delta", "expression") else (arm, "delta")
+            ARMS[arm] if layout not in ("delta", "expression", "selection") else (arm, "delta")
         )
         self.constrained = constrained
         self.cache = cache

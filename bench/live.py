@@ -14,7 +14,7 @@ import tiktoken
 from glyphwire._json import dump
 from glyphwire.records import counter
 
-from . import confirmation, deltas
+from . import confirmation, deltas, selection
 from .agent import Agent, message
 from .languages import ARMS
 from .local import Local
@@ -53,10 +53,14 @@ def stamp():
 
 
 def runner(layout):
+    if layout == "selection":
+        return selection.Router
     return deltas.DeltaAgent if layout in {"delta", "expression"} else Agent
 
 
 def generate_cases(layout, n, seed, families, start):
+    if layout == "selection":
+        return selection.cases(n, seed, families, start)
     if layout == "expression":
         return confirmation.cases(n, seed, families, start)
     if layout == "delta":
@@ -69,7 +73,8 @@ def generate_cases(layout, n, seed, families, start):
 def run(args):
     if args.layout != "menu" and set(args.arms).intersection({"letters", "brief_table"}):
         raise ValueError("bound layout requires --arms english json brief wire or a subset")
-    if not set(args.arms).issubset(deltas.ARMS if args.layout == "delta" else ARMS):
+    permitted = {"selection": selection.ARMS, "delta": deltas.ARMS}.get(args.layout, ARMS)
+    if not set(args.arms).issubset(permitted):
         raise ValueError("arm incompatible with profile")
     cases = generate_cases(args.layout, args.n, args.seed, args.families, args.start)
     steps = list(schedule(cases, args.arms, args.seed, args.cycles))
@@ -160,21 +165,28 @@ def main():
     p.add_argument("--out", required=True)
     p.add_argument(
         "--layout",
-        choices=["menu", "bound", "linked", "combined", "delta", "expression"],
+        choices=["menu", "bound", "linked", "combined", "delta", "expression", "selection"],
         default="menu",
     )
     p.add_argument("--seed", type=int, default=811)
     p.add_argument("--n", type=int, default=1, help="tasks per family")
     p.add_argument("--start", type=int, default=0)
     p.add_argument("--cycles", type=int, default=1, help="each cycle includes both orders")
-    p.add_argument("--families", nargs="+", choices=(*FAMILIES, "edit", "unsupported"))
-    p.add_argument("--arms", nargs="+", choices=[*ARMS, "alpha", "code"])
+    p.add_argument(
+        "--families",
+        nargs="+",
+        choices=(*FAMILIES, "edit", "unsupported", "source", "help", "absent"),
+    )
+    p.add_argument("--arms", nargs="+", choices=[*ARMS, "alpha", "code", "bare"])
     p.add_argument(
         "--cache", action="store_true", help="reuse prefixes only after turn one in a session"
     )
     p.add_argument("--free", action="store_true", help="disable grammar masks in all arms")
     p.add_argument("--resume", action="store_true")
     args = p.parse_args()
+    if args.layout == "selection":
+        args.families = args.families or ["source", "help", "absent"]
+        args.arms = args.arms or list(selection.ARMS)
     if args.families is None:
         args.families = (
             ["edit", "unsupported"] if args.layout in {"delta", "expression"} else list(FAMILIES)

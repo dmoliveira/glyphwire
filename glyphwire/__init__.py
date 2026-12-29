@@ -6,6 +6,7 @@ from .delta import EditSlot
 from .guide import guide
 from .records import counter, optimize, pack, preprocess, restore, select, unpack
 from .request import filter_request
+from .selection import Selection
 from .slots import Slots
 
 __all__ = [
@@ -15,6 +16,7 @@ __all__ = [
     "Catalog",
     "Offers",
     "Slots",
+    "Selection",
     "counter",
     "decode",
     "encode",
