@@ -5,6 +5,7 @@ from .catalog import Catalog
 from .compact import compact, expand_compact
 from .delta import EditSlot
 from .guide import guide
+from .lookup import checked_table, lookup
 from .records import columns, counter, optimize, pack, preprocess, restore, select, unpack
 from .request import filter_request
 from .selection import Selection
@@ -22,6 +23,8 @@ __all__ = [
     "bind",
     "one_token_ids",
     "columns",
+    "checked_table",
+    "lookup",
     "compact",
     "expand_compact",
     "counter",

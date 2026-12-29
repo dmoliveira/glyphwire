@@ -12,6 +12,7 @@ from tempfile import TemporaryDirectory
 
 from glyphwire._json import dump
 from glyphwire.compact import compact
+from glyphwire.lookup import checked_table
 
 from .codex_client import connected, isolated
 from .controls import FAMILIES, example, original
@@ -20,16 +21,41 @@ from .records import Extractor
 
 SEED = 11471
 GUARDED_SEED = 12829
+SEEDS = {"host": SEED, "guarded": GUARDED_SEED, "logclient": 13907, "lookclient": 15053}
+
+
+def arguments(t, layout):
+    # Reproduce the exact predicate stated in the request. Never inspect an expected answer.
+    args = {"sample": t.key}
+    if layout == "lookclient":
+        args["where"] = {
+            "builds": {"outcome": "failed"},
+            "delivery": {"stage": "rollback"},
+            "staff": {
+                "office": t.request.removeprefix("Which team ID has its office in ").split("?")[0]
+            },
+            "metrics": {"status_code": 429},
+        }[t.family]
+    return args
+
+
+def packet(t, layout, arm, count):
+    text = original(t)
+    if arm == "brief":
+        return text
+    if layout == "lookclient" and arm == "wire":
+        return checked_table(text, arguments(t, layout)["where"], count).text
+    return compact(text, count, format=mode(layout, arm)).text
 
 
 def mode(layout, arm):
     if arm == "wide" or (layout == "host" and arm == "wire"):
         return "rows"
-    return "guarded"
+    return {"guarded": "guarded", "logclient": "labels", "lookclient": "lookup"}[layout]
 
 
 def cases(n, seed, families, start):
-    if set(families) - set(FAMILIES["grids"]):
+    if set(families) - set(FAMILIES["grids"]) - set(FAMILIES["journal"]):
         raise ValueError("unknown host workload")
     return [example(f, i, seed) for i in range(start, start + n) for f in families]
 
@@ -39,12 +65,10 @@ class ThroughClient(Extractor):
         if arm not in ("brief", "wire", "wide"):
             raise ValueError("unknown host arm")
         if hasattr(self.client, "read_fixture"):
-            text = self.client.read_fixture(t, arm)
+            text = self.client.read_fixture(t, arm, self.layout)
         else:
             # Offline audit regenerates the bytes independently and compares prompt digests.
-            text = original(t)
-            if arm != "brief":
-                text = compact(text, count, format=mode(self.layout, arm)).text
+            text = packet(t, self.layout, arm, count)
         self.tool_calls += 1
         history = [
             {
@@ -59,13 +83,21 @@ class ThroughClient(Extractor):
                     {
                         "id": "call_1",
                         "type": "function",
-                        "function": {"name": "entries", "arguments": dump({"sample": t.key})},
+                        "function": {
+                            "name": "entries",
+                            "arguments": dump(arguments(t, self.layout)),
+                        },
                     }
                 ],
             },
             {"role": "tool", "tool_call_id": "call_1", "name": "entries", "content": text},
         ]
-        return history, "rows" if text.startswith("@") else "original"
+        kind = "original"
+        if text.startswith("@"):
+            kind = "labels" if self.layout == "logclient" else "rows"
+        elif self.layout == "logclient" and text.startswith("{"):
+            kind = "runs"
+        return history, kind
 
 
 class HostClient(Local):
@@ -74,9 +106,9 @@ class HostClient(Local):
         self.invoke = invoke
         self.events = []
 
-    def read_fixture(self, task, arm):
+    def read_fixture(self, task, arm, layout):
         start = time.perf_counter_ns()
-        text = self.invoke(arm, "entries", sample=task.key)
+        text = self.invoke(arm, "entries", **arguments(task, layout))
         us = (time.perf_counter_ns() - start) / 1000
         data = text.encode()
         self.events.append(
@@ -96,12 +128,7 @@ def verify_transport(path, case_map, rows, count, layout):
         json.loads(line) for line in (Path(path) / "transport.jsonl").read_text().splitlines()
     ]
     for event, row in zip(events, rows, strict=True):
-        raw = original(case_map[row["task_id"]])
-        expected = (
-            compact(raw, count, format=mode(layout, row["arm"])).text
-            if row["arm"] != "brief"
-            else raw
-        )
+        expected = packet(case_map[row["task_id"]], layout, row["arm"], count)
         elapsed = event["us"] / 1_000_000
         decision = sum(t["wall_ms"] for t in row["trace"]) / 1000
         if not (
@@ -122,11 +149,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--cli", default="glyphwire")
     p.add_argument("--baseline-cli", help="isolated pre-guard CLI for the archived rows comparison")
-    p.add_argument(
-        "--original",
-        action="store_true",
-        help="reproduce the first, unrestricted two-arm comparison",
-    )
+    p.add_argument("--layout", choices=list(SEEDS), default="lookclient")
     p.add_argument("--out", required=True, type=Path)
     p.add_argument(
         "--smoke", action="store_true", help="verify the host transport without making model calls"
@@ -139,21 +162,18 @@ def main():
         p.error("install Glyphwire with the tokens extra")
     cli = str(Path(exe).resolve())
     baseline = shutil.which(args.baseline_cli) if args.baseline_cli else None
-    if (args.original or not args.smoke) and not baseline:
+    if args.layout != "logclient" and not args.smoke and not baseline:
         p.error(
             "provide a separate --baseline-cli from the source snapshot in docs/host-experiment.md"
         )
     legacy = str(Path(baseline).resolve()) if baseline else None
-    args.layout = "host" if args.original else "guarded"
-    args.n, args.start, args.seed, args.families = (
-        12,
-        0,
-        SEED if args.original else GUARDED_SEED,
-        list(FAMILIES["grids"]),
-    )
+    args.n, args.start, args.seed = 12, 0, SEEDS[args.layout]
+    args.families = list(FAMILIES["journal" if args.layout == "logclient" else "grids"])
     args.free = args.cache = args.resume = False
     args.cycles = 1
-    args.arms = ["brief", "wire"] if args.original else ["brief", "wide", "wire"]
+    args.arms = (
+        ["brief", "wire"] if args.layout in ("host", "logclient") else ["brief", "wide", "wire"]
+    )
     tasks = cases(args.n, args.seed, args.families, 0)
     with TemporaryDirectory() as folder:
         root = Path(folder).resolve()
@@ -165,19 +185,20 @@ def main():
         subprocess.run(["git", "init", "-q"], cwd=project, env=env, check=True)
         data = root / "fixtures.json"
         # No expected answer or prompt is available to the compressor.
-        warm = example("builds", 0, 25197)
+        warm = example(args.families[0], 0, 25197)
         data.write_text(dump({**{t.key: original(t) for t in tasks}, "warm": original(warm)}))
         source = [
             sys.executable,
             str(Path(__file__).with_name("host_fixture.py").resolve()),
             str(data),
         ]
+        policy = mode(args.layout, "wire")
         servers = {
             "brief": (source, "entries"),
-            "wire": ([cli, "mcp", "--tool", "entries=guarded", "--", *source], "entries"),
+            "wire": ([cli, "mcp", "--tool", f"entries={policy}", "--", *source], "entries"),
         }
-        if legacy:
-            servers["wire" if args.original else "wide"] = (
+        if legacy and args.layout != "logclient":
+            servers["wire" if args.layout == "host" else "wide"] = (
                 [legacy, "mcp", "--tool", "entries=rows", "--", *source],
                 "entries",
             )
@@ -188,19 +209,20 @@ def main():
             ).strip()
 
         version_info = {"client": version("codex"), "adapter": version(cli)}
-        if legacy:
+        if legacy and args.layout != "logclient":
             version_info["baseline_adapter"] = version(legacy)
         print(version_info, flush=True)
         with connected(project, env, servers) as (_, invoke):
             from glyphwire.records import counter
 
-            raw = original(warm)
-            packet = compact(raw, counter(), format="guarded")
-            if packet.kind != "rows":
-                raise ValueError("warmup did not exercise the adapter")
             for key in servers:
-                expected = raw if key == "brief" else packet.text
-                if invoke(key, "entries", sample="warm") != expected:
+                expected = packet(warm, args.layout, key, counter())
+                if key == "wire" and expected == original(warm):
+                    raise ValueError("warmup did not exercise the adapter")
+                if (
+                    invoke(key, "entries", **{**arguments(warm, args.layout), "sample": "warm"})
+                    != expected
+                ):
                     raise ValueError("unexpected warmup data")
             print("Codex MCP fixture direct and via Glyphwire verified", flush=True)
             if args.smoke:

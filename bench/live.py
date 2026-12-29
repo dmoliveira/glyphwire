@@ -51,7 +51,7 @@ def stamp():
 
 
 def runner(layout):
-    if layout in ("host", "guarded"):
+    if layout in ("host", "guarded", "logclient", "lookclient"):
         from .host import ThroughClient
 
         return ThroughClient
@@ -69,7 +69,7 @@ def runner(layout):
 
 
 def generate_cases(layout, n, seed, families, start):
-    if layout in ("host", "guarded"):
+    if layout in ("host", "guarded", "logclient", "lookclient"):
         from .host import cases
 
         return cases(n, seed, families, start)
@@ -100,6 +100,8 @@ def run(args, *, client=None, metadata=None):
     permitted = {
         **controls.ARMS,
         "guarded": ("brief", "wide", "wire"),
+        "lookclient": ("brief", "wide", "wire"),
+        "logclient": ("brief", "wire"),
         "guided": selection.GUIDED,
         "repository": navigation.ARMS,
         "records": records.ARMS,

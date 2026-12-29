@@ -85,6 +85,8 @@ class Agent:
                 "labellogs",
                 "host",
                 "guarded",
+                "logclient",
+                "lookclient",
             )
             else (arm, "delta")
         )

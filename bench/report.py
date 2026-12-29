@@ -80,6 +80,13 @@ def render(config, rows, results):
             "The candidate requires a constant column and at most one numeric column outside the ID. It keeps other tables unchanged. "
             "Time includes the MCP round trip and local Qwen decision. The benchmark initiates each read without a hosted planner."
             if config.get("layout") == "guarded"
+            else "Real Codex MCP reads, local Qwen decisions. **brief** gets the original log, **wire** shares constant terms and retains changing labels. "
+            "The clock includes transport, conversion and local inference. The driver determines the tool call."
+            if config.get("layout") == "logclient"
+            else "Real Codex MCP reads, local Qwen decisions. All arms include the same explicit, exact **where** predicate. "
+            "**brief** gets minified JSON, **wide** gets unrestricted rows, **wire** compacts only a unique hit. "
+            "The clock includes transport, checking and local inference. A deterministic ID lookup alone does not require an LLM."
+            if config.get("layout") == "lookclient"
             else "Fresh logs. **wire** keeps changing field labels next to their values. **brief** is the original. "
             "**lines** repeats the prior row template. RTK OSS log, Engine and trim-2 are independent controls. "
             "Timing excludes conversion and there is no recovery call."
@@ -193,6 +200,8 @@ def render(config, rows, results):
                 "labellogs",
                 "host",
                 "guarded",
+                "logclient",
+                "lookclient",
             )
             else "## Regressions against JSON rows"
             if config.get("layout") == "records"

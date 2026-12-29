@@ -8,6 +8,8 @@ from .config import HOSTS, render
 from .delta import edit_frame
 from .demo import demo
 from .install import CHOICES, run
+from .lookup import lookup
+from .mcp import MCP_FORMATS
 from .records import columns, counter, optimize, pack, restore
 from .request import filter_request
 from .selection import Selection
@@ -29,6 +31,9 @@ def main(argv=None):
     parser = argparse.ArgumentParser(prog="glyphwire")
     commands = parser.add_subparsers(dest="command", required=True)
     parser.add_argument("--version", action="version", version="%(prog)s 0.2.0")
+    commands.add_parser(
+        "lookup", help="return a unique ID for an exact typed predicate, without a model"
+    )
     commands.add_parser("demo", help="try a local example without an account or model")
     for verb, help_text in [
         ("install", "add a project skill to one or more hosts"),
@@ -65,7 +70,7 @@ def main(argv=None):
         action="append",
         required=True,
         metavar="NAME[=FORMAT]",
-        help="allow one tool and format (" + ", ".join(FORMATS) + ")",
+        help="allow one tool and format (" + ", ".join(MCP_FORMATS) + ")",
     )
     bridge.add_argument("--encoding", default="o200k_base", choices=["o200k_base", "cl100k_base"])
     bridge.add_argument("--minimum", default=8, type=int)
@@ -108,6 +113,15 @@ def main(argv=None):
 
     if args.command in ("install", "doctor", "uninstall"):
         return run(args)
+    if args.command == "lookup":
+        try:
+            frame = load(sys.stdin.buffer.read(MAX_BYTES + 1).decode())
+            if type(frame) is not dict or set(frame) != {"rows", "where"}:
+                raise ValueError("expected only rows and where")
+            print(dump({"id": lookup(frame["rows"], frame["where"])}))
+            return 0
+        except ValueError:
+            parser.exit(2, "glyphwire lookup: invalid or ambiguous records or condition\n")
     if args.command == "fixture":
         from .fixture import main as fixture
 

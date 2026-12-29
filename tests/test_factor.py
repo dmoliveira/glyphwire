@@ -103,13 +103,11 @@ class FactorTests(unittest.TestCase):
 
     def test_same_eligibility_rules(self):
         raw = dump([{"id": str(n), "a_very_long_key": "abcde"} for n in range(100)])
-        for lab in ("keyed", "trace", "lines", "rows"):
+        for lab in ("keyed", "trace", "lines", "rows", "guarded"):
             with self.assertRaises(ValueError):
                 filter_request(b"{}", tools={"a"}, count=len, format=lab)
-        for kind in ("guarded", "labels"):
-            content = (
-                raw if kind == "guarded" else "".join(f"hello agent n={n}\n" for n in range(90))
-            )
+        for kind in ("json", "labels"):
+            content = raw if kind == "json" else "".join(f"hello agent n={n}\n" for n in range(90))
             messages = [dict(role=r, name="a", content=content) for r in ("user", "system", "tool")]
             envelope = dump({"messages": messages}).encode()
             actual = filter_request(envelope, tools={"a"}, count=len, format=kind)

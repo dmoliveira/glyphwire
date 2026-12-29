@@ -11,8 +11,14 @@ from .labels import labelled, restore_labels
 from .records import MAX_COLUMNS, MAX_ROWS, Choice, _columns
 from .rowwise import line_table, restore_lines, restore_rows, row_choices
 
-FORMATS = ("json", "jsonl", "log", "guarded", "labels")
-LAB = ("keyed", "trace", "lines", "rows")  # Replay only. Never enable on a live tool adapter.
+FORMATS = ("json", "jsonl", "log", "labels")
+LAB = (
+    "keyed",
+    "trace",
+    "lines",
+    "rows",
+    "guarded",
+)  # Replay only. Never enable on a live tool adapter.
 KINDS = ("tree", "minified", "jsonl", "runs", "keyed", "pattern", "rows", "lines", "labels")
 _TABLE = {"columns", "rows"}
 

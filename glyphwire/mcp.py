@@ -7,9 +7,11 @@ import threading
 
 from ._json import MAX_BYTES, dump, load
 from .compact import FORMATS, compact
+from .lookup import checked_table, predicate
 from .records import counter
 from .request import _members
 
+MCP_FORMATS = (*FORMATS, "lookup")
 MAX_PENDING = 1024
 
 
@@ -19,7 +21,7 @@ def policies(items):
         name, sep, mode = item.partition("=")
         if not sep:
             mode = "json"
-        if not name.strip() or name in result or mode not in FORMATS:
+        if not name.strip() or name in result or mode not in MCP_FORMATS:
             raise ValueError("expected one NAME=FORMAT per tool")
         result[name] = mode
     return result
@@ -46,7 +48,7 @@ class Bridge:
     """Match request IDs within one process, never trusting a tool name from the reply."""
 
     def __init__(self, tools, count, minimum=8, *, stats=False):
-        if not tools or any(mode not in FORMATS for mode in tools.values()):
+        if not tools or any(mode not in MCP_FORMATS for mode in tools.values()):
             raise ValueError("expected explicit tool policies")
         if type(minimum) is not int or minimum < 0:
             raise ValueError("invalid minimum")
@@ -91,6 +93,14 @@ class Bridge:
                 and "error" not in msg
             ):
                 mode = self._tools.get(params["name"])
+                if mode == "lookup":
+                    arguments = params.get("arguments")
+                    where = arguments.get("where") if type(arguments) is dict else None
+                    try:
+                        predicate(where)
+                        mode = (mode, where)
+                    except ValueError:
+                        mode = None
             with self._lock:
                 if rid in self._pending or len(self._pending) >= MAX_PENDING or len(str(rid)) > 256:
                     raise ValueError("ambiguous request state")
@@ -129,7 +139,10 @@ class Bridge:
                 or type(block["text"]) is not str
             ):
                 return raw
-            choice = compact(block["text"], self._count, self._minimum, format=mode)
+            if isinstance(mode, tuple):
+                choice = checked_table(block["text"], mode[1], self._count, self._minimum)
+            else:
+                choice = compact(block["text"], self._count, self._minimum, format=mode)
             if choice.after >= choice.before:
                 return raw
             start = 0

@@ -40,6 +40,6 @@ def render(host, name, tools, server, *, demo=False, use_path=False):
             spec["type"] = "stdio"
         elif host == "copilot":
             spec["type"] = "local"
-            spec["tools"] = ["*"]
+            spec["tools"] = ["checks", "original"] if demo else list(modes)
         data = {"servers" if host == "vscode" else "mcpServers": {name: spec}}
     return json.dumps(data, indent=2, ensure_ascii=False)

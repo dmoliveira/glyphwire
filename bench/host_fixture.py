@@ -27,7 +27,10 @@ def main():
                         "description": "Read a synthetic table.",
                         "inputSchema": {
                             "type": "object",
-                            "properties": {"sample": {"type": "string"}},
+                            "properties": {
+                                "sample": {"type": "string"},
+                                "where": {"type": "object"},
+                            },
                             "required": ["sample"],
                             "additionalProperties": False,
                         },

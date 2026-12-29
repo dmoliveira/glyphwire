@@ -18,12 +18,12 @@ class ConfigChecks(unittest.TestCase):
             "--tool",
             "checks=json",
             "--tool",
-            "metrics=guarded",
+            "metrics=lookup",
             *server,
         ]
         for host in HOSTS:
             with self.subTest(host=host):
-                raw = render(host, "ci-1", ["checks", "metrics=guarded"], server, use_path=True)
+                raw = render(host, "ci-1", ["checks", "metrics=lookup"], server, use_path=True)
                 if host in ("codex", "codex-app"):
                     item = tomllib.loads(raw)["mcp_servers"]["ci-1"]
                 elif host == "opencode":
