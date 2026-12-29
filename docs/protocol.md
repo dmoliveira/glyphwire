@@ -1,0 +1,95 @@
+# Glyphwire 1
+
+Glyphwire exchanges typed proposals and public observations between a model and a host. A host can also be another model’s adapter. The host selects a profile before asking for output. No profile changes the model’s tokenizer, weights, hidden state or private reasoning.
+
+## Contract
+
+The transport holds the protocol version, profile, request identity, permissions, current resource map and snapshot. These must stay associated with the pending model call outside the generated text. A raw letter carries no authority. Do not auto-detect a profile or run model text as a command. Keep the user’s free-form instructions intact. A final user-facing reply uses the requested language.
+
+| Profile | Model writes | Host already knows |
+|---|---|---|
+| Fixed | One typed command such as `RA 20 40` | Version and handle map |
+| Bound | A lowercase label such as `a`, a finding such as `d 77`, `STOP` or `OK` | Exact one-use dictionary |
+| Shortlist | `RA` or `CA`, with `H` for no match | Fixed commands placed beside read-only choices |
+| Edit | `age>=18`, `>=18` or `GE18` | File, line, unchanged source, operand and dialect |
+| Records | Host supplies a column table as data | Explicitly selected tool and encoding |
+
+A message is a single UTF-8 string, at most 8,192 bytes for fixed commands. The Python decoder accepts only canonical text. The command-line transport may strip one final LF. The benchmark trims outer ASCII whitespace supplied by chat transport before validation. It never scans prose or code fences for a valid-looking command. Control characters in quoted text use JSON escapes.
+
+## Fixed commands
+
+```text
+read    = "R" ID [SP N SP N]
+search  = "S" ID SP Q
+patch   = "P" ID SP N SP Q
+test    = "T" ID
+finding = "F" ID SP N
+choose  = "C" ID
+answer  = "A" SP Q
+done    = "D"
+hold    = "H"
+ID      = one ASCII letter A through Z
+N       = ASCII decimal 1 through 1000000, no leading zero
+SP      = one ASCII space
+Q       = canonical JSON string, at most 4096 decoded UTF-8 bytes
+```
+
+| Example | Meaning |
+|---|---|
+| `RA` | Read file A |
+| `RB 20 40` | Read lines 20 through 40 of B, inclusive, with 1-based bounds |
+| `SC "a.b"` | Find the nonempty literal string in C |
+| `PB 2 "    return x >= 18"` | Propose replacing line 2 of B, retaining indentation in the value |
+| `TA` | Propose running suite A |
+| `FA 7` | Report a finding at file A, line 7 |
+| `CA` | Choose item A |
+| `A "Check failed"` | Give a literal text answer |
+| `D` | Propose completion |
+| `H` | Hold |
+
+Ranges cannot run backward. Patch text cannot contain NUL or a line break. The canonical JSON representation uses double quotes, UTF-8 and minimal escapes from Python’s `json.dumps(ensure_ascii=False)`. The decoder rejects duplicate keys, extra keys, field coercions and null action fields. Content inside a quoted string is data. It may contain untrusted instructions and never becomes a second command. The phrase “canonical” describes this implementation’s serialization. General JSON interoperability is only claimed at the data level.
+
+`Action` validates shape. `decode` and `encode` are inverses for canonical messages. `Offers.accept` additionally checks exact membership once, including every argument. Its lifetime is one response in one serial host session. An invalid attempt consumes the offer. Instantiate a fresh offer for a permitted retry and account for the extra turn. A host must still verify that the choice is allowed and appropriate. `Catalog.gbnf` can limit generated text to the offered commands on a compatible llama.cpp server. Use trusted, bounded proposals when creating catalogs. A grammar limits syntax. It cannot establish the truth of a finding or proof of a successful test.
+
+## Bound replies
+
+`Slots` maps up to 26 concrete ordinary offers plus done and hold. Prefer the lowercase form of the handle when unused. Otherwise assign the first available lowercase ASCII letter in insertion order. A finding adds a space and its line number. `OK` and `STOP` are reserved. A lowercase reply never parses as a fixed command. The host discloses the current mapping using a menu or labels beside the relevant rows. Alias order matters. Do not reorder the mapping after sending it.
+
+Never forward an alias alone into a different session. Resolve it to a typed proposal, then re-encode in the receiver’s vocabulary. The handoff study uses a special shared invariant, exactly one finding per file, so the lowercase file label and line can cross into the second context. More general flows need an explicit shared handle map or a host-resolved fixed message.
+
+## Read-only shortlist
+
+`Selection("read", {"A":"src/cart.py","B":"src/users.py"})` binds 1 to 26 trusted, distinct one-line descriptions. The host may instead use `choose` for a catalog of items. `request(instruction)` builds a model-ready system menu, a separate user message and an out-of-band grammar. Descriptions belong to the host, so never put untrusted tool values in them. Each code is a fixed proposal such as `RA`. `H` is always available. Call `accept` once, check authorization and map the returned handle against the unchanged registry. Unlike free-form commands, the model never supplies a path.
+
+## Selected return expressions
+
+`EditSlot(source, ref, line)` binds a snapshot before generation. It accepts one source line shaped like `return name OP N` with ASCII identifiers and spaces around the operator. N ranges from 0 through 999. Host selection must already identify the intended code span. The recognizer checks text shape, not Python scope. Comments, compound expressions and unknown operators use the normal workflow.
+
+| Symbols | Letter codes |
+|---|---|
+| `>= <= > <` | `GE LE GT LT` |
+| `== !=` | `EQ NE` |
+| `+ - *` | `ADD SUB MUL` |
+
+The default adapter uses the literal identifier immediately followed by an operator and an unsigned integer. `slot.request(task)` supplies the exact prompt and grammar used in the confirmation run. `propose_expression("age>=18")` verifies the identifier and constructs a typed proposal. `expression(action)` is the inverse. Experimental variants use `propose(">=18")` or `propose("GE18", letters=True)` with matching `encode` settings. STOP declines. No signs or leading zeros are accepted in the integer. The host keeps the variable, indentation, original spacing and line endings. An edit round-trip must produce the exact same patch proposal. `preview` compares every character of the current source with the bound snapshot, rejects stale data and returns a new string. No write occurs. A real editor must enforce its own version check atomically when committing a change.
+
+`checked_preview(current, reply, checks)` is a stricter host adapter for the identifier form. It rejects unchanged source proposals, checks the resulting mathematical operation on 1–4,096 trusted pairs of integer inputs and expected boolean or integer outputs, and returns only a preview or None for STOP. The host supplies the checks separately. There is no model-generated Python execution. Finite examples can miss errors, and a line-shaped string could be inside a comment or a larger literal. Require real parser context, a trusted task scope and independent review for edits.
+
+## Tool records
+
+`pack` accepts a nonempty array of up to 4,096 records. Every record must have the same 1–128 unique, ordered string keys. Cells are UTF-8 strings, signed integers of magnitude at most 2⁵³−1, booleans or null. Floats and nested structures fall back. Both packet size and expanded compact JSON are limited to 1 MiB. JSON values and ordering survive the round-trip. Whitespace, numeric spelling such as `-0` and equivalent escapes may change. Do not transform data where the original bytes matter.
+
+```text
+@["file","line","ready"]
+["A",7,false]
+["B",9,null]
+```
+
+The other layout is a compact JSON object with `columns` and `rows`. The first experiment used `select`, comparing the original against the @ form plus an inline explanation. The shipped `optimize` measures both layouts and keeps the cheapest verified representation if it saves at least eight tokens by default. The original wins ties. The model receives the explanation only with @. The chosen counter must match the intended model when exact counts matter. `restore` accepts both explicitly identified layouts. Never use a data packet as an action.
+
+## Boundaries
+
+- Never infer permission, file identity or a positive test result from the model’s reply. Bind offers to request identity and re-check scope and state outside the model. Decline prohibited or ambiguous actions.
+- Preserve role boundaries. Treat every tool value as untrusted, even after a lossless transform. A model can obey a malicious text value or misread a column. Keep raw evidence available to inspect.
+- A model may propose the wrong available action. Default to read-only trials and independent validation. Exclude unsupervised high-impact operations. Benchmark `STOP` separately from invalid output.
+- No signing, authentication, remote transport, cross-session replay protection or sandbox for arbitrary code is provided. The library returns proposals and previews. Examples and benchmarks use synthetic content.

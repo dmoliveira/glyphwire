@@ -1,6 +1,6 @@
 # Constrained generation with prefix reuse off
 
-Model `Qwen3-4B-Instruct-2507-Q4_K_M.gguf` on Darwin 25.4.0 arm64. llama.cpp `b13368-7b923e60a`. Recorded 64 task attempts from 16 unique tasks. Each arm ran 2 times per included task. The second sweep reverses the first order.
+Profile `bound`. Model `Qwen3-4B-Instruct-2507-Q4_K_M.gguf` on Darwin 25.4.0 arm64. llama.cpp `b13368-7b923e60a`. Recorded 64 task attempts from 16 unique tasks. Each arm ran 2 times per included task. The second sweep reverses the first order.
 
 The candidate is **wire**. **brief** uses terse verbs, **english** uses fixed sentences, and **json** uses minified action objects. Each arm sees commands beside each choice and uses the same adaptive record optimizer. The wire arm uses local lowercase aliases, STOP and OK, plus typed patches.
 

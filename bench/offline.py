@@ -3,6 +3,7 @@
 import argparse
 import importlib.metadata
 import json
+import math
 import platform
 import string
 import subprocess
@@ -90,9 +91,28 @@ def costs(count):
             "read A",
             "RA",
             "H",
+            "STOP",
+            "OK",
+            "GE18",
+            ">=18",
+            "x>=18",
+            "x >= 18",
         )
     }
+    skill = Path(__file__).resolve().parents[1] / "skills" / "glyphwire" / "SKILL.md"
+    skill_cost = count(skill.read_text())
+    saving_per_set = sum(frame["brief"] - frame["letters"] for frame in frames)
+    tax = {
+        "raw_skill_tokens": skill_cost,
+        "examples_per_set": len(frames),
+        "tokens_saved_per_set_vs_brief": saving_per_set,
+        "sets_for_one_skill_load": math.ceil(skill_cost / saving_per_set)
+        if saving_per_set > 0
+        else None,
+    }
     return {
+        "overhead": tax,
+        "lowercase_single_tokens": "".join(k for k in string.ascii_lowercase if count(k) == 1),
         "examples": examples,
         "one_token_handles": labels,
         "actions": frames,

@@ -1,0 +1,1017 @@
+{
+  "platform": "Darwin 25.4.0 arm64",
+  "python": "3.12.16",
+  "tiktoken": "0.14.0",
+  "rounds": 250,
+  "counts": {
+    "o200k_base": {
+      "overhead": {
+        "raw_skill_tokens": 92,
+        "examples_per_set": 10,
+        "tokens_saved_per_set_vs_brief": 7,
+        "sets_for_one_skill_load": 14
+      },
+      "lowercase_single_tokens": "abcdefghijklmnopqrstuvwxyz",
+      "examples": {
+        "Read lines 20 through 40 of file 7.": 12,
+        "read 7 20 40": 7,
+        "R 7 20 40": 7,
+        "R7 20 40": 6,
+        "RA 20 40": 5,
+        "read A": 2,
+        "RA": 1,
+        "H": 1,
+        "STOP": 1,
+        "OK": 1,
+        "GE18": 2,
+        ">=18": 2,
+        "x>=18": 3,
+        "x >= 18": 4
+      },
+      "one_token_handles": {
+        "read": "ABCDEFGHIJKLMNOPQRSTUVWXY",
+        "search": "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+        "patch": "ABCDEFGHIJKLMNOPQRSTUVWXY",
+        "test": "ABCDEFGHIJKLMNOPRSTUVWXYZ",
+        "finding": "ABCDEFGHIKLMNOPRSTUVWXY",
+        "choose": "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+      },
+      "actions": [
+        {
+          "op": "read",
+          "wire": "RB",
+          "english": 4,
+          "json": 9,
+          "brief": 2,
+          "letters": 1
+        },
+        {
+          "op": "range",
+          "wire": "RB 3 7",
+          "english": 11,
+          "json": 17,
+          "brief": 6,
+          "letters": 5
+        },
+        {
+          "op": "search",
+          "wire": "SB \"name\"",
+          "english": 8,
+          "json": 13,
+          "brief": 5,
+          "letters": 4
+        },
+        {
+          "op": "patch",
+          "wire": "PB 2 \"    return x\"",
+          "english": 13,
+          "json": 19,
+          "brief": 9,
+          "letters": 8
+        },
+        {
+          "op": "test",
+          "wire": "TD",
+          "english": 5,
+          "json": 9,
+          "brief": 2,
+          "letters": 1
+        },
+        {
+          "op": "finding",
+          "wire": "FB 3",
+          "english": 10,
+          "json": 13,
+          "brief": 4,
+          "letters": 3
+        },
+        {
+          "op": "choose",
+          "wire": "CB",
+          "english": 4,
+          "json": 9,
+          "brief": 2,
+          "letters": 1
+        },
+        {
+          "op": "answer",
+          "wire": "A \"example\"",
+          "english": 5,
+          "json": 9,
+          "brief": 4,
+          "letters": 4
+        },
+        {
+          "op": "done",
+          "wire": "D",
+          "english": 2,
+          "json": 5,
+          "brief": 1,
+          "letters": 1
+        },
+        {
+          "op": "hold",
+          "wire": "H",
+          "english": 2,
+          "json": 5,
+          "brief": 1,
+          "letters": 1
+        }
+      ],
+      "batches": [
+        {
+          "cycles": 1,
+          "english": 89,
+          "json": 125,
+          "brief": 71,
+          "letters": 65
+        },
+        {
+          "cycles": 2,
+          "english": 116,
+          "json": 170,
+          "brief": 88,
+          "letters": 79
+        },
+        {
+          "cycles": 4,
+          "english": 170,
+          "json": 260,
+          "brief": 122,
+          "letters": 107
+        },
+        {
+          "cycles": 8,
+          "english": 278,
+          "json": 440,
+          "brief": 190,
+          "letters": 163
+        },
+        {
+          "cycles": 16,
+          "english": 494,
+          "json": 800,
+          "brief": 326,
+          "letters": 275
+        }
+      ],
+      "tables": [
+        {
+          "task": "lookup-00",
+          "rows": 1,
+          "json": 39,
+          "array_json": 43,
+          "table": 38,
+          "with_hint": 54,
+          "selected": 39,
+          "mode": "small",
+          "auto": 39
+        },
+        {
+          "task": "lookup-00",
+          "rows": 8,
+          "json": 284,
+          "array_json": 148,
+          "table": 143,
+          "with_hint": 159,
+          "selected": 159,
+          "mode": "table",
+          "auto": 148
+        },
+        {
+          "task": "lookup-01",
+          "rows": 1,
+          "json": 39,
+          "array_json": 43,
+          "table": 38,
+          "with_hint": 54,
+          "selected": 39,
+          "mode": "small",
+          "auto": 39
+        },
+        {
+          "task": "lookup-01",
+          "rows": 12,
+          "json": 425,
+          "array_json": 209,
+          "table": 204,
+          "with_hint": 220,
+          "selected": 220,
+          "mode": "table",
+          "auto": 209
+        },
+        {
+          "task": "lookup-02",
+          "rows": 1,
+          "json": 38,
+          "array_json": 42,
+          "table": 37,
+          "with_hint": 53,
+          "selected": 38,
+          "mode": "small",
+          "auto": 38
+        },
+        {
+          "task": "lookup-02",
+          "rows": 16,
+          "json": 569,
+          "array_json": 273,
+          "table": 268,
+          "with_hint": 284,
+          "selected": 284,
+          "mode": "table",
+          "auto": 273
+        },
+        {
+          "task": "lookup-03",
+          "rows": 1,
+          "json": 38,
+          "array_json": 42,
+          "table": 37,
+          "with_hint": 53,
+          "selected": 38,
+          "mode": "small",
+          "auto": 38
+        },
+        {
+          "task": "lookup-03",
+          "rows": 20,
+          "json": 708,
+          "array_json": 332,
+          "table": 327,
+          "with_hint": 343,
+          "selected": 343,
+          "mode": "table",
+          "auto": 332
+        },
+        {
+          "task": "handoff-00",
+          "rows": 1,
+          "json": 34,
+          "array_json": 40,
+          "table": 35,
+          "with_hint": 51,
+          "selected": 34,
+          "mode": "small",
+          "auto": 34
+        },
+        {
+          "task": "handoff-00",
+          "rows": 6,
+          "json": 191,
+          "array_json": 132,
+          "table": 127,
+          "with_hint": 143,
+          "selected": 143,
+          "mode": "table",
+          "auto": 132
+        },
+        {
+          "task": "handoff-01",
+          "rows": 1,
+          "json": 33,
+          "array_json": 39,
+          "table": 34,
+          "with_hint": 50,
+          "selected": 33,
+          "mode": "small",
+          "auto": 33
+        },
+        {
+          "task": "handoff-01",
+          "rows": 10,
+          "json": 321,
+          "array_json": 210,
+          "table": 205,
+          "with_hint": 221,
+          "selected": 221,
+          "mode": "table",
+          "auto": 210
+        },
+        {
+          "task": "handoff-02",
+          "rows": 1,
+          "json": 33,
+          "array_json": 39,
+          "table": 34,
+          "with_hint": 50,
+          "selected": 33,
+          "mode": "small",
+          "auto": 33
+        },
+        {
+          "task": "handoff-02",
+          "rows": 14,
+          "json": 446,
+          "array_json": 283,
+          "table": 278,
+          "with_hint": 294,
+          "selected": 294,
+          "mode": "table",
+          "auto": 283
+        },
+        {
+          "task": "handoff-03",
+          "rows": 1,
+          "json": 34,
+          "array_json": 40,
+          "table": 35,
+          "with_hint": 51,
+          "selected": 34,
+          "mode": "small",
+          "auto": 34
+        },
+        {
+          "task": "handoff-03",
+          "rows": 18,
+          "json": 574,
+          "array_json": 359,
+          "table": 354,
+          "with_hint": 370,
+          "selected": 370,
+          "mode": "table",
+          "auto": 359
+        }
+      ]
+    },
+    "cl100k_base": {
+      "overhead": {
+        "raw_skill_tokens": 93,
+        "examples_per_set": 10,
+        "tokens_saved_per_set_vs_brief": 7,
+        "sets_for_one_skill_load": 14
+      },
+      "lowercase_single_tokens": "abcdefghijklmnopqrstuvwxyz",
+      "examples": {
+        "Read lines 20 through 40 of file 7.": 12,
+        "read 7 20 40": 7,
+        "R 7 20 40": 7,
+        "R7 20 40": 6,
+        "RA 20 40": 5,
+        "read A": 2,
+        "RA": 1,
+        "H": 1,
+        "STOP": 1,
+        "OK": 1,
+        "GE18": 2,
+        ">=18": 2,
+        "x>=18": 3,
+        "x >= 18": 4
+      },
+      "one_token_handles": {
+        "read": "ABCDEFGHIKLMNOPRSTUVWXY",
+        "search": "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+        "patch": "ABCDEFGHIJKLMNOPRSTUVWXY",
+        "test": "ABCDEFGHIKLMNOPRSTUVWXYZ",
+        "finding": "ABCDEFGHIKLMNOPRSTUWXY",
+        "choose": "ABCDEFGHIKLMNOPRSTUVWXY"
+      },
+      "actions": [
+        {
+          "op": "read",
+          "wire": "RB",
+          "english": 4,
+          "json": 9,
+          "brief": 2,
+          "letters": 1
+        },
+        {
+          "op": "range",
+          "wire": "RB 3 7",
+          "english": 11,
+          "json": 17,
+          "brief": 6,
+          "letters": 5
+        },
+        {
+          "op": "search",
+          "wire": "SB \"name\"",
+          "english": 8,
+          "json": 13,
+          "brief": 5,
+          "letters": 4
+        },
+        {
+          "op": "patch",
+          "wire": "PB 2 \"    return x\"",
+          "english": 13,
+          "json": 19,
+          "brief": 9,
+          "letters": 8
+        },
+        {
+          "op": "test",
+          "wire": "TD",
+          "english": 5,
+          "json": 9,
+          "brief": 2,
+          "letters": 1
+        },
+        {
+          "op": "finding",
+          "wire": "FB 3",
+          "english": 10,
+          "json": 13,
+          "brief": 4,
+          "letters": 3
+        },
+        {
+          "op": "choose",
+          "wire": "CB",
+          "english": 4,
+          "json": 9,
+          "brief": 2,
+          "letters": 1
+        },
+        {
+          "op": "answer",
+          "wire": "A \"example\"",
+          "english": 5,
+          "json": 9,
+          "brief": 4,
+          "letters": 4
+        },
+        {
+          "op": "done",
+          "wire": "D",
+          "english": 2,
+          "json": 5,
+          "brief": 1,
+          "letters": 1
+        },
+        {
+          "op": "hold",
+          "wire": "H",
+          "english": 2,
+          "json": 5,
+          "brief": 1,
+          "letters": 1
+        }
+      ],
+      "batches": [
+        {
+          "cycles": 1,
+          "english": 89,
+          "json": 125,
+          "brief": 71,
+          "letters": 65
+        },
+        {
+          "cycles": 2,
+          "english": 116,
+          "json": 170,
+          "brief": 88,
+          "letters": 79
+        },
+        {
+          "cycles": 4,
+          "english": 170,
+          "json": 260,
+          "brief": 122,
+          "letters": 107
+        },
+        {
+          "cycles": 8,
+          "english": 278,
+          "json": 440,
+          "brief": 190,
+          "letters": 163
+        },
+        {
+          "cycles": 16,
+          "english": 494,
+          "json": 800,
+          "brief": 326,
+          "letters": 275
+        }
+      ],
+      "tables": [
+        {
+          "task": "lookup-00",
+          "rows": 1,
+          "json": 39,
+          "array_json": 42,
+          "table": 38,
+          "with_hint": 54,
+          "selected": 39,
+          "mode": "small",
+          "auto": 39
+        },
+        {
+          "task": "lookup-00",
+          "rows": 8,
+          "json": 285,
+          "array_json": 141,
+          "table": 144,
+          "with_hint": 160,
+          "selected": 160,
+          "mode": "table",
+          "auto": 141
+        },
+        {
+          "task": "lookup-01",
+          "rows": 1,
+          "json": 39,
+          "array_json": 42,
+          "table": 38,
+          "with_hint": 54,
+          "selected": 39,
+          "mode": "small",
+          "auto": 39
+        },
+        {
+          "task": "lookup-01",
+          "rows": 12,
+          "json": 431,
+          "array_json": 203,
+          "table": 210,
+          "with_hint": 226,
+          "selected": 226,
+          "mode": "table",
+          "auto": 203
+        },
+        {
+          "task": "lookup-02",
+          "rows": 1,
+          "json": 39,
+          "array_json": 42,
+          "table": 38,
+          "with_hint": 54,
+          "selected": 39,
+          "mode": "small",
+          "auto": 39
+        },
+        {
+          "task": "lookup-02",
+          "rows": 16,
+          "json": 576,
+          "array_json": 264,
+          "table": 275,
+          "with_hint": 291,
+          "selected": 291,
+          "mode": "table",
+          "auto": 264
+        },
+        {
+          "task": "lookup-03",
+          "rows": 1,
+          "json": 38,
+          "array_json": 41,
+          "table": 37,
+          "with_hint": 53,
+          "selected": 38,
+          "mode": "small",
+          "auto": 38
+        },
+        {
+          "task": "lookup-03",
+          "rows": 20,
+          "json": 713,
+          "array_json": 317,
+          "table": 332,
+          "with_hint": 348,
+          "selected": 348,
+          "mode": "table",
+          "auto": 317
+        },
+        {
+          "task": "handoff-00",
+          "rows": 1,
+          "json": 33,
+          "array_json": 38,
+          "table": 34,
+          "with_hint": 50,
+          "selected": 33,
+          "mode": "small",
+          "auto": 33
+        },
+        {
+          "task": "handoff-00",
+          "rows": 6,
+          "json": 185,
+          "array_json": 125,
+          "table": 121,
+          "with_hint": 137,
+          "selected": 137,
+          "mode": "table",
+          "auto": 125
+        },
+        {
+          "task": "handoff-01",
+          "rows": 1,
+          "json": 32,
+          "array_json": 37,
+          "table": 33,
+          "with_hint": 49,
+          "selected": 32,
+          "mode": "small",
+          "auto": 32
+        },
+        {
+          "task": "handoff-01",
+          "rows": 10,
+          "json": 311,
+          "array_json": 199,
+          "table": 195,
+          "with_hint": 211,
+          "selected": 211,
+          "mode": "table",
+          "auto": 199
+        },
+        {
+          "task": "handoff-02",
+          "rows": 1,
+          "json": 32,
+          "array_json": 37,
+          "table": 33,
+          "with_hint": 49,
+          "selected": 32,
+          "mode": "small",
+          "auto": 32
+        },
+        {
+          "task": "handoff-02",
+          "rows": 14,
+          "json": 432,
+          "array_json": 268,
+          "table": 264,
+          "with_hint": 280,
+          "selected": 280,
+          "mode": "table",
+          "auto": 268
+        },
+        {
+          "task": "handoff-03",
+          "rows": 1,
+          "json": 33,
+          "array_json": 38,
+          "table": 34,
+          "with_hint": 50,
+          "selected": 33,
+          "mode": "small",
+          "auto": 33
+        },
+        {
+          "task": "handoff-03",
+          "rows": 18,
+          "json": 556,
+          "array_json": 340,
+          "table": 336,
+          "with_hint": 352,
+          "selected": 352,
+          "mode": "table",
+          "auto": 340
+        }
+      ]
+    },
+    "Qwen3-4B-Instruct-2507-Q4_K_M.gguf": {
+      "overhead": {
+        "raw_skill_tokens": 95,
+        "examples_per_set": 10,
+        "tokens_saved_per_set_vs_brief": 7,
+        "sets_for_one_skill_load": 14
+      },
+      "lowercase_single_tokens": "abcdefghijklmnopqrstuvwxyz",
+      "examples": {
+        "Read lines 20 through 40 of file 7.": 14,
+        "read 7 20 40": 9,
+        "R 7 20 40": 9,
+        "R7 20 40": 8,
+        "RA 20 40": 7,
+        "read A": 2,
+        "RA": 1,
+        "H": 1,
+        "STOP": 1,
+        "OK": 1,
+        "GE18": 3,
+        ">=18": 3,
+        "x>=18": 4,
+        "x >= 18": 5
+      },
+      "one_token_handles": {
+        "read": "ABCDEFGHIKLMNOPRSTUVWXY",
+        "search": "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+        "patch": "ABCDEFGHIJKLMNOPRSTUVWXY",
+        "test": "ABCDEFGHIKLMNOPRSTUVWXYZ",
+        "finding": "ABCDEFGHIKLMNOPRSTUWXY",
+        "choose": "ABCDEFGHIKLMNOPRSTUVWXY"
+      },
+      "actions": [
+        {
+          "op": "read",
+          "wire": "RB",
+          "english": 4,
+          "json": 9,
+          "brief": 2,
+          "letters": 1
+        },
+        {
+          "op": "range",
+          "wire": "RB 3 7",
+          "english": 11,
+          "json": 17,
+          "brief": 6,
+          "letters": 5
+        },
+        {
+          "op": "search",
+          "wire": "SB \"name\"",
+          "english": 8,
+          "json": 13,
+          "brief": 5,
+          "letters": 4
+        },
+        {
+          "op": "patch",
+          "wire": "PB 2 \"    return x\"",
+          "english": 13,
+          "json": 19,
+          "brief": 9,
+          "letters": 8
+        },
+        {
+          "op": "test",
+          "wire": "TD",
+          "english": 5,
+          "json": 9,
+          "brief": 2,
+          "letters": 1
+        },
+        {
+          "op": "finding",
+          "wire": "FB 3",
+          "english": 10,
+          "json": 13,
+          "brief": 4,
+          "letters": 3
+        },
+        {
+          "op": "choose",
+          "wire": "CB",
+          "english": 4,
+          "json": 9,
+          "brief": 2,
+          "letters": 1
+        },
+        {
+          "op": "answer",
+          "wire": "A \"example\"",
+          "english": 5,
+          "json": 9,
+          "brief": 4,
+          "letters": 4
+        },
+        {
+          "op": "done",
+          "wire": "D",
+          "english": 2,
+          "json": 5,
+          "brief": 1,
+          "letters": 1
+        },
+        {
+          "op": "hold",
+          "wire": "H",
+          "english": 2,
+          "json": 5,
+          "brief": 1,
+          "letters": 1
+        }
+      ],
+      "batches": [
+        {
+          "cycles": 1,
+          "english": 89,
+          "json": 125,
+          "brief": 71,
+          "letters": 65
+        },
+        {
+          "cycles": 2,
+          "english": 116,
+          "json": 170,
+          "brief": 88,
+          "letters": 79
+        },
+        {
+          "cycles": 4,
+          "english": 170,
+          "json": 260,
+          "brief": 122,
+          "letters": 107
+        },
+        {
+          "cycles": 8,
+          "english": 278,
+          "json": 440,
+          "brief": 190,
+          "letters": 163
+        },
+        {
+          "cycles": 16,
+          "english": 494,
+          "json": 800,
+          "brief": 326,
+          "letters": 275
+        }
+      ],
+      "tables": [
+        {
+          "task": "lookup-00",
+          "rows": 1,
+          "json": 41,
+          "array_json": 44,
+          "table": 40,
+          "with_hint": 56,
+          "selected": 41,
+          "mode": "small",
+          "auto": 41
+        },
+        {
+          "task": "lookup-00",
+          "rows": 8,
+          "json": 306,
+          "array_json": 162,
+          "table": 165,
+          "with_hint": 181,
+          "selected": 181,
+          "mode": "table",
+          "auto": 162
+        },
+        {
+          "task": "lookup-01",
+          "rows": 1,
+          "json": 41,
+          "array_json": 44,
+          "table": 40,
+          "with_hint": 56,
+          "selected": 41,
+          "mode": "small",
+          "auto": 41
+        },
+        {
+          "task": "lookup-01",
+          "rows": 12,
+          "json": 458,
+          "array_json": 230,
+          "table": 237,
+          "with_hint": 253,
+          "selected": 253,
+          "mode": "table",
+          "auto": 230
+        },
+        {
+          "task": "lookup-02",
+          "rows": 1,
+          "json": 40,
+          "array_json": 43,
+          "table": 39,
+          "with_hint": 55,
+          "selected": 40,
+          "mode": "small",
+          "auto": 40
+        },
+        {
+          "task": "lookup-02",
+          "rows": 16,
+          "json": 613,
+          "array_json": 301,
+          "table": 312,
+          "with_hint": 328,
+          "selected": 328,
+          "mode": "table",
+          "auto": 301
+        },
+        {
+          "task": "lookup-03",
+          "rows": 1,
+          "json": 41,
+          "array_json": 44,
+          "table": 40,
+          "with_hint": 56,
+          "selected": 41,
+          "mode": "small",
+          "auto": 41
+        },
+        {
+          "task": "lookup-03",
+          "rows": 20,
+          "json": 763,
+          "array_json": 367,
+          "table": 382,
+          "with_hint": 398,
+          "selected": 398,
+          "mode": "table",
+          "auto": 367
+        },
+        {
+          "task": "handoff-00",
+          "rows": 1,
+          "json": 34,
+          "array_json": 39,
+          "table": 35,
+          "with_hint": 51,
+          "selected": 34,
+          "mode": "small",
+          "auto": 34
+        },
+        {
+          "task": "handoff-00",
+          "rows": 6,
+          "json": 191,
+          "array_json": 131,
+          "table": 127,
+          "with_hint": 143,
+          "selected": 143,
+          "mode": "table",
+          "auto": 131
+        },
+        {
+          "task": "handoff-01",
+          "rows": 1,
+          "json": 33,
+          "array_json": 38,
+          "table": 34,
+          "with_hint": 50,
+          "selected": 33,
+          "mode": "small",
+          "auto": 33
+        },
+        {
+          "task": "handoff-01",
+          "rows": 10,
+          "json": 321,
+          "array_json": 209,
+          "table": 205,
+          "with_hint": 221,
+          "selected": 221,
+          "mode": "table",
+          "auto": 209
+        },
+        {
+          "task": "handoff-02",
+          "rows": 1,
+          "json": 33,
+          "array_json": 38,
+          "table": 34,
+          "with_hint": 50,
+          "selected": 33,
+          "mode": "small",
+          "auto": 33
+        },
+        {
+          "task": "handoff-02",
+          "rows": 14,
+          "json": 450,
+          "array_json": 286,
+          "table": 282,
+          "with_hint": 298,
+          "selected": 298,
+          "mode": "table",
+          "auto": 286
+        },
+        {
+          "task": "handoff-03",
+          "rows": 1,
+          "json": 34,
+          "array_json": 39,
+          "table": 35,
+          "with_hint": 51,
+          "selected": 34,
+          "mode": "small",
+          "auto": 34
+        },
+        {
+          "task": "handoff-03",
+          "rows": 18,
+          "json": 582,
+          "array_json": 366,
+          "table": 362,
+          "with_hint": 378,
+          "selected": 378,
+          "mode": "table",
+          "auto": 366
+        }
+      ]
+    }
+  },
+  "latency": {
+    "action_roundtrip": {
+      "p50_us": 17.458,
+      "p95_us": 142.208,
+      "p99_us": 11580.75
+    },
+    "select_20_rows": {
+      "p50_us": 4770.0,
+      "p95_us": 82927.208,
+      "p99_us": 133008.125
+    },
+    "cold_cli_ms": [
+      3959.65,
+      3937.99,
+      2227.93,
+      2356.36,
+      2042.88
+    ]
+  }
+}
