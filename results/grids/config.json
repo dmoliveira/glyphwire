@@ -1,0 +1,35 @@
+{
+  "layout": "grids",
+  "seed": 4751,
+  "n": 12,
+  "start": 0,
+  "families": [
+    "builds",
+    "delivery",
+    "staff",
+    "metrics"
+  ],
+  "arms": [
+    "brief",
+    "columns",
+    "csv",
+    "toon",
+    "engine",
+    "wire"
+  ],
+  "cycles": 1,
+  "constrained": true,
+  "cache": false,
+  "expected": 576,
+  "cases_sha256": "7acef54884cd01c07dd3a6bcc97c9e21cbebf96bdc907c5f58be13c3003edf0c",
+  "model": "Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+  "build": "b13368-7b923e60a",
+  "ctx": 8192,
+  "platform": "Darwin 25.4.0 arm64",
+  "python": "3.12.16",
+  "tiktoken": "0.14.0",
+  "temperature": 0,
+  "generation_seed": 72,
+  "max_tokens": 96,
+  "started": "2026-12-29T03:17:11+00:00"
+}
