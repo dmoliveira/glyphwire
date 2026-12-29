@@ -10,7 +10,7 @@ const read = file => fs.readFileSync(path.join(dir,file));
 const load = file => JSON.parse(fs.readFileSync("results/reads/"+file));
 const nums = n => n.toLocaleString("en-US");
 const snapshots = process.env.GLYPHWIRE_QA && !online;
-const csv = ["read-results.csv","read-speed.csv","read-integrity.csv","read-git.csv"];
+const csv = ["read-results.csv","read-speed.csv","read-direct.csv","read-integrity.csv","read-git.csv","read-projects.csv"];
 const assets = [...csv,"glyphwire-reads.pdf","glyphwire-reads-linkedin.pdf","linkedin.txt"];
 const urls = new Set(["index.html",...assets,"cover.png"]);
 const widths = [1440,1100,960,820,768,750,620,490,390,360,320];
@@ -94,8 +94,18 @@ async function check(browser, name) {
     }
   }
   await $("#evidence summary").click();
-  assert.equal(await $("summary").count(),3);
-  assert.equal(await $("details[open]").count(),3);
+  await $("#projects ~ details summary").click();
+  assert.equal(await $("summary").count(),4);
+  const external=load("external.json").projects;
+  for(const [id,key] of [["histories","indexed"],["literal","literal"]]){
+    const rows=await rowText("#"+id);
+    assert.equal(rows.length,3);
+    Object.values(external).forEach((trial,i)=>{
+      const t=trial[key],r=t.score, f=t.faults;
+      assert.deepEqual(rows[i].slice(1),[r.correct,r.nonempty,r.wrong,r.necessary+r.avoidable,r.coverage_pct.toFixed(1)+"%",f.rejected+" / "+(f.rejected+f.accepted)].map(String));
+    });
+  }
+  assert.equal(await $("details[open]").count(),4);
   await choose("scenario","retry");
   await choose("copyMode","agreement");
   assert.deepEqual(await page.evaluate(()=>[...document.links].filter(a=>a.hash&&a.href.startsWith(location.href+"#")&&!document.getElementById(a.hash.slice(1))).map(a=>a.href)),[]);

@@ -1,0 +1,5 @@
+cohort,method,attempts,correct,model_calls,payload_bytes,elapsed_s,p50_s,p95_s,p99_s,verified_saving_pct,verified_low95_pct,verified_high95_pct,verified_faster
+previous,local_lookup,96,96,0,208998,1.166013,0.003267833,0.030681209,0.406598125,37.739,-5.551,59.977,51
+previous,local_verified,96,96,0,2712,0.725977,0.002709416,0.031989333,0.074606917,37.739,-5.551,59.977,51
+fresh,local_lookup,800,800,0,1717736,9.523163,0.004728,0.0396065,0.096990208,2.982,-12.897,15.384,369
+fresh,local_verified,800,800,0,22754,9.239227,0.005522334,0.037727083,0.069174542,2.982,-12.897,15.384,369

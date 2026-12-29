@@ -14,6 +14,7 @@ from glyphwire.read_examples import examples
 from .delivery import HOSTS, require
 from .press import LOGO
 from .read_delivery import MODES
+from .read_external import validate as validate_projects
 from .read_report import METHODS
 from .read_run import PROFILES, ROOT, read_records, sha
 
@@ -255,6 +256,55 @@ def validate_pairs(pairs):
     }
 
 
+def project_rows():
+    observation = read("external.json")
+    validate_projects(observation)
+    return [
+        dict(
+            repository=name,
+            first=project["first"],
+            last=project["last"],
+            comparisons=project["pairs"],
+            empty_diffs=project["empty"],
+            changed_paths=project["entries"],
+            reordered=project["order_changed"],
+            method=key,
+            **project[key]["score"],
+            mutations_rejected=project[key]["faults"]["rejected"],
+            mutations_accepted=project[key]["faults"]["accepted"],
+        )
+        for name, project in observation["projects"].items()
+        for key in ("literal", "indexed")
+    ]
+
+
+def direct_rows(pairs):
+    rows = []
+    for group in ("previous", "fresh"):
+        d = pairs[group]
+        for arm in ("local_lookup", "local_verified"):
+            v = d["latency"][arm]
+            rows.append(
+                dict(
+                    cohort=group,
+                    method=arm,
+                    attempts=v["seconds"]["n"],
+                    correct=d["first"][arm]["correct"] + d["reverse"][arm]["correct"],
+                    model_calls=0,
+                    payload_bytes=v["payload_bytes"],
+                    elapsed_s=v["seconds"]["total"],
+                    p50_s=v["seconds"]["p50"],
+                    p95_s=v["seconds"]["p95"],
+                    p99_s=v["seconds"]["p99"],
+                    verified_saving_pct=d["direct"]["time_saving"],
+                    verified_low95_pct=d["direct"]["time_ci"][0],
+                    verified_high95_pct=d["direct"]["time_ci"][1],
+                    verified_faster=d["direct"]["faster"],
+                )
+            )
+    return rows
+
+
 def payload():
     vocab = read("vocabulary.json")
     registered = read("registered.json")
@@ -294,6 +344,7 @@ def payload():
         demo=examples_for_ui(),
         copied=validate_pairs(pairs),
         git=git_results(),
+        projects=project_rows(),
         labels=LABELS,
         order=METHODS,
         clients=clients(),
@@ -327,6 +378,8 @@ def payload():
     return data, {
         "read-results.csv": csv_text(decision_rows),
         "read-speed.csv": csv_text(timing),
+        "read-direct.csv": csv_text(direct_rows(pairs)),
+        "read-projects.csv": csv_text(data["projects"]),
         "read-integrity.csv": csv_text(faults),
         "read-git.csv": csv_text(
             [

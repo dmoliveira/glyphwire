@@ -1,0 +1,308 @@
+{
+  "pins": {
+    "examples/verified_git.py": "096b6509504a8a04afd8420f8ae918f787fb8f4868c64655516c343f4eb5a112",
+    "glyphwire/reads.py": "91b514432ade621a63408638cd8e8f46d2c45d3142d062d2503e82160a7fd577"
+  },
+  "projects": {
+    "psf/requests": {
+      "last": "b25c87d7cb8d6a18a37fa12442b5f883f9e41741",
+      "first": "2c193bda0c50481d3bff4ef4d90203c578afa294",
+      "pairs": 100,
+      "empty": 0,
+      "entries": 269,
+      "order_changed": 51,
+      "literal": {
+        "methods": {
+          "paths": {
+            "positive": 54,
+            "empty": 0,
+            "wrong": 0,
+            "needed": 0,
+            "missed": 46
+          },
+          "tests": {
+            "positive": 16,
+            "empty": 38,
+            "wrong": 0,
+            "needed": 0,
+            "missed": 46
+          },
+          "added_py": {
+            "positive": 2,
+            "empty": 52,
+            "wrong": 0,
+            "needed": 0,
+            "missed": 46
+          },
+          "changed_py": {
+            "positive": 35,
+            "empty": 17,
+            "wrong": 0,
+            "needed": 2,
+            "missed": 46
+          }
+        },
+        "faults": {
+          "accepted": 0,
+          "rejected": 400
+        },
+        "score": {
+          "correct": 214,
+          "nonempty": 107,
+          "wrong": 0,
+          "answerable": 398,
+          "necessary": 2,
+          "avoidable": 184,
+          "coverage_pct": 53.7688,
+          "passed": false
+        }
+      },
+      "indexed": {
+        "methods": {
+          "paths": {
+            "positive": 100,
+            "empty": 0,
+            "wrong": 0,
+            "needed": 0,
+            "missed": 0
+          },
+          "tests": {
+            "positive": 18,
+            "empty": 82,
+            "wrong": 0,
+            "needed": 0,
+            "missed": 0
+          },
+          "added_py": {
+            "positive": 2,
+            "empty": 98,
+            "wrong": 0,
+            "needed": 0,
+            "missed": 0
+          },
+          "changed_py": {
+            "positive": 41,
+            "empty": 57,
+            "wrong": 0,
+            "needed": 2,
+            "missed": 0
+          }
+        },
+        "faults": {
+          "accepted": 0,
+          "rejected": 400
+        },
+        "score": {
+          "correct": 398,
+          "nonempty": 161,
+          "wrong": 0,
+          "answerable": 398,
+          "necessary": 2,
+          "avoidable": 0,
+          "coverage_pct": 100.0,
+          "passed": true
+        }
+      }
+    },
+    "pallets/flask": {
+      "last": "2c1b30d0503cfb064f1cb252e6614a06915a362a",
+      "first": "c2f65dd1cfff0672b902fd5b30815f0b4137214c",
+      "pairs": 100,
+      "empty": 0,
+      "entries": 431,
+      "order_changed": 67,
+      "literal": {
+        "methods": {
+          "paths": {
+            "positive": 62,
+            "empty": 0,
+            "wrong": 0,
+            "needed": 0,
+            "missed": 38
+          },
+          "tests": {
+            "positive": 12,
+            "empty": 50,
+            "wrong": 0,
+            "needed": 0,
+            "missed": 38
+          },
+          "added_py": {
+            "positive": 2,
+            "empty": 60,
+            "wrong": 0,
+            "needed": 0,
+            "missed": 38
+          },
+          "changed_py": {
+            "positive": 30,
+            "empty": 30,
+            "wrong": 0,
+            "needed": 2,
+            "missed": 38
+          }
+        },
+        "faults": {
+          "accepted": 0,
+          "rejected": 400
+        },
+        "score": {
+          "correct": 246,
+          "nonempty": 106,
+          "wrong": 0,
+          "answerable": 398,
+          "necessary": 2,
+          "avoidable": 152,
+          "coverage_pct": 61.809,
+          "passed": false
+        }
+      },
+      "indexed": {
+        "methods": {
+          "paths": {
+            "positive": 100,
+            "empty": 0,
+            "wrong": 0,
+            "needed": 0,
+            "missed": 0
+          },
+          "tests": {
+            "positive": 13,
+            "empty": 87,
+            "wrong": 0,
+            "needed": 0,
+            "missed": 0
+          },
+          "added_py": {
+            "positive": 2,
+            "empty": 98,
+            "wrong": 0,
+            "needed": 0,
+            "missed": 0
+          },
+          "changed_py": {
+            "positive": 39,
+            "empty": 59,
+            "wrong": 0,
+            "needed": 2,
+            "missed": 0
+          }
+        },
+        "faults": {
+          "accepted": 0,
+          "rejected": 400
+        },
+        "score": {
+          "correct": 398,
+          "nonempty": 154,
+          "wrong": 0,
+          "answerable": 398,
+          "necessary": 2,
+          "avoidable": 0,
+          "coverage_pct": 100.0,
+          "passed": true
+        }
+      }
+    },
+    "pytest-dev/pytest": {
+      "last": "bfae4224fd554d3d7f2c277a4cc092b6ec6af3ae",
+      "first": "e18b245f0a07f03de889e9541242397e4d2ce388",
+      "pairs": 100,
+      "empty": 0,
+      "entries": 369,
+      "order_changed": 56,
+      "literal": {
+        "methods": {
+          "paths": {
+            "positive": 82,
+            "empty": 0,
+            "wrong": 0,
+            "needed": 0,
+            "missed": 18
+          },
+          "tests": {
+            "positive": 0,
+            "empty": 82,
+            "wrong": 0,
+            "needed": 0,
+            "missed": 18
+          },
+          "added_py": {
+            "positive": 2,
+            "empty": 80,
+            "wrong": 0,
+            "needed": 0,
+            "missed": 18
+          },
+          "changed_py": {
+            "positive": 41,
+            "empty": 39,
+            "wrong": 0,
+            "needed": 2,
+            "missed": 18
+          }
+        },
+        "faults": {
+          "accepted": 0,
+          "rejected": 400
+        },
+        "score": {
+          "correct": 326,
+          "nonempty": 125,
+          "wrong": 0,
+          "answerable": 398,
+          "necessary": 2,
+          "avoidable": 72,
+          "coverage_pct": 81.9095,
+          "passed": false
+        }
+      },
+      "indexed": {
+        "methods": {
+          "paths": {
+            "positive": 100,
+            "empty": 0,
+            "wrong": 0,
+            "needed": 0,
+            "missed": 0
+          },
+          "tests": {
+            "positive": 0,
+            "empty": 100,
+            "wrong": 0,
+            "needed": 0,
+            "missed": 0
+          },
+          "added_py": {
+            "positive": 2,
+            "empty": 98,
+            "wrong": 0,
+            "needed": 0,
+            "missed": 0
+          },
+          "changed_py": {
+            "positive": 47,
+            "empty": 51,
+            "wrong": 0,
+            "needed": 2,
+            "missed": 0
+          }
+        },
+        "faults": {
+          "accepted": 0,
+          "rejected": 400
+        },
+        "score": {
+          "correct": 398,
+          "nonempty": 149,
+          "wrong": 0,
+          "answerable": 398,
+          "necessary": 2,
+          "avoidable": 0,
+          "coverage_pct": 100.0,
+          "passed": true
+        }
+      }
+    }
+  }
+}

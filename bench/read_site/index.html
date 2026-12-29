@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
+<meta name="theme-color" content="#0a2b27">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect fill='%230a2b27' width='40' height='40' rx='9'/%3E%3Cpath d='M8 9H32L8 31H32M8 20H32' fill='none' stroke='%23cbf580' stroke-width='3'/%3E%3Ccircle cx='8' cy='9' r='4' fill='%23ffb17f'/%3E%3Ccircle cx='32' cy='31' r='4' fill='%23ffb17f'/%3E%3C/svg%3E">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; img-src data:">
 <title>When should an agent answer? · Glyphwire</title>
 <meta name="description" content="What 15,000 controlled requests, two local language models and six CLI clients taught us about checking an agent’s answer.">
 <link rel="canonical" href="https://dmoliveira.github.io/glyphwire/reads/">
@@ -29,7 +32,7 @@
 <div><div class="label"><i></i> Research report &nbsp; / &nbsp; 0.4.0</div>
 <h1>When should an<br>agent <em>answer?</em></h1>
 <p>A coding agent can get a one-letter answer wrong even when a tool hands it the right letter. We tested what happens when the host checks the question, the evidence and the final reply.</p>
-<div class="actions"><a class="button bright" href="#try">Try the rule ↓</a><a class="link" href="https://dmoliveira.github.io/glyphwire/reads/glyphwire-reads.pdf">Get the PDF ↗</a></div>
+<div class="actions"><a class="button bright" href="#try">Try the rule ↓</a><a class="link" href="glyphwire-reads.pdf">Get the PDF ↗</a></div>
 </div>
 <div class="result">
 <div class="label">Mixed language test <b>7,500 requests</b></div>
@@ -41,7 +44,7 @@
 </div>
 </div></section>
 <div class="under"><div class="wrap"><b>Where the rule stopped working</b><span>It declined all 80 hand-written challenges, including 32 answerable ones.</span><a href="#language">See the trade-off ↘</a></div></div>
-<noscript><div class="wrap">Interactive charts require JavaScript. <a href="https://dmoliveira.github.io/glyphwire/reads/read-results.csv">Download all results as CSV</a>.</div></noscript>
+<noscript><div class="wrap">Interactive charts require JavaScript. <a href="read-results.csv">Download the decision table as CSV</a>.</div></noscript>
 <section class="wrap block" id="try">
 <div class="jumprow"><div class="eyebrow">01 &nbsp; / &nbsp; The rule</div><a href="#time">Jump to the Codex timing test ↓</a></div>
 <h2>A failed job gets a second chance.</h2>
@@ -124,7 +127,17 @@
 <p>For every pair of successive commits up to Glyphwire 0.3.0, we compared Git’s change list to the difference between the two file trees. We asked four fixed questions on each of the 64 comparisons. This test ran without a model.</p>
 <div class="tablebox" tabindex="0" role="region" aria-label="Git results, scroll for more columns"><table id="changes"><caption>Same 256 questions at each step</caption>
 <thead><tr><th>Implementation</th><th>Correct</th><th>Wrong</th><th>Needed a hold</th><th>Missed an answer</th></tr></thead><tbody></tbody></table></div>
-<p class="caption">The first implementation mixed counts and lists in one menu. The second refused four comparisons that contained dotfiles. Assigning a number to each path fixed this on the same data. All 256 altered deliveries were rejected. The 37 remaining holds were genuine disagreements about whether additions and deletions counted as changes. <a href="https://github.com/dmoliveira/glyphwire/blob/v0.4.0/examples/verified_git.py">Inspect the example ↗</a></p>
+<p class="caption">The first implementation mixed counts and lists in one menu. The second refused four comparisons that contained dotfiles. Assigning a number to each path fixed this on the same data. All 256 altered deliveries were rejected. The 37 remaining holds involved different answers for all changes versus modifications alone. <a href="https://github.com/dmoliveira/glyphwire/blob/v0.4.0/examples/verified_git.py">Inspect the example ↗</a></p>
+<h3 class="m25" id="projects">Will the same code work on other projects?</h3>
+<p>We froze the reader, the four questions and the acceptance rules. We then replayed 100 successive comparisons per project, ending at the three releases below. All 400 questions per project count, including those with no matching paths.</p>
+<div class="tablebox" tabindex="0" role="region" aria-label="External Git results, scroll for more columns"><table id="histories"><caption>Indexed paths · 400 requests per project · no model</caption>
+<thead><tr><th>Repository</th><th>Correct</th><th>Nonempty</th><th>Wrong</th><th>Held</th><th>Useful</th><th>Faults caught</th></tr></thead><tbody></tbody></table></div>
+<p class="caption" id="historyNote"></p>
+<details><summary>Compare the original literal path policy</summary>
+<div class="tablebox" tabindex="0" role="region" aria-label="Literal path comparison"><table id="literal"><caption>Same inputs before adding the path index</caption>
+<thead><tr><th>Repository</th><th>Correct</th><th>Nonempty</th><th>Wrong</th><th>Held</th><th>Useful</th><th>Faults caught</th></tr></thead><tbody></tbody></table></div>
+<p>We asked about paths under the literal directory <code>tests/</code>, even for a project that stores tests elsewhere. A correct zero or empty list is a valid answer. Nonempty counts only positive counts or lists with a path. The checks cover fixed questions about committed metadata. We did not run project code or evaluate free-form requests.</p>
+</details>
 <div class="rule"></div>
 <h3>Six clients delivered the reply</h3>
 <p>Each client passed an answer, a genuine absence and a refusal after a record changed. The local test provider was scripted. It verified the exact tool reply once and checked that a marker in the source records stayed out of the request.</p>
@@ -136,9 +149,9 @@
 <h2>Start with five offline checks.</h2>
 <p class="lead">With Python 3.11+ and uv, the first run downloads the package. The demo uses no model or tokenizer and makes no project changes.</p>
 <div class="command"><code id="cmd">uvx --from https://github.com/dmoliveira/glyphwire/releases/download/v0.4.0/glyphwire-0.4.0-py3-none-any.whl glyphwire read --demo</code><button id="copy">Copy</button></div>
-<div class="files"><a href="https://github.com/dmoliveira/glyphwire/blob/v0.4.0/docs/reads/README.md">Use it in a project ↗</a><a href="https://github.com/dmoliveira/glyphwire/blob/v0.4.0/docs/reads/reproduce.md">Reproduce the tests ↗</a><a href="https://github.com/dmoliveira/glyphwire/blob/v0.4.0/docs/read-protocol.md">Protocol &amp; papers ↗</a><a href="https://github.com/dmoliveira/glyphwire/tree/v0.4.0/results/reads">Raw observations ↗</a></div>
+<div class="files"><a href="https://github.com/dmoliveira/glyphwire/blob/v0.4.0/docs/reads/README.md">Use it in a project ↗</a><a href="https://github.com/dmoliveira/glyphwire/blob/v0.4.0/docs/reads/reproduce.md">Reproduce the tests ↗</a><a href="https://github.com/dmoliveira/glyphwire/blob/v0.4.0/docs/read-protocol.md">Protocol &amp; papers ↗</a><a href="https://github.com/dmoliveira/glyphwire/tree/v0.4.0/results/reads">Raw observations ↗</a><a href="https://github.com/dmoliveira/glyphwire/releases/download/v0.4.0/glyphwire-read-examples.zip">Python examples ↗</a></div>
 <h3>Download the evidence</h3>
-<div class="files"><a download href="read-results.csv">Answers CSV ↓</a><a download href="read-speed.csv">Timing CSV ↓</a><a download href="read-integrity.csv">Faults CSV ↓</a><a download href="read-git.csv">Git CSV ↓</a><a download href="glyphwire-reads.pdf">Brief PDF ↓</a><a download href="glyphwire-reads-linkedin.pdf">LinkedIn slides ↓</a><a download href="linkedin.txt">Post draft ↓</a></div>
+<div class="files"><a download href="read-results.csv">Answers CSV ↓</a><a download href="read-speed.csv">Timing CSV ↓</a><a download href="read-direct.csv">Direct calls CSV ↓</a><a download href="read-integrity.csv">Faults CSV ↓</a><a download href="read-git.csv">Git CSV ↓</a><a download href="read-projects.csv">Projects CSV ↓</a><a download href="glyphwire-reads.pdf">Brief PDF ↓</a><a download href="glyphwire-reads-linkedin.pdf">LinkedIn slides ↓</a><a download href="linkedin.txt">Post draft ↓</a></div>
 </div></section>
 </main>
 <footer><div class="wrap"><b>Glyphwire · MIT</b><a href="https://github.com/dmoliveira/glyphwire">GitHub ↗</a><a href="https://dmoliveira.github.io/glyphwire/summary/">Original 32 studies ↗</a><a href="https://buy.stripe.com/8x200i8bSgVe3Vl3g8bfO00">Support via Stripe ↗</a></div></footer>

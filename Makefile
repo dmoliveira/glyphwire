@@ -111,6 +111,7 @@ reads-verify: reads-quick
 	$(VENV)/python -m bench.read_vocabulary
 	$(VENV)/python -m bench.read_tools
 	$(VENV)/python -m bench.read_git
+	$(VENV)/python -m bench.read_external
 	$(VENV)/python -m bench.read_report
 	$(VENV)/python -m bench.read_paired_report
 	$(VENV)/python -m bench.read_page --check

@@ -23,8 +23,8 @@ function fill(id,records){
     for(const [index,item] of row.entries()){
       const cell=line.insertCell();
       cell.textContent=item;
-      if(index===2 && id==="vocab" || index===1 && id==="methods") cell.className="good";
-      if((index===3 && id==="vocab" || index===2 && id==="methods") && item!=="0")cell.className="bad";
+      if(index===2 && id==="vocab" || index===1 && ["methods","changes","histories","literal"].includes(id)) cell.className="good";
+      if((index===3 && ["vocab","histories","literal"].includes(id) || index===2 && ["methods","changes"].includes(id)) && Number(item)!==0)cell.className="bad";
     }
   }
 }
@@ -124,6 +124,22 @@ fill("changes",Object.entries(D.git.stages).map(([key,v])=>[
   {prototype:"One mixed menu",literal:"Separate menus",indexed:"Indexed paths"}[key],
   v.correct,v.wrong,v.necessary,v.avoidable
 ]));
+const releaseTags={"psf/requests":"Requests 2.32.5","pallets/flask":"Flask 3.1.2","pytest-dev/pytest":"pytest 8.4.2"};
+for(const [id,method] of [["histories","indexed"],["literal","literal"]]){
+  const trials=D.projects.filter(x=>x.method===method);
+  fill(id,trials.map(x=>[
+    releaseTags[x.repository],x.correct,x.nonempty,x.wrong,x.necessary+x.avoidable,
+    pct(x.coverage_pct),x.mutations_rejected+" / "+(x.mutations_rejected+x.mutations_accepted)
+  ]));
+  trials.forEach((x,i)=>{
+    const cell=byId(id).tBodies[0].rows[i].cells[0];
+    const a=document.createElement("a");
+    a.href="https://github.com/"+x.repository+"/tree/"+x.last;
+    a.textContent=cell.textContent;cell.replaceChildren(a);
+  });
+}
+const repos=D.projects.filter(x=>x.method==="indexed");
+setText("historyNote",repos.filter(x=>x.passed).length+" of 3 projects met all three goals. Each project needed at least 95% of answerable requests answered correctly, no wrong replies and no accepted alterations. Nonempty is a subset of correct. Related commits do not give independent estimates of a future error rate.");
 let cohort="fresh",timingScope="all";
 function metric(parent,title,figure,detail){
   const cell=document.createElement("div");
