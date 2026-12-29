@@ -1,10 +1,15 @@
 [build-system]
-requires = ["setuptools>=69"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "glyphwire"
-version = "0.1.0"
+version = "0.2.0"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{name = "dmoliveira"}]
+keywords = ["agent-skills", "mcp", "tokens", "llm", "compression"]
 requires-python = ">=3.11"
 description = "Bounded, tokenizer-aware messages for agent tools and handoffs"
 dependencies = []
@@ -13,11 +18,21 @@ dependencies = []
 tokens = ["tiktoken==0.14.0"]
 dev = ["ruff==0.17.8"]
 
+[project.urls]
+Homepage = "https://dmoliveira.github.io/glyphwire/"
+Repository = "https://github.com/dmoliveira/glyphwire"
+Issues = "https://github.com/dmoliveira/glyphwire/issues"
+Changelog = "https://github.com/dmoliveira/glyphwire/releases"
+
 [project.scripts]
 glyphwire = "glyphwire.cli:main"
 
 [tool.setuptools]
-packages = ["glyphwire"]
+packages = ["glyphwire", "glyphwire.skill_data"]
+package-dir = {"glyphwire.skill_data" = "skills/glyphwire"}
+
+[tool.setuptools.package-data]
+"glyphwire.skill_data" = ["SKILL.md", "agents/openai.yaml"]
 
 [tool.ruff]
 extend-exclude = ["scripts/evaluate_efficiency.py"]

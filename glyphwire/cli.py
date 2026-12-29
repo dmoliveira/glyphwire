@@ -3,7 +3,10 @@ import sys
 
 from ._json import MAX_BYTES, dump, load
 from .actions import Action, decode, encode
+from .compact import FORMATS, KINDS, compact, expand_compact
 from .delta import edit_frame
+from .demo import demo
+from .install import CHOICES, run
 from .records import columns, counter, optimize, pack, restore
 from .request import filter_request
 from .selection import Selection
@@ -24,6 +27,39 @@ def menu_frame(payload, *, resolve=False, prompt_only=False, allow_echo=False):
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="glyphwire")
     commands = parser.add_subparsers(dest="command", required=True)
+    parser.add_argument("--version", action="version", version="%(prog)s 0.2.0")
+    commands.add_parser("demo", help="try a local example without an account or model")
+    for verb, help_text in [
+        ("install", "add a project skill to one or more hosts"),
+        ("doctor", "inspect a project skill without starting a host"),
+        ("uninstall", "remove only unmodified, managed skill files"),
+    ]:
+        cmd = commands.add_parser(verb, help=help_text)
+        cmd.add_argument("targets", nargs="*", metavar="HOST", help=", ".join(CHOICES))
+        scope = cmd.add_mutually_exclusive_group()
+        scope.add_argument(
+            "--project", metavar="DIR", help="existing project root (default: current directory)"
+        )
+        scope.add_argument(
+            "--user", action="store_true", help="apply to the user home instead of one project"
+        )
+        cmd.add_argument("--dry-run", action="store_true", help="show paths and make no changes")
+    bridge = commands.add_parser(
+        "mcp", help="wrap a trusted local stdio server, filtering only named tools"
+    )
+    bridge.add_argument(
+        "--tool",
+        action="append",
+        required=True,
+        metavar="NAME[=FORMAT]",
+        help="allow one tool and format (json, jsonl or log)",
+    )
+    bridge.add_argument("--encoding", default="o200k_base", choices=["o200k_base", "cl100k_base"])
+    bridge.add_argument("--minimum", default=8, type=int)
+    bridge.add_argument("--stats", action="store_true", help="log token counts to stderr only")
+    bridge.add_argument("server", nargs=argparse.REMAINDER, metavar="-- EXECUTABLE [ARG ...]")
+    expand = commands.add_parser("expand", help="restore a compact result using its recorded kind")
+    expand.add_argument("--kind", choices=(*KINDS, "small", "unsupported"), required=True)
     menu = commands.add_parser("menu", help="prepare a trusted read-only choice menu")
     menu.add_argument(
         "--prompt-only",
@@ -39,8 +75,15 @@ def main(argv=None):
     vocab.add_argument("--encoding", action="append", choices=["o200k_base", "cl100k_base"])
     for name in ("encode", "decode", "pack", "columns", "unpack", "edit-prompt", "edit-preview"):
         commands.add_parser(name)
-    for name in ("filter", "stream", "request"):
+    for name in ("filter", "stream", "request", "compact"):
         cmd = commands.add_parser(name, help="compress explicitly selected JSON tool data")
+        if name in ("request", "compact", "stream"):
+            cmd.add_argument(
+                "--format",
+                choices=FORMATS,
+                default="json" if name == "compact" else None,
+                help="enable typed compaction on known tool data",
+            )
         if name == "request":
             cmd.add_argument(
                 "--tool", action="append", required=True, help="eligible tool name (repeatable)"
@@ -50,10 +93,19 @@ def main(argv=None):
         cmd.add_argument("--stats", action="store_true")
     args = parser.parse_args(argv)
 
+    if args.command in ("install", "doctor", "uninstall"):
+        return run(args)
+    if args.command == "demo":
+        demo()
+        return 0
+
     def transform(raw, count):
         if len(raw) > MAX_BYTES:
             return raw
-        result = optimize(raw.decode("utf-8"), count, args.minimum)
+        if getattr(args, "format", None):
+            result = compact(raw.decode(), count, args.minimum, format=args.format)
+        else:
+            result = optimize(raw.decode("utf-8"), count, args.minimum)
         if args.stats:
             print(
                 dump({"mode": result.kind, "before": result.before, "after": result.after}),
@@ -62,6 +114,13 @@ def main(argv=None):
         return result.text.encode()
 
     try:
+        if args.command == "mcp":
+            from .mcp import run as run_server
+
+            try:
+                return run_server(args)
+            except (ValueError, OSError) as err:
+                parser.exit(2, f"glyphwire mcp: {err}\n")
         if args.command == "vocab":
             encodings = args.encoding or ["o200k_base", "cl100k_base"]
             ids = one_token_ids(args.operation, *(counter(name) for name in encodings))
@@ -77,7 +136,11 @@ def main(argv=None):
             )
             return 0
         stream = sys.stdin.buffer
-        if args.command in {"filter", "stream", "request"}:
+        if args.command == "expand":
+            text = stream.read(MAX_BYTES + 1).decode()
+            sys.stdout.buffer.write(expand_compact(text, args.kind).encode())
+            return 0
+        if args.command in {"filter", "stream", "request", "compact"}:
             if args.minimum < 0:
                 parser.error("--minimum must be nonnegative")
             count = counter(args.encoding)
@@ -94,7 +157,11 @@ def main(argv=None):
                 raw = stream.read(MAX_BYTES + 1)
                 if args.command == "request":
                     req = filter_request(
-                        raw, tools=set(args.tool), count=count, minimum=args.minimum
+                        raw,
+                        tools=set(args.tool),
+                        count=count,
+                        minimum=args.minimum,
+                        format=args.format,
                     )
                     data = req.body
                     if args.stats:
