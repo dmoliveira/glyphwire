@@ -102,3 +102,100 @@ class NativeTest(unittest.TestCase):
         body["tools"].append({"name": "shell"})
         with self.assertRaises(ValueError):
             check_delivery(body, "task", "bytes")
+
+
+class NativeRecords(unittest.TestCase):
+    def test_response_counts_are_independent(self):
+        from bench.native_run import account
+
+        stream = (
+            b'event: message_start\ndata: {"type":"message_start","message":{"usage":{"input_tokens":606,"cache_read_input_tokens":0}}}\n\n'
+            b'event: message_delta\ndata: {"type":"message_delta","usage":{"output_tokens":3},"timings":{"prompt_n":606,"predicted_n":3,"cache_n":0,"prompt_ms":821.2,"predicted_ms":13.3}}\n\n'
+            b'event: message_stop\ndata: {"type":"message_stop"}\n\n'
+        )
+        result = {}
+        account(stream, result)
+        self.assertEqual(
+            result, dict(input=606, output=3, cached=0, prefill_ms=821.2, decode_ms=13.3)
+        )
+        for changed in (
+            stream.replace(b'"prompt_n":606', b'"prompt_n":607'),
+            stream.replace(b'"cache_n":0', b'"cache_n":16'),
+            stream.replace(b'"output_tokens":3', b'"output_tokens":4'),
+            stream + stream,
+            stream[: stream.rfind(b"event:")],
+        ):
+            with self.assertRaises(ValueError):
+                account(changed, {})
+
+    def test_replay_rejects_tampering(self):
+        from copy import deepcopy
+
+        from bench.native_score import grade
+
+        task = cases()[5]
+        work = (task, 0, 3, "labels")
+        reply = task.expected
+        digest_data = digest(task.packet("labels"))
+        rec = dict(
+            task_id=task.key,
+            rep=0,
+            pos=3,
+            arm="labels",
+            prompt_sha256=digest(task.prompt("labels")),
+            packet_sha256=digest_data,
+            elapsed_seconds=1.5,
+            cli_ms=1250,
+            exit_code=0,
+            finished=True,
+            cli_turns=2,
+            tool_calls=1,
+            reply=reply,
+            reply_sha256=digest(reply),
+            trace=[
+                dict(evidence=[], input=50, output=7, cached=0, prefill_ms=10, decode_ms=5),
+                dict(
+                    evidence=[digest_data],
+                    input=600,
+                    output=2,
+                    cached=0,
+                    prefill_ms=500,
+                    decode_ms=2,
+                ),
+            ],
+        )
+        result = grade(rec, work)
+        self.assertTrue(result["passed"])
+        self.assertEqual(result["session_prompts"], [[[50, 0], [600, 0]]])
+        self.assertEqual(result["completion_tokens"], 9)
+        for k, bad in (
+            ("arm", "tsv"),
+            ("reply", "STOP"),
+            ("pos", 2),
+            ("packet_sha256", "changed"),
+            ("prompt_sha256", "changed"),
+            ("reply", None),
+            ("cli_turns", 1),
+            ("elapsed_seconds", 0.1),
+        ):
+            with self.assertRaises(ValueError):
+                grade({**rec, k: bad}, work)
+        for k, bad in (
+            ("input", 0),
+            ("output", 130),
+            ("cached", 1),
+            ("evidence", ["bogus"]),
+            ("prefill_ms", float("inf")),
+            ("decode_ms", -1),
+        ):
+            corrupted = deepcopy(rec)
+            corrupted["trace"][1][k] = bad
+            with self.assertRaises(ValueError):
+                grade(corrupted, work)
+        self.assertEqual(grade({**rec, "tool_calls": 2}, work)["outcome"], "tool")
+        self.assertEqual(
+            grade({**rec, "reply": None, "reply_sha256": digest("unlisted")}, work)["outcome"],
+            "invalid",
+        )
+        rec["trace"][1]["evidence"] = [None]
+        self.assertEqual(grade(rec, work)["outcome"], "tool")

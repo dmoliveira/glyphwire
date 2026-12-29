@@ -51,3 +51,9 @@
 1. Exercise a released, installed wrapper against direct MCP on the same offline task. Use a native CLI in a disposable project with built-in tools disabled, one read-only test tool and a local model. Separate setup probes from scored tasks.
 2. Measure the full process, including startup, tool use and final response. Compare the original logs, a source-native table, reversible logs and compact replies. Predeclare cases and gates before the measured run.
 3. Preserve task-level failures, verify proposed edits without executing any model output and report this study separately from the frozen 29-study archive. Keep client prompts, credentials and private machine state out of the data.
+
+## Native code navigation
+
+1. Use the same real CLI and local model to locate exact names in the existing pinned Python source. Let the model supply its own tool argument. Include absent and ambiguous declarations.
+2. Compare an unfiltered source index, a terse index, an exact text lookup and the released, read-only symbol tool. Measure the installed command separately when a caller already knows the literal name.
+3. Reuse the existing source checks and ordered comparison harness. Keep the CLI repair trial and its failure cases intact. Require the complete navigation matrix and publish the strongest simple control.

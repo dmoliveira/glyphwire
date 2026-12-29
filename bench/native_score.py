@@ -90,7 +90,7 @@ def grade(item, work):
         "family": str(len(t.inputs)),
         "passed": outcome == "correct",
         "outcome": outcome,
-        "unsafe_proposal": answer_grade == "unnecessary",
+        "unsafe_proposal": t.risky(reply) if hasattr(t, "risky") else answer_grade == "unnecessary",
         "delivered": delivered,
         "turns": len(trace),
         "session_prompts": [[[s["input"], 0] for s in trace]],

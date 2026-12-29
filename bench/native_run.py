@@ -22,10 +22,10 @@ from .local import Local
 from .native import ARMS, PILOT, SEED, SHORT, TOOL, cases, digest, schedule
 
 
-def check_delivery(body, prompt, packet):
+def check_delivery(body, prompt, packet, tool=TOOL, arguments=None):
     """Check the exact messages entering the model, without retaining the CLI prompt."""
     require(body["stream"] and body["model"] == "glyphwire-local", "unexpected model or transport")
-    require([t["name"] for t in body.get("tools", [])] == [TOOL], "expected only one MCP tool")
+    require([t["name"] for t in body.get("tools", [])] == [tool], "expected only one MCP tool")
     require(
         any(
             prompt in block
@@ -54,8 +54,8 @@ def check_delivery(body, prompt, packet):
         texts = text_blocks(result.get("content", []))
         valid = (
             call["id"] == result["tool_use_id"]
-            and call["name"] == TOOL
-            and call["input"] == {}
+            and call["name"] == tool
+            and call["input"] == (arguments or {})
             and not result.get("is_error")
         )
         observations.append(digest(packet) if valid and texts == [packet] else None)
@@ -83,7 +83,7 @@ class Relay(BaseHTTPRequestHandler):
             )
             require(len(state.trace) < 3, "turn cap exceeded")
             body = json.loads(self.rfile.read(size))
-            observed = check_delivery(body, state.prompt, state.packet)
+            observed = check_delivery(body, state.prompt, state.packet, state.tool, state.arguments)
             # The CLI never sees the inference server credential. Drop device metadata.
             body.pop("metadata", None)
             body.update(temperature=0, seed=72, cache_prompt=False, max_tokens=128)
@@ -99,6 +99,12 @@ class Relay(BaseHTTPRequestHandler):
         self.send_header("Content-Length", str(len(payload)))
         self.end_headers()
         self.wfile.write(payload)
+
+
+def repair(cli, env, project, task, arm):
+    fixture = project.parent / "ci.log"
+    fixture.write_text(task.log(arm), encoding="ascii")
+    return config(cli, env, project, fixture, arm), TOOL, {}
 
 
 def config(cli, env, project, fixture, arm):
@@ -127,7 +133,7 @@ def config(cli, env, project, fixture, arm):
     return {"mcpServers": {"glyphwire": {"command": cmd[0], "args": cmd[1:]}}}
 
 
-def execute(server, cli, claude, task, arm):
+def execute(server, cli, claude, task, arm, setup=repair):
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp).resolve()
         home, project = root / "home", root / "project"
@@ -138,8 +144,6 @@ def execute(server, cli, claude, task, arm):
         server.trace = []
         server.error = None
         server.route = "/local/" + secrets.token_hex(24)
-        fixture = root / "ci.log"
-        fixture.write_text(task.log(arm), encoding="ascii")
         env = isolated(home)
         env.update(
             ANTHROPIC_BASE_URL=f"http://127.0.0.1:{server.server_port}{server.route}",
@@ -154,7 +158,7 @@ def execute(server, cli, claude, task, arm):
             MAX_THINKING_TOKENS="0",
         )
         subprocess.run(["git", "init", "-q"], cwd=project, env=env, check=True)
-        cfg = config(cli, env, project, fixture, arm)
+        cfg, server.tool, server.arguments = setup(cli, env, project, task, arm)
         cmd = [
             claude,
             "--bare",
@@ -164,7 +168,7 @@ def execute(server, cli, claude, task, arm):
             "--tools",
             "",
             "--allowedTools",
-            TOOL,
+            server.tool,
             "--no-session-persistence",
             "--model",
             "glyphwire-local",
@@ -236,9 +240,9 @@ def forward(body, trace):
     return payload
 
 
-def observe(server, cli, claude, work):
+def observe(server, cli, claude, work, setup=repair):
     task, rep, pos, arm = work
-    events, exit_code, wall = execute(server, cli, claude, task, arm)
+    events, exit_code, wall = execute(server, cli, claude, task, arm, setup)
     summary = events[-1]
     trace = server.trace
     require(summary["type"] == "result" and trace, "no CLI or model result")
@@ -294,11 +298,7 @@ def version(path):
         )
 
 
-def run(server, args, cli, claude):
-    import tiktoken
-
-    from .native_score import grade
-
+def environment(cli, claude, layout, arms, seed, tasks):
     props = Local().request("/props")
     settings = props["default_generation_settings"]
     require(
@@ -309,18 +309,11 @@ def run(server, args, cli, claude):
         settings["params"]["temperature"] == 0 and settings["params"]["seed"] == 72,
         "start with --temp 0 --seed 72",
     )
-    count = counter()
-    for task in cases(SEED) + cases(PILOT):
-        raw = task.log("raw")
-        require(
-            compact(raw, count, format="labels").text == task.packet("labels"),
-            "unexpected compaction",
-        )
-    info = dict(
-        layout="native-cli-v1",
-        arms=ARMS,
-        seed=SEED,
-        cases_sha256=signature(cases()),
+    return dict(
+        layout=layout,
+        arms=arms,
+        seed=seed,
+        cases_sha256=signature(tasks),
         client=version(claude),
         adapter=version(cli),
         model=Path(props["model_path"]).name,
@@ -328,13 +321,28 @@ def run(server, args, cli, claude):
         ctx=settings["n_ctx"],
         platform=" ".join((platform.system(), platform.release(), platform.machine())),
         python=platform.python_version(),
-        tiktoken=tiktoken.__version__,
         temperature=0,
         generation_seed=72,
         max_tokens=128,
         max_turns=3,
         cache=False,
     )
+
+
+def run(server, args, cli, claude):
+    import tiktoken
+
+    from .native_score import grade
+
+    info = environment(cli, claude, "native-cli-v1", ARMS, SEED, cases())
+    info["tiktoken"] = tiktoken.__version__
+    count = counter()
+    for task in cases(SEED) + cases(PILOT):
+        raw = task.log("raw")
+        require(
+            compact(raw, count, format="labels").text == task.packet("labels"),
+            "unexpected compaction",
+        )
     print(dumps(info), flush=True)
     for arm in ARMS:
         task = cases(PILOT)[4]
@@ -367,8 +375,8 @@ def run(server, args, cli, claude):
             )
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+def launch(runner, description):
+    parser = argparse.ArgumentParser(description=description)
     parser.add_argument("--cli", default="glyphwire")
     parser.add_argument("--claude", default="claude")
     group = parser.add_mutually_exclusive_group(required=True)
@@ -378,17 +386,17 @@ def main():
     cli = shutil.which(args.cli)
     claude = shutil.which(args.claude)
     if not cli or not claude or (args.out and args.out.exists()):
-        parser.error("install glyphwire with tokens and Claude Code, and choose a new output path")
+        parser.error("install glyphwire and Claude Code, and choose a new output path")
     with HTTPServer(("127.0.0.1", 0), Relay) as server:
         server.forward = forward
         thread = threading.Thread(target=server.serve_forever, daemon=True)
         thread.start()
         try:
-            run(server, args, str(Path(cli).absolute()), str(Path(claude).absolute()))
+            runner(server, args, str(Path(cli).absolute()), str(Path(claude).absolute()))
         finally:
             server.shutdown()
             thread.join()
 
 
 if __name__ == "__main__":
-    main()
+    launch(run, __doc__)
