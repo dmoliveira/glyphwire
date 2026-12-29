@@ -35,6 +35,21 @@ def main(argv=None):
     commands.add_parser(
         "lookup", help="return a unique ID for an exact typed predicate, without a model"
     )
+    read = commands.add_parser(
+        "read", help="check the answer under every optional filter on a complete snapshot"
+    )
+    read_mode = read.add_mutually_exclusive_group()
+    read_mode.add_argument(
+        "--serve",
+        metavar="MENU.json",
+        help="serve only the registered reads in this startup snapshot",
+    )
+    read_mode.add_argument(
+        "--key",
+        action="append",
+        metavar="NAME",
+        help="read a registered question from stdin, repeat to require agreement",
+    )
     diagnostic = commands.add_parser(
         "selftest", help="verify an installed MCP bridge and restore sample data with no model"
     )
@@ -87,6 +102,11 @@ def main(argv=None):
         nargs="+",
         metavar="FILE.py",
         help="serve exact names in these relative Python files",
+    )
+    config.add_argument(
+        "--reads",
+        metavar="MENU.json",
+        help="serve approved questions from an explicit local snapshot",
     )
     config.add_argument("--host", required=True, choices=HOSTS, type=dialect)
     config.add_argument(
@@ -170,6 +190,14 @@ def main(argv=None):
 
     if args.command in ("install", "doctor", "uninstall"):
         return run(args)
+    if args.command == "read":
+        from .read_server import run as run_read
+
+        try:
+            run_read(args)
+        except (ValueError, OSError):
+            parser.exit(2, "glyphwire read: invalid input or unreadable snapshot\n")
+        return 0
     if args.command == "lookup":
         try:
             frame = load(sys.stdin.buffer.read(MAX_BYTES + 1).decode())
@@ -204,6 +232,7 @@ def main(argv=None):
                     required=args.required,
                     startup_wait=args.startup_wait,
                     symbols=args.symbols,
+                    reads=args.reads,
                     use_path=args.use_path,
                 )
             )

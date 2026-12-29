@@ -1,0 +1,16 @@
+{
+  "complete": true,
+  "rows": [
+    {"job": "windows", "state": "passed", "latest": true},
+    {"job": "linux", "state": "failed", "latest": false},
+    {"job": "linux", "state": "failed", "latest": true},
+    {"job": "mac", "state": "timeout", "latest": false},
+    {"job": "mac", "state": "passed", "latest": true}
+  ],
+  "queries": {
+    "failed": {"select": "job", "where": {"state": "failed"}, "optional": {"latest": true}},
+    "failed_latest": {"select": "job", "where": {"state": "failed", "latest": true}},
+    "skipped": {"select": "job", "where": {"state": "skipped"}},
+    "timeout": {"select": "job", "where": {"state": "timeout"}, "optional": {"latest": true}}
+  }
+}

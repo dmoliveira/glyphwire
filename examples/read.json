@@ -1,0 +1,9 @@
+{
+  "complete": true,
+  "rows": [
+    {"job": "windows", "state": "passed", "latest": true},
+    {"job": "linux", "state": "failed", "latest": false},
+    {"job": "linux", "state": "failed", "latest": true}
+  ],
+  "query": {"select": "job", "where": {"state": "failed"}, "optional": {"latest": true}}
+}

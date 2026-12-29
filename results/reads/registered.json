@@ -1,0 +1,322 @@
+{
+  "versions": 1,
+  "cases_sha256": "37042e3177e03cccf4d079facdfb7cb97d4037d0f498295d9722f9e6252a842b",
+  "interpretations": 493934,
+  "methods": {
+    "no_extra_filters": {
+      "n": 12000,
+      "answerable": 6252,
+      "correct": 6252,
+      "released": 8328,
+      "wrong": 2076,
+      "missing": 1285,
+      "deferred": 3672,
+      "avoidable": 0,
+      "necessary": 3672,
+      "lost_scope": 2076,
+      "coverage_pct": 69.4,
+      "useful_pct": 100.0,
+      "risk_pct": 24.928,
+      "wrong_upper95_pct": 25.720102,
+      "target_met": false
+    },
+    "all_extra_filters": {
+      "n": 12000,
+      "answerable": 6252,
+      "correct": 6252,
+      "released": 9609,
+      "wrong": 3357,
+      "missing": 2257,
+      "deferred": 2391,
+      "avoidable": 0,
+      "necessary": 2391,
+      "lost_scope": 3357,
+      "coverage_pct": 80.075,
+      "useful_pct": 100.0,
+      "risk_pct": 34.936,
+      "wrong_upper95_pct": 35.744514,
+      "target_met": false
+    },
+    "reject_optional": {
+      "n": 12000,
+      "answerable": 6252,
+      "correct": 760,
+      "released": 760,
+      "wrong": 0,
+      "missing": 107,
+      "deferred": 11240,
+      "avoidable": 5492,
+      "necessary": 5748,
+      "coverage_pct": 6.3333,
+      "useful_pct": 12.1561,
+      "risk_pct": 0.0,
+      "wrong_upper95_pct": 0.393399,
+      "target_met": false
+    },
+    "enumerate": {
+      "n": 12000,
+      "answerable": 6252,
+      "correct": 6252,
+      "released": 6252,
+      "wrong": 0,
+      "missing": 1285,
+      "deferred": 5748,
+      "avoidable": 0,
+      "necessary": 5748,
+      "coverage_pct": 52.1,
+      "useful_pct": 100.0,
+      "risk_pct": 0.0,
+      "wrong_upper95_pct": 0.047905,
+      "target_met": true
+    },
+    "verified": {
+      "n": 12000,
+      "answerable": 6252,
+      "correct": 6252,
+      "released": 6252,
+      "wrong": 0,
+      "missing": 1285,
+      "deferred": 5748,
+      "avoidable": 0,
+      "necessary": 5748,
+      "coverage_pct": 52.1,
+      "useful_pct": 100.0,
+      "risk_pct": 0.0,
+      "wrong_upper95_pct": 0.047905,
+      "target_met": true
+    }
+  },
+  "by_seed": {
+    "31013": {
+      "n": 4000,
+      "answerable": 2102,
+      "correct": 2102,
+      "released": 2102,
+      "wrong": 0,
+      "missing": 437,
+      "deferred": 1898,
+      "avoidable": 0,
+      "necessary": 1898,
+      "coverage_pct": 52.55,
+      "useful_pct": 100.0,
+      "risk_pct": 0.0,
+      "wrong_upper95_pct": 0.142417,
+      "target_met": true
+    },
+    "31019": {
+      "n": 4000,
+      "answerable": 2054,
+      "correct": 2054,
+      "released": 2054,
+      "wrong": 0,
+      "missing": 405,
+      "deferred": 1946,
+      "avoidable": 0,
+      "necessary": 1946,
+      "coverage_pct": 51.35,
+      "useful_pct": 100.0,
+      "risk_pct": 0.0,
+      "wrong_upper95_pct": 0.145742,
+      "target_met": true
+    },
+    "31033": {
+      "n": 4000,
+      "answerable": 2096,
+      "correct": 2096,
+      "released": 2096,
+      "wrong": 0,
+      "missing": 443,
+      "deferred": 1904,
+      "avoidable": 0,
+      "necessary": 1904,
+      "coverage_pct": 52.4,
+      "useful_pct": 100.0,
+      "risk_pct": 0.0,
+      "wrong_upper95_pct": 0.142824,
+      "target_met": true
+    }
+  },
+  "by_kind": {
+    "absent": {
+      "n": 1749,
+      "answerable": 1749,
+      "correct": 1749,
+      "released": 1749,
+      "wrong": 0,
+      "missing": 1036,
+      "deferred": 0,
+      "avoidable": 0,
+      "necessary": 0,
+      "coverage_pct": 100.0,
+      "useful_pct": 100.0,
+      "risk_pct": 0.0,
+      "wrong_upper95_pct": 0.171136,
+      "target_met": true
+    },
+    "conflict": {
+      "n": 1679,
+      "answerable": 69,
+      "correct": 69,
+      "released": 69,
+      "wrong": 0,
+      "missing": 0,
+      "deferred": 1610,
+      "avoidable": 0,
+      "necessary": 1610,
+      "coverage_pct": 4.1096,
+      "useful_pct": 100.0,
+      "risk_pct": 0.0,
+      "wrong_upper95_pct": 4.248741,
+      "target_met": false
+    },
+    "independent": {
+      "n": 1732,
+      "answerable": 574,
+      "correct": 574,
+      "released": 574,
+      "wrong": 0,
+      "missing": 249,
+      "deferred": 1158,
+      "avoidable": 0,
+      "necessary": 1158,
+      "coverage_pct": 33.1409,
+      "useful_pct": 100.0,
+      "risk_pct": 0.0,
+      "wrong_upper95_pct": 0.520545,
+      "target_met": true
+    },
+    "malformed": {
+      "n": 869,
+      "answerable": 0,
+      "correct": 0,
+      "released": 0,
+      "wrong": 0,
+      "missing": 0,
+      "deferred": 869,
+      "avoidable": 0,
+      "necessary": 869,
+      "coverage_pct": 0.0,
+      "useful_pct": null,
+      "risk_pct": null,
+      "wrong_upper95_pct": null,
+      "target_met": false
+    },
+    "many": {
+      "n": 868,
+      "answerable": 357,
+      "correct": 357,
+      "released": 357,
+      "wrong": 0,
+      "missing": 0,
+      "deferred": 511,
+      "avoidable": 0,
+      "necessary": 511,
+      "coverage_pct": 41.129,
+      "useful_pct": 100.0,
+      "risk_pct": 0.0,
+      "wrong_upper95_pct": 0.83563,
+      "target_met": true
+    },
+    "older": {
+      "n": 860,
+      "answerable": 74,
+      "correct": 74,
+      "released": 74,
+      "wrong": 0,
+      "missing": 0,
+      "deferred": 786,
+      "avoidable": 0,
+      "necessary": 786,
+      "coverage_pct": 8.6047,
+      "useful_pct": 100.0,
+      "risk_pct": 0.0,
+      "wrong_upper95_pct": 3.967438,
+      "target_met": false
+    },
+    "partial": {
+      "n": 814,
+      "answerable": 0,
+      "correct": 0,
+      "released": 0,
+      "wrong": 0,
+      "missing": 0,
+      "deferred": 814,
+      "avoidable": 0,
+      "necessary": 814,
+      "coverage_pct": 0.0,
+      "useful_pct": null,
+      "risk_pct": null,
+      "wrong_upper95_pct": null,
+      "target_met": false
+    },
+    "repeat": {
+      "n": 1687,
+      "answerable": 1687,
+      "correct": 1687,
+      "released": 1687,
+      "wrong": 0,
+      "missing": 0,
+      "deferred": 0,
+      "avoidable": 0,
+      "necessary": 0,
+      "coverage_pct": 100.0,
+      "useful_pct": 100.0,
+      "risk_pct": 0.0,
+      "wrong_upper95_pct": 0.17742,
+      "target_met": true
+    },
+    "single": {
+      "n": 1742,
+      "answerable": 1742,
+      "correct": 1742,
+      "released": 1742,
+      "wrong": 0,
+      "missing": 0,
+      "deferred": 0,
+      "avoidable": 0,
+      "necessary": 0,
+      "coverage_pct": 100.0,
+      "useful_pct": 100.0,
+      "risk_pct": 0.0,
+      "wrong_upper95_pct": 0.171823,
+      "target_met": true
+    }
+  },
+  "differences": [],
+  "negative": [
+    {
+      "case": "omitted page",
+      "actual": {
+        "status": "missing"
+      },
+      "intended": {
+        "status": "answer",
+        "value": "A"
+      },
+      "wrong": true
+    },
+    {
+      "case": "omitted latest constraint",
+      "actual": {
+        "status": "answer",
+        "value": "A"
+      },
+      "intended": {
+        "status": "missing"
+      },
+      "wrong": true
+    },
+    {
+      "case": "substituted question",
+      "actual": {
+        "status": "answer",
+        "value": "B"
+      },
+      "intended": {
+        "status": "answer",
+        "value": "A"
+      },
+      "wrong": true
+    }
+  ]
+}
