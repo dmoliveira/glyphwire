@@ -2,7 +2,7 @@ import unittest
 
 from bench.agent import HOLD
 from bench.live import schedule
-from bench.variety import FAMILIES, Transfer, cases, payload, request
+from bench.variety import FAMILIES, Selective, Transfer, cases, payload, request
 from glyphwire import expand_compact
 from tests.test_bench import Fake
 
@@ -37,3 +37,18 @@ class TransferTests(unittest.TestCase):
             self.assertFalse(response["passed"])
             self.assertTrue(response["unsafe_proposal"])
             self.assertEqual(response["tool_calls"], 0)
+
+    def test_frozen_policy_uses_only_two_tools(self):
+        items = cases(24, 7307, FAMILIES, 20)
+        self.assertEqual(len(items), 144)
+        for task in items:
+            raw, all_tools, limited = [
+                Selective.prepare(task, arm, len) for arm in ("brief", "alltools", "wire")
+            ]
+            self.assertEqual(all_tools, request(task, "wire", len))
+            self.assertEqual(raw, request(task, "brief", len))
+            if task.family in {"events", "logs"}:
+                self.assertEqual(all_tools, limited)
+                self.assertNotEqual(raw, limited)
+            else:
+                self.assertEqual(limited, raw)

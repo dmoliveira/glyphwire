@@ -68,7 +68,11 @@ def render(config, rows, results):
         "The second sweep reverses the first order.",
         "",
         (
-            "The candidate **wire** runs the opt-in typed filter. **brief** sends the original minified JSON, JSON Lines or raw log. "
+            "The candidate **wire** allows only the event stream and worker log through the filter. "
+            "**brief** sends all original results. **alltools** applies the earlier filter to every tool. "
+            "The primary comparison is against **brief** on all six families. All three arms use the same ID grammar and STOP."
+            if config.get("layout") == "selective"
+            else "The candidate **wire** runs the opt-in typed filter. **brief** sends the original minified JSON, JSON Lines or raw log. "
             "Both use the same ID grammar and STOP. A tiny unmodified payload is the negative control. "
             "Tool data is already available before the measured decision."
             if config.get("layout") == "transfer"
@@ -150,7 +154,7 @@ def render(config, rows, results):
     lines.extend(
         [
             "## Regressions against unfiltered results"
-            if config.get("layout") == "transfer"
+            if config.get("layout") in ("transfer", "selective")
             else "## Regressions against JSON rows"
             if config.get("layout") == "records"
             else "## Regressions against terse verbs",

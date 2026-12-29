@@ -51,6 +51,8 @@ def stamp():
 
 
 def runner(layout):
+    if layout == "selective":
+        return variety.Selective
     if layout == "transfer":
         return variety.Transfer
     if layout == "records":
@@ -61,7 +63,7 @@ def runner(layout):
 
 
 def generate_cases(layout, n, seed, families, start):
-    if layout == "transfer":
+    if layout in ("transfer", "selective"):
         return variety.cases(n, seed, families, start)
     if layout == "repository":
         return navigation.cases(n, seed, families, start)
@@ -88,6 +90,7 @@ def run(args):
         "repository": navigation.ARMS,
         "records": records.ARMS,
         "transfer": ("brief", "wire"),
+        "selective": variety.SELECTIVE_ARMS,
         "selection": (*selection.ARMS, "skill"),
         "delta": deltas.ARMS,
     }.get(args.layout, ARMS)
@@ -194,6 +197,7 @@ def main():
             "repository",
             "guided",
             "transfer",
+            "selective",
         ],
         default="menu",
     )
@@ -221,7 +225,7 @@ def main():
     p.add_argument(
         "--arms",
         nargs="+",
-        choices=[*ARMS, "alpha", "code", "bare", "columns", "skill", "fixed", "plain"],
+        choices=[*ARMS, "alpha", "code", "bare", "columns", "skill", "fixed", "plain", "alltools"],
     )
     p.add_argument(
         "--cache", action="store_true", help="reuse prefixes only after turn one in a session"
@@ -237,6 +241,9 @@ def main():
     if args.layout == "repository":
         args.families = args.families or ["navigate", "unlisted"]
         args.arms = args.arms or list(navigation.ARMS)
+    if args.layout == "selective":
+        args.families = args.families or list(variety.FAMILIES)
+        args.arms = args.arms or list(variety.SELECTIVE_ARMS)
     if args.layout == "transfer":
         args.families = args.families or list(variety.FAMILIES)
         args.arms = args.arms or ["brief", "wire"]

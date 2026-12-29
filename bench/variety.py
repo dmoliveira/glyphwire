@@ -96,7 +96,7 @@ def payload(t):
     return dump(t.rows[0])
 
 
-def request(t, arm, count):
+def request(t, arm, count, *, tools=None):
     if arm not in ("brief", "wire"):
         raise ValueError("unknown transfer control")
     history = [
@@ -119,7 +119,8 @@ def request(t, arm, count):
     packet = "raw"
     if arm == "wire":
         mode = FORMATS.get(t.family, "json")
-        result = filter_request(raw, tools={t.family}, count=count, format=mode)
+        allowed = {t.family} if tools is None else tools
+        result = filter_request(raw, tools=allowed, count=count, format=mode)
         raw = result.body
         if result.changed:
             packet = {"json": "tree", "jsonl": "jsonl", "log": "runs"}[mode]
@@ -128,3 +129,18 @@ def request(t, arm, count):
 
 class Transfer(Extractor):
     prepare = staticmethod(request)
+
+
+# Frozen before the fresh cases are scored. Only the two line-oriented tools qualify.
+SELECTIVE_ARMS = ("brief", "alltools", "wire")
+LINE_TOOLS = frozenset({"events", "logs"})
+
+
+class Selective(Extractor):
+    @staticmethod
+    def prepare(t, arm, count):
+        if arm not in SELECTIVE_ARMS:
+            raise ValueError("unknown selective arm")
+        if arm == "alltools":
+            return request(t, "wire", count)
+        return request(t, arm, count, tools=LINE_TOOLS)

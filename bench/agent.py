@@ -77,6 +77,7 @@ class Agent:
                 "repository",
                 "guided",
                 "transfer",
+                "selective",
             )
             else (arm, "delta")
         )
