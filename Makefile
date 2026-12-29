@@ -78,6 +78,7 @@ verify:
 	$(VENV)/python -m bench.replication
 	$(VENV)/python -m bench.exact --check
 	$(VENV)/python scripts/check-scored-views.py
+	$(VENV)/python -m bench.delivery_report
 	$(VENV)/python -m bench.pages --check
 	$(VENV)/python -m bench.press --check
 

@@ -23,13 +23,13 @@ On 48 separate synthetic log queries, each tested twice through the **Codex MCP 
 From your project directory, use [uv](https://docs.astral.sh/uv/getting-started/installation/) to install the skill in one command. Substitute your host from the table below.
 
 ```sh
-uvx --from https://github.com/dmoliveira/glyphwire/releases/download/v0.2.0/glyphwire-0.2.0-py3-none-any.whl glyphwire install codex
+uvx --from https://github.com/dmoliveira/glyphwire/releases/download/v0.2.1/glyphwire-0.2.1-py3-none-any.whl glyphwire install codex
 ```
 
 **Want the tool filter too?** Install the CLI with its tokenizer and run a real local stdio test. The test needs no account or model. The first count can download the public tokenizer vocabulary.
 
 ```sh
-uv tool install "glyphwire[tokens] @ https://github.com/dmoliveira/glyphwire/releases/download/v0.2.0/glyphwire-0.2.0-py3-none-any.whl"
+uv tool install "glyphwire[tokens] @ https://github.com/dmoliveira/glyphwire/releases/download/v0.2.1/glyphwire-0.2.1-py3-none-any.whl"
 glyphwire selftest
 glyphwire config --host codex --demo
 ```
@@ -44,20 +44,24 @@ Expect `"status":"pass"`, 183 → 100 content tokens and failed test ID `7`. The
 | Resolve an exact condition | `glyphwire lookup` returns a unique row ID directly. No model call is needed. |
 | Find an exact Python name | [`glyphwire symbols --name Cart src/cart.py`](docs/symbol-tool.md) looks only at files you name. Use `config --host codex --symbols src/cart.py` for a read-only server. |
 
-**Other installation options** · [Node.js](docs/install.md#nodejs-skill-only) · [Copy commands by host](https://dmoliveira.github.io/glyphwire/install/) · [Standalone Python file](https://github.com/dmoliveira/glyphwire/releases/download/v0.2.0/glyphwire.pyz) · [Skill ZIP](https://github.com/dmoliveira/glyphwire/releases/download/v0.2.0/glyphwire-skill.zip) · [pip, removal and checksums](docs/install.md)
+**Other installation options** · [Node.js](docs/install.md#nodejs-skill-only) · [Copy commands by host](https://dmoliveira.github.io/glyphwire/install/) · [Standalone Python file](https://github.com/dmoliveira/glyphwire/releases/download/v0.2.1/glyphwire.pyz) · [Skill ZIP](https://github.com/dmoliveira/glyphwire/releases/download/v0.2.1/glyphwire-skill.zip) · [pip, removal and checksums](docs/install.md)
 
 ## 🧩 Host support
 
 | Project skill targets | Tested scope |
 |---|---|
-| `codex` | Codex CLI discovered the skill, called the original and wrapped MCP tools and restored the sample. Timed comparisons used this client. |
+| `codex` | On macOS and Debian, Codex CLI discovered the skill, called the demo and delivered the original and compact records. A denied call returned no data. |
+| `claude`, `deepseek` | Claude Code in bare mode and DeepSeek Harness in headless mode delivered both sizes. DeepSeek also included the project skill in the first request. |
 | `gemini`, `opencode` | Gemini CLI and OpenCode v2 discovered the project skill and connected to the MCP demo. |
-| `claude`, `copilot` | Claude Code connected to the demo. GitHub Copilot CLI found the skill and registered the demo tools. |
-| `muse`, `antigravity` | Muse Code validated and listed the skill. Muse and Antigravity CLI registered the local server. |
-| `deepseek` | The DeepSeek Harness filesystem provider discovered and loaded the skill. Full harness behavior is unverified. |
-| `codex-app`, `cursor`, `cline`, `vibe` | Installer paths tested. Desktop behavior remains unverified. The local `cursor-agent` binary identified itself as Grok and listed both demo tools. |
+| `copilot`, `muse`, `vibe` | GitHub Copilot CLI, Muse Code and Mistral Vibe discovered the skill and registered the demo server. Vibe respected the project trust boundary. |
+| `antigravity`, `cline-cli` | Antigravity CLI listed the demo as enabled. Cline CLI registered and removed the exact stdio command. |
+| `codex-app`, `cursor`, `cline` | Installer paths verified. Desktop applications remain untested. The available `cursor-agent` identified itself as Grok and enumerated both demo tools. |
 
-See the [versioned coverage matrix](docs/install.md#host-coverage) for exact checks, config formats, shared directories and limitations. Skill discovery does not establish a speedup. The skill and the MCP bridge work independently.
+[Check your host and version](docs/install.md#host-coverage) · [Compare 12 and 128 records](https://dmoliveira.github.io/glyphwire/install/#delivery) · [Read the setup failures and fixes](docs/delivery.md)
+
+**Did the data reach the next turn?** A local scripted endpoint checked the actual requests from Codex, Claude Code and DeepSeek Harness. The 128-record tool result shrank from 2,179 to 1,168 content tokens. The estimated reduction over both requests in the Codex macOS test was 6.6%. Context, tool lists and client mode matter. These checks made zero inference calls and measure delivery only.
+
+**Cold start in Codex.** If your project depends on the tool from the first turn, `glyphwire config --host codex --demo --required` prints a configuration that waits for it. An unavailable required server can interrupt startup. Tool approval is a separate host decision.
 
 ## 📊 What changed?
 
@@ -79,7 +83,7 @@ The table uses a warm Qwen3 4B Instruct 2507 Q4_K_M on a busy Apple Silicon Mac.
 
 [![Interactive Glyphwire research report with measured log savings and links to the individual pairs](docs/report-preview.png)](https://dmoliveira.github.io/glyphwire/)
 
-[Compare CSV, TOON, Caveman and RTK components](https://dmoliveira.github.io/glyphwire/#benchmarks) · [Research and attribution](docs/prior-art.md) · [Results and failures](docs/results.md) · [Offline report ZIP](https://github.com/dmoliveira/glyphwire/releases/download/v0.2.0/glyphwire-report.zip)
+[Compare CSV, TOON, Caveman and RTK components](https://dmoliveira.github.io/glyphwire/#benchmarks) · [Research and attribution](docs/prior-art.md) · [Results and failures](docs/results.md) · [Offline report ZIP](https://github.com/dmoliveira/glyphwire/releases/download/v0.2.1/glyphwire-report.zip)
 
 ## How it works
 

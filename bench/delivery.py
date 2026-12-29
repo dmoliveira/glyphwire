@@ -333,7 +333,7 @@ class Local(BaseHTTPRequestHandler):
 def host_command(state, url, home, project, env, cli, run):
     """Only connect a local synthetic fixture configured in the disposable home."""
     host = state.host
-    dialect = {"dsh": "generic"}.get(host, host)
+    dialect = {"dsh": "deepseek"}.get(host, host)
     target = (
         ("--demo",)
         if state.rows == 12
@@ -347,12 +347,16 @@ def host_command(state, url, home, project, env, cli, run):
             str(Path(__file__).with_name("batch_fixture.py").resolve()),
         )
     )
-    config = run(cli, "config", "--host", dialect, *target)
-    spec = (
-        tomllib.loads(config)["mcp_servers"]["glyphwire"]
-        if host == "codex"
-        else json.loads(config)["mcpServers"]["glyphwire"]
-    )
+    flags = ["--required"] if host == "codex" else []
+    config = run(cli, "config", "--host", dialect, *flags, *target)
+    if host == "dsh":
+        overlay = json.loads(config)
+        spec = overlay[0]["insert"][0]["config"]
+    elif host == "codex":
+        spec = tomllib.loads(config)["mcp_servers"]["glyphwire"]
+        require(spec.get("required") is True, "cold-start readiness missing")
+    else:
+        spec = json.loads(config)["mcpServers"]["glyphwire"]
     args = spec["args"]
     require(
         args[-1] == ("fixture" if state.rows == 12 else target[-1])
@@ -364,9 +368,9 @@ def host_command(state, url, home, project, env, cli, run):
         args[args.index("checks=json")] = "original=json"
     if host == "codex":
         cmd = [spec["command"], *args]
-        text = _config(project, env, {"glyphwire": (cmd, "checks")}, required=True).replace(
-            "http://127.0.0.1:1", url
-        )
+        text = _config(
+            project, env, {"glyphwire": (cmd, "checks")}, required=spec["required"]
+        ).replace("http://127.0.0.1:1", url)
         permission = "prompt" if state.mode == "denied" else "approve"
         text += f'\n[mcp_servers.glyphwire.tools.checks]\napproval_mode="{permission}"\n'
         (Path(env["CODEX_HOME"]) / "config.toml").write_text(text)
@@ -376,27 +380,16 @@ def host_command(state, url, home, project, env, cli, run):
         env.update(
             DSH_HOME=str(home / ".dsh"), DEEPSEEK_BASE_URL=url, DEEPSEEK_API_KEY="local-fixture"
         )
-        spec.update(
-            transport="stdio",
-            serverName="glyphwire",
-            failOnStartupError=True,
-            env={"TIKTOKEN_CACHE_DIR": env["TIKTOKEN_CACHE_DIR"]},
-        )
+        # Keep the tool definition from the CLI. The overlay for the local
+        # Messages stub is separate from normal Glyphwire configuration.
+        spec.update(env={"TIKTOKEN_CACHE_DIR": env["TIKTOKEN_CACHE_DIR"]})
         patch = home / "test.yml"
         patch.write_text(
             dumps(
                 [
                     {"id": "session-title-llm", "disabled": True},
                     {"id": "llm-deepseek", "config": {"baseURL": url}},
-                    {
-                        "insert": [
-                            {
-                                "id": "mcp-glyphwire",
-                                "name": "@deepseek-ai/dsh-mcp-client",
-                                "config": spec,
-                            }
-                        ]
-                    },
+                    *overlay,
                 ]
             )
         )

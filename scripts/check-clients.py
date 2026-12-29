@@ -136,8 +136,9 @@ def verify(root, cli, target):
     print(target, version, flush=True)
     run(cli, "install", target)
     run(cli, "doctor", target)
-    dialect = "generic" if target == "vibe" else target
-    config = json.loads(run(cli, "config", "--host", dialect, "--demo"))
+    dialect = "cline-cli" if target == "cline" else target
+    rendered = run(cli, "config", "--host", dialect, "--demo")
+    config = tomllib.loads(rendered) if target == "vibe" else json.loads(rendered)
     if target == "opencode":
         (project / "opencode.json").write_text(json.dumps(config))
         sources = json.loads(run(program, "debug", "config", "--standalone"))
@@ -148,7 +149,12 @@ def verify(root, cli, target):
         opencode(project, env, run)
         status = "v2 project config loaded, skill discovered and demo connected"
     else:
-        spec = config["mcpServers"]["glyphwire"]
+        if target == "vibe":
+            [spec] = config["mcp_servers"]
+        elif target == "cline":
+            spec = config["mcpServers"]["glyphwire"]["transport"]
+        else:
+            spec = config["mcpServers"]["glyphwire"]
         command, args = spec["command"], spec["args"]
         if target == "claude":
             run(program, "mcp", "add-json", "--scope", "local", "glyphwire", json.dumps(spec))
@@ -167,7 +173,7 @@ def verify(root, cli, target):
             saved = json.loads(file.read_text())["mcpServers"]["glyphwire"]
             check(
                 reply["status"] == "installed"
-                and reply["transport"] == saved["transport"] == expected,
+                and reply["transport"] == saved["transport"] == spec == expected,
                 "Cline transport",
             )
             run(program, "mcp", "remove", "--json", "glyphwire")
@@ -198,7 +204,9 @@ def verify(root, cli, target):
             file = home / ".vibe/config.toml"
             saved = tomllib.loads(file.read_text())["mcp_servers"]
             check(
-                saved == [dict(name="glyphwire", transport="stdio", command=command, args=args)],
+                saved
+                == config["mcp_servers"]
+                == [dict(name="glyphwire", transport="stdio", command=command, args=args)],
                 "Vibe saved command",
             )
             run(program, "mcp", "remove", "glyphwire")

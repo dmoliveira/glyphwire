@@ -1,6 +1,6 @@
 # Install Glyphwire
 
-[Select a host and copy commands](https://dmoliveira.github.io/glyphwire/install/) · [Downloads and checksums](https://github.com/dmoliveira/glyphwire/releases/tag/v0.2.0) · [Protocol](protocol.md)
+[Select a host and copy commands](https://dmoliveira.github.io/glyphwire/install/) · [Downloads and checksums](https://github.com/dmoliveira/glyphwire/releases/tag/v0.2.1) · [Protocol](protocol.md)
 
 A **skill** teaches the agent how to reply to an explicit menu. A **tool adapter** changes selected tool data before the agent reads it. You can use them independently. Neither rewrites your natural-language prompt or installs a global interception hook.
 
@@ -9,7 +9,7 @@ A **skill** teaches the agent how to reply to an explicit menu. A **tool adapter
 Run in your own project root. The full installation uses [uv](https://docs.astral.sh/uv/guides/tools/) and Python 3.11 or newer. The demo is scripted and offline. The first token-counting command may download public tokenizer vocabularies.
 
 ```sh
-uv tool install "glyphwire[tokens] @ https://github.com/dmoliveira/glyphwire/releases/download/v0.2.0/glyphwire-0.2.0-py3-none-any.whl"
+uv tool install "glyphwire[tokens] @ https://github.com/dmoliveira/glyphwire/releases/download/v0.2.1/glyphwire-0.2.1-py3-none-any.whl"
 glyphwire demo
 glyphwire install codex --dry-run
 glyphwire install codex
@@ -21,10 +21,10 @@ Prefer one target. For Claude Code use `glyphwire install claude`. For an additi
 **Only need the skill?** Run this once without keeping a CLI on your PATH.
 
 ```sh
-uvx --from https://github.com/dmoliveira/glyphwire/releases/download/v0.2.0/glyphwire-0.2.0-py3-none-any.whl glyphwire install codex
+uvx --from https://github.com/dmoliveira/glyphwire/releases/download/v0.2.1/glyphwire-0.2.1-py3-none-any.whl glyphwire install codex
 ```
 
-**Already have Python?** Download [glyphwire.pyz](https://github.com/dmoliveira/glyphwire/releases/download/v0.2.0/glyphwire.pyz). Replace the path with its download location, or put it in your project and run the following. On Windows a Python 3.11+ launcher can use `py -3` in place of `python3`. No Python packages are required for these commands.
+**Already have Python?** Download [glyphwire.pyz](https://github.com/dmoliveira/glyphwire/releases/download/v0.2.1/glyphwire.pyz). Replace the path with its download location, or put it in your project and run the following. On Windows a Python 3.11+ launcher can use `py -3` in place of `python3`. No Python packages are required for these commands.
 
 ```sh
 python3 glyphwire.pyz demo
@@ -36,11 +36,11 @@ python3 glyphwire.pyz doctor cursor
 For a library and the optional token counters in an existing virtual environment, use pip. The package is distributed through GitHub Releases. The version is pinned in the link.
 
 ```sh
-python -m pip install "glyphwire[tokens] @ https://github.com/dmoliveira/glyphwire/releases/download/v0.2.0/glyphwire-0.2.0-py3-none-any.whl"
+python -m pip install "glyphwire[tokens] @ https://github.com/dmoliveira/glyphwire/releases/download/v0.2.1/glyphwire-0.2.1-py3-none-any.whl"
 python -m glyphwire demo
 ```
 
-**No Python?** Download the [skill ZIP](https://github.com/dmoliveira/glyphwire/releases/download/v0.2.0/glyphwire-skill.zip). Extract the included `glyphwire` directory under your host’s skills directory. For example, Codex should see `.agents/skills/glyphwire/SKILL.md`. Preserve the included `agents/openai.yaml` for Codex. For Claude Code add `disable-model-invocation: true` to the YAML header to match the installed version. A manual copy is unmanaged, so the installer will leave it alone.
+**No Python?** Download the [skill ZIP](https://github.com/dmoliveira/glyphwire/releases/download/v0.2.1/glyphwire-skill.zip). Extract the included `glyphwire` directory under your host’s skills directory. For example, Codex should see `.agents/skills/glyphwire/SKILL.md`. Preserve the included `agents/openai.yaml` for Codex. For Claude Code add `disable-model-invocation: true` to the YAML header to match the installed version. A manual copy is unmanaged, so the installer will leave it alone.
 
 ### Node.js skill only
 
@@ -56,22 +56,25 @@ For Claude Code, prefer `glyphwire install claude`. It adds the explicit-only YA
 
 ## Host coverage
 
-The wheel, standalone script and full MCP demo were exercised on macOS arm64 with Python 3.11, 3.12, 3.13, 3.14 and 3.15. Linux and Windows runtime tests remain open. These are **project** locations. Discovery can depend on workspace trust, enabled features, version, current directory and the surface you use. The links lead to the host's own guidance. Every target is tested for path placement, planning and removal. Only the explicitly marked rows have a native discovery check. No host speedup is implied.
+The wheel, standalone script and full MCP demo were exercised on macOS arm64 with Python 3.11, 3.12, 3.13, 3.14 and 3.15. The standalone file and wheel passed on Debian 13 arm64 with Python 3.12 and 3.13 in a disposable VM. The CLI test suite and archived experiments replayed from a clean public clone on both operating systems. Windows and editor UIs remain unverified. These are **project** locations. Discovery can depend on workspace trust, enabled features, version, current directory and the surface you use. The links lead to the host's own guidance. Every target is tested for path placement, planning and removal. Only the explicitly marked rows have a native discovery check. No host speedup is implied.
 
 | Host | Target | Skills directory | Verification |
 |---|---|---|---|
-| [Codex CLI](https://developers.openai.com/codex/skills/) | `codex` | `.agents/skills` | CLI 0.180.0 found the project skill and called both MCP tools. We verified recovery and measured transport. |
+| [Codex CLI](https://developers.openai.com/codex/skills/) | `codex` | `.agents/skills` | CLI 0.180.0 found the skill and called both MCP tools. It delivered 12 and 128 records on macOS and Debian. A denied call yielded no data. |
 | [Codex app](https://developers.openai.com/codex/skills/) | `codex-app` | `.agents/skills` | Shared path and TOML config. Desktop UI untested. |
-| [Claude Code](https://code.claude.com/docs/en/skills) | `claude` | `.claude/skills` | CLI 2.1.358 connected to the demo via `mcp get`. Explicit skill setting verified on disk. |
+| [Claude Code](https://code.claude.com/docs/en/skills) | `claude` | `.claude/skills` | CLI 2.1.358 connected and delivered both demo sizes to a local scripted provider in bare mode. Explicit invocation verified on disk. |
 | [Antigravity](https://antigravity.google/docs/skills/) | `antigravity` | `.agents/skills` | `agy` 1.6.4 listed the stdio server as enabled. Editor untested. |
 | [Cursor](https://cursor.com/docs/context/skills) | `cursor` | `.agents/skills` | Installed `cursor-agent` identified itself as Grok 2.0.21 (unified) and listed both tools. Cursor desktop untested. |
 | [GitHub Copilot](https://docs.github.com/en/copilot/concepts/customizations/agent-skills) | `copilot` | `.agents/skills` | CLI 1.0.129 discovered the skill and registered the two permitted tool names. No completion requested. |
-| [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/skill/skill-filesystem/README.md) | `deepseek` | `.agents/skills` | Official filesystem provider 0.4.0-rc.1 listed and loaded the skill. Full application untested. |
+| [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/skill/skill-filesystem/README.md) | `deepseek` | `.agents/skills` | Filesystem provider 0.4.0-rc.1 loaded the skill. The headless CLI included it in its model request and delivered both demo sizes to a local scripted provider. |
 | [Muse Code](https://meta-models.github.io/muse-code-sdk/1.5/guides/extend/skills/) | `muse` | `.agents/skills` | CLI 1.5.5 validated and listed the project skill and registered the demo in an isolated user home. |
 | [OpenCode](https://opencode.ai/docs/skills/) | `opencode` | `.agents/skills` | CLI 2.6.7 read the v2 config, listed the project skill and connected. Wait for project initialization before inspecting status. |
 | [Gemini CLI](https://geminicli.com/docs/cli/skills/) | `gemini` | `.agents/skills` | CLI 0.74.1 enabled the skill and connected to the demo in a trusted temporary project. |
 | [Cline](https://docs.cline.bot/customization/skills) | `cline` | `.cline/skills` | Native project path. Editor untested. |
-| [Mistral Vibe](https://docs.mistral.ai/vibe/code/cli/skills) | `vibe` | `.agents/skills` | Documented trusted-project location. Live discovery untested. |
+| [Cline CLI](https://github.com/cline/cline) | `cline-cli` | `.cline/skills` | CLI 3.0.77 registered and removed the nested stdio transport. Skill discovery untested. |
+| [Mistral Vibe](https://docs.mistral.ai/vibe/code/cli/skills) | `vibe` | `.agents/skills` | Vibe 3.2.9 loaded the exact skill only in a trusted project. The CLI registered and removed the stdio demo. |
+
+See [the delivery checks](delivery.md) for the two fixture sizes and the difference between tool tokens and the whole request. The test provider returned a fixed tool call. No hosted provider was contacted for inference.
 
 Use `shared` for another compatible reader. `all` writes the three supported roots. Some readers search several roots and may show duplicates. For a specific directory, pass `--project /path/to/project`. With `--user`, Glyphwire writes the same relative paths under your home directory. Personal lookup differs between hosts, so confirm that location first.
 
@@ -117,9 +120,28 @@ Expect `"status":"pass"`, `"failed_test_id":7`, 183 → 100 `o200k_base` tool-co
 | `copilot` | [Copilot CLI](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-mcp-servers) JSON with local type and explicit tool list |
 | `vscode` | [VS Code](https://code.visualstudio.com/docs/copilot/customization/mcp-servers) JSON `servers` with stdio type |
 | `opencode` | [OpenCode v2](https://opencode.ai/docs/mcp-servers) JSON `mcp.servers` and argv array |
+| `cline-cli` | Cline CLI 3.0.77 JSON `mcpServers` with a nested `transport` object |
+| `vibe` | [Vibe](https://docs.mistral.ai/vibe/code/cli/mcp-servers) TOML `[[mcp_servers]]` |
+| `deepseek` | [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages) overlay containing the stdio MCP client plugin. The CLI accepts the generated JSON as a YAML patch. |
 | `generic` | JSON `mcpServers` for manual mapping. Verify the receiving schema first. |
 
 The default command uses the installed Python interpreter, which works without your interactive shell's PATH. Use a persistent installation for this. Recreate the entry if you move or remove the environment. Pass `--use-path` only if the client can resolve `glyphwire`. Absolute paths in this output belong in local settings. Never commit credentials or private paths.
+
+### Use your host’s own format
+
+Choose one of these commands to print a demo entry. They do not edit settings. Existing MCP servers, project trust and approval rules remain under your control.
+
+```sh
+glyphwire config --host codex --demo --required
+glyphwire config --host vibe --demo
+glyphwire config --host cline-cli --demo
+glyphwire config --host deepseek --demo
+```
+
+- **Codex.** A cold optional server missed the first request on a fresh Linux VM. Use `--required` only for a dependency that must be available at startup. An unavailable required server can stop startup. See the [startup and approval controls](https://developers.openai.com/codex/mcp/). A headless client can still decline the call when permission is missing.
+- **Mistral Vibe.** Merge only the generated array entry into Vibe's TOML settings. The skill must be loaded in a trusted workspace.
+- **Cline.** Use `cline-cli` for the nested transport form used by the CLI and `cline` for the editor. Both install the same skill.
+- **DeepSeek Harness.** Save the generated array as a new local `.yml` file. Check it in your chosen profile with `dsh --profile headless --patch ./glyphwire-mcp.yml --dump-config`. Supply that same `--patch` when using this profile. Keep the local file out of version control because it can contain absolute paths. Only the separate test runner configures a model endpoint.
 
 ### Resolve exact names in your project
 

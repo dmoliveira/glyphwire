@@ -59,11 +59,11 @@ python scripts/evaluate_efficiency.py --input runs/pairs.json --brief --by-order
 
 The [vendored evaluator](../scripts/NOTICE.md) may exit 1 to signal a regression. Read the diagnostics. The separate Glyphwire gate also lists extra turns at equal or better per-pair accuracy, including when aggregate coverage changes. A script exit of zero alone cannot establish a gain. Bootstrap intervals use 4,000 draws with seed 821 and sample **distinct tasks**, keeping both orders. The same data can be paired differently with `--base`, `--candidate` and `--family`. Partial coverage is rejected.
 
-For an installable CLI and library, use `uv build --wheel` at the repository root. Install the resulting wheel in a project environment. The base package has no mandatory runtime dependencies. The `tokens` extra enables token counting and the automatic filter. The research harness, skill, scripts and evidence stay in the checkout.
+For an installable CLI and library, use `uv build --wheel` at the repository root. Install the resulting wheel in a project environment. The base package has no mandatory runtime dependencies. The `tokens` extra enables token counting and the automatic filter. The skill is bundled in the wheel. The research harness, scripts and evidence stay in the checkout.
 
 ## Client checks
 
-Use an installed wheel with the `tokens` extra or activate the environment from `make setup`. First run `glyphwire selftest`, then `glyphwire vocab read`. These commands prepare or verify the tokenizer cache. No account or model is needed. The client tests use synthetic data, fresh temporary projects and temporary homes with a small environment allowlist. Installed third-party CLIs may perform their own background network checks. They receive no model task.
+Use an installed wheel with the `tokens` extra or activate the environment from `make setup`. First run `glyphwire selftest`, then `glyphwire vocab read`. These commands prepare or verify the tokenizer cache. No account or model is needed. The client tests use synthetic data, fresh temporary projects and temporary homes with a small environment allowlist. Installed third-party CLIs may perform their own background network checks. The setup checks never request a model completion. The separate delivery test uses fixed replies from a loopback server.
 
 Run only the clients you have. The first command tests the two clients selected here. Omit `muse` or `codex` to narrow it. The second command also takes one or more individual names.
 
@@ -71,12 +71,26 @@ Run only the clients you have. The first command tests the two clients selected 
 . .venv/bin/activate
 export TIKTOKEN_CACHE_DIR="$PWD/.local/bpe"
 python scripts/check-hosts.py --mcp codex muse
-python scripts/check-clients.py claude gemini copilot muse antigravity opencode cursor
+python scripts/check-clients.py claude gemini copilot muse antigravity opencode cursor cline vibe
 python -m bench.host --smoke --layout logclient
 python -m bench.host --smoke --layout lookclient
 ```
 
 The `cursor` check runs `cursor-agent` and prints the actual version. The `antigravity` check uses `agy`. OpenCode v2 uses a password-protected process on a temporary loopback port and waits for project initialization. `--cli /path/to/glyphwire` selects a different installation. The [matrix](install.md#host-coverage) distinguishes discovery from registration and tool execution. The smoke runs do not start an inference server or submit a Codex turn.
+
+For the standalone client tests, see [the delivery protocol](delivery.md). To install optional test clients locally without changing global settings, run the following from the checkout on macOS. Use a recent Node.js release. The extra packages can consume over 1 GB. The Vibe skill test uses its own Python environment and the versioned skill manager.
+
+```sh
+npm install --prefix .local/hosts --ignore-scripts --no-fund --no-audit @deepseek-ai/dsh@0.4.0-rc.1 cline@3.0.77
+uv venv --python 3.13 .local/vibe
+uv pip install --python .local/vibe/bin/python mistral-vibe==3.2.9
+export PATH="$PWD/.local/hosts/node_modules/.bin:$PWD/.local/vibe/bin:$PATH"
+.venv/bin/python scripts/check-clients.py cline vibe
+.venv/bin/python -m bench.delivery --rows 12 dsh
+.venv/bin/python -m bench.delivery --rows 128 dsh
+```
+
+With Codex CLI and Claude Code installed, append `codex claude` to either delivery command. The test requires the new native config formats. Use 0.2.1 or later. The archived 0.2.0 check used its [earlier test driver](https://github.com/dmoliveira/glyphwire/blob/e84d166/bench/delivery.py).
 
 These additional checks use the official JavaScript SDK and the DeepSeek skill filesystem package. Node and npm are required. The dependencies stay outside the wheel.
 

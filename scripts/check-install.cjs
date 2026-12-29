@@ -23,7 +23,7 @@ module.exports = async function checkInstall(browser) {
           const expected=" "+(op==="preview"?"install":op)+" "+host+(op==="preview"?" --dry-run":"");
           const cmd=el("commands").textContent;
           const dest=el("dest").textContent;
-          const dialect=["all","shared","vibe","deepseek"].includes(host)?"generic":host;
+          const dialect=["all","shared"].includes(host)?"generic":host;
           const nodeTarget=({codex:"codex","codex-app":"codex",cursor:"cursor",copilot:"github-copilot",antigravity:"antigravity",opencode:"opencode",gemini:"gemini-cli"})[host];
           if(el("nodeChoice").hidden!==(op!=="install"||!nodeTarget))throw Error("node availability");
           if(nodeTarget&&!el("nodeInstall").textContent.includes("--agent "+nodeTarget+" --copy --no-telemetry"))throw Error("node command");
@@ -34,7 +34,7 @@ module.exports = async function checkInstall(browser) {
           if(!demo.includes(" config --host "+dialect+" --demo")||!demo.includes(" selftest"))throw Error(demo);
           if(demo.includes("uv tool install")!==["pyz","uvx"].includes(method.value))throw Error("demo prereq");
           if(!cmd.includes(expected)||/undefined|null/.test(cmd))throw Error(cmd);
-          const dir=["claude","cline"].includes(host)?"."+host:".agents";
+          const dir=host==="cline-cli"?".cline":["claude","cline"].includes(host)?"."+host:".agents";
           if(!dest.includes(dir+"/skills/glyphwire/"))throw Error(dest);
           if((!el("fetch").hidden)!==(method.value==="pyz"))throw Error("wrong download offer");
           if(method.value==="uvx"&&!cmd.includes("uvx --from"))throw Error("expected uvx");
@@ -46,14 +46,31 @@ module.exports = async function checkInstall(browser) {
     }
     return checks;
   });
-  assert.equal(trials,224);
+  assert.equal(trials,240);
+  const source=JSON.parse(await page.locator("#deliveryData").textContent());
+  for (const size of [12,128]){
+    await page.locator('[data-rows="'+size+'"]').click();
+    const numbers=await page.locator("#deliveryBars b").allTextContents();
+    assert.deepEqual(numbers,["codex","claude","dsh"].map(host=>{
+      const row=source[host][size];
+      return (100*(1-row.compact/row.base)).toFixed(1)+"%";
+    }));
+    assert.equal(await page.textContent("#payloadTokens"),size===12?"183 → 100":"2,179 → 1,168");
+  }
+  await page.selectOption("#host","cline-cli");
+  assert.equal(await page.textContent("#dest"),".cline/skills/glyphwire/");
+  assert.match(await page.textContent("#mcpDemo"),/--host cline-cli/);
   await page.selectOption("#host","codex");await page.selectOption("#method","uv");
   await page.locator('[data-op="install"]').click();
   for(const width of [1366,1024,825,741,650,490,390,320]){
     await page.setViewportSize({width,height:960});
     const overflow=await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth);
     assert.ok(overflow<=0,width+" overflow "+overflow);
-    if(process.env.GLYPHWIRE_QA && [1366,390].includes(width))await page.screenshot({path:".local/install-"+width+".png"});
+    if(process.env.GLYPHWIRE_QA && [1366,390].includes(width)){
+      await page.evaluate(()=>scrollTo(0,0));
+      await page.screenshot({path:".local/install-"+width+".png"});
+      await page.locator("#delivery").screenshot({path:".local/delivery-"+width+".png"});
+    }
   }
   await page.locator("#copy").click();
   await page.locator("#status").filter({hasText:/copied|selected/i}).waitFor({timeout:10000});

@@ -1,3 +1,37 @@
+# Glyphwire 0.2.1 · 29 December 2026
+
+[Install by host](https://dmoliveira.github.io/glyphwire/install/) · [Interactive client check](https://dmoliveira.github.io/glyphwire/install/#delivery) · [29 live experiments](https://dmoliveira.github.io/glyphwire/) · [LinkedIn slides](https://dmoliveira.github.io/glyphwire/share/)
+
+## Native configurations and live client checks
+
+- Print a DeepSeek Harness patch, a Mistral Vibe TOML entry or a Cline CLI transport with `glyphwire config --host deepseek --demo`, substituting `vibe` or `cline-cli` as needed. Configuration is printed for review. Your existing servers and tool permissions stay in place.
+- Add `--required` for a Codex server that must be ready on the first turn. An optional server missed the initial request on a fresh Debian VM. A required server can stop startup when unavailable. The permission check remains separate.
+- Test real deliveries with Codex CLI, Claude Code in bare mode and DeepSeek Harness in headless mode. A scripted endpoint requested the read-only demo, validated tool IDs, inspected the next request and verified every recovered row. A separate Codex denial case returned no data. The [client report](https://github.com/dmoliveira/glyphwire/blob/v0.2.1/docs/delivery.md) includes the setup failures and checks for both result sizes.
+- Across 128 synthetic records the tool text fell from 2,179 to 1,168 tokens. In the macOS Codex case, the same change reduced the estimate for both requests together by 6.6%. The comparison uses a common tokenizer on visible JSON. No model ran in these delivery tests. They say nothing about hosted charges or latency.
+- The [original model comparisons](https://github.com/dmoliveira/glyphwire/blob/v0.2.1/docs/results.md) are unchanged, including the smaller model’s regressions. The release includes the MIT-licensed wheel and standalone CLI, skill ZIP, offline report, two-page brief, eleven slides in PDF and PNG formats, preview image, draft post and checksums.
+
+## Quick start
+
+Use [uv](https://docs.astral.sh/uv/getting-started/installation/) in your project. The full tool includes the optional tokenizer. A first count may fetch public vocabularies.
+
+```sh
+uv tool install "glyphwire[tokens] @ https://github.com/dmoliveira/glyphwire/releases/download/v0.2.1/glyphwire-0.2.1-py3-none-any.whl"
+glyphwire selftest
+glyphwire install codex
+```
+
+Only want the skill? Use the following command in a fresh project.
+
+```sh
+uvx --from https://github.com/dmoliveira/glyphwire/releases/download/v0.2.1/glyphwire-0.2.1-py3-none-any.whl glyphwire install codex
+```
+
+The skill teaches compact proposals. To reduce selected tool results, use the optional MCP integration. Check the [host matrix](https://github.com/dmoliveira/glyphwire/blob/v0.2.1/docs/install.md#host-coverage) for the scope of each test. Windows and desktop editors remain unverified.
+
+[Reproduce](https://github.com/dmoliveira/glyphwire/blob/v0.2.1/docs/reproducing.md) · [License](https://github.com/dmoliveira/glyphwire/blob/v0.2.1/LICENSE) · [Support via Stripe](https://buy.stripe.com/8x200i8bSgVe3Vl3g8bfO00)
+
+---
+
 # Glyphwire 0.2.0 · 29 December 2026
 
 [Install by host](https://dmoliveira.github.io/glyphwire/install/) · [Interactive report](https://dmoliveira.github.io/glyphwire/) · [Shareable slides](https://dmoliveira.github.io/glyphwire/share/) · [MIT license](https://github.com/dmoliveira/glyphwire/blob/v0.2.0/LICENSE)
