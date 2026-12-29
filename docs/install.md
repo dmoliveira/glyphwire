@@ -127,6 +127,8 @@ Expect `"status":"pass"`, `"failed_test_id":7`, 183 → 100 `o200k_base` tool-co
 
 The default command uses the installed Python interpreter, which works without your interactive shell's PATH. Use a persistent installation for this. Recreate the entry if you move or remove the environment. Pass `--use-path` only if the client can resolve `glyphwire`. Absolute paths in this output belong in local settings. Never commit credentials or private paths.
 
+**Gemini CLI server names.** Use the default `glyphwire` or a hyphenated alias such as `project-api`. [Gemini's configuration guide](https://geminicli.com/docs/reference/configuration/) warns that underscores in a server alias can cause its permission rules to identify the wrong server. The tool's own name, such as `find_symbol`, is a separate field.
+
 ### Use your host’s own format
 
 Choose one of these commands to print a demo entry. They do not edit settings. Existing MCP servers, project trust and approval rules remain under your control.
@@ -149,7 +151,7 @@ For a trusted Python project, substitute your files and name. The first command 
 
 ```sh
 glyphwire symbols --name Cart src/cart.py tests/test_cart.py
-glyphwire config --host codex --name project_api --symbols src/cart.py tests/test_cart.py
+glyphwire config --host codex --name project-api --symbols src/cart.py tests/test_cart.py
 ```
 
 Only the operator can choose files. The server parses direct top-level definitions once at startup. A missing or ambiguous result only applies to those files. Restart after edits. Read the [scope, limits and two-client checks](symbol-tool.md). For arbitrary prose or responsibility questions, use ordinary code search.

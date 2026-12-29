@@ -255,7 +255,7 @@ function update(){
    codex:"Codex CLI 0.180.0 passed discovery and exact tool delivery on macOS and Debian. A denied call returned no data.",
    "codex-app":"Shares the Codex project skill and TOML config. The desktop UI has not been tested.",
    claude:"Claude Code 2.1.358 delivered both fixture sizes in bare mode with scripted replies. Invoke the skill explicitly.",
-   gemini:"Gemini CLI 0.74.1 enabled the skill and connected to the demo in a trusted temporary project.",
+   gemini:"Gemini CLI 0.74.1 enabled the skill and connected to the demo in a trusted temporary project. Keep the default server name or use hyphens. Underscores in Gemini server names can affect permission matching.",
    antigravity:"Antigravity CLI 1.6.4 registered the stdio server as enabled. Editor behavior remains untested.",
    copilot:"GitHub Copilot CLI 1.0.129 found the project skill and registered both demo tools.",
    cursor:"The local cursor-agent command listed both tools. The installed binary identifies as Grok 2.0.21. Cursor desktop remains untested.",
@@ -298,7 +298,7 @@ function update(){
   cline:"This entry is for the editor. Choose Cline CLI above for the nested transport format."
  })[host]||"";
  const symbolRun=method==="pyz"?"python3 glyphwire.pyz":method==="uvx"?"uvx --from "+wheel+" glyphwire":run;
- $("symbolDemo").textContent=symbolRun+" symbols --name Cart src/cart.py"+(method==="uvx"?"":"\n"+symbolRun+" config --host "+dialect+" --name project_api --symbols src/cart.py");
+ $("symbolDemo").textContent=symbolRun+" symbols --name Cart src/cart.py"+(method==="uvx"?"":"\n"+symbolRun+" config --host "+dialect+" --name project-api --symbols src/cart.py");
  const nodeTarget=({codex:"codex","codex-app":"codex",cursor:"cursor",copilot:"github-copilot",antigravity:"antigravity",opencode:"opencode",gemini:"gemini-cli"})[host];
  $("nodeChoice").hidden=!nodeTarget||op!=="install";
  $("nodeInstall").textContent=nodeTarget?"npx skills@1.13.0 add dmoliveira/glyphwire --project --skill glyphwire --agent "+nodeTarget+" --copy --no-telemetry":"";

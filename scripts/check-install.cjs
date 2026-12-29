@@ -30,7 +30,8 @@ module.exports = async function checkInstall(browser) {
           const demo=el("mcpDemo").textContent;
           const symbols=el("symbolDemo").textContent;
           if(!symbols.includes(" symbols --name Cart src/cart.py"))throw Error(symbols);
-          if(method.value!=="uvx"&&!symbols.includes(" config --host "+dialect+" --name project_api --symbols src/cart.py"))throw Error(symbols);
+          if(dialect==="gemini"&&/config --host gemini --name [^ ]*_/.test(symbols))throw Error("ambiguous Gemini alias");
+          if(method.value!=="uvx"&&!symbols.includes(" config --host "+dialect+" --name project-api --symbols src/cart.py"))throw Error(symbols);
           if(!demo.includes(" config --host "+dialect+" --demo")||!demo.includes(" selftest"))throw Error(demo);
           if(demo.includes("uv tool install")!==["pyz","uvx"].includes(method.value))throw Error("demo prereq");
           if(!cmd.includes(expected)||/undefined|null/.test(cmd))throw Error(cmd);
