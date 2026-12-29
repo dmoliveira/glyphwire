@@ -7,24 +7,34 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
+import tomllib
 from pathlib import Path
 
 sys.path.insert(0, os.fspath(Path(__file__).resolve().parents[1]))
 from bench.codex_client import connected, isolated  # noqa: E402
 
-FIXTURE = Path(__file__).resolve().parents[1] / "examples" / "mcp_fixture.py"
-
 
 def codex(project, env, cli, mcp=False):
     servers = {}
     if mcp:
-        command = [cli, "mcp", "--tool", "checks=json", "--", sys.executable, str(FIXTURE)]
+        config = subprocess.check_output(
+            [cli, "config", "--host", "codex", "--demo"], cwd=project, env=env, text=True
+        )
+        spec = tomllib.loads(config)["mcp_servers"]["glyphwire"]
+        command = [spec["command"], *spec["args"]]
         servers["synthetic"] = (command, "checks")
     with connected(project, env, servers) as (skills, invoke):
         if "glyphwire" not in skills:
             raise ValueError("Codex did not discover the project skill")
         print("Codex skills/list discovered Glyphwire", flush=True)
         if mcp:
+            until = time.monotonic() + 60
+            original = invoke("synthetic", "original")
+            while invoke("synthetic", "checks") == original:
+                if time.monotonic() >= until:
+                    raise ValueError("MCP tokenizer unavailable, install the tokens extra")
+                time.sleep(0.5)
             observed = [
                 invoke("synthetic", name) for name in ("original", "checks", "checks", "original")
             ]
@@ -43,7 +53,7 @@ def verify_tools(observed, cli, project, env):
     ] != [7]:
         raise ValueError("MCP content changed")
     print(
-        f"MCP tool calls verified, {len(original.encode())} to {len(compact.encode())} bytes; failed ID 7",
+        f"MCP tool calls verified, {len(original.encode())} to {len(compact.encode())} bytes, failed ID 7",
         flush=True,
     )
 

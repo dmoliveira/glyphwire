@@ -87,6 +87,7 @@ class Agent:
                 "guarded",
                 "logclient",
                 "lookclient",
+                "symbols",
             )
             else (arm, "delta")
         )

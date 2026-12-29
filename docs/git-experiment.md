@@ -19,8 +19,8 @@ A full clone with the named Git object is needed for live calls. A shallow clone
 
 ```sh
 python -m bench.symbols --check-source
-python -m bench.symbols --smoke
-python -m bench.symbols --out runs/symbols
+python -m bench.host --layout symbols --smoke
+python -m bench.host --layout symbols --out runs/symbols
 python -m bench.audit runs/symbols
 python -m bench.report runs/symbols
 python -m bench.focus runs/symbols --base text

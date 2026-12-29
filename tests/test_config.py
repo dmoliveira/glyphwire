@@ -27,7 +27,7 @@ class ConfigChecks(unittest.TestCase):
                 if host in ("codex", "codex-app"):
                     item = tomllib.loads(raw)["mcp_servers"]["ci-1"]
                 elif host == "opencode":
-                    self.assertEqual(json.loads(raw)["mcp"]["ci-1"]["command"], command)
+                    self.assertEqual(json.loads(raw)["mcp"]["servers"]["ci-1"]["command"], command)
                     continue
                 else:
                     item = json.loads(raw)["servers" if host == "vscode" else "mcpServers"]["ci-1"]

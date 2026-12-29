@@ -3,6 +3,7 @@
 import json
 import re
 import sys
+from pathlib import Path
 
 from .mcp import policies
 
@@ -14,7 +15,14 @@ def render(host, name, tools, server, *, demo=False, use_path=False):
     if host not in HOSTS or not re.fullmatch(r"[A-Za-z0-9_-]{1,64}", name):
         raise ValueError("expected a supported host and a simple server name")
     # A venv interpreter also works in GUI clients without the user's shell PATH.
-    entry = ["glyphwire"] if use_path else [sys.executable, "-m", "glyphwire"]
+    archive = getattr(__loader__, "archive", None)
+    if use_path:
+        entry = ["glyphwire"]
+    elif archive:
+        entry = [sys.executable, str(Path(archive).resolve())]
+    else:
+        # Never give a project-local glyphwire.py precedence over the installed CLI.
+        entry = [sys.executable, "-P", "-m", "glyphwire"]
     if demo:
         if tools or server:
             raise ValueError("use --demo alone or specify both --tool and a server")
@@ -33,7 +41,7 @@ def render(host, name, tools, server, *, demo=False, use_path=False):
         args = json.dumps(cmd[1:], ensure_ascii=False)
         return f"[mcp_servers.{name}]\ncommand = {command}\nargs = {args}"
     if host == "opencode":
-        data = {"mcp": {name: {"type": "local", "command": cmd, "enabled": True}}}
+        data = {"mcp": {"servers": {name: {"type": "local", "command": cmd}}}}
     else:
         spec = {"command": cmd[0], "args": cmd[1:]}
         if host == "vscode":

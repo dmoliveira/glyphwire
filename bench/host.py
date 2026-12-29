@@ -14,6 +14,7 @@ from glyphwire._json import dump
 from glyphwire.compact import compact
 from glyphwire.lookup import checked_table
 
+from . import symbols
 from .codex_client import connected, isolated
 from .controls import FAMILIES, example, original
 from .local import Local
@@ -21,11 +22,19 @@ from .records import Extractor
 
 SEED = 11471
 GUARDED_SEED = 12829
-SEEDS = {"host": SEED, "guarded": GUARDED_SEED, "logclient": 13907, "lookclient": 15053}
+SEEDS = {
+    "host": SEED,
+    "guarded": GUARDED_SEED,
+    "logclient": 13907,
+    "lookclient": 15053,
+    "symbols": symbols.SEED,
+}
 
 
 def arguments(t, layout):
     # Reproduce the exact predicate stated in the request. Never inspect an expected answer.
+    if layout == "symbols":
+        return {"scope": t.family}
     args = {"sample": t.key}
     if layout == "lookclient":
         args["where"] = {
@@ -40,6 +49,8 @@ def arguments(t, layout):
 
 
 def packet(t, layout, arm, count):
+    if layout == "symbols":
+        return symbols.packet(t, arm, count)
     text = original(t)
     if arm == "brief":
         return text
@@ -62,7 +73,7 @@ def cases(n, seed, families, start):
 
 class ThroughClient(Extractor):
     def prepare(self, t, arm, count):
-        if arm not in ("brief", "wire", "wide"):
+        if arm not in ("brief", "wire", "wide", "text"):
             raise ValueError("unknown host arm")
         if hasattr(self.client, "read_fixture"):
             text = self.client.read_fixture(t, arm, self.layout)
@@ -93,7 +104,9 @@ class ThroughClient(Extractor):
             {"role": "tool", "tool_call_id": "call_1", "name": "entries", "content": text},
         ]
         kind = "original"
-        if text.startswith("@"):
+        if self.layout == "symbols":
+            kind = {"brief": "original", "text": "text", "wire": "tree"}[arm]
+        elif text.startswith("@"):
             kind = "labels" if self.layout == "logclient" else "rows"
         elif self.layout == "logclient" and text.startswith("{"):
             kind = "runs"
@@ -127,6 +140,7 @@ def verify_transport(path, case_map, rows, count, layout):
     events = [
         json.loads(line) for line in (Path(path) / "transport.jsonl").read_text().splitlines()
     ]
+    packets = json.loads((Path(path) / "packets.json").read_text(encoding="utf-8"))
     for event, row in zip(events, rows, strict=True):
         expected = packet(case_map[row["task_id"]], layout, row["arm"], count)
         elapsed = event["us"] / 1_000_000
@@ -134,6 +148,7 @@ def verify_transport(path, case_map, rows, count, layout):
         if not (
             event["task_id"] == row["task_id"]
             and event["arm"] == row["arm"]
+            and packets[row["task_id"]][row["arm"]] == expected
             and row["tool_calls"] == 1
             and event["bytes"] == len(expected.encode())
             and event["sha256"] == hashlib.sha256(expected.encode()).hexdigest()
@@ -150,19 +165,21 @@ def main():
     p.add_argument("--cli", default="glyphwire")
     p.add_argument("--baseline-cli", help="isolated pre-guard CLI for the archived rows comparison")
     p.add_argument("--layout", choices=list(SEEDS), default="lookclient")
-    p.add_argument("--out", required=True, type=Path)
+    p.add_argument("--out", type=Path, help="new directory for a scored run")
     p.add_argument(
         "--smoke", action="store_true", help="verify the host transport without making model calls"
     )
     args = p.parse_args()
-    if args.out.exists():
+    if not args.smoke and args.out is None:
+        p.error("supply --out for a scored run")
+    if args.out and args.out.exists():
         p.error("choose a new output directory")
     exe = shutil.which(args.cli)
     if not exe:
         p.error("install Glyphwire with the tokens extra")
     cli = str(Path(exe).resolve())
     baseline = shutil.which(args.baseline_cli) if args.baseline_cli else None
-    if args.layout != "logclient" and not args.smoke and not baseline:
+    if args.layout in ("host", "guarded", "lookclient") and not args.smoke and not baseline:
         p.error(
             "provide a separate --baseline-cli from the source snapshot in docs/host-experiment.md"
         )
@@ -174,7 +191,14 @@ def main():
     args.arms = (
         ["brief", "wire"] if args.layout in ("host", "logclient") else ["brief", "wide", "wire"]
     )
-    tasks = cases(args.n, args.seed, args.families, 0)
+    if args.layout == "symbols":
+        args.families = list(symbols.QUESTIONS)
+        args.arms = ["brief", "text", "wire"]
+        tasks = symbols.cases(args.n, args.seed, args.families, 0)
+        if legacy:
+            p.error("the Git trial does not use an archived adapter")
+    else:
+        tasks = cases(args.n, args.seed, args.families, 0)
     with TemporaryDirectory() as folder:
         root = Path(folder).resolve()
         home, project = root / "home", root / "project"
@@ -183,25 +207,40 @@ def main():
         env = isolated(home)
         Path(env["CODEX_HOME"]).mkdir()
         subprocess.run(["git", "init", "-q"], cwd=project, env=env, check=True)
-        data = root / "fixtures.json"
-        # No expected answer or prompt is available to the compressor.
-        warm = example(args.families[0], 0, 25197)
-        data.write_text(dump({**{t.key: original(t) for t in tasks}, "warm": original(warm)}))
-        source = [
-            sys.executable,
-            str(Path(__file__).with_name("host_fixture.py").resolve()),
-            str(data),
-        ]
-        policy = mode(args.layout, "wire")
-        servers = {
-            "brief": (source, "entries"),
-            "wire": ([cli, "mcp", "--tool", f"entries={policy}", "--", *source], "entries"),
-        }
-        if legacy and args.layout != "logclient":
-            servers["wire" if args.layout == "host" else "wide"] = (
-                [legacy, "mcp", "--tool", "entries=rows", "--", *source],
-                "entries",
-            )
+        if args.layout == "symbols":
+            warm = symbols.warmup()
+            warm_args = arguments(warm, args.layout)
+            script = str(Path(__file__).with_name("git_tool.py").resolve())
+            source = [sys.executable, script, "json"]
+            servers = {
+                "brief": (source, "entries"),
+                "wire": ([cli, "mcp", "--tool", "entries=json", "--", *source], "entries"),
+                "text": ([sys.executable, script, "text"], "entries"),
+            }
+        else:
+            data = root / "fixtures.json"
+            # No expected answer or prompt is available to the compressor.
+            warm = example(args.families[0], 0, 25197)
+            data.write_text(dump({**{t.key: original(t) for t in tasks}, "warm": original(warm)}))
+            source = [
+                sys.executable,
+                str(Path(__file__).with_name("host_fixture.py").resolve()),
+                str(data),
+            ]
+            policy = mode(args.layout, "wire")
+            servers = {
+                "brief": (source, "entries"),
+                "wire": ([cli, "mcp", "--tool", f"entries={policy}", "--", *source], "entries"),
+            }
+            if args.layout in ("host", "guarded") and not legacy:
+                p.error("use a reference --baseline-cli for the archived adapter")
+            if legacy and args.layout != "logclient":
+                servers["wire" if args.layout == "host" else "wide"] = (
+                    [legacy, "mcp", "--tool", "entries=rows", "--", *source],
+                    "entries",
+                )
+
+            warm_args = {**arguments(warm, args.layout), "sample": "warm"}
 
         def version(path):
             return subprocess.check_output(
@@ -215,20 +254,33 @@ def main():
         with connected(project, env, servers) as (_, invoke):
             from glyphwire.records import counter
 
+            plain = packet(warm, args.layout, "brief", counter())
             for key in servers:
                 expected = packet(warm, args.layout, key, counter())
-                if key == "wire" and expected == original(warm):
+                if key == "wire" and expected == plain:
                     raise ValueError("warmup did not exercise the adapter")
-                if (
-                    invoke(key, "entries", **{**arguments(warm, args.layout), "sample": "warm"})
-                    != expected
-                ):
-                    raise ValueError("unexpected warmup data")
+                until = time.monotonic() + 60
+                while True:
+                    actual = invoke(key, "entries", **warm_args)
+                    if actual == expected:
+                        break
+                    if actual != plain or time.monotonic() >= until:
+                        raise ValueError("unexpected warmup data, check the tokenizer installation")
+                    # Only the separate warmup sample may be repeated. Scored
+                    # requests always count, including any slow or unmodified reply.
+                    time.sleep(0.5)
             print("Codex MCP fixture direct and via Glyphwire verified", flush=True)
             if args.smoke:
                 return
             client = HostClient(invoke)
             run(args, client=client, metadata=version_info)
+            packets = {
+                task.key: {arm: packet(task, args.layout, arm, counter()) for arm in args.arms}
+                for task in tasks
+            }
+            (args.out / "packets.json").write_text(
+                json.dumps(packets, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+            )
             with (args.out / "transport.jsonl").open("x") as stream:
                 for event in client.events:
                     print(dump(event), file=stream)

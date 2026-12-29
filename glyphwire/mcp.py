@@ -13,6 +13,59 @@ from .request import _members
 
 MCP_FORMATS = (*FORMATS, "lookup")
 MAX_PENDING = 1024
+WARMUP_TIMEOUT = 5.0
+SHUTDOWN_TIMEOUT = 10.0
+
+
+class _Unavailable(Exception):
+    """Forward this response unmodified if an optional tokenizer isn't ready."""
+
+
+def _lazy_counter(encoding, *, prefetch=False, timeout=None):
+    # Only the response pump calls measure(). Discovery never waits for the
+    # optional tokenizer, even when prefetching overlaps client initialization.
+    ready = threading.Event()
+    count = None
+    started = warned = False
+
+    def load_counter():
+        nonlocal count
+        try:
+            count = counter(encoding)
+        except Exception:
+            # Optional dependencies and remote vocabulary caches can both fail.
+            # Their diagnostic text can contain proxy credentials. Never echo it.
+            pass
+        finally:
+            ready.set()
+
+    def start():
+        nonlocal started
+        if not started:
+            started = True
+            threading.Thread(target=load_counter, daemon=True).start()
+
+    if prefetch:
+        start()
+
+    def measure(text):
+        nonlocal warned
+        if not warned and count is None:
+            start()
+            ready.wait(WARMUP_TIMEOUT if timeout is None else timeout)
+        if count is None:
+            if not warned:
+                warned = True
+                print(
+                    "glyphwire: token counter unavailable, forwarding original data. "
+                    "Install the tokens extra and run glyphwire vocab read.",
+                    file=sys.stderr,
+                    flush=True,
+                )
+            raise _Unavailable
+        return count(text)
+
+    return measure
 
 
 def policies(items):
@@ -158,6 +211,8 @@ class Bridge:
                     flush=True,
                 )
             return output
+        except _Unavailable:
+            return raw
         except ValueError:
             self.bypass()
             return raw
@@ -176,12 +231,27 @@ def _pump(source, dest, bridge, *, incoming):
         dest.flush()
 
 
+def _finish(proc, grace=0):
+    """Give only our own child time to finish, then bound cleanup after EOF."""
+    try:
+        return proc.wait(timeout=grace)
+    except subprocess.TimeoutExpired:
+        proc.terminate()
+    try:
+        return proc.wait(timeout=2)
+    except subprocess.TimeoutExpired:
+        proc.kill()
+        return proc.wait()
+
+
 def run(args):
     argv = args.server
     if len(argv) < 2 or argv[0] != "--":
         raise ValueError("provide the existing server executable after --")
     tools = policies(args.tool)
-    count = counter(args.encoding)
+    if not 0 <= args.startup_wait <= 60:
+        raise ValueError("--startup-wait must be in 0..60 seconds")
+    count = _lazy_counter(args.encoding, prefetch=True, timeout=args.startup_wait)
     bridge = Bridge(tools, count, args.minimum, stats=args.stats)
     # Only the operator's argv can select the child, never a request or an LLM reply.
     with subprocess.Popen(
@@ -199,17 +269,14 @@ def run(args):
                     proc.stdin.close()
                 except BrokenPipeError:
                     pass
+                # A child that ignores EOF could otherwise hold stdout forever.
+                _finish(proc, SHUTDOWN_TIMEOUT)
 
         thread = threading.Thread(target=forward, daemon=True)
         thread.start()
         try:
             _pump(proc.stdout, sys.stdout.buffer, bridge, incoming=False)
-            return proc.wait()
+            return _finish(proc, SHUTDOWN_TIMEOUT)
         finally:
             if proc.poll() is None:
-                proc.terminate()
-                try:
-                    proc.wait(timeout=5)
-                except subprocess.TimeoutExpired:
-                    proc.kill()
-                    proc.wait()
+                _finish(proc)

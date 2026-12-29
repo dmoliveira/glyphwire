@@ -34,6 +34,17 @@ def main(argv=None):
     commands.add_parser(
         "lookup", help="return a unique ID for an exact typed predicate, without a model"
     )
+    commands.add_parser(
+        "selftest", help="verify an installed MCP bridge and restore sample data with no model"
+    )
+    meter = commands.add_parser(
+        "measure",
+        help="measure token counts and local conversion time on stdin without printing the payload",
+    )
+    meter.add_argument("--encoding", default="o200k_base", choices=["o200k_base", "cl100k_base"])
+    meter.add_argument("--format", choices=FORMATS, default="json")
+    meter.add_argument("--minimum", type=int, default=8)
+    meter.add_argument("--repeat", type=int, default=5, help="warm runs, 1..100")
     commands.add_parser("demo", help="try a local example without an account or model")
     for verb, help_text in [
         ("install", "add a project skill to one or more hosts"),
@@ -74,6 +85,13 @@ def main(argv=None):
     )
     bridge.add_argument("--encoding", default="o200k_base", choices=["o200k_base", "cl100k_base"])
     bridge.add_argument("--minimum", default=8, type=int)
+    bridge.add_argument(
+        "--startup-wait",
+        type=float,
+        default=5,
+        metavar="SECONDS",
+        help="wait at most 0..60 seconds for the tokenizer on the first eligible result (default 5)",
+    )
     bridge.add_argument("--stats", action="store_true", help="log token counts to stderr only")
     bridge.add_argument("server", nargs=argparse.REMAINDER, metavar="-- EXECUTABLE [ARG ...]")
     expand = commands.add_parser("expand", help="restore a compact result using its recorded kind")
@@ -161,6 +179,48 @@ def main(argv=None):
         return result.text.encode()
 
     try:
+        if args.command == "selftest":
+            import subprocess
+
+            from .diagnostics import selftest
+
+            try:
+                print(dump(selftest(counter())))
+            except (
+                subprocess.SubprocessError,
+                ValueError,
+                OSError,
+                KeyError,
+                IndexError,
+                TypeError,
+            ):
+                parser.exit(
+                    2,
+                    "glyphwire selftest: check the installed CLI, tokens extra and tokenizer cache\n",
+                )
+            return 0
+        if args.command == "measure":
+            from .diagnostics import measure
+
+            raw = sys.stdin.buffer.read(MAX_BYTES + 1)
+            if len(raw) > MAX_BYTES or not 1 <= args.repeat <= 100 or args.minimum < 0:
+                parser.exit(
+                    2,
+                    "glyphwire measure: use at most 1 MiB, 1..100 runs and a nonnegative minimum\n",
+                )
+            print(
+                dump(
+                    measure(
+                        raw,
+                        counter(args.encoding),
+                        encoding=args.encoding,
+                        format=args.format,
+                        minimum=args.minimum,
+                        repeat=args.repeat,
+                    )
+                )
+            )
+            return 0
         if args.command == "mcp":
             from .mcp import run as run_server
 

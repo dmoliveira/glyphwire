@@ -1,0 +1,600 @@
+{
+  "encoding": [
+    {
+      "id": "A",
+      "path": "glyphwire/actions.py",
+      "line": 37,
+      "kind": "class",
+      "name": "Action"
+    },
+    {
+      "id": "B",
+      "path": "glyphwire/actions.py",
+      "line": 95,
+      "kind": "def",
+      "name": "encode"
+    },
+    {
+      "id": "C",
+      "path": "glyphwire/actions.py",
+      "line": 100,
+      "kind": "def",
+      "name": "decode"
+    },
+    {
+      "id": "D",
+      "path": "glyphwire/actions.py",
+      "line": 127,
+      "kind": "class",
+      "name": "Offers"
+    },
+    {
+      "id": "E",
+      "path": "glyphwire/records.py",
+      "line": 15,
+      "kind": "def",
+      "name": "_values"
+    },
+    {
+      "id": "F",
+      "path": "glyphwire/records.py",
+      "line": 20,
+      "kind": "def",
+      "name": "_columns"
+    },
+    {
+      "id": "G",
+      "path": "glyphwire/records.py",
+      "line": 30,
+      "kind": "def",
+      "name": "_matrix"
+    },
+    {
+      "id": "H",
+      "path": "glyphwire/records.py",
+      "line": 57,
+      "kind": "def",
+      "name": "_table"
+    },
+    {
+      "id": "I",
+      "path": "glyphwire/records.py",
+      "line": 63,
+      "kind": "def",
+      "name": "_column_text"
+    },
+    {
+      "id": "J",
+      "path": "glyphwire/records.py",
+      "line": 69,
+      "kind": "def",
+      "name": "pack"
+    },
+    {
+      "id": "K",
+      "path": "glyphwire/records.py",
+      "line": 74,
+      "kind": "def",
+      "name": "columns"
+    },
+    {
+      "id": "L",
+      "path": "glyphwire/records.py",
+      "line": 79,
+      "kind": "def",
+      "name": "unpack"
+    },
+    {
+      "id": "M",
+      "path": "glyphwire/records.py",
+      "line": 106,
+      "kind": "def",
+      "name": "counter"
+    },
+    {
+      "id": "N",
+      "path": "glyphwire/records.py",
+      "line": 114,
+      "kind": "class",
+      "name": "Choice"
+    },
+    {
+      "id": "O",
+      "path": "glyphwire/records.py",
+      "line": 121,
+      "kind": "def",
+      "name": "select"
+    },
+    {
+      "id": "P",
+      "path": "glyphwire/records.py",
+      "line": 142,
+      "kind": "def",
+      "name": "preprocess"
+    },
+    {
+      "id": "Q",
+      "path": "glyphwire/records.py",
+      "line": 162,
+      "kind": "def",
+      "name": "expand_columns"
+    },
+    {
+      "id": "R",
+      "path": "glyphwire/records.py",
+      "line": 175,
+      "kind": "def",
+      "name": "optimize"
+    },
+    {
+      "id": "S",
+      "path": "glyphwire/records.py",
+      "line": 200,
+      "kind": "def",
+      "name": "restore"
+    },
+    {
+      "id": "T",
+      "path": "glyphwire/selection.py",
+      "line": 9,
+      "kind": "class",
+      "name": "Selection"
+    }
+  ],
+  "adapters": [
+    {
+      "id": "A",
+      "path": "glyphwire/install.py",
+      "line": 33,
+      "kind": "def",
+      "name": "resource_root"
+    },
+    {
+      "id": "B",
+      "path": "glyphwire/install.py",
+      "line": 40,
+      "kind": "def",
+      "name": "files"
+    },
+    {
+      "id": "C",
+      "path": "glyphwire/install.py",
+      "line": 53,
+      "kind": "def",
+      "name": "_link"
+    },
+    {
+      "id": "D",
+      "path": "glyphwire/install.py",
+      "line": 57,
+      "kind": "def",
+      "name": "_status"
+    },
+    {
+      "id": "E",
+      "path": "glyphwire/install.py",
+      "line": 92,
+      "kind": "def",
+      "name": "_create"
+    },
+    {
+      "id": "F",
+      "path": "glyphwire/install.py",
+      "line": 112,
+      "kind": "def",
+      "name": "_empty"
+    },
+    {
+      "id": "G",
+      "path": "glyphwire/install.py",
+      "line": 121,
+      "kind": "def",
+      "name": "manage"
+    },
+    {
+      "id": "H",
+      "path": "glyphwire/install.py",
+      "line": 163,
+      "kind": "def",
+      "name": "run"
+    },
+    {
+      "id": "I",
+      "path": "glyphwire/lookup.py",
+      "line": 9,
+      "kind": "def",
+      "name": "predicate"
+    },
+    {
+      "id": "J",
+      "path": "glyphwire/lookup.py",
+      "line": 23,
+      "kind": "def",
+      "name": "lookup"
+    },
+    {
+      "id": "K",
+      "path": "glyphwire/lookup.py",
+      "line": 50,
+      "kind": "def",
+      "name": "checked_table"
+    },
+    {
+      "id": "L",
+      "path": "glyphwire/mcp.py",
+      "line": 18,
+      "kind": "def",
+      "name": "policies"
+    },
+    {
+      "id": "M",
+      "path": "glyphwire/mcp.py",
+      "line": 30,
+      "kind": "def",
+      "name": "_member"
+    },
+    {
+      "id": "N",
+      "path": "glyphwire/mcp.py",
+      "line": 37,
+      "kind": "def",
+      "name": "_frame"
+    },
+    {
+      "id": "O",
+      "path": "glyphwire/mcp.py",
+      "line": 47,
+      "kind": "class",
+      "name": "Bridge"
+    },
+    {
+      "id": "P",
+      "path": "glyphwire/mcp.py",
+      "line": 166,
+      "kind": "def",
+      "name": "_pump"
+    },
+    {
+      "id": "Q",
+      "path": "glyphwire/mcp.py",
+      "line": 179,
+      "kind": "def",
+      "name": "run"
+    },
+    {
+      "id": "R",
+      "path": "glyphwire/request.py",
+      "line": 12,
+      "kind": "def",
+      "name": "_members"
+    },
+    {
+      "id": "S",
+      "path": "glyphwire/request.py",
+      "line": 39,
+      "kind": "class",
+      "name": "FilteredRequest"
+    },
+    {
+      "id": "T",
+      "path": "glyphwire/request.py",
+      "line": 45,
+      "kind": "def",
+      "name": "filter_request"
+    }
+  ],
+  "formats": [
+    {
+      "id": "A",
+      "path": "glyphwire/compact.py",
+      "line": 26,
+      "kind": "def",
+      "name": "_parse"
+    },
+    {
+      "id": "B",
+      "path": "glyphwire/compact.py",
+      "line": 38,
+      "kind": "def",
+      "name": "_encode"
+    },
+    {
+      "id": "C",
+      "path": "glyphwire/compact.py",
+      "line": 55,
+      "kind": "def",
+      "name": "_decode"
+    },
+    {
+      "id": "D",
+      "path": "glyphwire/compact.py",
+      "line": 78,
+      "kind": "def",
+      "name": "_lines"
+    },
+    {
+      "id": "E",
+      "path": "glyphwire/compact.py",
+      "line": 88,
+      "kind": "def",
+      "name": "_runs"
+    },
+    {
+      "id": "F",
+      "path": "glyphwire/compact.py",
+      "line": 96,
+      "kind": "def",
+      "name": "_unroll"
+    },
+    {
+      "id": "G",
+      "path": "glyphwire/compact.py",
+      "line": 124,
+      "kind": "def",
+      "name": "expand_compact"
+    },
+    {
+      "id": "H",
+      "path": "glyphwire/compact.py",
+      "line": 157,
+      "kind": "def",
+      "name": "compact"
+    },
+    {
+      "id": "I",
+      "path": "glyphwire/labels.py",
+      "line": 14,
+      "kind": "def",
+      "name": "_fields"
+    },
+    {
+      "id": "J",
+      "path": "glyphwire/labels.py",
+      "line": 23,
+      "kind": "def",
+      "name": "labelled"
+    },
+    {
+      "id": "K",
+      "path": "glyphwire/labels.py",
+      "line": 57,
+      "kind": "def",
+      "name": "restore_labels"
+    },
+    {
+      "id": "L",
+      "path": "glyphwire/rowwise.py",
+      "line": 15,
+      "kind": "def",
+      "name": "_text"
+    },
+    {
+      "id": "M",
+      "path": "glyphwire/rowwise.py",
+      "line": 23,
+      "kind": "def",
+      "name": "_value"
+    },
+    {
+      "id": "N",
+      "path": "glyphwire/rowwise.py",
+      "line": 34,
+      "kind": "def",
+      "name": "_number"
+    },
+    {
+      "id": "O",
+      "path": "glyphwire/rowwise.py",
+      "line": 40,
+      "kind": "def",
+      "name": "row_choices"
+    },
+    {
+      "id": "P",
+      "path": "glyphwire/rowwise.py",
+      "line": 86,
+      "kind": "def",
+      "name": "restore_rows"
+    },
+    {
+      "id": "Q",
+      "path": "glyphwire/rowwise.py",
+      "line": 134,
+      "kind": "def",
+      "name": "line_table"
+    },
+    {
+      "id": "R",
+      "path": "glyphwire/rowwise.py",
+      "line": 168,
+      "kind": "def",
+      "name": "restore_lines"
+    }
+  ],
+  "analysis": [
+    {
+      "id": "A",
+      "path": "bench/audit.py",
+      "line": 12,
+      "kind": "def",
+      "name": "read_run"
+    },
+    {
+      "id": "B",
+      "path": "bench/audit.py",
+      "line": 34,
+      "kind": "class",
+      "name": "Replay"
+    },
+    {
+      "id": "C",
+      "path": "bench/audit.py",
+      "line": 57,
+      "kind": "def",
+      "name": "comparable"
+    },
+    {
+      "id": "D",
+      "path": "bench/audit.py",
+      "line": 68,
+      "kind": "def",
+      "name": "audit"
+    },
+    {
+      "id": "E",
+      "path": "bench/report.py",
+      "line": 12,
+      "kind": "def",
+      "name": "pct"
+    },
+    {
+      "id": "F",
+      "path": "bench/report.py",
+      "line": 16,
+      "kind": "def",
+      "name": "interval_text"
+    },
+    {
+      "id": "G",
+      "path": "bench/report.py",
+      "line": 20,
+      "kind": "def",
+      "name": "table_row"
+    },
+    {
+      "id": "H",
+      "path": "bench/report.py",
+      "line": 29,
+      "kind": "def",
+      "name": "groups"
+    },
+    {
+      "id": "I",
+      "path": "bench/report.py",
+      "line": 36,
+      "kind": "def",
+      "name": "analyze"
+    },
+    {
+      "id": "J",
+      "path": "bench/report.py",
+      "line": 59,
+      "kind": "def",
+      "name": "render"
+    },
+    {
+      "id": "K",
+      "path": "bench/report.py",
+      "line": 236,
+      "kind": "def",
+      "name": "write"
+    },
+    {
+      "id": "L",
+      "path": "bench/stats.py",
+      "line": 10,
+      "kind": "def",
+      "name": "percentile"
+    },
+    {
+      "id": "M",
+      "path": "bench/stats.py",
+      "line": 16,
+      "kind": "def",
+      "name": "totals"
+    },
+    {
+      "id": "N",
+      "path": "bench/stats.py",
+      "line": 42,
+      "kind": "def",
+      "name": "pairs"
+    },
+    {
+      "id": "O",
+      "path": "bench/stats.py",
+      "line": 53,
+      "kind": "def",
+      "name": "key"
+    },
+    {
+      "id": "P",
+      "path": "bench/stats.py",
+      "line": 58,
+      "kind": "def",
+      "name": "matched"
+    },
+    {
+      "id": "Q",
+      "path": "bench/stats.py",
+      "line": 76,
+      "kind": "def",
+      "name": "saving"
+    },
+    {
+      "id": "R",
+      "path": "bench/stats.py",
+      "line": 80,
+      "kind": "def",
+      "name": "interval"
+    },
+    {
+      "id": "S",
+      "path": "bench/stats.py",
+      "line": 97,
+      "kind": "def",
+      "name": "change"
+    },
+    {
+      "id": "T",
+      "path": "bench/stats.py",
+      "line": 110,
+      "kind": "def",
+      "name": "compare"
+    }
+  ],
+  "warm": [
+    {
+      "id": "A",
+      "path": "glyphwire/_json.py",
+      "line": 10,
+      "kind": "def",
+      "name": "check_text"
+    },
+    {
+      "id": "B",
+      "path": "glyphwire/_json.py",
+      "line": 15,
+      "kind": "def",
+      "name": "_object"
+    },
+    {
+      "id": "C",
+      "path": "glyphwire/_json.py",
+      "line": 22,
+      "kind": "def",
+      "name": "_number"
+    },
+    {
+      "id": "D",
+      "path": "glyphwire/_json.py",
+      "line": 26,
+      "kind": "def",
+      "name": "check_json"
+    },
+    {
+      "id": "E",
+      "path": "glyphwire/_json.py",
+      "line": 47,
+      "kind": "def",
+      "name": "load"
+    },
+    {
+      "id": "F",
+      "path": "glyphwire/_json.py",
+      "line": 57,
+      "kind": "def",
+      "name": "dump"
+    }
+  ]
+}

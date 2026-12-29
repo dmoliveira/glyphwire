@@ -92,7 +92,7 @@ def audit(path):
         total = sum(t["wall_ms"] for t in row["trace"])
         if not 0 < total <= row["elapsed_seconds"] * 1000 + 0.05:
             raise ValueError(f"inconsistent elapsed time at {row['index']}")
-    if cfg.get("layout") in ("host", "guarded", "logclient", "lookclient"):
+    if cfg.get("layout") in ("host", "guarded", "logclient", "lookclient", "symbols"):
         from .host import verify_transport
 
         verify_transport(path, case_map, rows, count, cfg["layout"])

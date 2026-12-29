@@ -2,12 +2,14 @@ import io
 import json
 import subprocess
 import sys
+import threading
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 from glyphwire import expand_compact
 from glyphwire._json import MAX_BYTES, dump
-from glyphwire.mcp import Bridge, _pump, policies
+from glyphwire.mcp import Bridge, _lazy_counter, _pump, policies
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = dump([{"test_id": n, "worker_name": "mac", "is_passing": True} for n in range(18)])
@@ -114,6 +116,78 @@ class TransportTests(unittest.TestCase):
         out = io.BytesIO()
         _pump(io.BytesIO(packet), out, bridge, incoming=False)
         self.assertEqual(out.getvalue(), packet)
+
+    def test_defer_tokenizer_and_fail_open_without_leaking_error(self):
+        with (
+            patch("glyphwire.mcp.counter", side_effect=RuntimeError("PRIVATE")) as init,
+            patch("sys.stderr", new_callable=io.StringIO) as stderr,
+        ):
+            b = Bridge({"ci": "json"}, _lazy_counter("o200k_base"))
+            b.observe(frame(id=0, method="initialize"))
+            self.assertEqual(b.response(response(0)), response(0))
+            b.observe(request(1, "unrelated"))
+            self.assertEqual(b.response(response()), response())
+            init.assert_not_called()
+            for key in (2, 3):
+                b.observe(request(key))
+                self.assertEqual(b.response(response(key)), response(key))
+            init.assert_called_once()
+            self.assertNotIn("PRIVATE", stderr.getvalue())
+            self.assertEqual(stderr.getvalue().count("forwarding original data"), 1)
+
+    def test_slow_tokenizer_leaves_first_reply_intact_then_recovers(self):
+        gate = threading.Event()
+
+        def slow(_):
+            gate.wait(timeout=10)
+            return len
+
+        with (
+            patch("glyphwire.mcp.counter", side_effect=slow),
+            patch("glyphwire.mcp.WARMUP_TIMEOUT", 0.05),
+            patch("sys.stderr", new_callable=io.StringIO),
+        ):
+            b = Bridge({"ci": "json"}, _lazy_counter("o200k_base"))
+            b.observe(request())
+            self.assertEqual(b.response(response()), response())
+            gate.set()
+            for key in range(2, 102):
+                threading.Event().wait(0.01)
+                b.observe(request(key))
+                result = b.response(response(key))
+                if result != response(key):
+                    self.assertEqual(expand_compact(text(result), "tree"), DATA)
+                    break
+            else:
+                self.fail("token counter did not recover")
+
+    def test_stop_stuck_server_on_eof(self):
+        program = "from glyphwire import mcp; mcp.SHUTDOWN_TIMEOUT=.3; from glyphwire.cli import main; raise SystemExit(main())"
+        for server in (
+            "import time; time.sleep(120)",
+            "import os,time; os.close(1); time.sleep(120)",
+        ):
+            run = subprocess.run(
+                [
+                    sys.executable,
+                    "-c",
+                    program,
+                    "mcp",
+                    "--tool",
+                    "checks",
+                    "--",
+                    sys.executable,
+                    "-c",
+                    server,
+                ],
+                cwd=ROOT,
+                input=b"",
+                capture_output=True,
+                timeout=15,
+                check=False,
+            )
+            self.assertNotEqual(run.returncode, 0)
+            self.assertNotIn(b"Traceback", run.stderr)
 
     def test_process_boundaries(self):
         # Use only the standard library in make test. The optional smoke check uses tiktoken.
