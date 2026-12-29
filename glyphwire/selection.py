@@ -1,5 +1,7 @@
 """Single-operation read-only routing with an explicit choice next to each item."""
 
+from string import ascii_uppercase
+
 from ._json import check_text, dump
 from .actions import Action, Offers, encode
 
@@ -12,8 +14,14 @@ class Selection:
             raise ValueError("expected one supported operation and 1 to 26 items")
         for label in items.values():
             check_text(label, 512)
-            if not label.strip() or len(label.splitlines()) != 1 or not label.isprintable():
-                raise ValueError("expected a printable, single-line description")
+            if (
+                not label.strip()
+                or label != label.strip()
+                or not label.isprintable()
+                or "|" in label
+                or label.casefold() == "none of these"
+            ):
+                raise ValueError("expected a distinct printable description without menu syntax")
         if len(set(items.values())) != len(items):
             raise ValueError("duplicate descriptions")
         self.actions = tuple(Action(op, k) for k in items) + (Action("hold"),)
@@ -37,7 +45,10 @@ class Selection:
             f"{code} | {name}" for code, name in zip(labels, self.descriptions, strict=True)
         )
         if example:
-            sample = show(Action(self.actions[0].op, "Z"))
+            # Avoid priming one currently offered item with the example.
+            used = {a.ref for a in self.actions}
+            unused = next((ref for ref in reversed(ascii_uppercase) if ref not in used), None)
+            sample = show(Action(self.actions[0].op, unused)) if unused else labels[-1]
             return {
                 "messages": [
                     {

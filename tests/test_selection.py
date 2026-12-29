@@ -124,3 +124,35 @@ class SelectionTest(unittest.TestCase):
                 session.accept(bad, allow_echo=True)
             with self.assertRaises(ValueError):
                 session.accept("RA")
+
+    def test_host_envelopes(self):
+        from glyphwire.cli import menu_frame
+
+        items = {"A": "cache.py", "B": "users.py"}
+        args = {"op": "read", "items": items}
+        prompt = {**args, "request": "Find the user code."}
+        reply = {**args, "reply": "RB"}
+        self.assertIn("grammar", menu_frame(prompt))
+        self.assertNotIn("grammar", menu_frame(prompt, prompt_only=True))
+        self.assertEqual(menu_frame(reply, resolve=True), {"op": "read", "ref": "B"})
+        with self.assertRaises(ValueError):
+            menu_frame({**reply, "op": "test"}, resolve=True)
+        with self.assertRaises(ValueError):
+            menu_frame({**reply, "reply": "RC"}, resolve=True)
+        with self.assertRaises(ValueError):
+            menu_frame({**reply, "command": "override"}, resolve=True)
+        self.assertEqual(
+            menu_frame({**reply, "reply": "RB | users.py"}, resolve=True, allow_echo=True),
+            {"op": "read", "ref": "B"},
+        )
+
+    def test_sample_does_not_promote_an_offered_item(self):
+        from string import ascii_uppercase
+
+        for bad in ["A | file", "none of these", "file.py ", "a\tb"]:
+            with self.assertRaises(ValueError):
+                Selection("read", {"Z": bad})
+        explicit = Selection("read", {"Z": "last.py"}).instruct("Find a file")
+        self.assertIn("like RY", explicit["messages"][0]["content"])
+        full = Selection("read", {k: f"{k}.py" for k in ascii_uppercase}).instruct("Find a file")
+        self.assertIn("like H", full["messages"][0]["content"])

@@ -32,3 +32,34 @@ class RecordExperiment(unittest.TestCase):
         row = Extractor(data, "wire", Fake(["Z", "STOP"]), len, layout="records").run()
         self.assertEqual(row["turns"], 2)
         self.assertTrue(row["passed"])
+
+
+class DirectColumns(unittest.TestCase):
+    def test_serialization(self):
+        from glyphwire import columns
+
+        data = cases(12, 767, ["checks", "offices"], 0)
+        for t in data:
+            text = columns(t.rows)
+            self.assertEqual(text, request(t, "columns", len)[0][-1]["content"])
+            self.assertEqual(restore(text), t.rows)
+
+    def test_value_boundaries(self):
+        from glyphwire import columns
+        from glyphwire._json import MAX_BYTES
+
+        row = {'ā"': "line\nwith,|[]", "many": 123, "null": None, "nested": False}
+        self.assertEqual(restore(columns([row, row])), [row, row])
+        for invalid in [
+            [row, dict(reversed(list(row.items())))],
+            [],
+            [{}],
+            [{"a": 1.2}],
+            [{"x": 1 << 55}],
+            [{"a": "x" * (MAX_BYTES // 2)}] * 2,
+        ]:
+            with self.assertRaises(ValueError):
+                columns(invalid)
+        # Repeated keys can exceed the expansion cap despite small row packets.
+        with self.assertRaises(ValueError):
+            columns([{"k" * 256: None}] * 4096)

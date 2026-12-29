@@ -10,6 +10,7 @@ make test
 make proof
 python3 -m bench.focus results/selection --base bare
 python3 -m bench.focus results/confirmation --family edit
+python3 -m bench.echo results/instructions
 ```
 
 `make demo` uses scripted replies, including a boundary-checked edit preview. `make proof` recomputes paired outcomes, task-level timing intervals and the quality gate from recorded observations. It does not re-time model calls. To look at individual attempts without Python, open `results/index.html` locally in a browser. It carries the data, CSS and rendering code inside the file. It does not need a server.
@@ -27,6 +28,7 @@ export TIKTOKEN_CACHE_DIR="$PWD/.local/bpe"
 python -m bench.inspect_run results/holdout repair-15
 python -m bench.inspect_run results/confirmation edit-02 --arm wire --json
 python -m bench.inspect_run results/selection source-00 --arm brief
+python -m bench.preprocess --cycles 5
 ```
 
 `make quick` runs the unit tests and two tokenizer probes. `make check` adds lint, formatting and the named-tool example. The first count downloads [tiktoken](https://github.com/openai/tiktoken) vocabularies if necessary. `make replay` verifies every scored agent trace using its original responses. `make verify` also recomputes the summaries, reports, secondary edit comparison, two tokenizer tables and HTML. Offline verification checks stored accounting for consistency. Reproducing server timing and Qwen tokenization requires a live server. `make reports` regenerates derived files from complete runs in `results`. Use separate paths in `runs` to keep new runs independent of the archive.
@@ -40,6 +42,8 @@ python scripts/evaluate_efficiency.py --input runs/pairs.json --brief --by-order
 ```
 
 The [vendored evaluator](../scripts/NOTICE.md) may exit 1 to signal a regression. Read the diagnostics. The separate Glyphwire gate also lists extra turns at equal or better per-pair accuracy, including when aggregate coverage changes. A script exit of zero alone cannot establish a gain. Bootstrap intervals use 4,000 draws with seed 821 and sample **distinct tasks**, keeping both orders. The same data can be paired differently with `--base`, `--candidate` and `--family`. Partial coverage is rejected.
+
+For an installable CLI and library, use `uv build --wheel` at the repository root. Install the resulting wheel in a project environment. The base package has no mandatory runtime dependencies. The `tokens` extra enables token counting and the automatic filter. The research harness, skill, scripts and evidence stay in the checkout.
 
 ## Local inference
 
@@ -82,6 +86,7 @@ python -m bench.live --layout selection --n 20 --seed 1453 --out runs/selection
 python -m bench.live --layout records --n 12 --seed 767 --out runs/records
 python -m bench.live --layout selection --n 20 --seed 2671 --arms brief bare skill wire --free --out runs/instructions
 python -m bench.live --layout repository --n 24 --seed 3267 --out runs/repository
+python -m bench.live --layout guided --free --n 20 --seed 9059 --out runs/guided
 ```
 
 After any run, audit and report it. Replace `runs/selection` below with the run you want to inspect. To build a local comparison viewer for your own runs, generate a report per directory using the same directory names as above. The viewer includes each registered suite that has a summary.
@@ -91,6 +96,8 @@ python -m bench.audit runs/selection
 python -m bench.report runs/selection --export runs/selection-pairs.json
 python -m bench.dashboard --root runs
 ```
+
+The saved preparation microbenchmark uses `python -m bench.preprocess --cycles 5 --out runs/preparation.json`. The two echo replays use `python -m bench.echo runs/instructions` and `python -m bench.echo runs/guided`. Neither command generates new model completions.
 
 The optional browser test in `scripts/check-dashboard.cjs` targets the completed archived dashboard. It requires Playwright with Chromium installed and visible to Node. It exercises each comparison, outcome filters and narrow viewports, and rejects outbound HTTP requests. The HTML viewer itself has no dependency on Node.
 

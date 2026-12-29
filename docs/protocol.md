@@ -59,7 +59,7 @@ Never forward an alias alone into a different session. Resolve it to a typed pro
 
 ## Read-only shortlist
 
-`Selection("read", {"A":"src/cart.py","B":"src/users.py"})` binds 1 to 26 trusted, distinct one-line descriptions. The host may instead use `choose` for a catalog of items. `request(instruction)` builds a model-ready system menu, a separate user message and an out-of-band grammar. Descriptions belong to the host, so never put untrusted tool values in them. Each code is a fixed proposal such as `RA`. `H` is always available. Call `accept` once, check authorization and map the returned handle against the unchanged registry. Unlike free-form commands, the model never supplies a path.
+`Selection("read", {"A":"src/cart.py","B":"src/users.py"})` binds 1 to 26 trusted, distinct one-line descriptions. Descriptions must be printable with no leading or trailing spaces, vertical bar or reserved hold label. The host may instead use `choose` for a catalog of items. `request(instruction)` builds a model-ready system menu, a separate user message and an out-of-band grammar. Descriptions belong to the host, so never put untrusted tool values in them. Each code is a fixed proposal such as `RA`. An optional `instruct` method sends only messages with one format example. Exact complete menu-row echoes are accepted only when the caller opts in. This does not change the fixed command decoder. `H` is always available. Call `accept` once, check authorization and map the returned handle against the unchanged registry. Unlike free-form commands, the model never supplies a path.
 
 ## Selected return expressions
 
@@ -85,7 +85,7 @@ The default adapter uses the literal identifier immediately followed by an opera
 ["B",9,null]
 ```
 
-The other layout is a compact JSON object with `columns` and `rows`. The first experiment used `select`, comparing the original against the @ form plus an inline explanation. The shipped `optimize` measures both layouts and keeps the cheapest verified representation if it saves at least eight tokens by default. The original wins ties. The model receives the explanation only with @. The chosen counter must match the intended model when exact counts matter. `restore` accepts both explicitly identified layouts. Never use a data packet as an action.
+The other layout is a compact JSON object with `columns` and `rows`. The `columns(rows)` encoder constructs it directly, with the same bounds and scalar type checks. The first experiment used `select`, comparing the original against the @ form plus an inline explanation. The shipped `optimize` measures both layouts and keeps the cheapest verified representation if it saves at least eight tokens by default. The original wins ties. The model receives the explanation only with @. The chosen counter must match the intended model when exact counts matter. `restore` accepts both explicitly identified layouts. Never use a data packet as an action.
 
 ## Boundaries
 

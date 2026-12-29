@@ -37,6 +37,18 @@ print(action.as_dict())
 
 With a backend that supports a compatible grammar, send `request["grammar"]` outside the prompt to limit the allowed response. Otherwise send just the messages, parse strictly and handle invalid output. The grammar shown here uses [llama.cpp GBNF](https://github.com/ggml-org/llama.cpp/blob/master/grammars/README.md). A hosted model may need a different response format. Measure that provider's actual schema and response overhead.
 
+### JSON input from another host
+
+```sh
+python3 -m glyphwire menu < examples/menu.json
+python3 -m glyphwire menu --prompt-only < examples/menu.json
+python3 -m glyphwire resolve < examples/reply.json
+```
+
+These three examples work without a model. A host supplies a read-only operation and a trusted item map. The first command returns messages and a grammar. The second uses `Selection.instruct` with a format example and no grammar. To resolve a model response, keep the same map and operation, then replace only the request field with the model's literal reply. Use `resolve` once in a host-managed pending request. A new CLI process cannot remember which request has already been consumed.
+
+An optional `--allow-echo` for `resolve` or `allow_echo=True` for `Selection.accept` accepts the exact *complete* offered row, such as `RB | src/invoice.py`. A mismatched label, extra sentence or trailing command is still rejected. This opt-in form is for trusted read-only menus only. It changes which proposals reach your validator. It can admit a wrong selection, including one that should have been declined. The [offline echo analysis](../results/instructions/echo.json) is separate from the live strict-parser results.
+
 ### Choose tokenizer-compatible handles
 
 ```sh
@@ -76,6 +88,10 @@ The [Codex hook reference](https://learn.chatgpt.com/docs/hooks) describes addin
 OpenAI's [reasoning guide](https://developers.openai.com/api/docs/guides/reasoning) distinguishes internal reasoning tokens from visible outputs. Instructions can govern emitted decisions, reply formats, factual checkpoints and handoffs. This experiment cannot inspect or enforce a language for private reasoning. No chain-of-thought data is requested or recorded.
 
 ## Filter repeated tool data before sending it
+
+When the tool itself produces rectangular rows and the consumer accepts a table, use `glyphwire.columns(rows)` or `python3 -m glyphwire columns < examples/records.json`. This validates the supported scalar types, order and size and emits one JSON object containing `columns` and `rows`. No tokenizer is required. Use `restore` or `python3 -m glyphwire unpack` to recover the rows. Direct encoding always uses the requested representation, which can cost more for small inputs.
+
+For mixed tool output, the optional automatic filter compares token costs before acting.
 
 ```sh
 .venv/bin/python -m glyphwire request --tool checks --stats < examples/request.json

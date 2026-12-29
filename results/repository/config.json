@@ -1,0 +1,31 @@
+{
+  "layout": "repository",
+  "seed": 3267,
+  "n": 24,
+  "start": 0,
+  "families": [
+    "navigate",
+    "unlisted"
+  ],
+  "arms": [
+    "brief",
+    "bare",
+    "fixed",
+    "wire"
+  ],
+  "cycles": 1,
+  "constrained": true,
+  "cache": false,
+  "expected": 224,
+  "cases_sha256": "2e8f888a97e0c692476f9e6509b5b87ec9147855a54c96d59501cbaaba1b1d91",
+  "model": "Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+  "build": "b13368-7b923e60a",
+  "ctx": 8192,
+  "platform": "Darwin 25.4.0 arm64",
+  "python": "3.12.16",
+  "tiktoken": "0.14.0",
+  "temperature": 0,
+  "generation_seed": 72,
+  "max_tokens": 96,
+  "started": "2026-12-29T00:58:41+00:00"
+}

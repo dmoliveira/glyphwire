@@ -27,28 +27,53 @@ def _columns(columns):
         raise ValueError("invalid columns")
 
 
-def pack(rows: list[dict]) -> str:
-    """Encode a rectangular data set with the exact field and row ordering."""
+def _matrix(rows):
     if type(rows) is not list or not 1 <= len(rows) <= MAX_ROWS or type(rows[0]) is not dict:
         raise ValueError("expected a nonempty list of records")
-    columns = list(rows[0])
-    _columns(columns)
-    check_json(columns)
-    result = [HEADER + dump(columns)]
-    size = 2
+    keys = list(rows[0])
+    _columns(keys)
+    check_json(keys)
+    matrix = []
+    # JSON arrays and objects have the same delimiter overhead. Each repeated
+    # key adds a quoted name and a colon to the expanded object.
+    key_bytes = sum(len(dump(k).encode()) + 1 for k in keys)
+    size = 2 + len(rows) * key_bytes + len(rows) - 1
+    if size > MAX_BYTES:
+        raise ValueError("expanded data too large")
     for row in rows:
-        if type(row) is not dict or list(row) != columns:
+        if type(row) is not dict or list(row) != keys:
             raise ValueError("records need identical ordered keys")
         values = list(row.values())
         _values(values)
         check_json(values)
-        size += len(dump(row).encode()) + (len(result) != 1)
+        encoded = dump(values)
+        size += len(encoded.encode())
         if size > MAX_BYTES:
             raise ValueError("expanded data too large")
-        result.append(dump(values))
-    text = "\n".join(result)
+        matrix.append(encoded)
+    return dump(keys), matrix
+
+
+def _table(names, values):
+    text = HEADER + names + "\n" + "\n".join(values)
     check_text(text)
     return text
+
+
+def _column_text(names, values):
+    text = '{"columns":' + names + ',"rows":[' + ",".join(values) + "]}"
+    check_text(text)
+    return text
+
+
+def pack(rows: list[dict]) -> str:
+    """Encode a rectangular data set with the exact field and row ordering."""
+    return _table(*_matrix(rows))
+
+
+def columns(rows: list[dict]) -> str:
+    """Emit standard JSON directly from trusted tool rows without a tokenizer."""
+    return _column_text(*_matrix(rows))
 
 
 def unpack(text: str) -> list[dict]:
@@ -155,10 +180,10 @@ def optimize(raw: str, count: Callable[[str], int], minimum=8) -> Choice:
     before = count(raw)
     try:
         rows = load(raw)
-        packet = pack(rows)
-        columns = dump({"columns": list(rows[0]), "rows": [list(row.values()) for row in rows]})
-        check_text(columns)
-        candidates = [(count(columns), "columns", columns)]
+        names, values = _matrix(rows)
+        packet = _table(names, values)
+        column_text = _column_text(names, values)
+        candidates = [(count(column_text), "columns", column_text)]
         if len((HINT + packet).encode()) <= MAX_BYTES:
             candidates.append((count(HINT + packet), "table", HINT + packet))
         after, kind, text = min(candidates)
