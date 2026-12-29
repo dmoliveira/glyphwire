@@ -1,74 +1,51 @@
-"""Optional discovery smoke checks. Never starts a model turn or sends a prompt."""
+"""Check real host discovery and a loopback-only Codex MCP round trip. No model calls."""
 
 import argparse
 import json
 import os
 import shutil
 import subprocess
+import sys
 import tempfile
-import threading
 from pathlib import Path
 
+sys.path.insert(0, os.fspath(Path(__file__).resolve().parents[1]))
+from bench.codex_client import connected, isolated  # noqa: E402
 
-def codex(project, env):
-    home = Path(env["CODEX_HOME"])
-    home.mkdir(exist_ok=True)
-    (home / "config.toml").write_text(
-        f'[projects.{json.dumps(str(project))}]\ntrust_level = "trusted"\n'
+FIXTURE = Path(__file__).resolve().parents[1] / "examples" / "mcp_fixture.py"
+
+
+def codex(project, env, cli, mcp=False):
+    servers = {}
+    if mcp:
+        command = [cli, "mcp", "--tool", "checks=json", "--", sys.executable, str(FIXTURE)]
+        servers["synthetic"] = (command, "checks")
+    with connected(project, env, servers) as (skills, invoke):
+        if "glyphwire" not in skills:
+            raise ValueError("Codex did not discover the project skill")
+        print("Codex skills/list discovered Glyphwire", flush=True)
+        if mcp:
+            observed = [
+                invoke("synthetic", name) for name in ("original", "checks", "checks", "original")
+            ]
+            verify_tools(observed, cli, project, env)
+
+
+def verify_tools(observed, cli, project, env):
+    original, compact, repeat, final = observed
+    if compact != repeat or original != final or len(compact.encode()) >= len(original.encode()):
+        raise ValueError("MCP identity or reduction failed")
+    restored = subprocess.check_output(
+        [cli, "expand", "--kind", "tree"], input=compact, text=True, cwd=project, env=env
     )
-    init = {
-        "method": "initialize",
-        "id": 0,
-        "params": {
-            "clientInfo": {"name": "glyphwire_check", "title": "Glyphwire", "version": "0.2.0"}
-        },
-    }
-    request = {
-        "method": "skills/list",
-        "id": 1,
-        "params": {"cwds": [str(project)], "forceReload": True},
-    }
-    with subprocess.Popen(
-        ["codex", "app-server", "--listen", "stdio://"],
-        cwd=project,
-        env=env,
-        stdin=subprocess.PIPE,
-        stdout=subprocess.PIPE,
-        stderr=subprocess.DEVNULL,
-        text=True,
-    ) as server:
-        timeout = threading.Timer(60, server.kill)
-        timeout.start()
-
-        def call(data):
-            print(json.dumps(data), file=server.stdin, flush=True)
-            if "id" not in data:
-                return
-            for line in server.stdout:
-                reply = json.loads(line)
-                if reply.get("id") == data["id"]:
-                    if "error" in reply:
-                        raise RuntimeError(reply["error"])
-                    return reply["result"]
-            raise RuntimeError("Codex closed before returning " + data["method"])
-
-        try:
-            call(init)
-            call({"method": "initialized", "params": {}})
-            result = call(request)
-        finally:
-            server.stdin.close()
-            try:
-                server.wait(timeout=8)
-            except subprocess.TimeoutExpired:
-                server.terminate()
-                server.wait(timeout=10)
-            timeout.cancel()
-    rows = result["data"][0]["skills"]
-    hit = [r for r in rows if r["name"] == "glyphwire" and r.get("enabled", True)]
-    if not hit:
-        raise ValueError("Codex did not discover the project skill")
-    print("Codex skills/list discovered Glyphwire", flush=True)
+    if restored.strip() != original or [
+        r["test_id"] for r in json.loads(original) if r["test_status"] == "failed"
+    ] != [7]:
+        raise ValueError("MCP content changed")
+    print(
+        f"MCP tool calls verified, {len(original.encode())} to {len(compact.encode())} bytes; failed ID 7",
+        flush=True,
+    )
 
 
 def muse(project, env):
@@ -93,6 +70,9 @@ def muse(project, env):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("hosts", nargs="+", choices=("codex", "muse"))
+    parser.add_argument(
+        "--mcp", action="store_true", help="also call both synthetic MCP tools in Codex"
+    )
     parser.add_argument("--cli", default="glyphwire")
     args = parser.parse_args()
     cli = shutil.which(args.cli)
@@ -104,17 +84,7 @@ def main():
         project.mkdir()
         home = root / "home"
         home.mkdir()
-        env = {
-            k: os.environ[k]
-            for k in ("PATH", "SystemRoot", "LANG", "TMPDIR", "USER")
-            if k in os.environ
-        }
-        env.update(
-            MUSE_NO_AUTO_UPDATE="1",
-            HOME=str(home),
-            CODEX_HOME=str(home / ".codex"),
-            XDG_CONFIG_HOME=str(home / ".config"),
-        )
+        env = isolated(home)
         Path(env["CODEX_HOME"]).mkdir()
         for host in args.hosts:
             exe = shutil.which(host)
@@ -130,7 +100,10 @@ def main():
             [str(Path(cli).resolve()), "install", "shared"], cwd=project, env=env, check=True
         )
         for host in args.hosts:
-            {"codex": codex, "muse": muse}[host](project, env)
+            if host == "codex":
+                codex(project, env, str(Path(cli).resolve()), args.mcp)
+            else:
+                muse(project, env)
 
 
 if __name__ == "__main__":

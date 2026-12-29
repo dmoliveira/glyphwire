@@ -83,6 +83,7 @@ class Agent:
                 "rowgrids",
                 "rowlogs",
                 "labellogs",
+                "host",
             )
             else (arm, "delta")
         )

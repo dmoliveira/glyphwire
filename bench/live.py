@@ -51,6 +51,10 @@ def stamp():
 
 
 def runner(layout):
+    if layout == "host":
+        from .host import ThroughClient
+
+        return ThroughClient
     if layout in controls.ARMS:
         return controls.Prepared
     if layout == "selective":
@@ -65,6 +69,10 @@ def runner(layout):
 
 
 def generate_cases(layout, n, seed, families, start):
+    if layout == "host":
+        from .host import cases
+
+        return cases(n, seed, families, start)
     if layout in controls.ARMS:
         return controls.cases(layout, n, seed, families, start)
     if layout in ("transfer", "selective"):
@@ -84,7 +92,7 @@ def generate_cases(layout, n, seed, families, start):
     return tasks(n, seed, families, start)
 
 
-def run(args):
+def run(args, *, client=None, metadata=None):
     import tiktoken
 
     if args.layout != "menu" and set(args.arms).intersection({"letters", "brief_table"}):
@@ -111,7 +119,7 @@ def run(args):
         raise ValueError("positive cycles, unique arms and families required")
     count = counter()
     count("warm counter")
-    llm = Local()
+    llm = client or Local()
     props = llm.request("/props")
     if props["total_slots"] != 1:
         raise ValueError("run with a single slot")
@@ -137,6 +145,8 @@ def run(args):
         generation_seed=72,
         max_tokens=96,
     )
+    if metadata:
+        config["transport"] = metadata
     target = Path(args.out)
     if args.resume:
         old = json.loads((target / "config.json").read_text())
