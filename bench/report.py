@@ -68,7 +68,11 @@ def render(config, rows, results):
         "The second sweep reverses the first order.",
         "",
         (
-            "The **wire** arm assigns new IDs that form one token with R. **fixed** uses the standard "
+            "**Wire** asks for the two-letter code before the separator and gives a short format example. "
+            "**Brief** and **bare** use the same guidance adapted to their replies. **Plain** uses the original "
+            "menu and **skill** prepends the entire skill to that original. No output masks are used."
+            if config.get("layout") == "guided"
+            else "The **wire** arm assigns new IDs that form one token with R. **fixed** uses the standard "
             "alphabet with the same R prefix. **bare** uses just the ID. **brief** uses terse commands. "
             "Each menu contains the same files and symbols in the same order. The scorer checks file identity."
             if config.get("layout") == "repository"

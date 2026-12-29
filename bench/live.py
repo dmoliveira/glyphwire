@@ -53,7 +53,7 @@ def stamp():
 def runner(layout):
     if layout == "records":
         return records.Extractor
-    if layout in ("selection", "repository"):
+    if layout in ("selection", "repository", "guided"):
         return selection.Router
     return deltas.DeltaAgent if layout in {"delta", "expression"} else Agent
 
@@ -63,7 +63,7 @@ def generate_cases(layout, n, seed, families, start):
         return navigation.cases(n, seed, families, start)
     if layout == "records":
         return records.cases(n, seed, families, start)
-    if layout == "selection":
+    if layout in ("selection", "guided"):
         return selection.cases(n, seed, families, start)
     if layout == "expression":
         return confirmation.cases(n, seed, families, start)
@@ -80,6 +80,7 @@ def run(args):
     if args.layout != "menu" and set(args.arms).intersection({"letters", "brief_table"}):
         raise ValueError("bound layout requires --arms english json brief wire or a subset")
     permitted = {
+        "guided": selection.GUIDED,
         "repository": navigation.ARMS,
         "records": records.ARMS,
         "selection": (*selection.ARMS, "skill"),
@@ -186,6 +187,7 @@ def main():
             "selection",
             "records",
             "repository",
+            "guided",
         ],
         default="menu",
     )
@@ -210,7 +212,9 @@ def main():
         ),
     )
     p.add_argument(
-        "--arms", nargs="+", choices=[*ARMS, "alpha", "code", "bare", "columns", "skill", "fixed"]
+        "--arms",
+        nargs="+",
+        choices=[*ARMS, "alpha", "code", "bare", "columns", "skill", "fixed", "plain"],
     )
     p.add_argument(
         "--cache", action="store_true", help="reuse prefixes only after turn one in a session"
@@ -218,6 +222,11 @@ def main():
     p.add_argument("--free", action="store_true", help="disable grammar masks in all arms")
     p.add_argument("--resume", action="store_true")
     args = p.parse_args()
+    if args.layout == "guided":
+        if not args.free:
+            p.error("guided compares instruction-only formats and requires --free")
+        args.families = args.families or ["source", "help", "absent"]
+        args.arms = args.arms or list(selection.GUIDED)
     if args.layout == "repository":
         args.families = args.families or ["navigate", "unlisted"]
         args.arms = args.arms or list(navigation.ARMS)

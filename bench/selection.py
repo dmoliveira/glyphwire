@@ -11,6 +11,7 @@ from .languages import parse, render
 from .navigation import READ_IDS
 from .tasks import Task, handles
 
+GUIDED = ("brief", "bare", "plain", "skill", "wire")
 ARMS = ("english", "json", "brief", "bare", "wire")
 
 FILES = (
@@ -143,7 +144,9 @@ class Router(Agent):
             return Selection(t.context, registry)
 
         selection = issue()
-        if self.arm in ("wire", "skill", "fixed"):
+        if self.layout == "guided" and self.arm == "wire":
+            body = selection.instruct(t.request)
+        elif self.arm in ("wire", "skill", "fixed", "plain"):
             body = selection.request(t.request)
             if self.arm == "skill":
                 # Pay for the whole raw file in each independent model session.
@@ -152,16 +155,16 @@ class Router(Agent):
                 system["content"] = skill.read_text() + "\n" + system["content"]
         else:
             show = bare if self.arm == "bare" else partial(render, style=self.arm)
-            body = selection._render(t.request, show)
+            body = selection._render(t.request, show, example=self.layout == "guided")
         self.history = body["messages"]
         self.sessions.append([])
         for attempt in range(2):
-            raw, audit = self.generate(body["grammar"])
+            raw, audit = self.generate(body.get("grammar"))
             try:
                 if audit["stop"] != "stop":
                     raise ValueError("truncated")
                 text = raw.strip(" \r\t\n")
-                if self.arm in ("wire", "skill", "fixed"):
+                if self.arm in ("wire", "skill", "fixed", "plain"):
                     action = selection.accept(text)
                 elif self.arm == "bare":
                     action = HOLD if text == "STOP" else Action(t.context, text)

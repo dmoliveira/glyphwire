@@ -31,3 +31,13 @@ python -m bench.live --layout selection --n 20 --seed 2671 --arms brief bare ski
 ```
 
 The primary comparison is still **wire against brief** over all requests. Include **bare** as a strong shortest-ID control. **skill** additionally prepends the full checked-in SKILL.md, including front matter and a newline, to the same system menu as **wire** on every call. This deliberately measures the cost of repeated instructions under a local chat template. It makes no assumption about what a Codex session caches. The two shortlists use different distractors, so cross-run differences cannot be attributed solely to disabling the grammar.
+
+## Short prompt check
+
+During the free-generation replication the model often copied a full menu row. The full skill appeared to reduce this. Test a compact replacement cue that explains the separator and gives an example. Commit this change and comparison before querying the model with this cue.
+
+```sh
+python -m bench.live --layout guided --free --n 20 --seed 9059 --out results/guided
+```
+
+Use the same 48 queries with fresh distractors and menu ordering, including the eight missing targets. Disable grammar masks throughout and score all attempts, including retries. **Wire** uses a menu, then the instruction to return only the code before the separator, with RZ or CZ as the format example. Z is outside the 4–10 IDs in the task. **Brief** and **bare** use the same cue with a corresponding example and hold token. **Plain** uses the previous two-letter code menu unchanged. **Skill** uses the previous two-letter menu plus the full instruction file. There is no lenient extraction of a valid prefix from a reply. The primary paired comparison remains **wire against brief** across all requests. Also compare against the other three controls using the same criteria. These questions are familiar to the experiment designer. This is a test of prompt formatting on the chosen task distribution, with separate model contexts.

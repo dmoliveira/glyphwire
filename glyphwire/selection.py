@@ -23,7 +23,11 @@ class Selection:
     def request(self, instruction: str) -> dict:
         return self._render(instruction, encode)
 
-    def _render(self, instruction, show):
+    def instruct(self, instruction: str) -> dict:
+        """A prompt-only alternative for clients without a grammar parameter."""
+        return self._render(instruction, encode, example=True)
+
+    def _render(self, instruction, show, *, example=False):
         """The experiment changes only the visible command and decoder literals."""
         check_text(instruction)
         if not instruction.strip():
@@ -32,6 +36,20 @@ class Selection:
         menu = "\n".join(
             f"{code} | {name}" for code, name in zip(labels, self.descriptions, strict=True)
         )
+        if example:
+            sample = show(Action(self.actions[0].op, "Z"))
+            return {
+                "messages": [
+                    {
+                        "role": "system",
+                        "content": (
+                            "Choose the best match.\n" + menu + "\n"
+                            f"Return only its code before |, like {sample}. Use {labels[-1]} for no match."
+                        ),
+                    },
+                    {"role": "user", "content": instruction},
+                ]
+            }
         return {
             "messages": [
                 {

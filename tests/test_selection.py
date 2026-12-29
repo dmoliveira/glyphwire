@@ -75,3 +75,26 @@ class SelectionTest(unittest.TestCase):
         self.assertEqual(result["trace"][0]["constraint_bytes"], 0)
         self.assertTrue(client.history[0][0]["content"].startswith("---\nname: glyphwire"))
         self.assertIn("Match the request", client.history[0][0]["content"])
+
+    def test_instructions_without_mask(self):
+        from bench.selection import GUIDED
+
+        for task in cases(1, 9059, ["source", "help", "absent"], 0):
+            for arm in GUIDED:
+                reply = (
+                    render(task.expected, "brief")
+                    if arm == "brief"
+                    else bare(task.expected)
+                    if arm == "bare"
+                    else encode(task.expected)
+                )
+                client = Fake([reply])
+                result = Router(task, arm, client, len, layout="guided", constrained=False).run()
+                self.assertTrue(result["passed"])
+                self.assertEqual(result["trace"][0]["constraint_bytes"], 0)
+                prompt = client.history[0][0]["content"]
+                self.assertEqual("before |" in prompt, arm in ("wire", "brief", "bare"))
+                if arm == "wire":
+                    request = Selection(task.context, task.mapping).instruct(task.request)
+                    self.assertEqual(set(request), {"messages"})
+                    self.assertEqual(client.history[0], request["messages"])
