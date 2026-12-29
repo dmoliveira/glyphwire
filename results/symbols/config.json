@@ -1,0 +1,36 @@
+{
+  "layout": "symbols",
+  "seed": 19517,
+  "n": 12,
+  "start": 0,
+  "families": [
+    "encoding",
+    "adapters",
+    "formats",
+    "analysis"
+  ],
+  "arms": [
+    "brief",
+    "text",
+    "wire"
+  ],
+  "cycles": 1,
+  "constrained": true,
+  "cache": false,
+  "expected": 288,
+  "cases_sha256": "e1a19ec1ebb15e746f90ccec2d129fee802e29bf2849b24689119c69c1bac164",
+  "model": "Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+  "build": "b13368-7b923e60a",
+  "ctx": 8192,
+  "platform": "Darwin 25.4.0 arm64",
+  "python": "3.12.16",
+  "tiktoken": "0.14.0",
+  "temperature": 0,
+  "generation_seed": 72,
+  "max_tokens": 96,
+  "transport": {
+    "client": "codex-cli 0.180.0",
+    "adapter": "glyphwire 0.2.0"
+  },
+  "started": "2026-12-29T05:07:06+00:00"
+}
