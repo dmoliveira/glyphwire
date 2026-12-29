@@ -21,3 +21,9 @@
 2. Compare pinned Caveman, RTK and TOON components, including simple native baselines. Separate recovered source from evidence retained in one prompt. Use only synthetic test fixtures.
 3. Develop reversible encodings for changing tool results. Predeclare fresh live checks including absent answers. Count preprocessing and any extra model turns and compare strong controls.
 4. Hold notebook publication on Hugging Face and Kaggle until independently repeated, high-quality evidence supports it. Provide a local archive replay for review.
+
+## Client and repository validation
+
+1. Exercise fresh installs and removal across named hosts, then separate file checks, discovery, connection, tool execution and measured local model decisions.
+2. Test cold starts and unavailable counters. Check the optional stdio demo, concurrent requests, ID matching and bounded shutdown.
+3. Test a real read-only Git operation on a fixed source revision. Include a short text control, absent results and the conversion cost. Keep every attempt.
