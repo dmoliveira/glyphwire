@@ -3,13 +3,16 @@ VENV := .venv/bin
 export TIKTOKEN_CACHE_DIR ?= $(CURDIR)/.local/bpe
 export UV_CACHE_DIR ?= $(CURDIR)/.local/uv
 
-.PHONY: setup demo test lint counts quick check live-smoke verify
+.PHONY: setup demo test lint counts quick check live-smoke verify proof dashboard reports replay
 
 setup:
 	uv sync --locked --extra tokens --extra dev --python 3.12
 
 demo:
 	$(PYTHON) -m examples.session
+	$(PYTHON) -m glyphwire menu --prompt-only < examples/menu.json
+	$(PYTHON) -m glyphwire resolve < examples/reply.json
+	$(PYTHON) -m glyphwire edit-preview < examples/edit-review.json
 	printf '%s\n' 'RA 20 40' | $(PYTHON) -m glyphwire decode
 
 test:
@@ -30,5 +33,24 @@ check: quick lint
 live-smoke:
 	$(VENV)/python -m bench.live --out runs/smoke-$$(date +%Y%m%dT%H%M%S) --layout combined --arms brief wire --families route repair --n 1
 
+# Recompute the main paired comparison without downloading a model or tokenizer.
+proof:
+	$(PYTHON) -m bench.focus results/selection
+	$(PYTHON) -m bench.focus results/records
+	$(PYTHON) -m bench.focus results/holdout
+
+reports:
+	@for path in results/*/config.json; do $(VENV)/python -m bench.report "$$(dirname "$$path")" || exit 1; done
+	$(VENV)/python -m bench.focus results/edit --family edit --candidate code --out results/edit/expression-secondary.json
+	$(VENV)/python -m bench.echo results/instructions --out results/instructions/echo.json
+	$(VENV)/python -m bench.echo results/guided --out results/guided/echo.json
+	$(MAKE) dashboard
+
+dashboard:
+	$(VENV)/python -m bench.dashboard
+
 verify:
+	$(VENV)/python -m bench.verify
+
+replay:
 	$(VENV)/python -m bench.audit $(patsubst %/config.json,%,$(wildcard results/*/config.json))

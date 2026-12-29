@@ -1,0 +1,33 @@
+{
+  "layout": "guided",
+  "seed": 9059,
+  "n": 20,
+  "start": 0,
+  "families": [
+    "source",
+    "help",
+    "absent"
+  ],
+  "arms": [
+    "brief",
+    "bare",
+    "plain",
+    "skill",
+    "wire"
+  ],
+  "cycles": 1,
+  "constrained": false,
+  "cache": false,
+  "expected": 480,
+  "cases_sha256": "a9b8fd84d3f2d9186b9039ace364a1e6998b25042abf5d2bb60e886e803b56ed",
+  "model": "Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+  "build": "b13368-7b923e60a",
+  "ctx": 8192,
+  "platform": "Darwin 25.4.0 arm64",
+  "python": "3.12.16",
+  "tiktoken": "0.14.0",
+  "temperature": 0,
+  "generation_seed": 72,
+  "max_tokens": 96,
+  "started": "2026-12-29T01:01:34+00:00"
+}

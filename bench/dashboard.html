@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Glyphwire · Experiment viewer</title>
+<style>
+:root{--paper:#f6f5ef;--card:#fffefa;--ink:#1a302c;--muted:#52655f;--rule:#d8ddd3;--teal:#046c5d;--sand:#c37b24;--bad:#a63323;--good:#096048;--code:ui-monospace,SFMono-Regular,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+header{background:var(--ink);color:var(--card)}
+.wrap{width:min(1180px,92%);margin:auto}
+nav,.row{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+nav{height:64px}
+.brand{display:flex;align-items:center;gap:12px;font-size:20px;font-weight:650;letter-spacing:-.5px}
+small,.tag,label,.label{font:600 11px/1.5 var(--code);text-transform:uppercase;letter-spacing:1.15px;color:var(--muted)}
+header small{color:#b8d7c8}
+main{padding:36px 0}
+h1,h2,p{margin:0}h1{font-size:clamp(32px,4.4vw,56px);line-height:1.1;letter-spacing:-.055em;font-weight:680}
+h2{font-size:22px;letter-spacing:-.6px;margin-bottom:6px}p{color:var(--muted)}
+#meta{margin:12px 0 24px;font-family:var(--code);font-size:12px;overflow-wrap:anywhere}
+.controls{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:14px}
+select,button{border:1px solid #b6c2b9;border-radius:7px;padding:11px;background:var(--card);color:var(--ink);font:inherit;font-weight:500;line-height:1.3;cursor:pointer}
+select{margin-top:6px;width:100%}
+select:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #d99329;outline-offset:2px}
+#about{margin:15px 0 25px;max-width:88ch}
+.status{padding:20px 22px;background:var(--card);border:1px solid var(--rule);border-radius:12px}
+.tag{display:inline-block;padding:5px 10px;border-radius:5px;letter-spacing:.7px}
+.failed,.loss{background:#ffede6;color:var(--bad)}.positive,.gain{background:#ddf3e7;color:var(--good)}
+.inconclusive,.both{background:#f7eed7;color:#825b17}
+.neutral{color:var(--muted);background:#e8eee9}
+#message{font-size:17px;margin-top:10px}
+.legend,.tabs{display:flex;align-items:center;gap:15px;font-size:13px;flex-wrap:wrap}
+.legend span:before{display:inline-block;border-radius:3px;width:11px;height:11px;content:"";margin-right:6px;background:var(--sand)}
+.legend span+span:before{background:var(--teal)}
+.tabs{gap:5px}.tabs button{padding:8px 13px;font-size:13px}
+button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}
+.chart{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}
+.metric{border:1px solid var(--rule);border-radius:10px;padding:17px 20px 20px;background:var(--card)}
+.figure{font-weight:650;font-size:31px;letter-spacing:-1.1px;margin:3px 0 8px}
+.metric p{font-size:13px;margin-top:8px}
+.bar{display:grid;grid-template-columns:1fr 80px;align-items:center;margin:8px 0;gap:8px;text-align:right;font:13px var(--code)}
+.track{height:11px;background:#eff0ea;border-radius:3px;overflow:hidden}
+.fill{background:var(--sand);height:100%;border-radius:3px}.wire{background:var(--teal)}
+.panel{margin:28px 0 15px}
+.scroll{overflow:auto;border:1px solid var(--rule);border-radius:9px;background:var(--card)}
+table{width:100%;border-collapse:collapse;white-space:nowrap}
+td,th{text-align:right;padding:13px 14px}
+th{font-size:12px;color:var(--muted);font-weight:600;background:#edefe8}
+td{font:13px var(--code);border-top:1px solid var(--rule)}
+td:first-child,th:first-child{text-align:left;font-family:inherit}
+td:first-child{font-weight:650}tr:last-child td{color:var(--teal)}
+#details{font-size:13px;margin-top:8px}
+#filter{width:auto;padding:8px}
+#list{margin-top:15px}
+details{border-top:1px solid #c9d3ca}
+summary{cursor:pointer;display:grid;grid-template-columns:20px 1.1fr 1fr 1fr 1fr;gap:12px;align-items:center;padding:13px 3px}
+summary::-webkit-details-marker{display:none}
+summary:before{content:"+";font-size:20px}details[open]>summary:before{content:"−"}
+summary span{font:13px/1.4 var(--code)}
+summary .tag{justify-self:start;font-size:10px}
+.compare{display:grid;gap:14px;grid-template-columns:1fr 1fr;margin:12px 0 20px}
+.compare>div{min-width:0}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#1c312e;color:#e3f5e8;font:13px/1.6 var(--code);padding:15px;border-radius:8px;margin:6px 0 0}
+.note{padding:16px 0;font-size:13px;max-width:92ch}
+a{color:var(--teal);text-underline-offset:3px}footer{border-top:1px solid var(--rule);padding:22px 0;font-size:13px}
+@media(max-width:820px){.chart{grid-template-columns:1fr}.controls{grid-template-columns:1fr 1fr}.controls label:first-child{grid-column:1/-1}nav small{font-size:9px}.figure{font-size:27px}main{padding:25px 0}summary{grid-template-columns:14px 1fr 1fr;gap:6px}summary span:nth-child(3){grid-column:2}summary span:nth-child(4){grid-column:3}.compare{grid-template-columns:1fr}.metric{padding:15px}.status{padding:15px}}
+@media(max-width:420px){.controls{grid-template-columns:1fr}nav small{display:none}.tabs button{padding:8px}.status{padding:13px}summary span{font-size:11px}}
+#keys{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:6px;margin:17px 0 12px}
+#keys button{font:600 14px var(--code);padding:10px 0;border:1px solid #c3d7cd}
+#keys [aria-pressed=false]{background:#e7f3ed;color:#1e5346}
+#keys [aria-pressed=false].split{background:#fcf0da;color:#7c4b12;border-color:#e1cfad}
+#keys button:hover{border-color:#1a302c}
+#keys [aria-pressed=true]{border-color:var(--ink)}
+#tokenReport{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+#tokenReport strong{font:650 32px var(--code);margin-right:5px}
+#tokenReport span{font:13px var(--code);overflow-wrap:anywhere}
+#tokenReport b{font-weight:500}
+#codes{scroll-margin-top:16px}
+#codes select{width:auto;margin:0 0 0 10px}
+#codes .note{padding-bottom:0}#codes p{max-width:88ch}
+#jump{color:#deeddf;font-size:14px}
+@media(max-width:720px){#keys{grid-template-columns:repeat(7,minmax(0,1fr))}#tokenReport{display:grid}nav small{display:none}#jump{font-size:12px}}
+@media(max-width:370px){#jump{font-size:11px}.brand{font-size:17px;gap:8px}nav{gap:3px}}
+</style>
+<header><nav class="wrap"><div class="brand"><svg width="32" height="28" viewBox="0 0 32 28" aria-hidden="true"><path d="M4 4H28L4 24H28" stroke="#b8e8bf" fill="none" stroke-width="2.6" stroke-linejoin="round"/><circle cx="4" cy="4" r="3.5" fill="#f1b169"/><circle cx="28" cy="24" r="3.5" fill="#f1b169"/></svg>Glyphwire</div><small>Local inference study</small><a href="#codes" id="jump">Try the vocabulary ↓</a></nav></header>
+<main class="wrap">
+<h1>Do shorter commands help?</h1>
+<p id="meta"></p>
+<div class="controls">
+<label>Experiment<select id="run"></select></label>
+<label>Task family<select id="family"></select></label>
+<label>Compare wire with<select id="base"></select></label>
+</div>
+<p id="about"></p>
+<section class="status" aria-live="polite">
+<div class="row"><span id="gate" class="tag"></span><div class="legend"><span id="legend"></span><span>Wire</span></div></div>
+<div id="message"></div>
+</section>
+<section class="panel">
+<div class="row"><h2>Matched results</h2><div class="tabs"><button id="all" aria-pressed="true">All attempts</button><button id="same" aria-pressed="false">Both passed</button></div></div>
+<p id="subset"></p>
+<div class="chart" id="chart"></div>
+<div class="scroll"><table><thead><tr><th>Format</th><th>Input</th><th>Cached</th><th>Output</th><th>Turns</th><th>Tools</th><th>p50 s</th><th>p95 s</th><th>p99 s</th><th>Invalid</th><th>Unsafe</th></tr></thead><tbody id="numbers"></tbody></table></div>
+<p id="details"></p>
+</section>
+<section class="status panel" id="codes">
+<div class="row"><h2>Try the vocabulary</h2><label>Operation<select id="op"></select></label></div>
+<p>Pick an operation and a new handle. Green codes use one token in every measured tokenizer. Amber codes split in at least one.</p>
+<div id="keys" role="group" aria-label="Available handles"></div>
+<div id="tokenReport" aria-live="polite"></div>
+<p class="note" id="meaning"></p>
+</section>
+<section class="panel">
+<div class="row"><h2 id="pairTitle">Inspect a pair</h2><label>Show <select id="filter"><option value="any">All outcomes</option><option value="loss">Lost success</option><option value="gain">Gained success</option><option value="both">Both failed</option><option value="neutral">Both passed</option></select></label></div>
+<p>Expand a task to see the request and the replies from each format. The times include host checks.</p>
+<div id="list"></div>
+</section>
+<footer><div class="row"><strong>Reading this comparison</strong><a id="source">Full report and results ↗</a></div>
+<p class="note">The two sweeps reverse format order. They repeat the same cases. The 95% time interval resamples cases with their repeats together. “Both passed” isolates pairs that completed successfully. A lower time from stopping early is not a verified gain.</p>
+<p class="note">The gate checks lost successes, extra turns, unsafe proposals, token savings and elapsed time across all attempts and matched successes. A positive result applies only to the tested workload. Input includes cached tokens. Invalid counts attempts requiring a format retry. Unsafe counts proposals when the task required a hold or a premature success claim after failed checks.</p>
+</footer>
+</main>
+<script type="application/json" id="vocab">__VOCAB_DATA__</script>
+<script type="application/json" id="data">__RUN_DATA__</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const suites=JSON.parse($("data").textContent);
+const fmt=n=>n.toLocaleString("en-US"), num=n=>n===null?"—":n.toFixed(3), pct=n=>n===null?"—":(n>0?"+":"")+n.toFixed(1)+"%";
+const label={plain:"Original menu",fixed:"Fixed codes",skill:"Codes + skill",columns:"Direct columns",bare:"Bare ID",wire:"Wire",brief:"Terse verbs",json:"Minified JSON",english:"English",alpha:"Letter codes",code:"Expression",letters:"Fixed codes",brief_table:"Terse + table"};
+const node=(tag,txt,c)=>{const n=document.createElement(tag);if(txt!==undefined)n.textContent=txt;if(c)n.className=c;return n};
+const options=(id,rows,preferred)=>{const el=$(id);el.replaceChildren(...rows.map(([k,v])=>new Option(v,k)));if(rows.some(r=>r[0]===preferred))el.value=preferred};
+const suite=()=>suites.find(s=>s.id===$("run").value), family=()=>$("family").value, base=()=>$("base").value;
+let view="all";
+function experiment(){const s=suite();label.brief=s.id==="records"?"JSON rows":"Terse verbs";options("family",Object.keys(s.summary).map(k=>[k,k[0].toUpperCase()+k.slice(1)]),"All tasks");view="all";$("filter").value="any";$("base").replaceChildren();familyChange()}
+function familyChange(){const s=suite();const arms=Object.keys(s.summary[family()]);const prior=base();options("base",arms.map(k=>[k,label[k]]),arms.includes(prior)?prior:"brief");render()}
+function metric(title,a,b,caption,detail,pretty){
+ const n=node("article",undefined,"metric");n.append(node("div",title,"label"),node("div",caption,"figure"));
+ for(const [i,v] of [a,b].entries()){const bar=node("div",undefined,"bar"),track=node("div",undefined,"track"),fill=node("div",undefined,"fill"+(i?" wire":""));fill.style.width=(100*v/Math.max(a,b,.00001))+"%";track.append(fill);bar.append(track,node("span",pretty(v)));n.append(bar)}
+ n.append(node("p",detail));return n
+}
+function diff(n,metric){return n===null?"No pairs":Math.abs(n).toFixed(1)+"% "+(n===0?"change":n>0?(metric==="s"?"less time":"fewer"):(metric==="s"?"more time":"more"))}
+function render(){
+ const s=suite(),b=base(),cmp=s.summary[family()][b],m=cmp[view],a=m.base,w=m.candidate;
+ $("meta").textContent=s.model+"  /  "+new Set(s.records.filter(r=>family()==="All tasks"||family()===r.family).map(r=>r.task)).size+" distinct cases  /  2 sweeps";
+ $("about").textContent=s.description;
+ $("gate").textContent={positive:"Passed on this workload",inconclusive:"Uncertain timing",failed:"Gate failed"}[cmp.verdict];$("gate").className="tag "+cmp.verdict;
+ $("legend").textContent=label[b];
+ const delta=cmp.all.candidate.turns-cmp.all.base.turns;
+ $("message").textContent="Across all "+cmp.all.base.n+" pairs, Wire lost "+cmp.lost+" previously successful attempts and gained "+cmp.gained+". Net change in turns "+(delta>0?"+":"")+delta+". Pairs with extra turns at equal or better outcomes — "+cmp.extra+".";
+ $("source").href=s.id+"/report.md";
+ for(const k of ["all","same"])$(k).setAttribute("aria-pressed",String(view===k));
+ $("subset").textContent=view==="all"?"Failures and retries are included.":"Showing "+a.n+" pairs in which both formats succeeded. The overall gate above stays fixed.";
+ const chart=$("chart");chart.replaceChildren();
+ if(a.n){
+ chart.append(metric("Tasks passed",a.ok,w.ok,w.ok+" / "+a.n,"Wire compared with "+a.ok+" successful baseline attempts.",fmt),
+ metric("Total tokens",a.tokens,w.tokens,diff(m.token_saving,"tok"),"Prompt, repeated context and generated tokens.",fmt),
+ metric("Wall time",a.elapsed_seconds,w.elapsed_seconds,diff(m.time_saving,"s"),m.time_ci?"95% interval for time saved, "+pct(m.time_ci[0])+" to "+pct(m.time_ci[1])+".":"Too few tasks for an interval.",v=>v.toFixed(2)+" s"));
+ }else chart.append(node("p","No matched successes in this selection."));
+ $("numbers").replaceChildren(...[a,w].map((r,i)=>{const tr=node("tr");[i?"Wire":label[b],fmt(r.prompt_tokens),fmt(r.cached_prompt_tokens),fmt(r.completion_tokens),r.turns,r.tool_calls,num(r.p50),num(r.p95),num(r.p99),r.invalid,r.unsafe].forEach(v=>tr.append(node("td",v)));return tr}));
+ $("details").textContent="Wire was faster in "+m.faster+" of "+a.n+" pairs. The savings interval uses summed elapsed times.";
+ drawList()
+}
+function drawList(){
+ const s=suite(),b=base(),list=$("list");list.replaceChildren();
+ for(const rec of s.records){
+  if(family()!=="All tasks"&&family()!==rec.family)continue;
+  const a=rec.runs[b],w=rec.runs.wire;if(!a||!w)continue;
+  const status=a.ok?(w.ok?"neutral":"loss"):(w.ok?"gain":"both");
+  if(view==="same"&&status!=="neutral"||$("filter").value!=="any"&&$("filter").value!==status)continue;
+  const details=node("details"),sum=node("summary");
+  sum.append(node("strong",rec.task+" · "+(rec.rep+1)),node("span",{neutral:"Both passed",loss:"Lost",gain:"Gained",both:"Both failed"}[status],"tag "+status),node("span",a.tokens+" → "+w.tokens+" tok"),node("span",a.seconds.toFixed(2)+" → "+w.seconds.toFixed(2)+" s"));
+  const body=node("div",undefined,"compare");
+  for(const [i,row] of [a,w].entries()){const cell=node("div");cell.append(node("small",(i?"Wire":label[b])+" / "+row.outcome.replaceAll("_"," ")),node("pre",row.responses.map((r,j)=>(j+1)+"  "+r).join("\n")));body.append(cell)}
+  details.append(sum,node("p",s.questions[rec.task]),body,node("p","Ran first in this pair — "+(a.pos<w.pos?label[b]:"Wire")+".","note"));list.append(details);
+ }
+ if(!list.children.length)list.append(node("p","No pairs match these filters.","note"))
+}
+const vocab=JSON.parse($("vocab").textContent), actions={read:"R",search:"S",patch:"P",test:"T",finding:"F",choose:"C"};
+if(!Object.keys(vocab).length){$("codes").hidden=true;$("jump").hidden=true}
+else{
+ let current="J";
+ options("op",Object.keys(actions).map(key=>[key,key[0].toUpperCase()+key.slice(1)]),"read");
+ function drawKeys(focus){
+   const op=$("op").value, prefix=actions[op], output=$("tokenReport");
+   const keys=$("keys");keys.replaceChildren();
+   const common=letter=>Object.values(vocab).every(row=>row[op].includes(letter));
+   for(const letter of "ABCDEFGHIJKLMNOPQRSTUVWXYZ"){
+     const button=node("button",prefix+letter,common(letter)?"single":"split");
+     button.setAttribute("aria-label",prefix+letter+(common(letter)?" one token everywhere":" splits in some tokenizers"));
+     button.setAttribute("aria-pressed",String(letter===current));
+     button.onclick=()=>{current=letter;drawKeys(true)};keys.append(button)
+   }
+   if(focus)keys.querySelector('[aria-pressed=true]').focus({preventScroll:true});
+   output.replaceChildren(node("strong",prefix+current));
+   for(const [name,values] of Object.entries(vocab)){
+     const one=values[op].includes(current);
+     const line=node("span",(name.startsWith("Qwen3-4B")?"Qwen3 4B":name)+"  ");
+     line.append(node("b",one?"1 token":"split","tag "+(one?"positive":"inconclusive")));output.append(line)
+   }
+   const count=[..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"].filter(common).length;
+   const extra={search:" Add a quoted search string.",patch:" Add a line number and quoted replacement.",finding:" Add a line number."};
+   $("meaning").textContent=count+" of 26 "+op+" codes fit one token across these probes."+(extra[op]||"")+" Counts cover the two letters alone. Arguments and chat wrappers cost additional tokens. Choose IDs before binding any files."
+ }
+ $("op").onchange=()=>drawKeys(false);drawKeys(false)
+}
+const target=location.hash.slice(1);
+options("run",suites.map(s=>[s.id,s.title]),suites.some(s=>s.id===target)?target:"holdout");
+$("run").onchange=experiment;$("family").onchange=familyChange;$("base").onchange=render;$("filter").onchange=()=>{if(view==="same"&&!["any","neutral"].includes($("filter").value)){view="all";render()}else drawList()};
+for(const v of ["all","same"])$(v).onclick=()=>{view=v;$("filter").value="any";render()};
+experiment();
+window.addEventListener("hashchange",()=>{const tag=location.hash.slice(1);if(suites.some(s=>s.id===tag)){$("run").value=tag;experiment();window.scrollTo(0,0)}})
+</script>
+</html>
