@@ -33,7 +33,7 @@ Run two sweeps. Shuffle tasks and formats in complete task blocks. Reverse the f
 
 ## Reproduction
 
-Start from the [pinned setup](reproducing.md), install the [0.2.1 CLI with its tokenizer](install.md) and install Claude Code 2.1.358. Run each block in a separate terminal at the repository root. The public model download is approximately 2.5 GB. The benchmark communicates with the model only on loopback.
+Start from the [pinned setup](reproducing.md), install the [0.2.1 CLI with its tokenizer](https://github.com/dmoliveira/glyphwire/blob/v0.2.1/docs/install.md) and install Claude Code 2.1.358. Run each block in a separate terminal at the repository root. The public model download is approximately 2.5 GB. The benchmark communicates with the model only on loopback.
 
 ```sh
 MODEL="$(scripts/fetch-model.sh instruct)" scripts/serve.sh --temp 0 --seed 72 --metrics --jinja --predict 128 --log-disable

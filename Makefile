@@ -13,6 +13,7 @@ demo:
 	$(PYTHON) -m glyphwire menu --prompt-only < examples/menu.json
 	$(PYTHON) -m glyphwire resolve < examples/reply.json
 	$(PYTHON) -m glyphwire edit-preview < examples/edit-review.json
+	$(PYTHON) -m glyphwire edit-select < examples/edit-select.json
 	printf '%s\n' 'RA 20 40' | $(PYTHON) -m glyphwire decode
 
 test:
@@ -66,18 +67,25 @@ dashboard:
 	$(VENV)/python -m bench.dashboard
 
 site:
+	$(PYTHON) -m bench.native_page
+	$(PYTHON) -m bench.summary
 	$(PYTHON) -m bench.pages --bundle dist/glyphwire-report.zip
 	$(PYTHON) -m bench.press
 
 site-check:
+	$(PYTHON) -m bench.native_page --check
+	$(PYTHON) -m bench.summary --check
 	$(PYTHON) -m bench.pages --check
 	$(PYTHON) -m bench.press --check
 
 verify:
+	$(VENV)/python -m bench.check_diagnostics
 	$(VENV)/python -m bench.verify
 	$(VENV)/python -m bench.replication
 	$(VENV)/python -m bench.exact --check
 	$(VENV)/python scripts/check-scored-views.py
+	$(VENV)/python -m bench.native_page --check
+	$(VENV)/python -m bench.summary --check
 	$(VENV)/python -m bench.delivery_report
 	$(VENV)/python -m bench.pages --check
 	$(VENV)/python -m bench.press --check

@@ -23,12 +23,17 @@ function setupCharts(){
     " tokens and "+formatSavings(s.time_saving,"time")+" elapsed time. Correct answers went from "+
     s.base.ok+" to "+s.candidate.ok+" out of "+s.base.n+". It lost "+m.lost+" earlier successes and gained "+m.gained+".";
   drawTools();
-  let width=0;
+  let width=0, frame=null;
   new ResizeObserver(([entry])=>{
     if(entry.contentRect.width<=0 || width===entry.contentRect.width)return;
     width=entry.contentRect.width;
-    drawPairs();
-    markPoint();
+    // Changing the SVG height here would resize the observed container in WebKit.
+    if(frame!==null)return;
+    frame=requestAnimationFrame(()=>{
+      frame=null;
+      drawPairs();
+      markPoint();
+    });
   }).observe($("scatter").parentElement);
 }
 function drawTools(){

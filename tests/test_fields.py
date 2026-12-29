@@ -79,6 +79,53 @@ class FieldTable(unittest.TestCase):
             self.assertEqual(answer.text, raw)
             self.assertEqual(answer.kind, "unsupported")
 
+    def test_seeded_multilingual_roundtrips(self):
+        randomizer = random.Random(91842)
+        values = (
+            False,
+            True,
+            1,
+            1.0,
+            0,
+            -0.0,
+            None,
+            "1",
+            "røw\n✓",
+            "完了",
+            "قراءة",
+            "Δ",
+            "⚠️",
+            '"quoted"\\',
+            "é",
+            "e\u0301",
+            "<tag>STOP</tag>",
+            "🧪",
+        )
+        for iteration in range(128):
+            repeated = randomizer.choice(values)
+            order = randomizer.sample(["outer", "message", "same", "event-id"], 4)
+            rows = []
+            for i in range(randomizer.randint(2, 17)):
+                row = {
+                    "outer": {"location": {"point": {"row": i, "label": repeated}}},
+                    "message": randomizer.choice(values),
+                    "same": repeated,
+                    "event-id": f"#{i}",
+                }
+                rows.append({k: row[k] for k in order})
+            raw = json.dumps(rows, ensure_ascii=iteration % 2 == 0)
+            expected = dump(rows)
+            self.assertEqual(restore_fields(json.loads(fields(rows))), expected)
+            choice = compact(raw, len, format="fields")
+            if choice.kind == "fields":
+                self.assertEqual(expand_compact(choice.text, choice.kind), expected)
+                self.assertGreaterEqual(choice.before - choice.after, 8)
+            else:
+                self.assertEqual(choice.text, raw)
+            rows[-1] = dict(reversed(list(rows[-1].items())))
+            changed = dump(rows)
+            self.assertEqual(compact(changed, len, format="fields").text, changed)
+
     def test_malformed_layouts_and_expansion_limits(self):
         p = self.packet
         for corrupt in [

@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a2b27">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://dmoliveira.github.io/glyphwire/native/">
+<meta name="description" content="A local model used Claude Code to inspect tests and propose small Python repairs. Explore 320 repairs, 296 code searches and 240 Ruff queries, with client startup and wrong answers included.">
+<meta property="og:title" content="Glyphwire · Do shorter logs lead to better fixes?">
+<meta property="og:description" content="Compare repair, code search and lint workflows in 856 cold CLI runs. Inspect the original test results, the actual repairs and the full elapsed time.">
+<meta property="og:image" content="https://dmoliveira.github.io/glyphwire/assets/social.png">
+<meta property="og:url" content="https://dmoliveira.github.io/glyphwire/native/">
+<meta property="og:type" content="website">
+<title>Do shorter logs lead to better fixes? · Glyphwire</title>
+<style>__CSS__</style>
+</head>
+<body>
+<a class="skip" href="#compare">Skip to paired comparisons</a>
+<header><div class="wrap between">
+<a class="brand" href="https://dmoliveira.github.io/glyphwire/">__LOGO__ Glyphwire</a>
+<nav aria-label="Main"><a href="https://dmoliveira.github.io/glyphwire/summary/">Summary</a><a href="https://dmoliveira.github.io/glyphwire/install/">Install</a><a href="https://github.com/dmoliveira/glyphwire">GitHub ↗</a></nav>
+</div></header>
+<main>
+<section class="hero"><div class="wrap intro">
+<div><div class="cap">Field test &nbsp; / &nbsp; Claude Code CLI</div>
+<h1>Shorter logs.<br><em>Better fixes?</em></h1>
+<p>A local Qwen3 4B model called one test tool and proposed a Python edit. Each attempt started a fresh CLI. The timer included the wait for the tool and the final answer.</p>
+<a href="#compare" class="jump">Inspect the pairs ↓</a> <a href="#lookup" class="jump">Code search ↓</a> <a href="#local" class="jump">Try a fix ↓</a> <a href="#lint" class="jump">Ruff ↓</a></div>
+<div class="receipt">
+<div class="between"><span class="cap">Original → Reversible log</span><span class="tag">__VERDICT__</span></div>
+__NUMBERS__
+<p>__HEADLINE__</p>
+</div>
+</div></section>
+<div class="facts"><div class="wrap"><span>32 functions</span><span>5 formats</span><span>2 orders</span><span>320 attempts</span></div></div>
+
+<section class="wrap pad" id="compare">
+<div class="two">
+<div><div class="cap">01 &nbsp; / &nbsp; Paired comparison</div>
+<h2>Which answers changed?</h2><p>Each mark is the same function in the same sweep. A lost answer means the first format passed and the second failed. Select a mark to inspect the actual replies.</p></div>
+<div class="inputs"><label for="pair">Compare formats</label><select id="pair"></select>
+<div class="between"><label for="size">Test rows</label><select id="size"><option value="all">24 and 48</option><option value="24">24 only</option><option value="48">48 only</option></select></div></div></div>
+<div class="evidence">
+<div>
+<div class="between"><span class="cap" id="totalPairs"></span><span class="cap">Select a pair ↘</span></div>
+<div id="marks" aria-label="Choose a paired attempt"></div>
+<div id="legend" class="legend"></div>
+<div class="note" id="conclusion" aria-live="polite"></div>
+</div>
+<div id="case">
+<div class="between"><span class="cap" id="caseId"></span><button id="next" class="link">Next pair →</button></div>
+<pre id="source"></pre>
+<p id="target"></p>
+<div id="responses" aria-live="polite"></div>
+<details><summary>Inspect the two tool results</summary><div id="samples"></div></details>
+</div>
+</div>
+</section>
+
+<section class="timing"><div class="wrap pad">
+<div class="two"><div><div class="cap">02 &nbsp; / &nbsp; Total elapsed time</div>
+<h2>Where did the time go?</h2>
+<p>Input processing and generation come from llama.cpp. The remainder includes CLI startup, tool work, local transport and shutdown. Each bar includes the full client run.</p></div>
+<div><label for="subset">Timing and token totals</label><select id="subset"><option value="all">All paired attempts</option><option value="same">Both answers correct</option></select><p class="meta" id="comparison"></p></div></div>
+<div id="bars" aria-live="polite"></div>
+<div class="legend times"><span>Input processing</span><span>Generation</span><span>Other time</span></div>
+<div class="scroll" tabindex="0" role="region" aria-label="Complete metrics"><table><thead><tr><th>Metric</th><th id="left"></th><th id="right"></th></tr></thead><tbody id="metrics"></tbody></table></div>
+<p class="fine" id="interval"></p>
+</div></section>
+
+<section class="wrap pad">
+<div class="two"><div><div class="cap">03 &nbsp; / &nbsp; Controls</div>
+<h2>One task. Five formats.</h2>
+<p>The source code, integer threshold and tests stayed fixed within each block. The order of the five formats was reversed on the second sweep.</p></div>
+<div><p>The first three arms asked for an operator such as <code>&gt;=</code>. The last two kept the compact log and changed only the requested answer. Every format used <code>STOP</code> if the original code passed. Eight functions needed no change.</p></div>
+</div>
+<div class="scroll full" tabindex="0" role="region" aria-label="All five formats"><table><thead><tr><th>Format</th><th>Correct</th><th>Exact delivery</th><th>Unneeded edits</th><th>Different replies¹</th><th>Tokens</th><th>Elapsed</th></tr></thead><tbody id="inventory">__ARMS__</tbody></table></div>
+<p class="fine">¹ Number of functions where the two sweeps produced different replies, out of 32. All 64 attempts per format are included. A reply proposing any operator on an already passing function counts as unneeded, even if it repeats the current operator. The log in one letter-code run could not be verified and that run failed.</p>
+<div class="two method"><div><h3>What counts as a fix?</h3><p>Use the tool once. Return the expected operator, letter code or replacement line. The host checks a proposed change against 1,153 integers without running model-written code. Unnecessary edits and wrong answers fail.</p></div>
+<div><h3>How far does this travel?</h3><p>This is one synthetic repair template, a warm local inference server and a busy shared Mac. The timer includes contention. Claude Code ran in bare mode with built-in tools disabled. Hosted Claude inference, full repositories and billing remain unmeasured.</p></div></div>
+<div class="links">
+<a href="https://github.com/dmoliveira/glyphwire/blob/main/docs/native-protocol.md">Read the protocol ↗</a>
+<a href="https://github.com/dmoliveira/glyphwire/tree/main/results/native-cli">Download the observations ↗</a>
+<a href="https://dmoliveira.github.io/glyphwire/install/">Try Glyphwire →</a>
+</div>
+</section>
+<section id="local"><div class="wrap pad">
+<div class="two">
+<div><div class="cap">04 &nbsp; / &nbsp; Host checks · No model</div>
+<h2>Can the tests pick the edit?</h2>
+<p>Suppose the rule is “18 and older.” A trusted host has four possible comparisons and four examples. Remove examples or narrow the menu to see when the evidence becomes ambiguous or misleading.</p>
+<pre>def eligible(age):
+    return age &gt; 18</pre>
+<p id="localCounts" class="fine"></p>
+</div>
+<div class="panel">
+<div class="cap">Which examples are available?</div>
+<div class="toggles" id="checks">
+<button type="button" data-choice="1" aria-pressed="true">16 → false</button>
+<button type="button" data-choice="2" aria-pressed="true">17 → false</button>
+<button type="button" data-choice="4" aria-pressed="true">18 → true</button>
+<button type="button" data-choice="8" aria-pressed="true">19 → true</button>
+</div>
+<label for="menu">Allowed comparisons</label>
+<select id="menu"><option value="0">All four comparisons</option><option value="1">Only &gt; and ≤</option></select>
+<div aria-live="polite"><pre id="proposal"></pre><p class="fine" id="proposalReason"></p></div>
+<button type="button" class="link" id="trap">Show the missing candidate →</button><p id="rivalWarning" class="fine" hidden></p>
+</div></div>
+<div class="links"><a href="https://github.com/dmoliveira/glyphwire/blob/main/docs/edit-selection.md">Reproduce the preview and counterexample ↗</a></div>
+</div></section>
+<section id="lookup"><div class="wrap pad">
+<div class="two">
+<div><div class="cap">05 &nbsp; / &nbsp; Code search · 296 CLI attempts</div>
+<h2>How much code should an agent read?</h2>
+<p>Qwen3 4B used Claude Code to locate Python definitions in this project. Each format ran twice on 24 unique names, 12 missing names and one name with two matches. All 74 attempts per format count.</p></div>
+<div><label for="navMetric">Compare all four tools</label>
+<select id="navMetric"><option value="tokens">Total model tokens</option><option value="elapsed_seconds">Total elapsed time</option><option value="ok">Correct answers</option><option value="delivered">Exact tool delivery</option><option value="p50">Median wait</option><option value="p95">95th percentile wait</option><option value="p99">99th percentile wait</option><option value="turns">Model turns</option></select>
+<p id="navHint" class="fine"></p></div></div>
+<div id="navChart" aria-live="polite"></div>
+<div class="two inspect">
+<div class="panel">
+<label for="navAgainst">Compare Glyphwire with</label><select id="navAgainst"><option value="index">Full JSON index</option><option value="text">Full text index</option><option value="literal">Exact text lookup</option></select>
+<h3 id="navScore"></h3><p id="navChanges" aria-live="polite"></p><p class="fine" id="navLimits"></p>
+</div><div>
+<label for="navName">Inspect a name and both sweeps</label><select id="navName"></select>
+<pre id="navTarget"></pre>
+<div class="scroll" tabindex="0" role="region" aria-label="Individual answers"><table><thead><tr><th>Tool</th><th>Sweep 1</th><th>Sweep 2</th></tr></thead><tbody id="navAnswers"></tbody></table></div>
+</div></div>
+<div class="two method">
+<div><h3>What changed?</h3><p>The two full indexes list every definition. The exact text tool returns a location or status from memory. Glyphwire parses selected files on disk and sends the result as JSON. The model supplies the name to both lookup tools.</p></div>
+<div><h3>Already know the name?</h3><p id="navDirect"></p></div>
+</div>
+<div class="links">
+<a href="https://github.com/dmoliveira/glyphwire/blob/main/docs/navigation.md">Results and limits ↗</a>
+<a href="https://github.com/dmoliveira/glyphwire/blob/main/docs/navigation-protocol.md">Protocol ↗</a>
+<a href="https://github.com/dmoliveira/glyphwire/tree/main/results/native-navigation">Original records ↗</a>
+</div>
+</div></section>
+<section id="lint"><div class="wrap pad">
+<div class="two"><div><div class="cap">06 &nbsp; / &nbsp; Python diagnostics · 240 CLI attempts</div>
+<h2>Find one error in a file.</h2>
+<p>Claude Code called Ruff on 24 generated Python files. A local model had to locate one exact undefined name, say it was missing or flag multiple matches. Every attempt includes a fresh Ruff invocation.</p>
+</div><div>
+<label for="lintBase">Compare the field table with</label>
+<select id="lintBase"><option value="raw">Original JSON</option><option value="minified">Minified JSON</option><option value="json">Column table</option><option value="concise">Ruff concise</option></select>
+<div class="dual">
+<div><label for="lintSize">Diagnostics</label><select id="lintSize"><option value="all">Both sizes</option><option value="18">18 per file</option><option value="36">36 per file</option></select></div>
+<div><label for="lintScope">Timing</label><select id="lintScope"><option value="all">All pairs</option><option value="same">Both correct</option></select></div>
+</div></div></div>
+<div class="two inspect full"><div class="panel">
+<div class="cap">Correct answers · Selected size</div><h3 id="lintScore"></h3><p id="lintChange"></p>
+<p id="lintTime" class="fine" aria-live="polite"></p></div>
+<div id="lintBars"></div></div>
+<p class="fine sideways">Scroll the table sideways for elapsed time and percentiles.</p>
+<div class="scroll full" tabindex="0" role="region" aria-label="All Ruff runs at both sizes">
+<table><thead><tr><th>Full study</th><th>Correct</th><th>Exact delivery</th><th>Tokens</th><th>Elapsed</th><th>Median</th><th>p95</th><th>p99</th></tr></thead><tbody id="lintInventory"></tbody></table></div>
+<div class="two inspect full"><div>
+<h3>Inspect one diagnostic list</h3><p>The field table stores constants once and keeps changing values on the same row. It reconstructs the ordered values in the full JSON. Ruff’s concise text leaves out some metadata.</p>
+<p>All five formats got every unique and missing name right. The difference came from duplicate names. In both sweeps, the field table caught the duplicate in three of four files.</p>
+<div id="duplicates" role="group" aria-label="Inspect two files with duplicate names">
+<button type="button" data-file="lint-10">Caught a duplicate</button>
+<button type="button" data-file="lint-22">Missed a duplicate</button></div>
+<p class="fine" id="lintExplanation" aria-live="polite"></p>
+<div class="scroll" role="region" tabindex="0" aria-label="Replies by lint format">
+<table><thead><tr><th>Format</th><th>Sweep 1</th><th>Sweep 2</th></tr></thead><tbody id="lintReplies"></tbody></table></div>
+<p class="fine">The × symbol marks a failed answer or delivery. The second sweep reverses the format order for each file.</p>
+<details><summary>Read the generated Python file</summary><pre id="lintCode" tabindex="0"></pre></details></div>
+<div class="panel"><div class="dual"><div><label for="lintExample">File · errors</label><select id="lintExample"></select></div>
+<div><label for="lintFormat">Output</label><select id="lintFormat"></select></div></div>
+<p id="lintTarget" class="fine"></p><pre tabindex="0" id="lintSample"></pre>
+<p id="lintAnswers" class="fine"></p></div></div>
+<div class="links">
+<a href="https://github.com/dmoliveira/glyphwire/blob/main/docs/diagnostics.md">The trial and the new format ↗</a>
+<a href="https://github.com/dmoliveira/glyphwire/blob/main/docs/diagnostics-protocol.md">Protocol ↗</a>
+<a href="https://github.com/dmoliveira/glyphwire/tree/main/results/native-diagnostics">Original records ↗</a></div>
+</div></section>
+</main>
+<footer><div class="wrap between"><strong>Glyphwire · Native CLI study</strong><a href="https://dmoliveira.github.io/glyphwire/">Back to the full report ↑</a></div></footer>
+<script type="application/json" id="data">__DATA__</script>
+<script>__JS__</script>
+</body>
+</html>

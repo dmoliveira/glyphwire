@@ -35,7 +35,10 @@ def main():
                 for tool in data["tools"]:
                     tool["description"] = "Return 128 synthetic CI records."
             if msg["method"] == "tools/call":
-                data["content"][0]["text"] = batch()
+                text = batch()
+                data["content"][0]["text"] = (
+                    '{"checks":' + text + "}" if sys.argv[1:] == ["--object"] else text
+                )
             reply["result"] = data
         except KeyError:
             reply["error"] = {"code": -32601, "message": "Unknown method"}

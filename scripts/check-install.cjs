@@ -28,11 +28,13 @@ module.exports = async function checkInstall(browser) {
           if(el("nodeChoice").hidden!==(op!=="install"||!nodeTarget))throw Error("node availability");
           if(nodeTarget&&!el("nodeInstall").textContent.includes("--agent "+nodeTarget+" --copy --no-telemetry"))throw Error("node command");
           const demo=el("mcpDemo").textContent;
+          const amount=dialect==="gemini"?"185 → 102":"183 → 100";
+          if(el("demoCount").textContent!==amount)throw Error("self-test count for "+host);
           const symbols=el("symbolDemo").textContent;
           if(!symbols.includes(" symbols --name Cart src/cart.py"))throw Error(symbols);
           if(dialect==="gemini"&&/config --host gemini --name [^ ]*_/.test(symbols))throw Error("ambiguous Gemini alias");
           if(method.value!=="uvx"&&!symbols.includes(" config --host "+dialect+" --name project-api --symbols src/cart.py"))throw Error(symbols);
-          if(!demo.includes(" config --host "+dialect+" --demo")||!demo.includes(" selftest"))throw Error(demo);
+          if(!demo.includes(" config --host "+dialect+" --demo")||!demo.includes(" selftest --host "+dialect))throw Error(demo);
           if(demo.includes("uv tool install")!==["pyz","uvx"].includes(method.value))throw Error("demo prereq");
           if(!cmd.includes(expected)||/undefined|null/.test(cmd))throw Error(cmd);
           const dir=host==="cline-cli"?".cline":["claude","cline"].includes(host)?"."+host:".agents";
@@ -52,10 +54,12 @@ module.exports = async function checkInstall(browser) {
   for (const size of [12,128]){
     await page.locator('[data-rows="'+size+'"]').click();
     const numbers=await page.locator("#deliveryBars b").allTextContents();
-    assert.deepEqual(numbers,["codex","claude","dsh"].map(host=>{
+    assert.deepEqual(numbers,["codex","claude","dsh","gemini","opencode","copilot","copilot-only"].map(host=>{
       const row=source[host][size];
       return (100*(1-row.compact/row.base)).toFixed(1)+"%";
     }));
+    const counts=source.gemini[size].text.map(n=>n.toLocaleString("en-US")).join(" → ");
+    assert.ok((await page.textContent("#geminiTokens")).includes(counts));
     assert.equal(await page.textContent("#payloadTokens"),size===12?"183 → 100":"2,179 → 1,168");
   }
   await page.selectOption("#host","cline-cli");

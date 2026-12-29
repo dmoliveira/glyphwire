@@ -243,6 +243,12 @@ module.exports = async function checkSite(browser) {
   for (const width of [1280,1024,912,820,720,640,390,320]){
     await page.setViewportSize({width,height:860});
     await page.evaluate(()=>scrollTo(0,0));
+    await page.waitForFunction(()=>{
+      const svg=document.querySelector("#scatter");
+      const width=Math.max(200,svg.parentElement.clientWidth);
+      const box=svg.viewBox.baseVal;
+      return box.width===width && box.height===(width<500?300:345);
+    });
     const offset=await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth);
     assert.ok(offset<=0,width+" exceeded viewport by "+offset);
     if(width===390 || width===820)await shot("overview-"+width);

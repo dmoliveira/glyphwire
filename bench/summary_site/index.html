@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#092e28">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://dmoliveira.github.io/glyphwire/summary/">
+<title>Glyphwire · Coding agent benchmark summary</title>
+<meta name="description" content="Thirty-two local studies on tool data, compact replies and agent speed. Compare accuracy, token use, elapsed time and client support.">
+<meta property="og:title" content="Can smaller tool results make coding agents faster?">
+<meta property="og:description" content="A local CI agent used 23.9% fewer tokens and finished 8.7% sooner. See the paired wins, failures and client checks.">
+<meta property="og:image" content="https://dmoliveira.github.io/glyphwire/summary/cover.png">
+<meta property="og:url" content="https://dmoliveira.github.io/glyphwire/summary/">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Glyphwire CI workflow. With local Qwen3 4B, both formats scored 96/96. The compact format used 23.9% fewer tokens and 8.7% less time.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://dmoliveira.github.io/glyphwire/summary/cover.png">
+<meta property="og:type" content="article">
+<style>__CSS__</style>
+</head>
+<body>
+<nav aria-label="Resources"><div><a href="https://github.com/dmoliveira/glyphwire/blob/main/docs/summary/README.md">All 32 studies ↗</a><a href="../native/">CLI trials ↗</a><a href="../install/">Install ↗</a><a download href="glyphwire-results.xlsx">Excel ↓</a><a download href="benchmarks.csv">CSV ↓</a><a class="button" download href="glyphwire-summary.pdf">Download PDF ↓</a></div></nav>
+<main>
+<section class="page" id="outcomes">
+<header><a href="https://dmoliveira.github.io/glyphwire/" class="brand">__LOGO__ Glyphwire</a><span class="label">Research summary &nbsp; / &nbsp; 01</span></header>
+<div class="hero">
+<div class="label">Local Qwen3 4B &nbsp; / &nbsp; CI investigation</div>
+<h1>Can smaller tool results <br>make an agent <em>faster?</em></h1>
+<p>In one workflow the model chose a CI tool, called it and read the test results. Sharing repeated log fields once cut both tokens and elapsed time.</p>
+<div class="triple">
+<div><strong>__WORK_RATE__</strong><b>total tokens</b><small>__WORK_BASE__ → __WORK_AFTER__</small></div>
+<div><strong>__WORK_TIME__</strong><b>elapsed time</b><small>__TIME_A__ s → __TIME_B__ s</small></div>
+<div><strong>96/96</strong><b>correct in both</b><small>48 queries × 2 orders</small></div>
+</div>
+</div>
+<div class="pairstat"><div><b>__FASTER__ faster</b><span>__SLOWER__ slower</span></div><div class="rail"><i style="width:__FASTER_SHARE__%"></i></div>
+<p>The 95% interval for total time saved was __LOW__% to __HIGH__%. The OpenAI Agents SDK ran a local model against generated jobs with controlled faults.</p></div>
+<h2>Where the gains held up</h2>
+<p class="scorecard"><b>__STUDIES__ primary comparisons</b><span>__PASSED__ passed</span><span>__UNCERTAIN__ had uncertain timing</span><span>__FAILED__ failed</span></p>
+<p class="sideways">Scroll the tables sideways for token counts, timing and results.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Selected benchmark comparisons"><table id="studies"><thead><tr><th>Selected comparison</th><th>Correct</th><th>Lost</th><th>Extra</th><th>Tokens</th><th>Time</th><th>Result</th></tr></thead><tbody>__STUDY_TABLE__</tbody></table></div>
+<p class="caption">The table includes a secondary English comparison. Negative values mean a reduction. Lost counts former passes. Extra counts pairs needing more turns at equal or better accuracy. The smaller model was Qwen2.5 Coder 1.5B.</p>
+<div class="insight"><b>How to read a pass</b><p>Time and tokens fell for all pairs and for joint successes. Both 95% intervals showed time savings. No correct answer was lost, no new unsafe proposal appeared and no extra turn was flagged. The Codex tests used benchmark-initiated calls on a shared Mac.</p></div>
+<details class="vocab" id="tradeoffs">
+<summary>Why did only __PASSED__ pass? <span>__BOTH__ used fewer tokens and less time</span></summary>
+<p>Across __STUDIES__ primary comparisons, __FEWER_TOKENS__ used fewer tokens and __LESS_TIME__ took less time. Both totals fell in __BOTH__. Of those, __BOTH_FLAGGED__ failed an accuracy, risk or turn check.</p>
+<table id="flags"><thead><tr><th>What changed</th><th>Studies</th></tr></thead>
+<tbody><tr><td>Lost at least one previously correct answer</td><td>__EVER_LOST__</td></tr>
+<tr><td>Lost an answer despite equal or higher overall accuracy</td><td>__MASKED__</td></tr>
+<tr><td>Needed extra turns at equal or better accuracy</td><td>__MORE_TURNS__</td></tr>
+<tr><td>Proposed a new risky reply</td><td>__NEW_RISK__</td></tr></tbody></table>
+<p>These counts overlap. The studies reused some tasks and measured different parts of the work. A risky proposal is a scoring flag. It does not imply that a tool acted on it.</p>
+<a href="https://github.com/dmoliveira/glyphwire/blob/main/docs/summary/README.md">Read all 32 paired results ↗</a>
+</details>
+<details class="vocab" id="language">
+<summary>Do two letters beat English? <span>9 formats and settings</span></summary>
+<p>__VOCAB_INTRO__</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Reply vocabulary comparisons"><table id="words"><thead><tr>__VOCAB_HEAD__</tr></thead><tbody>__VOCAB_TABLE__</tbody></table></div>
+<p>__VOCAB_NOTE__</p>
+<a href="https://github.com/dmoliveira/glyphwire/blob/main/docs/selection-experiment.md">See how the replies were constrained ↗</a>
+</details>
+<footer><a href="https://dmoliveira.github.io/glyphwire/#workflow">Inspect the CI workflow ↗</a><span>Glyphwire __VER__ &nbsp; · &nbsp; MIT</span></footer>
+</section>
+<section class="page" id="client">
+<header><a href="https://dmoliveira.github.io/glyphwire/" class="brand">__LOGO__ Glyphwire</a><span class="label">Native CLI studies &nbsp; / &nbsp; 02</span></header>
+<div class="lead">
+<div class="label">Claude Code CLI &nbsp; / &nbsp; Qwen3 4B on llama.cpp</div>
+<h2>What changes in a fresh client?</h2>
+<p>We timed 856 local Claude Code runs in bare mode from launch to exit, including tool calls and replies. The Qwen3 server stayed warm.</p>
+</div>
+<div class="triple cards">__CARDS__</div>
+<div class="scroll" tabindex="0" role="region" aria-label="Native client comparisons"><table id="native"><thead><tr><th>Starting format</th><th>Correct</th><th>Lost</th><th>Extra</th><th>Tokens</th><th>Time</th><th>Result</th></tr></thead><tbody>__NATIVE_TABLE__</tbody></table></div>
+<p class="caption">Each row switches to reversible logs, exact-name lookup or a nested field table. The reply test only changes the answer syntax. The cards show the three primary comparisons.</p>
+<div class="two"><div><h3>When a name is known</h3><p>Direct lookup verified __LOOKUPS__/__LOOKUPS__ records with no model call, including the ambiguous name. Median startup and search took __LOOKUP_MEDIAN__ s.</p></div>
+<div><h3>When tests are available</h3><p>A local edit menu passed __UNSEEN__ withheld inputs across 24 previews and 8 unchanged cases. One rule outside the grammar defeated it.</p></div></div>
+<h2>How other tools compared</h2>
+<div class="scroll" tabindex="0" role="region" aria-label="Earlier log component comparison"><table id="other"><thead><tr><th>Log component · study 20</th><th>Correct</th><th>Total tokens</th><th>Time</th></tr></thead><tbody>__COMPONENTS__</tbody></table></div>
+<p class="caption">Timing covers model decisions after preparation, 48 synthetic queries in both orders. RTK used the fewest tokens. The line template tied Glyphwire on accuracy using fewer tokens. Four passes changed each way.</p>
+<footer><a href="https://dmoliveira.github.io/glyphwire/native/">Explore CLI answers ↗</a><a href="https://dmoliveira.github.io/glyphwire/#benchmarks">More baselines ↗</a></footer>
+</section>
+<section class="page" id="setup">
+<header><a href="https://dmoliveira.github.io/glyphwire/" class="brand">__LOGO__ Glyphwire</a><span class="label">Client checks &nbsp; / &nbsp; 03</span></header>
+<div class="lead"><div class="label">Scripted local provider &nbsp; / &nbsp; Zero inference calls</div>
+<h2>Did the smaller result reach the agent?</h2>
+<p>Six real CLIs called a read-only demo. A local endpoint checked the next request and restored every record. Copilot ran twice, with its usual tools and with just the demo.</p></div>
+<div class="delivery"><div class="callout"><b>46.4%</b><h3>fewer tool tokens</h3><p>2,179 → 1,168 for 128 rows. Gemini wrapped the same records in an object, 2,181 → 1,170.</p></div>
+<div><div class="label">Estimated savings across requests · 128 rows</div>__BARS__</div></div>
+<div class="scroll" tabindex="0" role="region" aria-label="Estimated input token counts"><table id="receipts"><thead><tr><th>CLI on macOS</th><th>Calls¹</th><th>12 rows</th><th>Saved</th><th>128 rows</th><th>Saved</th></tr></thead><tbody>__REQUESTS__</tbody></table></div>
+<p class="caption">¹ Requests to a local responder. OpenCode made an extra request. Estimated with o200k_base on the same visible JSON context, swapping only the tool result. Each client sent different instructions. Copilot omitted the skill description in demo-only mode. These counts cannot predict provider charges, latency or quality.</p>
+<h2>How far the checks went</h2>
+<div class="matrix">
+<div><b>Actual tool delivery</b><p>Codex CLI on macOS and Debian. All six CLIs on macOS. Across three releases, __RECEIPTS__ checks covered __DELIVERED__ restorations and __DENIED__ denials.</p></div>
+<div><b>Discovery or registration</b><p>Muse Code, Mistral Vibe, Cline CLI and Antigravity CLI. The local cursor-agent identified itself as Grok and enumerated both tools.</p></div>
+<div><b>Still unverified</b><p>Windows and editor UIs, including Codex app, Cursor and Cline. A generated config or installed skill cannot prove in-app speed.</p></div>
+</div>
+<div class="insight"><b>Read the evidence</b><p>__STUDIES__ studies · __ATTEMPTS__ scored attempts · __TURNS__ turns · __TOKENS__ total tokens. The <a href="https://dmoliveira.github.io/glyphwire/summary/benchmarks.csv">CSV</a> separates all pairs and joint successes for __COMPARISONS__ comparisons, including overlapping subsets. Never sum their results.</p></div>
+<footer><a href="https://dmoliveira.github.io/glyphwire/install/">Choose a client and install ↗</a><a href="https://github.com/dmoliveira/glyphwire">github.com/dmoliveira/glyphwire</a></footer>
+</section>
+</main>
+</body>
+</html>

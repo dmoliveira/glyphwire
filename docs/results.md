@@ -2,9 +2,11 @@
 
 Use the smallest language that preserves the **decision**. In these tests the most useful change was to transmit repeated field names once. Two-letter action codes also helped a read-only router with an explicit menu and output grammar. They were unreliable as a general substitute for English. The local model, workload and grammar matter.
 
-The [interactive report](index.html) follows the experiments in order. Open it locally after cloning, or start with the [two-page brief](../output/pdf/glyphwire-brief.pdf). The [pair list](../results/index.html) lets you scan several responses at once. The tables below give the original comparisons, including failures. Each study links its raw observations, configuration, aggregate metrics, p50/p95/p99 wall times, regression list and per-order breakdown.
+Start with the [three-page summary](https://dmoliveira.github.io/glyphwire/summary/), [printable tables](summary/glyphwire-summary.pdf) or [all 760 CSV rows](summary/benchmarks.csv). The [interactive report](index.html) follows the experiments in order. Open it locally after cloning, or start with the [two-page brief](../output/pdf/glyphwire-brief.pdf). The [pair list](../results/index.html) lets you scan several responses at once. The tables below give the original comparisons, including failures. Each study links its raw observations, configuration, aggregate metrics, p50/p95/p99 wall times, regression list and per-order breakdown.
 
 The 29 scored runs contain **10,020 attempts** and **11,566 model calls**. They consumed 4,215,868 prompt tokens including cached input and 52,170 completion tokens. The inventory counts every format and repeated sweep. It excludes warm-ups, separate demos and early pilots. **7 of 29** primary comparisons passed every check. Several studies reuse questions, so this is a development record. There is no pooled speed claim.
+
+**Companion studies.** [Interactive CLI report](https://dmoliveira.github.io/glyphwire/native/) · [Python repair](native-results.md) · [Code search](navigation.md) · [Local selection](edit-selection.md) · [Ruff diagnostics](diagnostics.md). The 856 extra Claude Code attempts use a local Qwen model, a fresh client per attempt and separate protocols. They are outside the totals for the 29 studies below. The primary repair comparison lost six correct answers. Keep the original logs for this task.
 
 ## How to read the evidence
 

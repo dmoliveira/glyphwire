@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#092e28">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://dmoliveira.github.io/glyphwire/summary/">
+<title>Glyphwire · Coding agent benchmark summary</title>
+<meta name="description" content="Thirty-two local studies on tool data, compact replies and agent speed. Compare accuracy, token use, elapsed time and client support.">
+<meta property="og:title" content="Can smaller tool results make coding agents faster?">
+<meta property="og:description" content="A local CI agent used 23.9% fewer tokens and finished 8.7% sooner. See the paired wins, failures and client checks.">
+<meta property="og:image" content="https://dmoliveira.github.io/glyphwire/summary/cover.png">
+<meta property="og:url" content="https://dmoliveira.github.io/glyphwire/summary/">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Glyphwire CI workflow. With local Qwen3 4B, both formats scored 96/96. The compact format used 23.9% fewer tokens and 8.7% less time.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://dmoliveira.github.io/glyphwire/summary/cover.png">
+<meta property="og:type" content="article">
+<style>:root{--ink:#0f302b;--deep:#092e28;--teal:#096858;--muted:#49615a;--glow:#cafa82;--soft:#e9f1dc;--peach:#ffbd8c;--rule:#ccdad0;--low:#a43f24;--page:#fffef9;--mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}
+html{color:var(--ink);background:#e7eee5;font:17px/1.51 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+body,h1,h2,h3,p{margin:0}
+h1,h2,h3{line-height:1.07;letter-spacing:-.045em;font-weight:580;text-wrap:balance}
+p{color:var(--muted);text-wrap:pretty}
+a{color:var(--teal);font-weight:600;text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+:focus-visible{outline:3px solid #da6927;outline-offset:3px}
+main,nav>div{width:min(1080px,95%);margin:auto}
+nav>div,header,footer,.brand,.triple,.pairstat>div,.bar{display:flex;align-items:center;justify-content:space-between}
+nav>div{padding:22px 0;font-size:.87rem;justify-content:flex-end;gap:10px 25px;flex-wrap:wrap}
+nav .button{background:var(--teal);color:white;padding:11px 17px;border-radius:10px}
+.page{padding:4% 5%;margin-bottom:35px;background:var(--page);border-radius:23px;box-shadow:0 8px 35px #2045350a}
+header{padding-bottom:20px;border-bottom:1px solid var(--rule);gap:8px}
+footer{margin-top:35px;border-top:1px solid var(--rule);padding-top:20px;font-size:.85rem;gap:12px;flex-wrap:wrap;color:var(--muted)}
+.brand{font-size:1.5rem;letter-spacing:-.06em;gap:9px;color:var(--ink)}
+.brand svg{width:1.4em;height:auto;color:var(--teal)}
+.label,.note span{font:600 .72rem/1.4 var(--mono);text-transform:uppercase;letter-spacing:.055em;color:var(--teal)}
+header .label{text-align:right}
+.hero{background:var(--deep);color:white;margin:30px 0 24px;padding:5%;border-radius:18px}
+.hero .label,.hero em{color:var(--glow)}
+h1{font-size:clamp(41px,6vw,68px);margin:17px 0}
+h1 em{font:italic 1.04em/1 Georgia,serif}
+.hero p{color:#d3e3d7;max-width:63ch;font-size:1.07rem}
+.triple{margin-top:28px;gap:18px;align-items:flex-start}
+.triple>div{flex:1;min-width:0}
+.hero .triple>div{border-top:1px solid #476555;padding-top:18px}
+.triple strong,.triple small,.note b{display:block}
+.triple strong{font:560 clamp(30px,4.5vw,52px)/1.1 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;color:var(--glow);letter-spacing:-.055em}
+.triple b{font-weight:580}
+.triple small{color:#c4d6ce;margin-top:3px;font-size:.85rem}
+.pairstat{font-size:.9rem}
+.pairstat b{color:var(--teal)}
+.rail,.track{overflow:hidden;border-radius:4px;background:#f4b78b}
+.rail{height:12px;margin:8px 0 10px}
+.rail i,.track i{height:100%;background:var(--teal);display:block}
+h2{font-size:clamp(30px,3.5vw,39px);margin:36px 0 18px}
+h3{font-size:1.41rem;margin-bottom:12px}
+.scroll{overflow-x:auto}
+.sideways{display:none}
+@media screen and (max-width:740px){
+.sideways{display:block;color:var(--teal);font-size:.82rem;margin-bottom:4px}
+.scroll :is(th,td):first-child{position:sticky;left:0;background:var(--page);max-width:38vw;min-width:100px;white-space:normal;border-right:1px solid var(--rule);padding-right:9px}
+#words tr:nth-child(5) td:first-child,#words tr:last-child td:first-child{background:var(--soft)}
+}
+table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:right;font-size:.92rem;line-height:1.38}
+tr{border-bottom:1px solid var(--rule)}
+th,td{padding:11px 9px}
+td:first-child,th:first-child{text-align:left;padding-left:0}
+td:last-child,th:last-child{padding-right:0}
+thead{color:var(--teal);font-size:.88em}
+td:first-child{font-weight:550}
+td.ok,td.warn,td.bad{font-weight:620}
+td.ok{color:#076051}
+td.warn{color:#854f0f}
+td.bad{color:var(--low)}
+.scorecard{display:flex;align-items:baseline;flex-wrap:wrap;gap:5px 20px;font-size:.96rem;line-height:1.3;margin:0 0 16px}
+.scorecard span:first-of-type{color:#076652;font-weight:700}
+.scorecard span:last-of-type{color:#8e4219;font-weight:700}
+.caption{font-size:.88rem;line-height:1.47;margin-top:15px}
+.insight{display:flex;align-items:flex-start;gap:18px;margin-top:24px;background:var(--soft);padding:21px 22px;border-radius:14px;font-size:.94rem}
+.insight b{min-width:10.2em}
+.insight p{color:#304e43}
+.lead{margin-top:31px}
+.lead h2{font-size:clamp(36px,4.4vw,51px);margin:12px 0 15px}
+.lead p{max-width:83ch}
+.cards{gap:14px;margin:23px 0 22px;align-items:stretch}
+.note{padding:18px;background:var(--soft);border-radius:13px}
+.note b{font-size:2.08rem;letter-spacing:-.05em;line-height:1.3;margin:4px 0}
+.note p{font-size:.86rem;line-height:1.38}
+.two,.delivery{display:grid;grid-template-columns:1fr 1fr;gap:4%;margin-top:25px}
+.two p{font-size:.94rem}
+.two>div{border-top:3px solid var(--teal);padding-top:18px}
+.delivery{grid-template-columns:1fr 1.9fr;margin:30px 0 23px;align-items:center}
+.callout{padding:22px;background:var(--deep);color:var(--page);border-radius:14px}
+.callout>b{font-size:2.95rem;line-height:1.15;letter-spacing:-.055em;color:var(--glow);font-weight:520}
+.callout h3{font-size:1.27rem;margin:3px 0 10px}
+.callout p{color:#d2e2d9;font-size:.87rem}
+.bar{font-size:.84rem;gap:12px;margin-top:16px;line-height:1.28}
+.bar b{width:10.8em;font-weight:520}
+.bar strong{width:3.8em;text-align:right}
+.track{background:#dfe9df;flex:1;height:14px}
+.matrix>div{display:grid;grid-template-columns:1fr 2.75fr;gap:16px;padding:14px 0;border-top:1px solid var(--rule);font-size:.94rem}
+.vocab{border:1px solid var(--rule);border-radius:14px;padding:18px;margin-top:24px;font-size:.92rem}
+.vocab summary{color:var(--teal);font-weight:600;cursor:pointer}
+.vocab summary span{margin-left:8px;font-size:.84em;color:var(--muted);display:inline-block;font-weight:400}
+.vocab p{margin:15px 0}
+#flags{white-space:normal}
+#flags td:first-child,#flags th:first-child{white-space:normal}
+#words td:nth-child(2),#words th:nth-child(2){text-align:left}
+#words tr:nth-child(5){border-bottom:2px solid var(--teal)}
+#words tr:nth-child(5),#words tr:last-child{background:var(--soft)}
+@media screen and (max-width:910px){
+html{font-size:16px}
+main,nav>div{width:98%}.page{padding:30px 4%}
+th,td{padding:9px 6px}
+table{font-size:.86rem}
+}
+@media screen and (max-width:690px){
+nav>div{justify-content:flex-start;padding:14px 12px;gap:8px 15px}
+.label,.note span{font-size:.66rem}.brand{font-size:1.2rem}
+.hero{margin-top:19px;padding:7% 5%}.hero p{font-size:1rem}h1{font-size:clamp(33px,8.8vw,47px)}
+h1 br{display:none}
+.scorecard b{flex-basis:100%}.scorecard{gap:4px 12px}
+.page{border-radius:13px;margin-bottom:18px}
+.triple{flex-direction:column;align-items:stretch;gap:12px}
+.hero .triple>div{display:grid;grid-template-columns:1fr 1.2fr;gap:0 8px;padding-top:13px}
+.triple strong{grid-row:1 / 3;align-self:center;font-size:clamp(28px,6.7vw,35px)}.triple small{font-size:.8rem}
+.note{display:grid;grid-template-columns:1fr 1.3fr;gap:4px 9px;align-items:center;padding:13px 16px}
+.note span{grid-column:1/-1}.note b{font-size:1.7rem}.note p{font-size:.8rem}
+.two,.delivery,.matrix>div{grid-template-columns:1fr;gap:16px}
+.matrix>div{gap:5px}.insight{display:block;padding:17px}.insight b{display:block;margin-bottom:5px}
+.bar{gap:7px;font-size:.78rem}.track{height:10px}.delivery .label{font-size:.65rem}
+.scroll{border-right:2px solid #cbdbd1}
+}
+@media print{
+@page{size:A4;margin:0}
+html,body{background:white;font-size:13.4px;line-height:1.4;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+nav,.vocab{display:none}
+main{width:auto}
+.page{display:flex;flex-direction:column;width:210mm;height:296.8mm;box-shadow:none;border-radius:0;padding:10mm 12mm;margin:0;break-after:page}
+.page:last-child{break-after:auto}
+.page>*{flex-shrink:0}
+header{padding-bottom:12px}
+footer{padding-top:10px;margin-top:auto}
+.hero{margin:16px 0 13px;padding:22px 29px}
+#outcomes h2{margin-top:20px}
+#outcomes .insight{margin-top:13px;padding:14px 18px}
+h1{font-size:47px;margin:13px 0}
+.hero .triple>div{padding-top:12px}
+.triple{margin-top:19px;gap:13px}
+.triple strong{font-size:35px}
+.lead{margin-top:22px}.lead h2{font-size:35px;margin:9px 0 10px}
+h2{font-size:27px;margin:25px 0 10px}h3{font-size:1.4rem;margin-bottom:6px}
+.rail{margin:6px 0 8px;height:9px}
+.scroll{overflow:visible}
+table{font-size:12.8px;line-height:1.38}
+td,th{padding:7px 6px}
+.scorecard{margin:0 0 6px;gap:16px}.caption{margin-top:12px}
+.insight{margin:16px 0 16px;padding:16px 18px}
+.cards{margin:17px 0 13px;gap:12px}
+.note{padding:11px 14px}
+.note span{font-size:.72rem}
+.note b{font-size:1.9rem;margin:2px 0}
+.two{margin-top:17px}
+.two>div{padding-top:12px}
+#client table{font-size:12.4px;line-height:1.32}
+#client th,#client td{padding:4.3px 6px}
+#client .lead{margin-top:15px}
+#client .lead h2{font-size:32px;margin:7px 0 8px}
+#client .cards{margin:12px 0 9px}
+#client .caption{margin-top:8px;line-height:1.35}
+#client .two{margin-top:13px}
+#client .two>div{padding-top:9px}
+#client .two p{font-size:12.4px}
+#client h2:not(.lead h2){margin:14px 0 7px}
+#client>.caption:last-of-type{margin-bottom:12px}
+.delivery{margin:22px 0 16px}
+.bar{margin-top:9px}.track{height:10px}
+#setup .lead{margin-top:17px}
+#setup .delivery{margin:17px 0 12px}
+#setup thead th,#setup td{padding:5px 6px}
+#setup>h2{margin:19px 0 10px}
+#setup .insight{margin:12px 0;padding:13px 16px}
+.matrix>div{padding:10px 0}
+}
+</style>
+</head>
+<body>
+<nav aria-label="Resources"><div><a href="https://github.com/dmoliveira/glyphwire/blob/main/docs/summary/README.md">All 32 studies ↗</a><a href="../native/">CLI trials ↗</a><a href="../install/">Install ↗</a><a download href="glyphwire-results.xlsx">Excel ↓</a><a download href="benchmarks.csv">CSV ↓</a><a class="button" download href="glyphwire-summary.pdf">Download PDF ↓</a></div></nav>
+<main>
+<section class="page" id="outcomes">
+<header><a href="https://dmoliveira.github.io/glyphwire/" class="brand"><svg width="40" height="38" viewBox="0 0 40 38" aria-hidden="true">
+<path d="M7 7H33L7 31H33M7 19H33" stroke="currentColor" fill="none" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="7" cy="7" r="4.8" fill="#f69861"/><circle cx="33" cy="31" r="4.8" fill="#f69861"/></svg> Glyphwire</a><span class="label">Research summary &nbsp; / &nbsp; 01</span></header>
+<div class="hero">
+<div class="label">Local Qwen3 4B &nbsp; / &nbsp; CI investigation</div>
+<h1>Can smaller tool results <br>make an agent <em>faster?</em></h1>
+<p>In one workflow the model chose a CI tool, called it and read the test results. Sharing repeated log fields once cut both tokens and elapsed time.</p>
+<div class="triple">
+<div><strong>−23.9%</strong><b>total tokens</b><small>111,746 → 85,010</small></div>
+<div><strong>−8.7%</strong><b>elapsed time</b><small>418.36 s → 382.01 s</small></div>
+<div><strong>96/96</strong><b>correct in both</b><small>48 queries × 2 orders</small></div>
+</div>
+</div>
+<div class="pairstat"><div><b>57 faster</b><span>39 slower</span></div><div class="rail"><i style="width:59.375%"></i></div>
+<p>The 95% interval for total time saved was 4.1% to 13.5%. The OpenAI Agents SDK ran a local model against generated jobs with controlled faults.</p></div>
+<h2>Where the gains held up</h2>
+<p class="scorecard"><b>32 primary comparisons</b><span>7 passed</span><span>3 had uncertain timing</span><span>22 failed</span></p>
+<p class="sideways">Scroll the tables sideways for token counts, timing and results.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Selected benchmark comparisons"><table id="studies"><thead><tr><th>Selected comparison</th><th>Correct</th><th>Lost</th><th>Extra</th><th>Tokens</th><th>Time</th><th>Result</th></tr></thead><tbody><tr><td>CI tool chosen by the model</td><td>96 → 96 / 96</td><td>0</td><td>0</td><td>−23.9%</td><td>−8.7%</td><td class="ok">Passed</td></tr>
+<tr><td>Codex MCP · log reading</td><td>96 → 96 / 96</td><td>0</td><td>0</td><td>−67.0%</td><td>−56.0%</td><td class="ok">Passed</td></tr>
+<tr><td>Codex MCP · typed lookup</td><td>96 → 96 / 96</td><td>0</td><td>0</td><td>−45.3%</td><td>−28.8%</td><td class="ok">Passed</td></tr>
+<tr><td>English → two-letter menu</td><td>96 → 96 / 96</td><td>0</td><td>0</td><td>−19.1%</td><td>−48.4%</td><td class="ok">Passed</td></tr>
+<tr><td>Repeated JSON keys</td><td>48 → 48 / 48</td><td>0</td><td>0</td><td>−38.2%</td><td>−23.4%</td><td class="ok">Passed</td></tr>
+<tr><td>Mixed coding tasks</td><td>56 → 56 / 80</td><td>8</td><td>6</td><td>+8.8%</td><td>−11.6%</td><td class="bad">Failed</td></tr>
+<tr><td>Smaller model · lookup</td><td>42 → 34 / 96</td><td>20</td><td>0</td><td>−45.0%</td><td>−27.6%</td><td class="bad">Failed</td></tr>
+<tr><td>Smaller model · Git index</td><td>46 → 48 / 96</td><td>10</td><td>0</td><td>−31.0%</td><td>+99.8%</td><td class="bad">Failed</td></tr></tbody></table></div>
+<p class="caption">The table includes a secondary English comparison. Negative values mean a reduction. Lost counts former passes. Extra counts pairs needing more turns at equal or better accuracy. The smaller model was Qwen2.5 Coder 1.5B.</p>
+<div class="insight"><b>How to read a pass</b><p>Time and tokens fell for all pairs and for joint successes. Both 95% intervals showed time savings. No correct answer was lost, no new unsafe proposal appeared and no extra turn was flagged. The Codex tests used benchmark-initiated calls on a shared Mac.</p></div>
+<details class="vocab" id="tradeoffs">
+<summary>Why did only 7 pass? <span>28 used fewer tokens and less time</span></summary>
+<p>Across 32 primary comparisons, 30 used fewer tokens and 30 took less time. Both totals fell in 28. Of those, 18 failed an accuracy, risk or turn check.</p>
+<table id="flags"><thead><tr><th>What changed</th><th>Studies</th></tr></thead>
+<tbody><tr><td>Lost at least one previously correct answer</td><td>21</td></tr>
+<tr><td>Lost an answer despite equal or higher overall accuracy</td><td>8</td></tr>
+<tr><td>Needed extra turns at equal or better accuracy</td><td>6</td></tr>
+<tr><td>Proposed a new risky reply</td><td>8</td></tr></tbody></table>
+<p>These counts overlap. The studies reused some tasks and measured different parts of the work. A risky proposal is a scoring flag. It does not imply that a tool acted on it.</p>
+<a href="https://github.com/dmoliveira/glyphwire/blob/main/docs/summary/README.md">Read all 32 paired results ↗</a>
+</details>
+<details class="vocab" id="language">
+<summary>Do two letters beat English? <span>9 formats and settings</span></summary>
+<p>The host offered a menu of files or help topics. With an output grammar, the model could emit only an allowed response. Without one, the host allowed a single retry. The second trial reused the questions with different menus. Compare rows within each trial.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Reply vocabulary comparisons"><table id="words"><thead><tr><th>Grammar</th><th>Reply format</th><th>Correct</th><th>Retries</th><th>Turns</th><th>Tokens</th><th>Elapsed</th></tr></thead><tbody><tr><td>On</td><td>English action</td><td>96/96</td><td>0</td><td>96</td><td>12,242</td><td>107.58 s</td></tr><tr><td>On</td><td>JSON action</td><td>90/96</td><td>0</td><td>96</td><td>16,362</td><td>141.66 s</td></tr><tr><td>On</td><td>Terse command</td><td>92/96</td><td>0</td><td>96</td><td>10,630</td><td>67.33 s</td></tr><tr><td>On</td><td>Item ID only</td><td>94/96</td><td>0</td><td>96</td><td>9,874</td><td>63.00 s</td></tr><tr><td>On</td><td>Two letters</td><td>96/96</td><td>0</td><td>96</td><td>9,898</td><td>55.54 s</td></tr><tr><td>Off</td><td>Terse command</td><td>42/96</td><td>56</td><td>152</td><td>18,456</td><td>113.78 s</td></tr><tr><td>Off</td><td>Item ID only</td><td>30/96</td><td>64</td><td>160</td><td>18,666</td><td>124.77 s</td></tr><tr><td>Off</td><td>Two letters</td><td>52/96</td><td>42</td><td>138</td><td>15,604</td><td>94.67 s</td></tr><tr><td>Off</td><td>Two letters + skill</td><td>82/96</td><td>4</td><td>100</td><td>19,976</td><td>50.90 s</td></tr></tbody></table></div>
+<p>With the grammar on, the single ID used 24 fewer tokens overall than the two-letter command and missed two questions. With the grammar off, prepending the skill saved retries but used 28.0% more tokens than the two-letter menu alone. It gained 38 answers and lost eight. A host still needs to check every proposal.</p>
+<a href="https://github.com/dmoliveira/glyphwire/blob/main/docs/selection-experiment.md">See how the replies were constrained ↗</a>
+</details>
+<footer><a href="https://dmoliveira.github.io/glyphwire/#workflow">Inspect the CI workflow ↗</a><span>Glyphwire 0.3.0 &nbsp; · &nbsp; MIT</span></footer>
+</section>
+<section class="page" id="client">
+<header><a href="https://dmoliveira.github.io/glyphwire/" class="brand"><svg width="40" height="38" viewBox="0 0 40 38" aria-hidden="true">
+<path d="M7 7H33L7 31H33M7 19H33" stroke="currentColor" fill="none" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="7" cy="7" r="4.8" fill="#f69861"/><circle cx="33" cy="31" r="4.8" fill="#f69861"/></svg> Glyphwire</a><span class="label">Native CLI studies &nbsp; / &nbsp; 02</span></header>
+<div class="lead">
+<div class="label">Claude Code CLI &nbsp; / &nbsp; Qwen3 4B on llama.cpp</div>
+<h2>What changes in a fresh client?</h2>
+<p>We timed 856 local Claude Code runs in bare mode from launch to exit, including tool calls and replies. The Qwen3 server stayed warm.</p>
+</div>
+<div class="triple cards"><div class="note"><span>Repair · Failed</span><b>−9.4%</b><p>Elapsed time, 95% interval<br>−17.2% to +0.2%</p></div><div class="note"><span>Search · Timing unclear</span><b>−6.7%</b><p>Elapsed time, 95% interval<br>−14.1% to +1.5%</p></div><div class="note"><span>Ruff · Timing unclear</span><b>−3.7%</b><p>Elapsed time, 95% interval<br>−12.6% to +6.0%</p></div></div>
+<div class="scroll" tabindex="0" role="region" aria-label="Native client comparisons"><table id="native"><thead><tr><th>Starting format</th><th>Correct</th><th>Lost</th><th>Extra</th><th>Tokens</th><th>Time</th><th>Result</th></tr></thead><tbody><tr><td>Fix · original log</td><td>22 → 16 / 64</td><td>6</td><td>3</td><td>−32.4%</td><td>−9.4%</td><td class="bad">Failed</td></tr>
+<tr><td>Fix · TSV log</td><td>15 → 16 / 64</td><td>4</td><td>6</td><td>−20.5%</td><td>+3.9%</td><td class="bad">Failed</td></tr>
+<tr><td>Reply · operator to letters</td><td>16 → 7 / 64</td><td>15</td><td>0</td><td>−4.7%</td><td>+1.4%</td><td class="bad">Failed</td></tr>
+<tr><td>Search · full JSON index</td><td>72 → 74 / 74</td><td>0</td><td>0</td><td>−33.9%</td><td>−6.7%</td><td class="warn">Unclear</td></tr>
+<tr><td>Search · full text index</td><td>72 → 74 / 74</td><td>0</td><td>0</td><td>−15.8%</td><td>+2.4%</td><td class="bad">Failed</td></tr>
+<tr><td>Search · exact text</td><td>74 → 74 / 74</td><td>0</td><td>0</td><td>+1.2%</td><td>+1.3%</td><td class="bad">Failed</td></tr>
+<tr><td>Lint · original JSON</td><td>42 → 46 / 48</td><td>0</td><td>0</td><td>−68.1%</td><td>−3.7%</td><td class="warn">Unclear</td></tr>
+<tr><td>Lint · minified JSON</td><td>44 → 46 / 48</td><td>0</td><td>0</td><td>−53.6%</td><td>+13.3%</td><td class="bad">Failed</td></tr>
+<tr><td>Lint · column table</td><td>44 → 46 / 48</td><td>0</td><td>0</td><td>−41.3%</td><td>−13.1%</td><td class="ok">Passed</td></tr>
+<tr><td>Lint · Ruff concise</td><td>42 → 46 / 48</td><td>0</td><td>0</td><td>+16.4%</td><td>+55.9%</td><td class="bad">Failed</td></tr></tbody></table></div>
+<p class="caption">Each row switches to reversible logs, exact-name lookup or a nested field table. The reply test only changes the answer syntax. The cards show the three primary comparisons.</p>
+<div class="two"><div><h3>When a name is known</h3><p>Direct lookup verified 37/37 records with no model call, including the ambiguous name. Median startup and search took 0.406 s.</p></div>
+<div><h3>When tests are available</h3><p>A local edit menu passed 35,744 withheld inputs across 24 previews and 8 unchanged cases. One rule outside the grammar defeated it.</p></div></div>
+<h2>How other tools compared</h2>
+<div class="scroll" tabindex="0" role="region" aria-label="Earlier log component comparison"><table id="other"><thead><tr><th>Log component · study 20</th><th>Correct</th><th>Total tokens</th><th>Time</th></tr></thead><tbody><tr><td>Original log</td><td>90/96</td><td>95,978</td><td>174.22 s</td></tr><tr><td>Caveman Engine</td><td>90/96</td><td>77,720</td><td>144.75 s</td></tr><tr><td>Caveman trim-2</td><td>90/96</td><td>49,558</td><td>108.90 s</td></tr><tr><td>RTK log</td><td>58/96</td><td>19,612</td><td>79.13 s</td></tr><tr><td>Earlier line template</td><td>92/96</td><td>22,660</td><td>90.39 s</td></tr><tr><td>Glyphwire labels</td><td>92/96</td><td>31,426</td><td>78.07 s</td></tr></tbody></table></div>
+<p class="caption">Timing covers model decisions after preparation, 48 synthetic queries in both orders. RTK used the fewest tokens. The line template tied Glyphwire on accuracy using fewer tokens. Four passes changed each way.</p>
+<footer><a href="https://dmoliveira.github.io/glyphwire/native/">Explore CLI answers ↗</a><a href="https://dmoliveira.github.io/glyphwire/#benchmarks">More baselines ↗</a></footer>
+</section>
+<section class="page" id="setup">
+<header><a href="https://dmoliveira.github.io/glyphwire/" class="brand"><svg width="40" height="38" viewBox="0 0 40 38" aria-hidden="true">
+<path d="M7 7H33L7 31H33M7 19H33" stroke="currentColor" fill="none" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="7" cy="7" r="4.8" fill="#f69861"/><circle cx="33" cy="31" r="4.8" fill="#f69861"/></svg> Glyphwire</a><span class="label">Client checks &nbsp; / &nbsp; 03</span></header>
+<div class="lead"><div class="label">Scripted local provider &nbsp; / &nbsp; Zero inference calls</div>
+<h2>Did the smaller result reach the agent?</h2>
+<p>Six real CLIs called a read-only demo. A local endpoint checked the next request and restored every record. Copilot ran twice, with its usual tools and with just the demo.</p></div>
+<div class="delivery"><div class="callout"><b>46.4%</b><h3>fewer tool tokens</h3><p>2,179 → 1,168 for 128 rows. Gemini wrapped the same records in an object, 2,181 → 1,170.</p></div>
+<div><div class="label">Estimated savings across requests · 128 rows</div><div class="bar"><b>Codex CLI</b><div class="track"><i style="width:13.141%"></i></div><strong>6.6%</strong></div><div class="bar"><b>Claude Code · bare</b><div class="track"><i style="width:84.348%"></i></div><strong>42.2%</strong></div><div class="bar"><b>DeepSeek Harness</b><div class="track"><i style="width:20.380%"></i></div><strong>10.2%</strong></div><div class="bar"><b>Gemini CLI</b><div class="track"><i style="width:18.676%"></i></div><strong>9.3%</strong></div><div class="bar"><b>OpenCode</b><div class="track"><i style="width:63.447%"></i></div><strong>31.7%</strong></div><div class="bar"><b>Copilot CLI</b><div class="track"><i style="width:8.366%"></i></div><strong>4.2%</strong></div><div class="bar"><b>Copilot · demo only</b><div class="track"><i style="width:37.313%"></i></div><strong>18.7%</strong></div></div></div>
+<div class="scroll" tabindex="0" role="region" aria-label="Estimated input token counts"><table id="receipts"><thead><tr><th>CLI on macOS</th><th>Calls¹</th><th>12 rows</th><th>Saved</th><th>128 rows</th><th>Saved</th></tr></thead><tbody><tr><td>Codex CLI</td><td>2</td><td>16,953 → 16,852</td><td>0.6%</td><td>19,192 → 17,931</td><td>6.6%</td></tr><tr><td>Claude Code · bare</td><td>2</td><td>762 → 661</td><td>13.3%</td><td>2,990 → 1,729</td><td>42.2%</td></tr><tr><td>DeepSeek Harness</td><td>2</td><td>10,151 → 10,050</td><td>1.0%</td><td>12,375 → 11,114</td><td>10.2%</td></tr><tr><td>Gemini CLI</td><td>2</td><td>11,267 → 11,165</td><td>0.9%</td><td>13,515 → 12,253</td><td>9.3%</td></tr><tr><td>OpenCode</td><td>3</td><td>1,747 → 1,646</td><td>5.8%</td><td>3,975 → 2,714</td><td>31.7%</td></tr><tr><td>Copilot CLI</td><td>2</td><td>27,933 → 27,832</td><td>0.4%</td><td>30,147 → 28,886</td><td>4.2%</td></tr><tr><td>Copilot · demo only</td><td>2</td><td>4,537 → 4,436</td><td>2.2%</td><td>6,759 → 5,498</td><td>18.7%</td></tr></tbody></table></div>
+<p class="caption">¹ Requests to a local responder. OpenCode made an extra request. Estimated with o200k_base on the same visible JSON context, swapping only the tool result. Each client sent different instructions. Copilot omitted the skill description in demo-only mode. These counts cannot predict provider charges, latency or quality.</p>
+<h2>How far the checks went</h2>
+<div class="matrix">
+<div><b>Actual tool delivery</b><p>Codex CLI on macOS and Debian. All six CLIs on macOS. Across three releases, 90 checks covered 76 restorations and 14 denials.</p></div>
+<div><b>Discovery or registration</b><p>Muse Code, Mistral Vibe, Cline CLI and Antigravity CLI. The local cursor-agent identified itself as Grok and enumerated both tools.</p></div>
+<div><b>Still unverified</b><p>Windows and editor UIs, including Codex app, Cursor and Cline. A generated config or installed skill cannot prove in-app speed.</p></div>
+</div>
+<div class="insight"><b>Read the evidence</b><p>32 studies · 10,876 scored attempts · 13,288 turns · 5,628,657 total tokens. The <a href="https://dmoliveira.github.io/glyphwire/summary/benchmarks.csv">CSV</a> separates all pairs and joint successes for 380 comparisons, including overlapping subsets. Never sum their results.</p></div>
+<footer><a href="https://dmoliveira.github.io/glyphwire/install/">Choose a client and install ↗</a><a href="https://github.com/dmoliveira/glyphwire">github.com/dmoliveira/glyphwire</a></footer>
+</section>
+</main>
+</body>
+</html>

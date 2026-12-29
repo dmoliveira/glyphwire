@@ -1,6 +1,6 @@
 # Install Glyphwire
 
-[Select a host and copy commands](https://dmoliveira.github.io/glyphwire/install/) · [Downloads and checksums](https://github.com/dmoliveira/glyphwire/releases/tag/v0.2.1) · [Protocol](protocol.md)
+[Select a host and copy commands](https://dmoliveira.github.io/glyphwire/install/) · [Downloads and checksums](https://github.com/dmoliveira/glyphwire/releases/tag/v0.3.0) · [Protocol](protocol.md)
 
 A **skill** teaches the agent how to reply to an explicit menu. A **tool adapter** changes selected tool data before the agent reads it. You can use them independently. Neither rewrites your natural-language prompt or installs a global interception hook.
 
@@ -9,7 +9,7 @@ A **skill** teaches the agent how to reply to an explicit menu. A **tool adapter
 Run in your own project root. The full installation uses [uv](https://docs.astral.sh/uv/guides/tools/) and Python 3.11 or newer. The demo is scripted and offline. The first token-counting command may download public tokenizer vocabularies.
 
 ```sh
-uv tool install "glyphwire[tokens] @ https://github.com/dmoliveira/glyphwire/releases/download/v0.2.1/glyphwire-0.2.1-py3-none-any.whl"
+uv tool install "glyphwire[tokens] @ https://github.com/dmoliveira/glyphwire/releases/download/v0.3.0/glyphwire-0.3.0-py3-none-any.whl"
 glyphwire demo
 glyphwire install codex --dry-run
 glyphwire install codex
@@ -21,10 +21,10 @@ Prefer one target. For Claude Code use `glyphwire install claude`. For an additi
 **Only need the skill?** Run this once without keeping a CLI on your PATH.
 
 ```sh
-uvx --from https://github.com/dmoliveira/glyphwire/releases/download/v0.2.1/glyphwire-0.2.1-py3-none-any.whl glyphwire install codex
+uvx --from https://github.com/dmoliveira/glyphwire/releases/download/v0.3.0/glyphwire-0.3.0-py3-none-any.whl glyphwire install codex
 ```
 
-**Already have Python?** Download [glyphwire.pyz](https://github.com/dmoliveira/glyphwire/releases/download/v0.2.1/glyphwire.pyz). Replace the path with its download location, or put it in your project and run the following. On Windows a Python 3.11+ launcher can use `py -3` in place of `python3`. No Python packages are required for these commands.
+**Already have Python?** Download [glyphwire.pyz](https://github.com/dmoliveira/glyphwire/releases/download/v0.3.0/glyphwire.pyz). Replace the path with its download location, or put it in your project and run the following. On Windows a Python 3.11+ launcher can use `py -3` in place of `python3`. No Python packages are required for these commands.
 
 ```sh
 python3 glyphwire.pyz demo
@@ -36,11 +36,11 @@ python3 glyphwire.pyz doctor cursor
 For a library and the optional token counters in an existing virtual environment, use pip. The package is distributed through GitHub Releases. The version is pinned in the link.
 
 ```sh
-python -m pip install "glyphwire[tokens] @ https://github.com/dmoliveira/glyphwire/releases/download/v0.2.1/glyphwire-0.2.1-py3-none-any.whl"
+python -m pip install "glyphwire[tokens] @ https://github.com/dmoliveira/glyphwire/releases/download/v0.3.0/glyphwire-0.3.0-py3-none-any.whl"
 python -m glyphwire demo
 ```
 
-**No Python?** Download the [skill ZIP](https://github.com/dmoliveira/glyphwire/releases/download/v0.2.1/glyphwire-skill.zip). Extract the included `glyphwire` directory under your host’s skills directory. For example, Codex should see `.agents/skills/glyphwire/SKILL.md`. Preserve the included `agents/openai.yaml` for Codex. For Claude Code add `disable-model-invocation: true` to the YAML header to match the installed version. A manual copy is unmanaged, so the installer will leave it alone.
+**No Python?** Download the [skill ZIP](https://github.com/dmoliveira/glyphwire/releases/download/v0.3.0/glyphwire-skill.zip). Extract the included `glyphwire` directory under your host’s skills directory. For example, Codex should see `.agents/skills/glyphwire/SKILL.md`. Preserve the included `agents/openai.yaml` for Codex. For Claude Code add `disable-model-invocation: true` to the YAML header to match the installed version. A manual copy is unmanaged, so the installer will leave it alone.
 
 ### Node.js skill only
 
@@ -65,11 +65,11 @@ The wheel, standalone script and full MCP demo were exercised on macOS arm64 wit
 | [Claude Code](https://code.claude.com/docs/en/skills) | `claude` | `.claude/skills` | CLI 2.1.358 connected and delivered both demo sizes to a local scripted provider in bare mode. Explicit invocation verified on disk. |
 | [Antigravity](https://antigravity.google/docs/skills/) | `antigravity` | `.agents/skills` | `agy` 1.6.4 listed the stdio server as enabled. Editor untested. |
 | [Cursor](https://cursor.com/docs/context/skills) | `cursor` | `.agents/skills` | Installed `cursor-agent` identified itself as Grok 2.0.21 (unified) and listed both tools. Cursor desktop untested. |
-| [GitHub Copilot](https://docs.github.com/en/copilot/concepts/customizations/agent-skills) | `copilot` | `.agents/skills` | CLI 1.0.129 discovered the skill and registered the two permitted tool names. No completion requested. |
+| [GitHub Copilot](https://docs.github.com/en/copilot/concepts/customizations/agent-skills) | `copilot` | `.agents/skills` | CLI 1.0.129 discovered the skill, registered the demo and delivered both fixture sizes in two tool configurations. A local provider supplied scripted replies. |
 | [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/skill/skill-filesystem/README.md) | `deepseek` | `.agents/skills` | Filesystem provider 0.4.0-rc.1 loaded the skill. The headless CLI included it in its model request and delivered both demo sizes to a local scripted provider. |
 | [Muse Code](https://meta-models.github.io/muse-code-sdk/1.5/guides/extend/skills/) | `muse` | `.agents/skills` | CLI 1.5.5 validated and listed the project skill and registered the demo in an isolated user home. |
-| [OpenCode](https://opencode.ai/docs/skills/) | `opencode` | `.agents/skills` | CLI 2.6.7 read the v2 config, listed the project skill and connected. Wait for project initialization before inspecting status. |
-| [Gemini CLI](https://geminicli.com/docs/cli/skills/) | `gemini` | `.agents/skills` | CLI 0.74.1 enabled the skill and connected to the demo in a trusted temporary project. |
+| [OpenCode](https://opencode.ai/docs/skills/) | `opencode` | `.agents/skills` | CLI 2.6.7 listed the project skill, connected and delivered both sizes through a local server. Wait for project initialization before inspecting status. |
+| [Gemini CLI](https://geminicli.com/docs/cli/skills/) | `gemini` | `.agents/skills` | CLI 0.74.1 included the skill and delivered both object-wrapped sizes from a trusted temporary project. |
 | [Cline](https://docs.cline.bot/customization/skills) | `cline` | `.cline/skills` | Native project path. Editor untested. |
 | [Cline CLI](https://github.com/cline/cline) | `cline-cli` | `.cline/skills` | CLI 3.0.77 registered and removed the nested stdio transport. Skill discovery untested. |
 | [Mistral Vibe](https://docs.mistral.ai/vibe/code/cli/skills) | `vibe` | `.agents/skills` | Vibe 3.2.9 loaded the exact skill only in a trusted project. The CLI registered and removed the stdio demo. |
@@ -104,11 +104,13 @@ If your host accepts a [stdio MCP server](https://modelcontextprotocol.io/specif
 **No clone needed.** With the installed CLI, run this from a clean directory. The sample server is included in the package. The first token count can fetch public vocabulary data.
 
 ```sh
-glyphwire selftest
+glyphwire selftest --host codex
 glyphwire config --host codex --demo
 ```
 
-Expect `"status":"pass"`, `"failed_test_id":7`, 183 → 100 `o200k_base` tool-content tokens and zero model calls. The test exchanges initialization, ping, discovery and tool messages through the actual stdio wrapper. It checks the unmodified control and exact restoration. These counts cover just the sample tool text. They exclude model framing and tool schema costs.
+`selftest --host` generates and parses a fresh demo entry, then runs its exact stdio command with a 60-second tokenizer allowance. It keeps the connection open until the final reply, with a 105-second limit for the exchange. It never launches your client or reads existing MCP settings. `client_launched: false` is expected. The standalone `selftest` uses the generic configuration.
+
+Expect `"status":"pass"`, `"failed_test_id":7`, 183 → 100 `o200k_base` tool-content tokens and zero model calls. With `--host gemini` the demo wraps the records inside a JSON object and measures 185 → 102. The test exchanges initialization, ping, discovery and tool messages through the actual stdio wrapper. It checks the unmodified control and exact restoration. These counts cover just the sample tool text. They exclude model framing and tool schema costs.
 
 `config` prints a single proposed entry and leaves settings untouched. Replace `codex` with your client. Merge only the generated server into its existing configuration. Preserve current entries, environment, approval rules, working directory and tools. Use unique names. Refresh the client, check the new server, then ask it to call `original` and `checks`. Both return the same twelve synthetic CI records and the only failure has ID 7. Remove the demo entry when done.
 
@@ -127,7 +129,7 @@ Expect `"status":"pass"`, `"failed_test_id":7`, 183 → 100 `o200k_base` tool-co
 
 The default command uses the installed Python interpreter, which works without your interactive shell's PATH. Use a persistent installation for this. Recreate the entry if you move or remove the environment. Pass `--use-path` only if the client can resolve `glyphwire`. Absolute paths in this output belong in local settings. Never commit credentials or private paths.
 
-**Gemini CLI server names.** Use the default `glyphwire` or a hyphenated alias such as `project-api`. [Gemini's configuration guide](https://geminicli.com/docs/reference/configuration/) warns that underscores in a server alias can cause its permission rules to identify the wrong server. The tool's own name, such as `find_symbol`, is a separate field.
+**Gemini CLI server names.** Use the default `glyphwire` or a hyphenated alias such as `project-api`. [Gemini's configuration guide](https://geminicli.com/docs/reference/configuration/) warns that underscores in a server alias can cause its permission rules to identify the wrong server. Glyphwire rejects underscores in Gemini server aliases. The tool's own name, such as `find_symbol`, is a separate field. The Gemini demo uses `{"checks":[...]}` because 0.74.1 rejected the bare JSON array during validation. Its `selftest --host gemini` reports 185 → 102 tokens. For another server that encounters this behavior, arrange an object result at the source. The demo workaround never changes an existing server's response schema.
 
 ### Use your host’s own format
 
@@ -170,12 +172,13 @@ Replace the server, flags and `jobs` with actual values. Keep the server's old s
 | Policy | Expected data | When to leave it alone |
 |---|---|---|
 | `jobs=labels` | Repeated fixed-width log records with space-separated fields and LF endings. Shares constants, keeps changing labels and tries exact runs. | Unrelated prose, irregular logs and any case that fails your task checks. |
+| `lint=fields` | Arrays of uniformly shaped JSON records with nested keys and shared values. [Diagnostic example](diagnostics.md). | Nested arrays, varying field order, literal dots in keys or a client that requires the original shape. |
 | `events=log` | Adjacent identical lines, including their endings. | Unique lines with no measurable benefit. |
 | `events=jsonl` | One JSON object per line. | A consumer that needs original line bytes or numbers as exact strings. |
 | `checks=json` | JSON objects and arrays with repeated keys. | Raw text signatures or a downstream parser expecting the original layout. |
 | `entries=lookup` | An ID table from a tool that already accepts a single typed `where` condition. Every row is retained. | Missing, ambiguous or invalid hits keep their original text. For just an ID, use `glyphwire lookup` instead. |
 
-The bridge loads the tokenizer in the background. The first eligible result waits up to five seconds by default. Use `glyphwire mcp --startup-wait 15 ...` to adjust this between 0 and 60 seconds. While the counter is unavailable the original response passes through. Run `glyphwire vocab read` to populate the tokenizer cache and `glyphwire selftest` to verify the installation. Keep the bridge alive during a session to amortize startup. `--stats` reports the compacted content counts on stderr. Standard output carries only JSON-RPC.
+The bridge loads the tokenizer in the background. The first eligible result waits up to five seconds by default. Pass `--startup-wait 15` to `glyphwire config` or `glyphwire mcp` before the server separator to adjust this between 0 and 60 seconds. While the counter is unavailable the original response passes through. Run `glyphwire vocab read` to populate the tokenizer cache and `glyphwire selftest` to verify the installation. Keep the bridge alive during a session to amortize startup. `--stats` reports the compacted content counts on stderr. Standard output carries only JSON-RPC.
 
 The bridge pairs request IDs with outgoing `tools/call` names. It edits only one successful, plain [text content block](https://modelcontextprotocol.io/specification/latest/server/tools). Structured content, errors, annotations, multiple blocks and unknown or canceled calls pass unchanged. Ambiguous frames or excess pending requests disable rewriting for that session. This covers newline-delimited local stdio only. Keep the original output available. Never wrap a result whose consumer needs a particular schema, a signature, source formatting, or an exact transcript.
 

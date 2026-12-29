@@ -57,3 +57,21 @@
 1. Use the same real CLI and local model to locate exact names in the existing pinned Python source. Let the model supply its own tool argument. Include absent and ambiguous declarations.
 2. Compare an unfiltered source index, a terse index, an exact text lookup and the released, read-only symbol tool. Measure the installed command separately when a caller already knows the literal name.
 3. Reuse the existing source checks and ordered comparison harness. Keep the CLI repair trial and its failure cases intact. Require the complete navigation matrix and publish the strongest simple control.
+
+## Local expression selection and client coverage
+
+1. Reuse the released 32 repair tasks once each for a separate deterministic check. Recover the visible test pairs from each unmodified and restored log. Try the same four allowed comparisons without providing the expected edit. Check the chosen preview or held source on all unused integers from −128 through 1024. Keep this analysis separate from model scores.
+2. Generate an additional grid over the nine operators and a fixed set of boundary literals. Include ambiguous, missing, stale and underdetermined cases. Show a counterexample where a unique candidate fails an unseen input. Preserve cold process and in-process timings separately. No source file may be written or executed.
+3. Expand local-only, scripted transport checks to Gemini CLI and OpenCode at both sizes. Retain the failing Gemini array control alongside an object-wrapped fixture. Preserve existing releases and verify every client against the new installer before promotion. Re-run desktop-independent tests and release verification from clean macOS and Linux environments.
+
+## Detecting missing alternatives
+
+The first finite-menu trial exposed a false preview with a missing target. Keep its timings and failures as a separate control. Check whether any of the 9,000 expressions allowed by the grammar fits the examples but behaves differently elsewhere. Return an input to check in that case. Do not expand the host’s authorized menu. Verify the optimized search against independent exhaustive enumeration on comparisons, arithmetic, extreme values and indistinguishable expressions. Repeat the same grid and collect the extra tests it asks for. Include a target outside the grammar.
+
+## Combined summary and host coverage
+
+1. Keep the original 29-study viewer fixed. Aggregate the original primary contrasts and all three CLI studies once per study. Include the complete CSV for both all attempts and joint successes, with the two edit subsets retained for the primary inventory. Check every displayed comparison against the saved statistics. Inspect the three-page print layout and the social preview.
+2. Exercise Copilot CLI in an isolated home with a scripted provider. Allow the single read-only fixture in both configurations. Vary the available tools separately. Require the exact result in the next request and check whether the skill description remains. Retain failures and separate transport from inference.
+3. After freezing the Ruff study, add a standalone exact-name lookup control. Validate the 24 original files against the syntax tree without model calls. This post-study check is separate from the model comparisons.
+4. Replay the complete snapshot twice in a private notebook and verify the tables, installed wheel, standalone CLI, release downloads and public Pages assets. Leave external notebook publication on hold.
+5. Check the spreadsheet against all 760 CSV rows, all nine vocabulary settings and the six log components. Keep a separate record of the default-wait client pilot. Verify the notebook once more in a clean Linux guest and compare the hashes of all 64 study files.

@@ -157,6 +157,10 @@ The first command emits messages and a grammar. The second uses a sample reply a
 
 The fresh edit experiment found substantial errors. The stricter example-based validator was added after the study. It **cannot** detect every unsupported request, guarantee semantic correctness or replace code review. Use this adapter for experiments only.
 
+## When choices and tests already exist
+
+Use `glyphwire edit-select < examples/edit-select.json` or `EditSlot(...).select_preview(current, choices, checks)` before calling a model. The host owns all inputs. A unique passing preview can still be a bad change. Keep independent tests, review and permissions in the normal workflow. [See the four decisions and a counterexample](edit-selection.md).
+
 ## Is a translator needed?
 
 For a known menu the host can issue and resolve codes deterministically. A translation model would add a call, a second failure mode and more tokens. Test that design only where the interface starts as unstructured text that the host cannot represent. In any follow-up, charge the translator's input, output, latency, retries and any fallback to the main model. Preserve user instructions and compare the final work against the same tasks without translation. No Luna model or additional translation service was required for this implementation.

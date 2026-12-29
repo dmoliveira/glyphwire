@@ -186,7 +186,7 @@ textarea{display:block;border:1px solid #c0ccc1;background:#fffffa;padding:14px;
 <body>
 <header><a href="../" class="brand"><svg width="40" height="38" viewBox="0 0 40 38" aria-hidden="true">
 <path d="M7 7H33L7 31H33M7 19H33" stroke="currentColor" fill="none" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="7" cy="7" r="4.8" fill="#f69861"/><circle cx="33" cy="31" r="4.8" fill="#f69861"/></svg> Glyphwire</a><div><a href="../">Full report</a><a href="../install/">Install ↗</a></div></header>
+<circle cx="7" cy="7" r="4.8" fill="#f69861"/><circle cx="33" cy="31" r="4.8" fill="#f69861"/></svg> Glyphwire</a><div><a href="../summary/">Results</a><a href="../install/">Install ↗</a></div></header>
 <main>
 <div class="reader">
 <div class="viewport" id="frame">
@@ -331,34 +331,40 @@ textarea{display:block;border:1px solid #c0ccc1;background:#fffffa;padding:14px;
 <aside>
 <div class="kicker">Glyphwire &nbsp; / &nbsp; Research notes</div>
 <h1>Share the <em>results.</em></h1>
-<p>Eleven pages on the trade-off between shorter messages, speed and correct answers. Read the slides here or upload the PDF as a LinkedIn document.</p>
+<p>Eleven slides cover the first 29 studies. The <a href="../summary/">updated tables</a> include three new CLI trials. Share either PDF as a LinkedIn document.</p>
 <a class="primary" download href="glyphwire-linkedin.pdf">Download the carousel <span>PDF ↓</span></a>
-<div class="more"><a href="../assets/social.png" download>Cover image ↓</a><a href="https://github.com/dmoliveira/glyphwire/releases/download/v0.2.1/glyphwire-linkedin-images.zip">All eleven PNGs ↓</a><a href="https://github.com/dmoliveira/glyphwire/releases/download/v0.2.1/glyphwire-brief.pdf">Research brief ↓</a></div>
+<div class="more"><a href="../summary/glyphwire-summary.pdf" download>Tables PDF ↓</a><a href="../assets/social.png" download>Cover image ↓</a><a href="https://github.com/dmoliveira/glyphwire/releases/download/v0.3.0/glyphwire-linkedin-images.zip">All eleven PNGs ↓</a><a href="https://github.com/dmoliveira/glyphwire/releases/download/v0.3.0/glyphwire-brief.pdf">Research brief ↓</a></div>
 <div class="draft"><div><label for="post">Suggested post</label><a download href="linkedin.txt">Save text ↓</a></div>
-<textarea id="post" spellcheck="false" rows="7">I made a tool call slower. The log task took 56% less time.
+<textarea id="post" spellcheck="false" rows="7">My coding agent used 23.9% fewer tokens. It finished 8.7% sooner. It also got slower on 39 of the 96 runs.
 
-I started Glyphwire with a question. Could an AI agent reply “RB” instead of “Read file B” and save time?
+I started Glyphwire to see whether a coding agent could save time by replying “RB” instead of “Read file B”.
 
-That worked for a small menu of choices. The bigger gain came from changing what the agent reads.
+For a small menu of choices, yes. The bigger opportunity was in what the model had to read.
 
-I sent 48 synthetic log queries through the Codex MCP client twice, reversing the order. A local Qwen3 4B model had to find the right ID or say there was no match. Glyphwire moved repeated information into a header and kept the changing labels beside their values.
+I gave a local Qwen3 4B model 48 questions about generated CI jobs. It chose a tool, called it and read the result. I ran each question twice, reversing the order of the formats.
 
-• Total tokens fell from 97,344 to 32,094.
-• Total time fell from 161.27 to 71.00 seconds, including the tool call and conversion.
-• Both formats got 96 of 96 right.
+One format sent the original log. Glyphwire sent repeated fields once and kept the changing labels next to their values.
 
-I repeated it on Qwen2.5 Coder 1.5B. The same inputs produced 58/96 in both formats, with four losses and four gains.
+• Correct answers stayed at 96/96.
+• Total tokens fell from 111,746 to 85,010.
+• Total time fell from 418 to 382 seconds.
+• 57 attempts finished sooner and 39 took longer.
 
-On mixed coding tasks, both agents scored 56/80. The compact version lost eight correct answers, gained eight others and needed ten extra model calls. An accuracy average hid all of that.
+The paired 95% interval for time saved was 4.1% to 13.5%.
 
-What if the model chooses and calls the tool too? I ran 48 CI questions twice using the OpenAI Agents SDK with local Qwen3 4B. Both formats scored 96/96. Across all turns, Glyphwire used 23.9% fewer tokens and took 8.7% less time. It finished sooner on 57 attempts and later on 39.
+Then I asked the same model to propose small Python repairs in a fresh Claude Code process. The compact logs used 32.4% fewer tokens, but the score dropped from 22/64 to 16/64. All the information could be recovered. The model still made different decisions.
 
-Seven of 29 primary comparisons passed every check. The report lets you open individual pairs, see what changed and compare against simple alternatives like CSV.
+Across 32 studies, 28 cut both tokens and time. Only seven passed every check. In eight studies the score stayed level or improved even as the model got some previously correct answers wrong.
 
-These are controlled tests on two local models from one family. The benchmark initiated the Codex reads. I haven’t measured the speed of a hosted Codex model or a full developer session.
+I now compare answers question by question and count retries alongside tokens and time.
 
-Explore the data https://dmoliveira.github.io/glyphwire/
-Try the open-source CLI and MCP adapter https://github.com/dmoliveira/glyphwire
+The slides cover the first 29 studies. The full report includes three more CLI studies and all 10,876 attempts. These are controlled local tests. Hosted model speed and billing are still open questions.
+
+Tables, charts, Excel and CSV
+https://dmoliveira.github.io/glyphwire/summary/
+
+Open-source CLI and MCP adapter
+https://github.com/dmoliveira/glyphwire
 
 Which tool output would you test next?
 

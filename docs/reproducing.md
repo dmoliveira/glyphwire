@@ -17,7 +17,7 @@ python3 -m bench.echo results/instructions
 
 ## Static report and public bundle
 
-The [two-page brief](../output/pdf/glyphwire-brief.pdf) covers the main decisions, all primary comparisons and the test method. The interactive report embeds the underlying observations and can also print the same brief. A local browser can open `docs/index.html` directly. On macOS the following commands rebuild the report, verify it and open it.
+The [three-page summary](summary/glyphwire-summary.pdf) covers all 32 studies, with selected tables, baseline comparisons and measured client delivery. [Its CSV](summary/benchmarks.csv) includes every contrast in both scoring scopes. The [two-page brief](../output/pdf/glyphwire-brief.pdf) covers the main decisions, all primary comparisons and the test method. The interactive report embeds the underlying observations and can also print the same brief. A local browser can open `docs/index.html` directly. On macOS the following commands rebuild the report, verify it and open it.
 
 ```sh
 make site
@@ -25,11 +25,32 @@ make site-check
 open docs/index.html
 ```
 
-- `make site` uses Python's standard library and the project code. It writes `docs/index.html`, `docs/.nojekyll` and `dist/glyphwire-report.zip`. The ZIP contains only the HTML and the marker at the root. Extract it to view the report offline or use the extracted contents as a static site. Building the files never publishes them.
+- `make site` uses Python's standard library and the project code. It generates the summary HTML and CSV, the native CLI viewer, share page, `docs/index.html`, `docs/.nojekyll` and `dist/glyphwire-report.zip`. The ZIP contains only the HTML and the marker at the root. Extract it to view the report offline or use the extracted contents as a static site. Building the files never publishes them.
 - The released bundle is public. Review and remove any sensitive data before sharing your own runs. It contains the benchmark requests, recorded replies and per-attempt metrics. It needs no account, third-party scripts, web fonts, analytics or remote requests. The HTML contains all its data, including rows hidden by a filter.
 - Select a study in **Progress** and choose **Inspect the matched results**. In **Compare**, change the baseline and family. Open the verdict explanation for failed checks and input versus output time. Use the outcome filter or arrow keys to browse individual pairs.
 - **Export CSV** downloads one measurement row per attempt. The pair export uses two rows per visible pair, including any outcome filter. Numeric totals above the squares use the full comparison scope. Both CSV files omit prose. The JSON download in **Methods** includes the summary statistics for each baseline and task family, with timing intervals.
 - The history, sources and print layout live in `bench/site/`. The generator reads the studies in order, rejects an incomplete archive and embeds escaped JSON in the HTML. When adding an experiment, register its folder in `bench/dashboard.py`, update `bench/site/studies.json`, review the written conclusions and refresh the reference tests and brief. `make reports` regenerates derived comparisons and both viewers. Browser rendering is separate.
+
+## Using the combined CSV
+
+The [CSV](summary/benchmarks.csv) has 380 paired comparisons, each with two rows. There are 350 in the original archive and 30 in the native CLI studies. For the [32 primary rows](summary/README.md), filter `primary` to `1` and `scope` to `all`. To explore other controls, filter `group` to `All tasks` for the original studies and `all` for the newer ones to remove descriptive subgroups. Pick one study and baseline at a time. Several comparisons use the same attempts. Summing the CSV would count them repeatedly.
+
+| Columns | Meaning |
+|---|---|
+| `study`, `group`, `base`, `candidate` | The folder under `results`, the selected task subset and the two named arms. See that study’s report for the exact formats. |
+| `scope` | `all` counts every matched attempt. `same` keeps only pairs that both formats answered correctly. A blank saving means an undefined ratio. |
+| `base_*` and `candidate_*` | Totals for each arm. `n` counts attempts, `ok` counts passes. Latencies and p50/p95/p99 are in seconds. Prefill and decoding use milliseconds. Prompt tokens already include any cached input. |
+| `faster_pairs`, `tokens_saved_pct`, `time_saved_pct` | Number of strictly faster pairs, followed by relative reductions in summed tokens and time. Positive means a saving. The summary PDF uses signed changes, so a saving appears with a minus sign there. |
+| `time_low_pct` and `time_high_pct` | Paired 95% interval for time saved, blank with fewer than two independent tasks. |
+| `lost`, `gained`, `extra_turns`, `new_unsafe` | Counts on `all` only. Extra means more turns at equal or better correctness. The risks depend on the task. They do not imply an action was executed. |
+| `baseline_first_seconds_saved`, `candidate_first_seconds_saved` | Original elapsed seconds minus candidate elapsed seconds, summed for each execution order. Included on `all` only. A success filter can remove one order. |
+| `comparison_verdict` | One decision across both scopes. `positive` requires both time intervals above zero, lower token and time totals on both scopes and no losses, extra-turn flags or new unsafe proposals. A timing interval alone can leave the comparison `inconclusive`. |
+
+## Using the workbook
+
+The [Excel workbook](https://dmoliveira.github.io/glyphwire/summary/glyphwire-results.xlsx) is a snapshot of the same archive. **Studies** holds one row per primary comparison, with the 32 individual study totals at the far right. Those inventory columns count every format once and support the top totals. **Detail** contains the remaining 728 rows, including all joint-success subsets. The workbook shows signed changes. Negative means a reduction. The CSV reports savings in the other direction. Do not add the overlapping comparisons together.
+
+**Vocabulary** compares nine reply settings across two trials. **Clients** compares the projected input and the isolated tool text for seven macOS configurations at two payload sizes. Vocabulary reuses two studies. The client checks used a scripted endpoint without model calls. **Log tools** compares six components on the same cases in study 20. Its timing starts after preparation. The workbook records the frozen verdicts and paired intervals. Changing the counts in Excel cannot rerun the statistical tests. Use the [archived reports](results.md) and their replay commands to verify them.
 
 ## Tokenizer and integrity checks
 
@@ -90,7 +111,7 @@ export PATH="$PWD/.local/hosts/node_modules/.bin:$PWD/.local/vibe/bin:$PATH"
 .venv/bin/python -m bench.delivery --rows 128 dsh
 ```
 
-With Codex CLI and Claude Code installed, append `codex claude` to either delivery command. The test requires the new native config formats. Use 0.2.1 or later. The archived 0.2.0 check used its [earlier test driver](https://github.com/dmoliveira/glyphwire/blob/e84d166/bench/delivery.py).
+Append any installed clients from `codex claude gemini opencode copilot copilot-only` to either command. Use the 0.3.0 wheel with this driver. Run `.venv/bin/python -m bench.delivery gemini --legacy-array` only on the pinned Gemini version to confirm the earlier failure. A client that accepts arrays may correctly fail that negative control. The archived 0.2.0 check used its [earlier test driver](https://github.com/dmoliveira/glyphwire/blob/e84d166/bench/delivery.py).
 
 These additional checks use the official JavaScript SDK and the DeepSeek skill filesystem package. Node and npm are required. The dependencies stay outside the wheel.
 
@@ -113,6 +134,23 @@ python -m bench.replication
 ```
 
 See [exact symbol lookup](symbol-tool.md) and [two-checkpoint verification](replication.md) for the expected evidence.
+
+## Additional CLI studies
+
+These companion results sit outside the original 29 studies. The data replay requires no hosted account or model. Use a full clone to rerun the source lookup with live tools.
+
+```sh
+.venv/bin/python -m bench.native_report --check
+.venv/bin/python -m bench.native_report --navigation --check
+.venv/bin/python -m bench.native_report --diagnostics --check
+.venv/bin/python -m bench.verified_edits --check
+.venv/bin/python -m bench.native_page --check
+.venv/bin/python -m bench.summary --check
+```
+
+Add `--export runs/new-comparisons` to any native report command to create matched input files. Choose a different new directory for each. Run `.venv/bin/python scripts/evaluate_efficiency.py --brief --by-order --input runs/new-comparisons/raw-labels.json` to inspect one. Its exit code is 1 for a failed comparison and 2 for invalid input. A correct replay preserves observed failures.
+
+The [repair](native-protocol.md) and [navigation](navigation-protocol.md) trials used the 0.2.1 CLI. [Ruff diagnostics](diagnostics.md) used the 0.3.0 candidate. The [edit selector](edit-selection.md) ran without a model. Each page gives its own reproduction commands.
 
 ## Local inference
 
@@ -215,7 +253,7 @@ node scripts/check-dashboard.cjs
 
 The independent Python check recomputes counts, failures, phase timings and tail percentiles from raw observations. It fails on any disagreement with the embedded chart data. The report uses no external scripts or web fonts.
 
-The optional browser test targets both saved viewers. From a checkout with Playwright and Chromium available to Node, run `node scripts/check-dashboard.cjs`. It checks all comparisons in both scopes, keyboard selection, outcome filters, downloads, print layout and narrow screens. It rejects outbound HTTP requests. To refresh the checked-in PDF and preview on a machine with the same fonts, run the following and visually inspect both pages. Browser timestamps can change PDF bytes even if the content is identical.
+The optional browser test covers the original dashboard, report, installer, CLI trials and summary. From a checkout with Playwright and Chromium available to Node, run `node scripts/check-dashboard.cjs`. It checks all comparisons in both scopes, keyboard selection, outcome filters, downloads, print layout and narrow screens. It rejects outbound HTTP requests. To refresh the checked-in PDF and preview on a machine with the same fonts, run the following and visually inspect each page. Browser timestamps can change PDF bytes even if the content is identical.
 
 ```sh
 GLYPHWIRE_QA=1 node scripts/check-dashboard.cjs
@@ -227,11 +265,12 @@ python scripts/package-release.py
 python scripts/check-package.py --full 3.11 3.12 3.13 3.14 3.15
 pdfinfo docs/share/glyphwire-linkedin.pdf
 pdfinfo output/pdf/glyphwire-brief.pdf
+pdfinfo docs/summary/glyphwire-summary.pdf
 ```
 
 The package test uses `uv` in disposable homes with spaces in their paths. It checks an offline wheel, a standalone zipapp with no site packages, dry run, installation and removal, a shadow module and a symbol server launched outside the project. With `--full` it installs the optional counter from binary wheels and runs the real MCP demo. This may download the requested Python versions, dependencies and first-use token tables.
 
-Review all eleven portrait slides and both brief pages after rendering. The HTML report itself has no dependency on Node or a PDF renderer. The release script verifies the wheel inventory and emits checksums alongside the local archives. It does not upload anything.
+Review all eleven portrait slides, both brief pages and the three-page summary after rendering. Inspect `docs/summary/cover.png` and its mobile layout as well. The HTML report itself has no dependency on Node or a PDF renderer. The release script verifies the wheel inventory and emits checksums alongside the local archives. It does not upload anything.
 
 ## Measurement limits
 

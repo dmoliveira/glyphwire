@@ -2,33 +2,45 @@
 
 [Switch sizes in the chart](https://dmoliveira.github.io/glyphwire/install/#delivery) · [Client observations](../results/client-delivery.json) · [Run the check](../bench/delivery.py) · [Live inference results](results.md)
 
-**Yes, for the cases below.** Codex CLI, Claude Code and DeepSeek Harness each launched an actual local tool. A scripted endpoint received the next request, matched it to the correct tool call and checked the exact text. All twelve records in the small demo and all 128 in the larger one could be reconstructed, including the one failed test, ID 7.
+**Yes, for the cases below.** Codex CLI, Claude Code, DeepSeek Harness, Gemini CLI, OpenCode and GitHub Copilot CLI each launched an actual local tool. A scripted endpoint received the next request, matched it to the correct tool call and checked the exact text. All twelve records in the small demo and all 128 in the larger one could be reconstructed, including the one failed test, ID 7.
 
 These tests answer a different question from the [timed CI workflow](workflow.md). They verify what a client would send. The endpoint returned fixed messages and made zero inference calls. The tests cannot establish model accuracy, elapsed time savings or provider charges.
 
 ## How much of a request changes?
 
-Each client sent an initial request and a second one containing the tool reply. A large tool saving can make a small difference across the entire exchange.
+Each client sent an initial request and a second one containing the tool reply. OpenCode also sent a separate request for the title. Its input is included in the estimates. A large tool saving can make a small difference across the entire exchange.
 
+<!-- receipt-table -->
 | Client and setup | 12 records, estimated change | 128 records, estimated change |
 |---|---:|---:|
-| Codex CLI 0.180.0 · macOS arm64 | 16,963 → 16,862 · 0.6% | 19,200 → 17,939 · 6.6% |
-| Claude Code 2.1.358 · bare mode · macOS arm64 | 760 → 659 · 13.3% | 2,990 → 1,729 · 42.2% |
-| DeepSeek Harness 0.4.0-rc.1 · headless · macOS arm64 | 10,151 → 10,050 · 1.0% | 12,377 → 11,116 · 10.2% |
-| Codex CLI 0.180.0 · Debian 13 arm64 VM | 16,793 → 16,692 · 0.6% | 19,029 → 17,768 · 6.6% |
-| **Tool text in isolation** | **183 → 100 · 45.4%** | **2,179 → 1,168 · 46.4%** |
+| Codex CLI 0.180.0 · macOS arm64 | 16,953 → 16,852 · 0.6% | 19,192 → 17,931 · 6.6% |
+| Claude Code 2.1.358 · bare · macOS arm64 | 762 → 661 · 13.3% | 2,990 → 1,729 · 42.2% |
+| DeepSeek Harness 0.4.0-rc.1 · headless · macOS arm64 | 10,151 → 10,050 · 1.0% | 12,375 → 11,114 · 10.2% |
+| Gemini CLI 0.74.1 · macOS arm64 | 11,267 → 11,165 · 0.9% | 13,515 → 12,253 · 9.3% |
+| OpenCode 2.6.7 · macOS arm64 | 1,747 → 1,646 · 5.8% | 3,975 → 2,714 · 31.7% |
+| GitHub Copilot CLI 1.0.129 · macOS arm64 | 27,933 → 27,832 · 0.4% | 30,147 → 28,886 · 4.2% |
+| GitHub Copilot CLI 1.0.129 · demo only · macOS arm64 | 4,537 → 4,436 · 2.2% | 6,759 → 5,498 · 18.7% |
+| Codex CLI 0.180.0 · Debian 13 arm64 | 16,798 → 16,697 · 0.6% | 19,034 → 17,773 · 6.6% |
+<!-- /receipt-table -->
 
-The table uses the 0.2.1 wheel test, run 1 on each platform. Both systems ran on the same physical Mac. Each CLI brings different instructions, tools and history. Claude Code ran with built-in tools disabled in its minimal mode. DeepSeek included the installed project skill. These configurations should never be ranked against one another.
+For the **tool text in isolation** five clients went from 183 to 100 tokens for 12 records and from 2,179 to 1,168 for 128 records. Gemini received the same records inside a JSON object, going from 185 to 102 and from 2,181 to 1,170. At the larger size both forms saved 46.4%.
 
-**Counting method.** Apply the same `o200k_base` tokenizer to compact JSON containing each available `system`, `instructions`, `input`, `messages` and `tools` field. In the filtered run, keep the first request and the entire follow-up fixed, swapping just the serialized tool string for its known original. Sum both requests and calculate the difference. Quoting, escaping and token boundaries in JSON explain why the differences are 101 and 1,261 here, versus 83 and 1,011 for the bare text. The projection excludes transport metadata, cache effects and response generation. Providers can tokenize and frame requests differently.
+The table uses the complete 0.3.0 candidate wheel test on each platform, with a 60-second tokenizer allowance. Both systems ran on the same physical Mac. Each CLI brings different instructions, tools and history. Claude Code ran with built-in tools disabled in its minimal mode. DeepSeek, Gemini and Copilot with its regular tools included the installed skill description in the first request. These configurations should never be ranked against one another.
+
+**Counting method.** Apply the same `o200k_base` tokenizer to compact JSON containing each available `system`, `instructions`, `input`, `messages`, `tools`, `systemInstruction` and `contents` field. In the filtered run, keep the first request and the entire follow-up fixed, swapping just the serialized tool string for its known original. Sum all requests for that path and calculate the difference. Quoting, escaping and token boundaries in JSON explain why the five array clients save 101 and 1,261 here, versus 83 and 1,011 for the bare text. The projection excludes transport metadata, cache effects and response generation. Providers can tokenize and frame requests differently.
 
 The control actually runs the same tool through the same bridge with a different eligible name. The checker requires the original text once in that request and the compact text once in the other. It rejects the wrong call ID, truncation, an error reply, both forms arriving together, extra requests, a missing tool or an invalid final signal. The timing and identifiers generated by clients vary. That is why the calculation changes one string in the same context.
 
 ## What broke during setup?
 
+- **Slow self-test.** An early candidate failed once under heavy load. It passed on retry. That failure had no detailed trace. A separate test delayed the demo server by 13 seconds. Closing input immediately started the ten-second shutdown timer and delivered zero of five replies. The updated test kept input open and verified all five. This changes the diagnostic client only. The bridge used for the timed trials is unchanged.
+- **First-result delay.** A macOS pilot completed 14 of 15 checks at 12 records before Copilot’s demo-only profile missed the exact compact response. The old check could not distinguish a tokenizer fallback from another mismatch. We recorded the [pilot separately](../results/client-pilot.json), added a distinct fallback error, and reran the complete matrix with `--startup-wait 60` on the bridge. This changes only how long the first eligible reply may wait. Normal installations keep the five-second default. The transport tests do not measure speed.
 - **Cold start.** In a fresh Debian home, Codex initially sent a request before the optional server appeared. The CLI's [startup controls](https://developers.openai.com/codex/mcp/) let a project wait for a required server. The test now requires only its demo server. The `--required` option prints this setting. It is off by default because an unavailable required server can interrupt startup.
 - **Permission.** A headless Codex call that needed approval returned an error instead of data. The test keeps this as a negative control. Only the disposable test configuration explicitly permits the read-only `checks` fixture for the positive control. The generated entry never changes approval rules.
 - **Auxiliary request.** DeepSeek also requested a session title. The test turns off that plugin for its temporary profile so exactly two task requests reach the endpoint. It requires the project skill description in the initial request. The [headless profile](https://github.com/deepseek-ai/deepseek-harness) uses a separate local provider overlay and the generated MCP entry.
+- **Gemini refused the old demo.** Gemini CLI 0.74.1 rejected the array in its structured result. The [negative control](../results/gemini-legacy.json) requires that specific error and checks that no records reached the request. `config --host gemini --demo` now asks the bundled server for an object with a `checks` field. The checker requires Gemini’s untrusted-context boundary around the data. External servers keep their own result shapes. See [Gemini CLI MCP settings](https://geminicli.com/docs/tools/mcp-server/).
+- **OpenCode started before the project was ready.** Repeated standalone checks could report an empty tool list. The test waits for the exact demo server and tool in an isolated [OpenCode server](https://opencode.ai/docs/mcp-servers) before launching the task. Its scripted [provider](https://opencode.ai/docs/providers) also receives one tool-free title request. An unexpected extra request fails the check.
+- **Copilot’s tool list affects its prompt.** Copilot CLI 1.0.129 used a [local provider](https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-cli) and a single allowed fixture, `glyphwire(checks)`. Both runs disabled built-in MCP servers. `copilot` kept the other standard tools visible. `copilot-only` set `--available-tools=glyphwire-checks`. In both configurations the demo delivered the expected result, but the second configuration omitted the project skill description. Restricting the tool list can change what the agent can do. Compare original and compact data **within** each configuration.
 - **Configuration shape.** The Cline editor and CLI share a skill directory. Cline CLI 3.0.77 saves a nested stdio transport. Mistral Vibe 3.2.9 uses a TOML array. Both CLIs registered and removed the exact generated command. The Vibe skill manager loaded the project copy only after temporary trust and preserved explicit invocation.
 
 ## Reproduce without a model
@@ -40,13 +52,23 @@ make setup
 . .venv/bin/activate
 export TIKTOKEN_CACHE_DIR="$PWD/.local/bpe"
 glyphwire selftest
-python -m bench.delivery --rows 12 codex claude dsh
-python -m bench.delivery --rows 128 codex claude dsh
+python -m bench.delivery --rows 12 codex claude dsh gemini opencode copilot copilot-only
+python -m bench.delivery --rows 128 codex claude dsh gemini opencode copilot copilot-only
+python -m bench.delivery gemini --legacy-array
 python -m bench.delivery_report
 ```
 
 Use one host name if only one CLI is available. Pass `--cli /absolute/path/to/glyphwire` to test a different installation. The checks use temporary homes, a read-only synthetic task and one loopback-only HTTP listener per case. They run the installed third-party CLIs. A CLI may still make its own background checks. No normal host configuration, project or model credentials are needed. The first tokenizer load can fetch public tables.
 
-The local responder implements only the [Responses streaming events](https://developers.openai.com/api/docs/guides/streaming-responses/) and [Messages streaming events](https://platform.claude.com/docs/en/build-with-claude/streaming) needed here. It supplies a fixed function call and a final text reply. It never forwards a request. The scripts retain counts and statuses. They leave out prompts, headers and paths. A replay can check coverage, counts, relative differences and the published chart. Verifying live delivery again requires the installed clients.
+The local responder implements the parts of the [OpenAI streaming formats](https://developers.openai.com/api/docs/guides/streaming-responses/), [Gemini GenerateContent stream](https://aistudio.google.com/api-reference/generate-content) and [Messages events](https://platform.claude.com/docs/en/build-with-claude/streaming) needed here. It supplies a fixed function call and a final text reply. It never forwards a request. The scripts retain counts and statuses. They leave out prompts, headers and paths. A replay can check coverage, counts, relative differences and the published chart. Verifying live delivery again requires the installed clients.
 
-The archive includes three captures with the 0.2.0 wheel and two with the 0.2.1 candidate, for 54 scripted cases in all. This includes ten deliberate denials. The first version used a manual translation for the DeepSeek overlay. The current version uses the generated entry. Each successful result was observed in the client’s follow-up. The earlier 29 live-model experiments are unchanged.
+## What the archive counts
+
+| Version | macOS | Debian | Exact restorations | Deliberate denials |
+|---|---:|---:|---:|---:|
+| 0.2.0 | 28 | 6 | 28 | 6 |
+| 0.2.1 | 14 | 6 | 16 | 4 |
+| 0.3.0 | 30 | 6 | 32 | 4 |
+| **Total** | **72** | **18** | **76** | **14** |
+
+The first version ran twice on macOS and used a manual translation of DeepSeek’s provider overlay. The current version uses the generated entry. The rejected legacy Gemini array and the partial five-second pilot sit outside these 90 checks. New checks of a published release do not replace or add to the frozen observations. These receipts are independent of the [local model studies](https://dmoliveira.github.io/glyphwire/summary/).

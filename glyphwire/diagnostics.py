@@ -4,6 +4,7 @@ import json
 import math
 import subprocess
 import tempfile
+import threading
 import time
 import tomllib
 
@@ -121,16 +122,61 @@ def _demo_command(host):
     return [spec["command"], *spec["args"]]
 
 
+def _conversation(child):
+    """Keep stdin open through the last reply. EOF starts the bridge's shutdown timer."""
+    replies = bytearray()
+    for frame in _frames():
+        child.stdin.write((dump(frame) + "\n").encode())
+        child.stdin.flush()
+        if "id" not in frame:
+            continue
+        block = child.stdout.readline(MAX_BYTES + 1 - len(replies))
+        if not block:
+            raise BrokenPipeError("demo closed before replying")
+        if len(replies) + len(block) > MAX_BYTES or not block.endswith(b"\n"):
+            raise ValueError("incomplete or oversized reply")
+        replies.extend(block)
+    child.stdin.close()
+    if child.stdout.read(1):
+        raise ValueError("unexpected extra output")
+    return bytes(replies)
+
+
+def _run_demo(cmd, scratch, timeout=105):
+    # A socket selector cannot watch an anonymous pipe on every platform.
+    # A single deadline covers the whole exchange, including a stalled read.
+    with subprocess.Popen(
+        cmd, cwd=scratch, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL
+    ) as child:
+        expired = threading.Event()
+
+        def stop():
+            expired.set()
+            child.kill()
+
+        timer = threading.Timer(timeout, stop)
+        timer.start()
+        try:
+            response = _conversation(child)
+            if child.wait():
+                raise subprocess.CalledProcessError(child.returncode, "glyphwire demo")
+            return response
+        finally:
+            timer.cancel()
+            timer.join()
+            if child.poll() is None:
+                child.kill()
+            if expired.is_set():
+                raise subprocess.TimeoutExpired("glyphwire demo", timeout)
+
+
 def selftest(count, *, host=None):
     # Give tokenization 60 seconds in the diagnostic, independently of client defaults.
     name = dialect(host) if host is not None else "generic"
     cmd = _demo_command(name)
-    request = "".join(dump(r) + "\n" for r in _frames()).encode()
     with tempfile.TemporaryDirectory(prefix="gw-sample-") as scratch:
-        response = subprocess.run(
-            cmd, input=request, cwd=scratch, capture_output=True, timeout=105, check=True
-        )
-    result = verify_exchange(response.stdout, count, envelope=name == "gemini")
+        raw = _run_demo(cmd, scratch)
+    result = verify_exchange(raw, count, envelope=name == "gemini")
     if host is not None:
         result.update(config_host=name, client_launched=False)
     return result

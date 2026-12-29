@@ -22,13 +22,16 @@ from glyphwire.compact import compact, expand_compact
 from glyphwire.fixture import call
 from glyphwire.records import counter
 
+from . import provider_fixtures as pf
 from .batch_fixture import batch
 from .codex_client import _config, isolated
+from .open_client import opencode
 
 TOOL = "mcp__glyphwire__checks"
 PROMPT = "Use the glyphwire checks tool once. Report the failing test ID."
 SKILL = "Use compact action replies when a host supplies a Glyphwire vocabulary."
-HOSTS = ("codex", "claude", "dsh")
+BASE_HOSTS = ("codex", "claude", "dsh")
+HOSTS = (*BASE_HOSTS, "gemini", "opencode", *pf.COPILOT_HOSTS)
 
 
 def dumps(x):
@@ -48,6 +51,10 @@ def text_blocks(content):
 
 def result(host, msg):
     """Only the result linked to our issued tool call counts. Ignore text in other messages."""
+    if host == "gemini":
+        return [pf.gemini_text(msg)]
+    if host in pf.CHAT:
+        return [pf.chat_text(msg, pf.CHAT[host])]
     if host == "codex":
         calls = [x for x in msg["input"] if x.get("type") == "function_call"]
         results = [x for x in msg["input"] if x.get("type") == "function_call_output"]
@@ -78,6 +85,15 @@ def result(host, msg):
 
 
 def offered(host, msg):
+    if host == "gemini":
+        return [
+            f["name"] for tool in msg["tools"] for f in tool.get("functionDeclarations", [])
+        ] == [pf.GEMINI]
+    if host in pf.CHAT:
+        names = [t["function"]["name"] for t in msg["tools"] if "function" in t]
+        if host == "copilot":
+            return len(names) > 1 and names.count(pf.COPILOT) == 1
+        return names == [pf.CHAT[host]]
     for entry in msg["tools"]:
         if host == "codex":
             if entry.get("name") == "mcp__glyphwire" and any(
@@ -90,12 +106,16 @@ def offered(host, msg):
 
 
 class Check:
-    """Two requests per test. Retain counts and the validation result only."""
+    """Two main requests per test. Count any separate OpenCode request too."""
 
     def __init__(self, host, mode, count, rows=12):
         require(
             host in HOSTS
-            and (mode in ("control", "filtered") or (host == "codex" and mode == "denied")),
+            and (
+                mode in ("control", "filtered")
+                or (host == "codex" and mode == "denied")
+                or (host == "gemini" and mode == "legacy-array" and rows == 12)
+            ),
             "unknown test",
         )
         require(rows in (12, 128), "unsupported row count")
@@ -107,13 +127,18 @@ class Check:
         ]
         if rows == 128:
             self.source = batch()
+        if host == "gemini" and mode != "legacy-array":
+            self.source = '{"checks":' + self.source + "}"
         self.filtered = compact(self.source, count).text
         require(
             self.source != self.filtered and expand_compact(self.filtered, "tree") == self.source,
             "fixture changed",
         )
+        records = json.loads(self.source)
+        if host == "gemini" and mode != "legacy-array":
+            records = records["checks"]
         require(
-            [r["test_id"] for r in json.loads(self.source) if r["test_status"] == "failed"] == [7],
+            [r["test_id"] for r in records if r["test_status"] == "failed"] == [7],
             "bad reference",
         )
         self.count = count
@@ -122,25 +147,59 @@ class Check:
         self.error = None
 
     def receive(self, msg):
-        require(self.n < 2 and msg["stream"] is True, "unexpected provider request")
+        require(self.host == "gemini" or msg["stream"] is True, "expected a streaming request")
         surface = dumps(
             {
                 k: msg[k]
-                for k in ("system", "instructions", "input", "messages", "tools")
+                for k in (
+                    "system",
+                    "instructions",
+                    "input",
+                    "messages",
+                    "tools",
+                    "systemInstruction",
+                    "contents",
+                )
                 if k in msg
             }
         )
+        if self.host == "opencode" and not msg.get("tools"):
+            require(
+                "auxiliary_probe" not in self.stats
+                and PROMPT in surface
+                and not any(m["role"] == "tool" for m in msg.get("messages", []))
+                and all(dumps(text)[1:-1] not in surface for text in (self.filtered, self.source)),
+                "unexpected auxiliary request",
+            )
+            self.stats["auxiliary_probe"] = self.count(surface)
+            return "auxiliary"
+        require(self.n < 2, "unexpected provider request")
         if self.n == 0:
             require(PROMPT in surface and offered(self.host, msg), "demo tool or prompt missing")
-            if self.host == "dsh":
-                require(SKILL in surface, "project skill missing from the DeepSeek request")
+            if self.host in pf.COPILOT_HOSTS:
+                self.stats["tool_count"] = len(msg["tools"])
+                self.stats["skill_in_request"] = SKILL in surface
+                require(
+                    self.stats["skill_in_request"] == (self.host == "copilot"),
+                    "unexpected Copilot skill availability",
+                )
+            if self.host in ("dsh", "gemini"):
+                require(SKILL in surface, "project skill missing from the request")
+                self.stats["skill_in_request"] = True
             require(
                 self.source not in surface
-                and dumps(self.source) not in surface
-                and dumps(self.filtered) not in surface,
+                and dumps(self.source)[1:-1] not in surface
+                and dumps(self.filtered)[1:-1] not in surface,
                 "fixture leaked into initial prompt",
             )
             self.stats["first_request_probe"] = self.count(surface)
+        elif self.mode == "legacy-array":
+            pf.gemini_legacy_error(msg)
+            require(
+                all(dumps(text)[1:-1] not in surface for text in (self.filtered, self.source)),
+                "array reached a rejected call",
+            )
+            self.stats["legacy_rejected"] = True
         else:
             texts = result(self.host, msg)
             if self.mode == "denied":
@@ -153,10 +212,19 @@ class Check:
             else:
                 expected = self.filtered if self.mode == "filtered" else self.source
                 other = self.source if self.mode == "filtered" else self.filtered
+
+                def embedded(text):
+                    return dumps(pf.START + text + pf.END) if self.host == "gemini" else dumps(text)
+
+                if self.host == "gemini":
+                    self.stats["untrusted_context"] = True
+                if self.mode == "filtered" and self.source in texts:
+                    raise ValueError("received original result during compaction check")
                 require(
                     texts.count(expected) == 1
-                    and surface.count(dumps(expected)) == 1
-                    and dumps(other) not in surface,
+                    and surface.count(embedded(expected)) == 1
+                    and surface.count(dumps(expected)[1:-1]) == 1
+                    and dumps(other)[1:-1] not in surface,
                     "expected exact tool result once",
                 )
                 require(
@@ -172,7 +240,7 @@ class Check:
                 # Hold the rest of this request fixed. Paths, timestamps and IDs can change between launches.
                 for label, body in [("raw", self.source), ("compact", self.filtered)]:
                     self.stats[label + "_followup_probe"] = self.count(
-                        surface.replace(dumps(expected), dumps(body), 1)
+                        surface.replace(embedded(expected), embedded(body), 1)
                     )
         self.n += 1
         return self.n == 2
@@ -310,14 +378,19 @@ class Local(BaseHTTPRequestHandler):
             )
             msg = json.loads(self.rfile.read(length))
             last = state.receive(msg)
-            generate = responses if state.host == "codex" else anthropic
-            final = "DENIED" if state.mode == "denied" else "ID 7"
-            events = []
-            for seq, event in enumerate(generate(msg["model"], last, final)):
-                if state.host == "codex":
-                    event["sequence_number"] = seq
-                events.append("event: " + event["type"] + "\ndata: " + dumps(event) + "\n\n")
-            payload = "".join(events).encode()
+            if state.host == "gemini":
+                payload = pf.gemini_events(last, rejected=state.mode == "legacy-array")
+            elif state.host in pf.CHAT:
+                payload = pf.chat_events(pf.CHAT[state.host], last, last == "auxiliary")
+            else:
+                generate = responses if state.host == "codex" else anthropic
+                final = "DENIED" if state.mode == "denied" else "ID 7"
+                events = []
+                for seq, event in enumerate(generate(msg["model"], last, final)):
+                    if state.host == "codex":
+                        event["sequence_number"] = seq
+                    events.append("event: " + event["type"] + "\ndata: " + dumps(event) + "\n\n")
+                payload = "".join(events).encode()
         except (ValueError, TypeError, AttributeError, KeyError, IndexError) as exc:
             if not state.error:
                 state.error = str(exc) if type(exc) is ValueError else type(exc).__name__
@@ -333,7 +406,7 @@ class Local(BaseHTTPRequestHandler):
 def host_command(state, url, home, project, env, cli, run):
     """Only connect a local synthetic fixture configured in the disposable home."""
     host = state.host
-    dialect = {"dsh": "deepseek"}.get(host, host)
+    dialect = {"dsh": "deepseek", "copilot-only": "copilot"}.get(host, host)
     target = (
         ("--demo",)
         if state.rows == 12
@@ -347,25 +420,37 @@ def host_command(state, url, home, project, env, cli, run):
             str(Path(__file__).with_name("batch_fixture.py").resolve()),
         )
     )
+    if host == "gemini" and state.rows == 128:
+        target = (*target, "--object")
     flags = ["--required"] if host == "codex" else []
-    config = run(cli, "config", "--host", dialect, *flags, *target)
+    # This is a delivery assertion rather than a latency measurement. A busy host
+    # may need more than the production bridge's five-second tokenizer allowance.
+    config = run(cli, "config", "--host", dialect, "--startup-wait", "60", *flags, *target)
     if host == "dsh":
         overlay = json.loads(config)
         spec = overlay[0]["insert"][0]["config"]
+    elif host == "opencode":
+        spec = json.loads(config)["mcp"]["servers"]["glyphwire"]
     elif host == "codex":
         spec = tomllib.loads(config)["mcp_servers"]["glyphwire"]
         require(spec.get("required") is True, "cold-start readiness missing")
     else:
         spec = json.loads(config)["mcpServers"]["glyphwire"]
-    args = spec["args"]
+    args = spec["command"] if host == "opencode" else spec["args"]
+    tail = ("--object" if host == "gemini" else "fixture") if state.rows == 12 else target[-1]
     require(
-        args[-1] == ("fixture" if state.rows == 12 else target[-1])
-        and args.count("checks=json") == 1,
+        args[-1] == tail and args.count("checks=json") == 1,
         "demo expected",
     )
-    if state.mode == "control":
+    if state.mode == "legacy-array":
+        # Reproduce the old fixture without changing a real server or its permissions.
+        require(args.pop() == "--object", "expected the object-wrapped demo")
+    if state.mode in ("control", "legacy-array"):
         # Same host, tool name and adapter. Do not select the called tool for transformation.
         args[args.index("checks=json")] = "original=json"
+    if host in ("gemini", "opencode", *pf.COPILOT_HOSTS):
+        run(cli, "install", dialect)
+        return [*pf.configure(host, spec, url, home, project, env), PROMPT]
     if host == "codex":
         cmd = [spec["command"], *args]
         text = _config(
@@ -429,7 +514,13 @@ def check(host, mode, cli, rows=12):
     with tempfile.TemporaryDirectory() as tmp, HTTPServer(("127.0.0.1", 0), Local) as server:
         route = "/fixture/" + secrets.token_hex(20)
         url = f"http://127.0.0.1:{server.server_port}{route}"
-        server.endpoint = route + ("/v1/responses" if host == "codex" else "/v1/messages")
+        server.endpoint = route + {
+            "codex": "/v1/responses",
+            "gemini": "/v1beta/models/gemini-2.5-flash:streamGenerateContent",
+            "opencode": "/v1/chat/completions",
+            "copilot": "/v1/chat/completions",
+            "copilot-only": "/v1/chat/completions",
+        }.get(host, "/v1/messages")
         server.state = state
         root = Path(tmp).resolve()
         home, project = root / "home", root / "project"
@@ -445,6 +536,9 @@ def check(host, mode, cli, rows=12):
             DISABLE_TELEMETRY="1",
             DISABLE_AUTOUPDATER="1",
             CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC="1",
+            OPENCODE_DISABLE_AUTOUPDATE="1",
+            OPENCODE_DISABLE_MODELS_FETCH="true",
+            GEMINI_CLI_NO_UPDATE="1",
             NO_COLOR="1",
         )
 
@@ -460,32 +554,40 @@ def check(host, mode, cli, rows=12):
             )
 
         run("git", "init", "-q")
-        version = run(host, "--version").strip().splitlines()[0]
+        binary = "copilot" if host in pf.COPILOT_HOSTS else host
+        version = run(binary, "--version").strip().splitlines()[0]
+        if host in pf.COPILOT_HOSTS:
+            version = version.removeprefix("GitHub Copilot CLI ").removesuffix(".")
         args = host_command(state, url, home, project, env, cli, run)
         thread = threading.Thread(target=server.serve_forever, daemon=True)
         thread.start()
-        try:
-            p = subprocess.run(
-                args,
+
+        def issue(uri=None):
+            return subprocess.run(
+                [*args[:2], "--server", uri, *args[2:]] if uri else args,
                 env=env,
                 cwd=project,
                 stdin=subprocess.DEVNULL,
                 capture_output=True,
                 text=True,
-                timeout=120,
+                timeout=180,
             )
+
+        try:
+            p = opencode(project, env, run, issue) if host == "opencode" else issue()
         finally:
             server.shutdown()
             thread.join(2)
         require(not state.error, state.error)
         require(state.n == 2 and p.returncode == 0, "expected two requests and clean client exit")
-        require(("DENIED" if mode == "denied" else "ID 7") in p.stdout, "missing scripted reply")
+        final = {"denied": "DENIED", "legacy-array": "REJECTED"}.get(mode, "ID 7")
+        require(final in p.stdout, "missing scripted reply")
         return dict(
             host=host,
             version=version,
             mode=mode,
             rows=rows,
-            requests=state.n,
+            requests=state.n + int("auxiliary_probe" in state.stats),
             model_calls=0,
             **state.stats,
         )
@@ -498,15 +600,23 @@ def main():
     p.add_argument(
         "--rows", type=int, choices=[12, 128], default=12, help="Demo or larger synthetic fixture"
     )
+    p.add_argument(
+        "--legacy-array",
+        action="store_true",
+        help="require rejection of the old Gemini demo instead of testing delivery",
+    )
     args = p.parse_args()
+    if args.legacy_array and (args.hosts != ["gemini"] or args.rows != 12):
+        p.error("--legacy-array requires gemini and 12 rows")
     cli = shutil.which(args.cli)
     if not cli:
         p.error("install glyphwire[tokens] or use --cli")
     cli = os.path.abspath(cli)
     for host in args.hosts:
-        if not shutil.which(host):
+        if not shutil.which("copilot" if host in pf.COPILOT_HOSTS else host):
             p.error("missing " + host)
-        for mode in (["denied"] if host == "codex" else []) + ["control", "filtered"]:
+        modes = (["denied"] if host == "codex" else []) + ["control", "filtered"]
+        for mode in ["legacy-array"] if args.legacy_array else modes:
             try:
                 print(dumps(check(host, mode, cli, args.rows)), flush=True)
             except (ValueError, subprocess.SubprocessError, OSError) as exc:

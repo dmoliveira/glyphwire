@@ -1,0 +1,26 @@
+{
+  "layout": "native-cli-v1",
+  "arms": [
+    "raw",
+    "tsv",
+    "labels",
+    "code",
+    "line"
+  ],
+  "seed": 620113,
+  "cases_sha256": "123fd72c1fe9d302bfca2bff51685a0cfb45d050e9d9db0a1c5af4eb4fd6ac01",
+  "client": "2.1.358 (Claude Code)",
+  "adapter": "glyphwire 0.2.1",
+  "model": "Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+  "build": "b13368-7b923e60a",
+  "ctx": 8192,
+  "platform": "Darwin 25.4.0 arm64",
+  "python": "3.12.16",
+  "tiktoken": "0.14.0",
+  "temperature": 0,
+  "generation_seed": 72,
+  "max_tokens": 128,
+  "max_turns": 3,
+  "cache": false,
+  "started": "2026-12-29T06:51:24+00:00"
+}

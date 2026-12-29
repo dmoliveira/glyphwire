@@ -61,6 +61,8 @@ def release(assets):
                 raise ValueError(f"wheel {name} out of date")
         if not z.read(meta + "METADATA").rstrip().endswith(Path("README.md").read_bytes().rstrip()):
             raise ValueError("stale package description")
+    companion = DIST / "glyphwire-native.html"
+    companion.write_bytes(Path("docs/native/index.html").read_bytes())
     images = {
         f"glyphwire-{i:02}.png": (DIST / f"slides/glyphwire-{i:02}.png").read_bytes()
         for i in range(1, 12)
@@ -68,6 +70,10 @@ def release(assets):
     assets.extend(
         [
             wheel,
+            companion,
+            Path("docs/summary/glyphwire-summary.pdf"),
+            Path("docs/summary/benchmarks.csv"),
+            Path("docs/summary/glyphwire-results.xlsx"),
             archive("glyphwire-linkedin-images.zip", images),
             DIST / "glyphwire-report.zip",
             Path("docs/share/glyphwire-linkedin.pdf"),

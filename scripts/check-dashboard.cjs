@@ -7,6 +7,8 @@ const {chromium} = require("playwright");
   const browser = await chromium.launch({headless:true});
   try {
     await require("./check-install.cjs")(browser);
+    await require("./check-native.cjs")(browser);
+    await require("./check-summary.cjs")(browser);
     await require("./check-site.cjs")(browser);
     const page = await browser.newPage({viewport:{width:1340,height:960}});
     const errors = [];

@@ -16,6 +16,10 @@ On 48 separate synthetic log queries, each tested twice through the **Codex MCP 
 
 **Results depend on the model.** With [Qwen2.5 Coder 1.5B on identical inputs](docs/replication.md), the logs scored 58/96 in both formats. Four correct answers were lost and four gained. In the Git test on that model, 31% fewer tokens took almost twice as long.
 
+**[All 32 primary results](docs/summary/README.md)** cover 10,876 scored attempts. Total tokens and elapsed time fell in 28 comparisons. Of those, 18 failed an answer, risk or turn check, three had uncertain timing and seven met every criterion. A pass requires faster and smaller runs, no lost answers, no new unsafe proposals and no extra turns at equal or better accuracy.
+
+**[Summary with tables](https://dmoliveira.github.io/glyphwire/summary/)** · [PDF](docs/summary/glyphwire-summary.pdf) · [Excel](https://dmoliveira.github.io/glyphwire/summary/glyphwire-results.xlsx) · [CSV](https://dmoliveira.github.io/glyphwire/summary/benchmarks.csv) · [Explore 856 native CLI attempts](https://dmoliveira.github.io/glyphwire/native/)
+
 **[Install for your agent](https://dmoliveira.github.io/glyphwire/install/)** · [Explore the evidence](https://dmoliveira.github.io/glyphwire/#client) · [Two-page brief](output/pdf/glyphwire-brief.pdf) · [LinkedIn slides](https://dmoliveira.github.io/glyphwire/share/) · [Release notes](CHANGELOG.md)
 
 ## ⚡ Try it
@@ -23,28 +27,30 @@ On 48 separate synthetic log queries, each tested twice through the **Codex MCP 
 From your project directory, use [uv](https://docs.astral.sh/uv/getting-started/installation/) to install the skill in one command. Substitute your host from the table below.
 
 ```sh
-uvx --from https://github.com/dmoliveira/glyphwire/releases/download/v0.2.1/glyphwire-0.2.1-py3-none-any.whl glyphwire install codex
+uvx --from https://github.com/dmoliveira/glyphwire/releases/download/v0.3.0/glyphwire-0.3.0-py3-none-any.whl glyphwire install codex
 ```
 
 **Want the tool filter too?** Install the CLI with its tokenizer and run a real local stdio test. The test needs no account or model. The first count can download the public tokenizer vocabulary.
 
 ```sh
-uv tool install "glyphwire[tokens] @ https://github.com/dmoliveira/glyphwire/releases/download/v0.2.1/glyphwire-0.2.1-py3-none-any.whl"
-glyphwire selftest
+uv tool install "glyphwire[tokens] @ https://github.com/dmoliveira/glyphwire/releases/download/v0.3.0/glyphwire-0.3.0-py3-none-any.whl"
+glyphwire selftest --host codex
 glyphwire config --host codex --demo
 ```
 
-Expect `"status":"pass"`, 183 → 100 content tokens and failed test ID `7`. The last command **prints** a read-only demo entry. Review and merge it in your host’s MCP settings. It leaves existing connections and permissions untouched.
+Expect `"status":"pass"`, 183 → 100 content tokens and failed test ID `7`. The self-test launches the configured local server without opening your client. The last command **prints** a read-only demo entry. Review and merge it in your host’s MCP settings. It leaves existing connections and permissions untouched.
 
 | Choose the part you want | How to use it |
 |---|---|
 | Teach a model to answer a menu | `glyphwire install codex`, reload the project, then explicitly invoke the skill. It adds instructions and can cost more than it saves. |
 | Shorten named tool results | `glyphwire config --host claude --tool jobs=labels -- /absolute/path/to/server`. Replace the example server and tool with ones you trust. |
 | Check your own data without showing its contents | `glyphwire measure --format labels < jobs.log` reports tokens and local conversion time. It never sends the log to a model. |
+| Compact uniform nested JSON | [`glyphwire measure --format fields < diagnostics.json`](docs/diagnostics.md) estimates savings and checks recovery. Compare against the tool’s own short output. |
+| Check a bounded edit menu | [`glyphwire edit-select < examples/edit-select.json`](docs/edit-selection.md) can ask for a distinguishing test. No source is executed or changed. |
 | Resolve an exact condition | `glyphwire lookup` returns a unique row ID directly. No model call is needed. |
 | Find an exact Python name | [`glyphwire symbols --name Cart src/cart.py`](docs/symbol-tool.md) looks only at files you name. Use `config --host codex --symbols src/cart.py` for a read-only server. |
 
-**Other installation options** · [Node.js](docs/install.md#nodejs-skill-only) · [Copy commands by host](https://dmoliveira.github.io/glyphwire/install/) · [Standalone Python file](https://github.com/dmoliveira/glyphwire/releases/download/v0.2.1/glyphwire.pyz) · [Skill ZIP](https://github.com/dmoliveira/glyphwire/releases/download/v0.2.1/glyphwire-skill.zip) · [pip, removal and checksums](docs/install.md)
+**Other installation options** · [Node.js](docs/install.md#nodejs-skill-only) · [Copy commands by host](https://dmoliveira.github.io/glyphwire/install/) · [Standalone Python file](https://github.com/dmoliveira/glyphwire/releases/download/v0.3.0/glyphwire.pyz) · [Skill ZIP](https://github.com/dmoliveira/glyphwire/releases/download/v0.3.0/glyphwire-skill.zip) · [pip, removal and checksums](docs/install.md)
 
 ## 🧩 Host support
 
@@ -52,14 +58,15 @@ Expect `"status":"pass"`, 183 → 100 content tokens and failed test ID `7`. The
 |---|---|
 | `codex` | On macOS and Debian, Codex CLI discovered the skill, called the demo and delivered the original and compact records. A denied call returned no data. |
 | `claude`, `deepseek` | Claude Code in bare mode and DeepSeek Harness in headless mode delivered both sizes. DeepSeek also included the project skill in the first request. |
-| `gemini`, `opencode` | Gemini CLI and OpenCode v2 discovered the project skill and connected to the MCP demo. |
-| `copilot`, `muse`, `vibe` | GitHub Copilot CLI, Muse Code and Mistral Vibe discovered the skill and registered the demo server. Vibe respected the project trust boundary. |
+| `gemini`, `opencode` | Gemini CLI and OpenCode v2 discovered the skill and delivered both sizes. The Gemini demo uses an object to avoid a rejected array. |
+| `copilot` | GitHub Copilot CLI delivered both sizes with its normal tool list and again with only the demo tool. Only the first profile included the project skill description. |
+| `muse`, `vibe` | Muse Code and Mistral Vibe discovered the skill and registered the demo server. Vibe respected the project trust boundary. |
 | `antigravity`, `cline-cli` | Antigravity CLI listed the demo as enabled. Cline CLI registered and removed the exact stdio command. |
 | `codex-app`, `cursor`, `cline` | Installer paths verified. Desktop applications remain untested. The available `cursor-agent` identified itself as Grok and enumerated both demo tools. |
 
 [Check your host and version](docs/install.md#host-coverage) · [Compare 12 and 128 records](https://dmoliveira.github.io/glyphwire/install/#delivery) · [Read the setup failures and fixes](docs/delivery.md)
 
-**Did the data reach the next turn?** A local scripted endpoint checked the actual requests from Codex, Claude Code and DeepSeek Harness. The 128-record tool result shrank from 2,179 to 1,168 content tokens. The estimated reduction over both requests in the Codex macOS test was 6.6%. Context, tool lists and client mode matter. These checks made zero inference calls and measure delivery only.
+**Did the data reach the next turn?** A scripted local endpoint checked six real CLIs. Over three versions, 76 checks reconstructed every record and 14 deliberate denials returned no records. The 128-record tool result shrank by 46.4%. The estimated reduction across requests was much smaller for clients with longer instructions. These checks made zero inference calls and measure delivery only.
 
 **Cold start in Codex.** If your project depends on the tool from the first turn, `glyphwire config --host codex --demo --required` prints a configuration that waits for it. An unavailable required server can interrupt startup. Tool approval is a separate host decision.
 
@@ -75,6 +82,8 @@ Expect `"status":"pass"`, 183 → 100 content tokens and failed test ID `7`. The
 | [Same routing from terse commands](results/selection/report.md) | 92 → 96 of 96 | 10,630 → 9,898 | 67.33 → 55.54 s |
 | [Mixed coding tasks](results/holdout/report.md) | 56 → 56 of 80 | 27,436 → 29,864 | 78.98 → 69.81 s |
 
+**Does a skill alone work?** On a different menu without an output grammar, prepending the skill improved the score from 52 to 82 of 96 and reduced format retries from 42 to four. It used **28.0% more tokens** and lost eight passes while gaining 38. [Compare the nine settings](https://github.com/dmoliveira/glyphwire/blob/main/docs/summary/README.md#can-the-model-use-a-smaller-vocabulary).
+
 **When the model chose the tool**, the [CI workflow](docs/workflow.md) used 23.9% fewer tokens. The 95% interval for time saved was +4.1% to +13.5%. It finished sooner on 57 pairs and later on 39. Individual waits can grow even when the total falls.
 
 **A tie hid eight lost answers.** The mixed agent also gained eight others and made ten extra calls. An early failure can look fast. Every comparison tracks changed answers, additional turns, unsafe proposals, tail latency and paired successes. There is no overall speedup claim.
@@ -83,7 +92,19 @@ The table uses a warm Qwen3 4B Instruct 2507 Q4_K_M on a busy Apple Silicon Mac.
 
 [![Interactive Glyphwire research report with measured log savings and links to the individual pairs](docs/report-preview.png)](https://dmoliveira.github.io/glyphwire/)
 
-[Compare CSV, TOON, Caveman and RTK components](https://dmoliveira.github.io/glyphwire/#benchmarks) · [Research and attribution](docs/prior-art.md) · [Results and failures](docs/results.md) · [Offline report ZIP](https://github.com/dmoliveira/glyphwire/releases/download/v0.2.1/glyphwire-report.zip)
+[Compare CSV, TOON, Caveman and RTK components](https://dmoliveira.github.io/glyphwire/#benchmarks) · [Research and attribution](docs/prior-art.md) · [Results and failures](docs/results.md) · [Offline report ZIP](https://github.com/dmoliveira/glyphwire/releases/download/v0.3.0/glyphwire-report.zip)
+
+### Fresh CLI processes
+
+[Claude Code in bare mode](https://dmoliveira.github.io/glyphwire/native/) used a **local Qwen3 4B** model. The clock included launch, tool execution, model replies and exit. Each attempt started a fresh client. The inference server stayed warm.
+
+| Question | Finding | Practical use |
+|---|---|---|
+| [Do shorter test logs improve Python repairs?](docs/native-results.md) | Reversible logs cut total tokens 32.4% and lost six correct answers, falling from 22 to 16 of 64. Switching replies to letters scored 7/64. | Keep the original log for these repairs. If tests and edit options are trusted, try a [local preview](docs/edit-selection.md). |
+| [Can a tool find a definition?](docs/navigation.md) | Exact lookup scored 74/74 against 72/74 for the full JSON index. It saved 33.9% of tokens. The timing interval includes a slowdown. | A plain exact-text lookup also scored 74/74 and used slightly fewer tokens. |
+| [What about nested lint results?](docs/diagnostics.md) | The field table cut tokens 68.1% and improved duplicate detection, from 42 to 46 correct replies out of 48 overall. Timing was inconclusive. | Ruff concise was fastest at 42/48. For an exact name, the separate [direct lookup](examples/ruff_lookup.py) got all 24 files right without a model. |
+
+**What about Caveman and RTK?** On the same [96 log decisions](results/labellogs/report.md), Glyphwire scored 92, Caveman Engine and trim-2 scored 90 each, and RTK log scored 58. RTK used the fewest tokens. An earlier line template tied Glyphwire with fewer tokens, but four passes changed in each direction. The test covered these components after preparation. It cannot rank entire products.
 
 ## How it works
 

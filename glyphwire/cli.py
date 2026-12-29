@@ -236,6 +236,15 @@ def main(argv=None):
 
             try:
                 print(dump(selftest(counter(), host=args.host)))
+            except subprocess.TimeoutExpired:
+                parser.exit(
+                    2,
+                    "glyphwire selftest: the local demo timed out waiting for replies or shutdown\n",
+                )
+            except (subprocess.CalledProcessError, BrokenPipeError):
+                parser.exit(
+                    2, "glyphwire selftest: the local demo exited before a clean exchange\n"
+                )
             except (
                 subprocess.SubprocessError,
                 ValueError,

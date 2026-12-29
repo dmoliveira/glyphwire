@@ -76,3 +76,63 @@ class DiagnosticsTests(unittest.TestCase):
         self.assertEqual(verify_exchange(raw, len, envelope=True)["failed_test_id"], 7)
         with self.assertRaises(ValueError):
             verify_exchange(raw, len)
+
+    def test_demo_keeps_input_open_through_the_final_reply(self):
+        from types import SimpleNamespace
+
+        from glyphwire.diagnostics import _conversation
+
+        class Pipe:
+            closed = False
+            messages = []
+            replied = []
+
+            def write(self, data):
+                self.messages.append(json.loads(data))
+
+            def flush(self):
+                pass
+
+            def close(self):
+                self.closed = True
+
+            def readline(self, limit):
+                if self.closed or len(self.messages) not in (1, 3, 4, 5, 6):
+                    raise AssertionError("request or shutdown arrived before a reply")
+                self.replied.append(self.messages[-1]["id"])
+                return b"{}\n"
+
+            def read(self, size):
+                if not self.closed or size != 1:
+                    raise AssertionError("missing clean shutdown")
+                return b""
+
+        channel = Pipe()
+        self.assertEqual(_conversation(SimpleNamespace(stdin=channel, stdout=channel)), b"{}\n" * 5)
+        self.assertEqual(channel.replied, [0, 2, 3, 4, 5])
+
+    def test_demo_rejects_truncation_excess_and_trailing_data(self):
+        from io import BytesIO
+        from types import SimpleNamespace
+
+        from glyphwire._json import MAX_BYTES
+        from glyphwire.diagnostics import _conversation
+
+        for value in [b"{", b"x" * MAX_BYTES + b"\n", b"{}\n" * 6]:
+            with self.assertRaises(ValueError):
+                _conversation(SimpleNamespace(stdin=BytesIO(), stdout=BytesIO(value)))
+        with self.assertRaises(BrokenPipeError):
+            _conversation(SimpleNamespace(stdin=BytesIO(), stdout=BytesIO(b"")))
+
+    def test_demo_deadline_covers_a_blocked_pipe(self):
+        import subprocess
+        import sys
+
+        from glyphwire.diagnostics import _run_demo
+
+        with self.assertRaises(subprocess.TimeoutExpired):
+            _run_demo(
+                [sys.executable, "-I", "-S", "-c", "import sys; sys.stdin.read()"],
+                None,
+                timeout=0.25,
+            )

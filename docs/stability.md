@@ -16,8 +16,20 @@
 
 At zero losses the one-sided binomial bound is `1 − 0.05^(1/n)` for `n` independent opportunities. For 48 independent cases this is about 6.1%. Correlated cases sharing a template can provide even less evidence. A perfect score twice on the same 48 items cannot certify the 2% target.
 
+## What reproduced in 0.3.0
+
+A private notebook replayed the [32-study archive](summary/README.md) twice with Python 3.12 on macOS. Both executions gave identical outputs. A third run on Debian 13 with Python 3.13 on the same physical machine recovered the same 380 comparisons in both scoring scopes. It also verified the checksums of all 32 observation files and 32 summaries. The replay reused recorded timings and answers. It made zero model calls.
+
+| Evidence | What remains open |
+|---|---|
+| The [CI workflow](workflow.md) preserved 96/96 answers and cut tokens by 23.9%. | The lower bound on time saved was 4.1%, below the proposed 10% threshold. There were only 48 distinct queries. |
+| The [Codex MCP log check](../results/logclient/report.md) met the performance criteria on Qwen3 4B. | [Repeating the inputs](replication.md) on Qwen2.5 Coder 1.5B lost four passes and gained four. None of the three cross-model tests passed on both checkpoints. |
+| The [Ruff trial](diagnostics.md) cut tokens by 68.1% and caught more duplicate names. | The timing interval included a slowdown. A duplicate was still missed twice. Ruff concise used fewer tokens. |
+
+The clock boundaries and workloads differ. The intervals apply separately to each paired comparison. They do not correct for multiple comparisons or estimate a general speedup. The next useful test is to freeze one specific workload with a strong simple control and run fresh questions on another model family and less loaded hardware.
+
 ## Current limits
 
-The first studies use one local Qwen3 checkpoint. The coding-model comparison changes scale and training within Qwen. Both use the same busy computer. Timing intervals are conditional on these cases. A Git symbol lookup exercises a real command but the benchmark initiates the tool call. In the [CI test](workflow.md) a model chooses a tool itself. The fixtures contain deliberate faults and end with a job ID. A complete programming task graded by tests remains outstanding. Both the mixed workflow and Git index expose answer regressions hidden by aggregate ties.
+The first studies use one local Qwen3 checkpoint. The coding-model comparison changes scale and training within Qwen. Both use the same busy computer. Timing intervals are conditional on these cases. A Git symbol lookup exercises a real command but the benchmark initiates the tool call. In the [CI test](workflow.md) a model chooses a tool itself. The fixtures contain deliberate faults and end with a job ID. In the [cold CLI trial](native-results.md), a local model used Claude Code to propose a narrowly specified Python edit. Independent checks flagged six lost correct answers under compact logs. The [code navigation companion](navigation.md) uses pinned repository files. A complete repository change independently graded by a project test suite remains outstanding. Both the mixed workflow and Git index expose answer regressions hidden by aggregate ties.
 
 Release only the claims that clear the criteria on their declared workloads. A good result on logs cannot justify claims about arbitrary repositories, edits, provider billing or private reasoning.
