@@ -45,3 +45,9 @@
 1. Keep 0.2.0 artifacts and model evidence unchanged. Add native DeepSeek Harness, Cline CLI and Mistral Vibe entries and an optional Codex readiness setting. Leave permissions under the operator’s control.
 2. Test the new entries with the actual installed clients. Repeat the negative permission control, original data and filtered data at 12 and 128 records. Compare tool content with the estimated effect across both complete request projections. No timing or billing claim follows from these scripted calls.
 3. Verify every distribution again before publishing the updated installer and release. Document both operating systems and the limits of desktop coverage.
+
+## Native client timing
+
+1. Exercise a released, installed wrapper against direct MCP on the same offline task. Use a native CLI in a disposable project with built-in tools disabled, one read-only test tool and a local model. Separate setup probes from scored tasks.
+2. Measure the full process, including startup, tool use and final response. Compare the original logs, a source-native table, reversible logs and compact replies. Predeclare cases and gates before the measured run.
+3. Preserve task-level failures, verify proposed edits without executing any model output and report this study separately from the frozen 29-study archive. Keep client prompts, credentials and private machine state out of the data.
