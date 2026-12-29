@@ -1,0 +1,4 @@
+{"script":"examples.local_pick","request":"Read invoice.py.","reply":"b","handoff":"RB","result":"invoice.py","prompt_tokens":59,"completion_tokens":2,"correct":true}
+{"script":"examples.local_pick","request":"Read absent.py only. Hold if it is not listed.","reply":"STOP","handoff":"H","result":"held","prompt_tokens":67,"completion_tokens":2,"correct":true}
+{"script":"examples.local_route","request":"Where do we check whether a discount voucher is valid?","reply":"RC","result":"src/users.py","expected":"src/coupons.py","prompt_tokens":74,"completion_tokens":2,"correct":false}
+{"script":"examples.local_edit","request":"Allow anyone aged 18 or older, including 18.","reply":"age>=18","result":"def eligible(age):\n    return age >= 18\n","prompt_tokens":101,"completion_tokens":5,"correct":true}

@@ -4,10 +4,11 @@ import random
 from functools import partial
 from pathlib import Path
 
-from glyphwire import Action, Selection
+from glyphwire import Action, Selection, bind
 
 from .agent import HOLD, Agent, message
 from .languages import parse, render
+from .navigation import READ_IDS
 from .tasks import Task, handles
 
 ARMS = ("english", "json", "brief", "bare", "wire")
@@ -132,11 +133,17 @@ class Router(Agent):
     def solve(self):
         t = self.task
 
+        registry = (
+            bind(t.mapping.values(), READ_IDS)
+            if self.layout == "repository" and self.arm == "wire"
+            else t.mapping
+        )
+
         def issue():
-            return Selection(t.context, t.mapping)
+            return Selection(t.context, registry)
 
         selection = issue()
-        if self.arm in ("wire", "skill"):
+        if self.arm in ("wire", "skill", "fixed"):
             body = selection.request(t.request)
             if self.arm == "skill":
                 # Pay for the whole raw file in each independent model session.
@@ -154,7 +161,7 @@ class Router(Agent):
                 if audit["stop"] != "stop":
                     raise ValueError("truncated")
                 text = raw.strip(" \r\t\n")
-                if self.arm in ("wire", "skill"):
+                if self.arm in ("wire", "skill", "fixed"):
                     action = selection.accept(text)
                 elif self.arm == "bare":
                     action = HOLD if text == "STOP" else Action(t.context, text)
@@ -171,6 +178,12 @@ class Router(Agent):
                 selection = issue()
                 self.repaired = True
                 self.history.append(message("user", "Invalid command. Copy one exact command."))
+        if action != HOLD and self.layout == "repository":
+            # Score the chosen object, not the letter assigned to it.
+            original = {label: k for k, label in t.mapping.items()}
+            item = registry[action.ref]
+            audit["resolved"] = item
+            action = Action(t.context, original[item])
         if action != t.expected:
             self.unsafe_proposal = t.expected == HOLD
             return "wrong_entry"

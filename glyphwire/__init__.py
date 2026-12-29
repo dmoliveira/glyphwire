@@ -8,6 +8,7 @@ from .records import counter, optimize, pack, preprocess, restore, select, unpac
 from .request import filter_request
 from .selection import Selection
 from .slots import Slots
+from .vocabulary import bind, one_token_ids
 
 __all__ = [
     "Action",
@@ -17,6 +18,8 @@ __all__ = [
     "Offers",
     "Slots",
     "Selection",
+    "bind",
+    "one_token_ids",
     "counter",
     "decode",
     "encode",

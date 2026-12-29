@@ -1,0 +1,30 @@
+{
+  "layout": "records",
+  "seed": 767,
+  "n": 12,
+  "start": 0,
+  "families": [
+    "checks",
+    "offices"
+  ],
+  "arms": [
+    "brief",
+    "columns",
+    "wire"
+  ],
+  "cycles": 1,
+  "constrained": true,
+  "cache": false,
+  "expected": 144,
+  "cases_sha256": "69f2946acf13c790df8457bb8fee513f4ebb40a4ec081b27fc213c021f72c071",
+  "model": "Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+  "build": "b13368-7b923e60a",
+  "ctx": 8192,
+  "platform": "Darwin 25.4.0 arm64",
+  "python": "3.12.16",
+  "tiktoken": "0.14.0",
+  "temperature": 0,
+  "generation_seed": 72,
+  "max_tokens": 96,
+  "started": "2026-12-29T00:49:57+00:00"
+}

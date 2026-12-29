@@ -37,6 +37,25 @@ print(action.as_dict())
 
 With a backend that supports a compatible grammar, send `request["grammar"]` outside the prompt to limit the allowed response. Otherwise send just the messages, parse strictly and handle invalid output. The grammar shown here uses [llama.cpp GBNF](https://github.com/ggml-org/llama.cpp/blob/master/grammars/README.md). A hosted model may need a different response format. Measure that provider's actual schema and response overhead.
 
+### Choose tokenizer-compatible handles
+
+```sh
+.venv/bin/python -m glyphwire vocab read
+.venv/bin/python -m glyphwire vocab test --encoding o200k_base
+```
+
+The first command computes the intersection for two encodings. A full reply such as `RA` may cost one token even though it includes both an operation and a file handle. The CLI tests complete opcode pairs, not individual characters. `one_token_ids` also accepts a custom local tokenizer counter. Count complete prompts separately because surrounding characters can affect tokenization.
+
+```python
+from glyphwire import Selection, bind, counter, one_token_ids
+
+ids = one_token_ids("read", counter("o200k_base"), counter("cl100k_base"))
+registry = bind(["src/tax.py", "src/invoice.py"], ids)
+pending = Selection("read", registry)
+```
+
+Compile once for a known tokenizer. Only use these IDs for new bindings. `bind` rejects insufficient capacity instead of dropping options. Preserve the original workflow if the task exceeds the codebook. The ordinary fixed commands remain valid even when they take multiple tokens.
+
 ### Optional Codex skill
 
 The repository links `.agents/skills/glyphwire` to [a short instruction file](../skills/glyphwire/SKILL.md). Its [policy](../skills/glyphwire/agents/openai.yaml) disables implicit invocation. In a Codex session opened in this checkout, an explicit test is possible with this prompt.

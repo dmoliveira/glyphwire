@@ -68,7 +68,7 @@ class Agent:
         self.task, self.client, self.count = task, client, count
         self.style, self.format = (
             ARMS[arm]
-            if layout not in ("delta", "expression", "selection", "records")
+            if layout not in ("delta", "expression", "selection", "records", "repository")
             else (arm, "delta")
         )
         self.constrained = constrained

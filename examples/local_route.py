@@ -5,6 +5,7 @@ import argparse
 from bench.local import Local
 from glyphwire import Selection
 
+DEFAULT = "Where do we check whether a discount voucher is valid?"
 FILES = {"A": "src/coupons.py", "B": "src/invoice.py", "C": "src/users.py", "D": "src/stock.py"}
 
 
@@ -21,11 +22,13 @@ def run(client, instruction):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument(
-        "instruction", nargs="?", default="Where do we check whether a discount voucher is valid?"
-    )
-    raw, a, path, usage = run(Local(), p.parse_args().instruction)
+    p.add_argument("instruction", nargs="?", default=DEFAULT)
+    instruction = p.parse_args().instruction
+    raw, a, path, usage = run(Local(), instruction)
     print("Model", raw)
     print("Proposal", a)
     print("Suggested path", path or "held")
     print("Tokens", usage)
+    if instruction == DEFAULT:
+        print("Reference for this demo", FILES["A"])
+        print("Outcome", "matched" if path == FILES["A"] else "missed, no file opened")

@@ -6,11 +6,17 @@ from .actions import Action, decode, encode
 from .delta import edit_frame
 from .records import counter, optimize, pack, restore
 from .request import filter_request
+from .vocabulary import one_token_ids
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="glyphwire")
     commands = parser.add_subparsers(dest="command", required=True)
+    vocab = commands.add_parser("vocab", help="show single-token ID choices across encodings")
+    vocab.add_argument(
+        "operation", choices=["read", "search", "patch", "test", "finding", "choose"]
+    )
+    vocab.add_argument("--encoding", action="append", choices=["o200k_base", "cl100k_base"])
     for name in ("encode", "decode", "pack", "unpack", "edit-prompt", "edit-preview"):
         commands.add_parser(name)
     for name in ("filter", "stream", "request"):
@@ -36,6 +42,20 @@ def main(argv=None):
         return result.text.encode()
 
     try:
+        if args.command == "vocab":
+            encodings = args.encoding or ["o200k_base", "cl100k_base"]
+            ids = one_token_ids(args.operation, *(counter(name) for name in encodings))
+            print(
+                dump(
+                    {
+                        "operation": args.operation,
+                        "encodings": encodings,
+                        "ids": ids,
+                        "capacity": len(ids),
+                    }
+                )
+            )
+            return 0
         stream = sys.stdin.buffer
         if args.command in {"filter", "stream", "request"}:
             if args.minimum < 0:
