@@ -78,6 +78,8 @@ class Agent:
                 "guided",
                 "transfer",
                 "selective",
+                "grids",
+                "journal",
             )
             else (arm, "delta")
         )

@@ -12,7 +12,7 @@ from pathlib import Path
 from glyphwire._json import dump
 from glyphwire.records import counter
 
-from . import confirmation, deltas, navigation, records, selection, variety
+from . import confirmation, controls, deltas, navigation, records, selection, variety
 from .agent import Agent, message
 from .languages import ARMS
 from .local import Local
@@ -51,6 +51,8 @@ def stamp():
 
 
 def runner(layout):
+    if layout in controls.ARMS:
+        return controls.Prepared
     if layout == "selective":
         return variety.Selective
     if layout == "transfer":
@@ -63,6 +65,8 @@ def runner(layout):
 
 
 def generate_cases(layout, n, seed, families, start):
+    if layout in controls.ARMS:
+        return controls.cases(layout, n, seed, families, start)
     if layout in ("transfer", "selective"):
         return variety.cases(n, seed, families, start)
     if layout == "repository":
@@ -86,6 +90,7 @@ def run(args):
     if args.layout != "menu" and set(args.arms).intersection({"letters", "brief_table"}):
         raise ValueError("bound layout requires --arms english json brief wire or a subset")
     permitted = {
+        **controls.ARMS,
         "guided": selection.GUIDED,
         "repository": navigation.ARMS,
         "records": records.ARMS,
@@ -198,6 +203,7 @@ def main():
             "guided",
             "transfer",
             "selective",
+            *controls.ARMS,
         ],
         default="menu",
     )
@@ -211,6 +217,8 @@ def main():
         choices=(
             *FAMILIES,
             *variety.FAMILIES,
+            *controls.FAMILIES["grids"],
+            *controls.FAMILIES["journal"],
             "edit",
             "unsupported",
             "source",
@@ -225,7 +233,23 @@ def main():
     p.add_argument(
         "--arms",
         nargs="+",
-        choices=[*ARMS, "alpha", "code", "bare", "columns", "skill", "fixed", "plain", "alltools"],
+        choices=[
+            *ARMS,
+            "alpha",
+            "code",
+            "bare",
+            "columns",
+            "skill",
+            "fixed",
+            "plain",
+            "alltools",
+            "csv",
+            "toon",
+            "engine",
+            "trim",
+            "rtk",
+            "runs",
+        ],
     )
     p.add_argument(
         "--cache", action="store_true", help="reuse prefixes only after turn one in a session"
@@ -241,6 +265,10 @@ def main():
     if args.layout == "repository":
         args.families = args.families or ["navigate", "unlisted"]
         args.arms = args.arms or list(navigation.ARMS)
+    if args.layout in controls.ARMS:
+        args.families = args.families or list(controls.FAMILIES[args.layout])
+        args.arms = args.arms or list(controls.ARMS[args.layout])
+        controls.check_controls(args.layout)
     if args.layout == "selective":
         args.families = args.families or list(variety.FAMILIES)
         args.arms = args.arms or list(variety.SELECTIVE_ARMS)

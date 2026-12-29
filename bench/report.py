@@ -68,7 +68,15 @@ def render(config, rows, results):
         "The second sweep reverses the first order.",
         "",
         (
-            "The candidate **wire** allows only the event stream and worker log through the filter. "
+            "The candidate **wire** chooses a reversible ID-keyed column encoding, ordinary columns or the original. "
+            "**brief** is minified row JSON. Compare with ordinary columns, CSV, official TOON and Caveman Engine. "
+            "All representations were prepared before timing. The clock measures the local model decision and validation only."
+            if config.get("layout") == "grids"
+            else "The candidate **wire** tests a reversible log template or exact runs. **brief** is the original log. "
+            "**runs** tests only exact repeats. **engine** and **trim** are separate Caveman components. **rtk** is RTK OSS log. "
+            "No retrieval is allowed. All representations were prepared before timing. The clock measures the local model decision and validation only."
+            if config.get("layout") == "journal"
+            else "The candidate **wire** allows only the event stream and worker log through the filter. "
             "**brief** sends all original results. **alltools** applies the earlier filter to every tool. "
             "The primary comparison is against **brief** on all six families. All three arms use the same ID grammar and STOP."
             if config.get("layout") == "selective"
@@ -154,7 +162,7 @@ def render(config, rows, results):
     lines.extend(
         [
             "## Regressions against unfiltered results"
-            if config.get("layout") in ("transfer", "selective")
+            if config.get("layout") in ("transfer", "selective", "grids", "journal")
             else "## Regressions against JSON rows"
             if config.get("layout") == "records"
             else "## Regressions against terse verbs",
