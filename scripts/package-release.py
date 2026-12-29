@@ -42,6 +42,57 @@ def installers():
     return [launcher, skillzip]
 
 
+def read_assets():
+    """An offline report, downloadable tables and a small source-only example kit."""
+    root = Path("docs/reads")
+    links = [
+        "read-results.csv",
+        "read-speed.csv",
+        "read-direct.csv",
+        "read-git.csv",
+        "read-projects.csv",
+        "read-integrity.csv",
+        "glyphwire-reads.pdf",
+        "glyphwire-reads-linkedin.pdf",
+    ]
+    workbook = {
+        name: (root / name).read_bytes()
+        for name in ["index.html", "cover.png", "linkedin.txt", *links]
+    }
+    draft = DIST / "verified-reads-linkedin.txt"
+    draft.write_bytes(workbook["linkedin.txt"])
+    examples = {
+        f"examples/{name}": (Path("examples") / name).read_bytes()
+        for name in (
+            "read.json",
+            "read-contract.json",
+            "read-delivery.json",
+            "read-menu.json",
+            "read-book.json",
+            "verified_git.py",
+            "verified_reply.py",
+        )
+    }
+    license = {"LICENSE": Path("LICENSE").read_bytes()}
+    note = (
+        f"Glyphwire {VERSION} | verified read examples\n\n"
+        "Use Python 3.11+ with the separately installed Glyphwire wheel.\n"
+        "Start with glyphwire read --demo or glyphwire read < examples/read.json.\n"
+        "Keep evidence and the producer reference separate in a real system.\n"
+        "Only run verified_git.py inside a trusted local repository with Git installed.\n"
+        "Supply full commit IDs from the operator. Treat results as data only.\n"
+        "verified_reply.py accepts uppercase single-letter IDs and STOP only.\n\n"
+        f"Integration guide https://github.com/dmoliveira/glyphwire/blob/v{VERSION}/docs/reads/README.md\n"
+        "Report https://dmoliveira.github.io/glyphwire/reads/\n"
+    ).encode()
+    return [
+        archive("glyphwire-reads.zip", {**workbook, **license}),
+        archive("glyphwire-read-examples.zip", {**examples, **license, "README.txt": note}),
+        draft,
+        *(root / name for name in links),
+    ]
+
+
 def release(assets):
     wheel = DIST / f"glyphwire-{VERSION}-py3-none-any.whl"
     with ZipFile(wheel) as z:
@@ -70,6 +121,7 @@ def release(assets):
     assets.extend(
         [
             wheel,
+            *read_assets(),
             companion,
             Path("docs/summary/glyphwire-summary.pdf"),
             Path("docs/summary/benchmarks.csv"),
@@ -82,6 +134,8 @@ def release(assets):
             Path("output/pdf/glyphwire-brief.pdf"),
         ]
     )
+    if len({f.name for f in assets}) != len(assets):
+        raise ValueError("duplicate asset name")
     entries = []
     for f in sorted(assets, key=lambda p: p.name):
         entries.append(hashlib.sha256(f.read_bytes()).hexdigest() + "  " + f.name + "\n")

@@ -32,11 +32,22 @@ class Recorded(Replay):
 def replay(t, arm, row, text):
     if row["content_bytes"] != len(text.encode()) or row["content_sha256"] != sha(text.encode()):
         raise ValueError("changed payload")
+    # Model clocks are rounded to microseconds. Direct reads retain the full
+    # nanosecond measurement. Never use a rounding allowance to admit zero.
+    seconds, tool_ns = row["elapsed_seconds"], row["tool_ns"]
     if (
-        row["tool_calls"] != 1
-        or not math.isfinite(row["elapsed_seconds"])
-        or not 0 < row["tool_ns"] <= row["elapsed_seconds"] * 1e9 + 1000
+        type(row["tool_calls"]) is not int
+        or row["tool_calls"] != 1
+        or type(seconds) not in (int, float)
+        or not math.isfinite(seconds)
+        or seconds <= 0
+        or type(tool_ns) is not int
+        or tool_ns <= 0
     ):
+        raise ValueError("invalid transport clock")
+    measured_ns = round(seconds * 1e9)
+    allowance_ns = 500 if arm in ARMS[:2] else 0
+    if tool_ns > measured_ns + allowance_ns:
         raise ValueError("inconsistent transport timing")
     if arm in ARMS[2:]:
         value = (
@@ -58,8 +69,9 @@ def replay(t, arm, row, text):
         metrics = (turn[k] for k in ("wall_ms", "input", "output", "prefill_ms", "decode_ms"))
         if not all(math.isfinite(x) and x >= 0 for x in metrics) or turn["cached"]:
             raise ValueError("invalid server usage")
-    elapsed = sum(t["wall_ms"] for t in row["trace"]) + row["tool_ns"] / 1e6
-    if elapsed > row["elapsed_seconds"] * 1000 + 0.02:
+    # Each per-call wall time is also rounded to the nearest microsecond.
+    turns_ns = sum(round(t["wall_ms"] * 1e6) for t in row["trace"])
+    if tool_ns + turns_ns > measured_ns + allowance_ns + 500 * len(row["trace"]):
         raise ValueError("inconsistent request timing")
     final = row["trace"][-1]
     return None if final.get("invalid") else final["response"].strip(" \t\n\r")

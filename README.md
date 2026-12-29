@@ -8,7 +8,7 @@
 
 # Glyphwire
 
-Can a coding agent answer `RB` instead of “Read file B”? Yes, if the host supplies a small menu and checks the answer. The bigger opportunity in these tests was changing **what the model reads**.
+A coding agent can answer `RB` for “Read file B” when the host supplies a small menu and checks the answer. The bigger opportunity in these tests was changing **what the model reads**.
 
 ## 🧭 When should an agent answer?
 
@@ -27,6 +27,24 @@ The first two tests used 7,500 generated requests apiece. Both share wording wit
 ```sh
 uvx --from https://github.com/dmoliveira/glyphwire/releases/download/v0.4.0/glyphwire-0.4.0-py3-none-any.whl glyphwire read --demo
 ```
+
+## 🧪 The one-letter mistake
+
+The tool returned `N`. The model returned `STOP`, meaning “no match”. It happened in both orders of a [matched Codex MCP test](https://dmoliveira.github.io/glyphwire/reads/#time) using local Qwen2.5 Coder 1.5B. The application already knew the exact filter.
+
+| First pass on 400 new synthetic lookups | Right | Wrong | Deferred |
+|---|---:|---:|---:|
+| Send the full table to the model | 180 | 220 | 0 |
+| Send the verified result to the model | 399 | 1 | 0 |
+| Check the copied reply against the result, in replay | 399 | 0 | 1 |
+| Display the verified value directly | 400 | 0 | 0 |
+| Simple local lookup on the full table | 400 | 0 | 0 |
+
+Across both orders, giving the model the verified result saved **82.5% of total tokens and 57.6% of elapsed time**. It still failed our no-loss rule. Both direct paths needed zero model calls and finished in about nine seconds for 800 attempts. These are local lookup measurements. A full coding session, a hosted model bill and model-selected intent are different questions.
+
+We also froze a [real Git example](examples/verified_git.py) and tested it on 300 commit comparisons across Requests, Flask and pytest. On four fixed questions, the host returned **1,194 correct answers, zero wrong and six deferrals**. Of those correct replies, 730 were valid zero counts or empty lists. The host rejected all 1,200 altered deliveries. [See the controls and per-project counts](https://dmoliveira.github.io/glyphwire/reads/#projects).
+
+**[New interactive report](https://dmoliveira.github.io/glyphwire/reads/)** · [Three-page brief](docs/reads/glyphwire-reads.pdf) · [LinkedIn slides](docs/reads/glyphwire-reads-linkedin.pdf) · [Post draft](docs/reads/linkedin.txt) · [Reproduce](docs/reads/reproduce.md) · [Python examples](https://github.com/dmoliveira/glyphwire/releases/download/v0.4.0/glyphwire-read-examples.zip)
 
 ## 📊 The original 32 studies
 

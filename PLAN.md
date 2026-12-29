@@ -84,3 +84,10 @@ The first finite-menu trial exposed a false preview with a missing target. Keep 
 4. Publish the limits alongside the results, reproducible inputs, comparisons and installer checks. Keep the notebook private while the independent replication criteria remain open.
 5. Use a real Git project to test the direct read path and the difference between duplicate, missing, changed and reordered records. Supply an example that runs against two explicitly selected commits. Test the final reply against the checked answer before displaying it.
 6. Evaluate the unchanged Git reader on 100 adjacent first-parent changes per project in three unrelated public repositories. Keep all cases and score against the fixed criteria. Report useful nonempty answers and unsupported cases separately.
+
+## Verified-read outcomes
+
+- Direct answers matched all enumerated decisions. The honest cost of the controlled vocabulary is its refusal to handle new wording.
+- The fresh model-copy comparison failed the zero-loss rule. Keep the original failed attempt in both orders, the checked-copy replay and both direct baselines.
+- Preserve the Git prototype failure and same-history correction. The frozen path index met the criteria separately on Requests, Flask and pytest. Keep the zero and empty results visible.
+- Ship the bounded reader with CLI, Python and MCP examples. Keep free-form routing experimental and notebook publication on hold. Revisit a model-selected programming workflow on independent hardware before a broader claim.

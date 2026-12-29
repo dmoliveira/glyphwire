@@ -161,10 +161,22 @@ class ClientPairs(unittest.TestCase):
             for mod in (
                 {"content_bytes": -1},
                 {"elapsed_seconds": 0},
+                {"elapsed_seconds": 0, "tool_ns": 450},
+                {"elapsed_seconds": -1e-7, "tool_ns": 450},
+                {"elapsed_seconds": False},
+                {"elapsed_seconds": float("nan")},
+                {"tool_ns": True},
+                {"tool_ns": 0},
+                {"tool_ns": 5.7},
                 {"passed": False},
                 {"tool_calls": 2},
             ):
-                self.assertRaises(ValueError, replay, t, arm, row | mod, local.text)
+                with self.subTest(arm=arm, change=mod):
+                    self.assertRaises(ValueError, replay, t, arm, row | mod, local.text)
+            if not row["turns"]:
+                tiny = row | {"elapsed_seconds": 7e-7, "tool_ns": 700}
+                self.assertEqual(replay(t, arm, tiny, local.text), local.expected)
+                self.assertRaises(ValueError, replay, t, arm, tiny | {"tool_ns": 701}, local.text)
             if row["turns"]:
                 row["trace"][0]["prompt_sha256"] = "stale"
                 self.assertRaises(ValueError, replay, t, arm, row, local.text)

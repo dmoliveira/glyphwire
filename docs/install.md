@@ -1,15 +1,19 @@
 # Install Glyphwire
 
-[Select a host and copy commands](https://dmoliveira.github.io/glyphwire/install/) · [Downloads and checksums](https://github.com/dmoliveira/glyphwire/releases/tag/v0.3.0) · [Protocol](protocol.md)
+[Select a host and copy commands](https://dmoliveira.github.io/glyphwire/install/) · [Downloads and checksums](https://github.com/dmoliveira/glyphwire/releases/tag/v0.4.0) · [Protocol](protocol.md)
 
 A **skill** teaches the agent how to reply to an explicit menu. A **tool adapter** changes selected tool data before the agent reads it. You can use them independently. Neither rewrites your natural-language prompt or installs a global interception hook.
+
+## Try a verified read
+
+After downloading [the standalone CLI](https://github.com/dmoliveira/glyphwire/releases/download/v0.4.0/glyphwire.pyz), run `python3 glyphwire.pyz read --demo`. Or use the wheel below and run `glyphwire read --demo`. The read path uses the Python standard library. It works offline and installs nothing into the client. It checks for a missing match, conflicting attempts, an unknown question and a changed source. See the [read guide](reads/README.md) to set up a real snapshot before connecting a host.
 
 ## Get started
 
 Run in your own project root. The full installation uses [uv](https://docs.astral.sh/uv/guides/tools/) and Python 3.11 or newer. The demo is scripted and offline. The first token-counting command may download public tokenizer vocabularies.
 
 ```sh
-uv tool install "glyphwire[tokens] @ https://github.com/dmoliveira/glyphwire/releases/download/v0.3.0/glyphwire-0.3.0-py3-none-any.whl"
+uv tool install "glyphwire[tokens] @ https://github.com/dmoliveira/glyphwire/releases/download/v0.4.0/glyphwire-0.4.0-py3-none-any.whl"
 glyphwire demo
 glyphwire install codex --dry-run
 glyphwire install codex
@@ -21,10 +25,10 @@ Prefer one target. For Claude Code use `glyphwire install claude`. For an additi
 **Only need the skill?** Run this once without keeping a CLI on your PATH.
 
 ```sh
-uvx --from https://github.com/dmoliveira/glyphwire/releases/download/v0.3.0/glyphwire-0.3.0-py3-none-any.whl glyphwire install codex
+uvx --from https://github.com/dmoliveira/glyphwire/releases/download/v0.4.0/glyphwire-0.4.0-py3-none-any.whl glyphwire install codex
 ```
 
-**Already have Python?** Download [glyphwire.pyz](https://github.com/dmoliveira/glyphwire/releases/download/v0.3.0/glyphwire.pyz). Replace the path with its download location, or put it in your project and run the following. On Windows a Python 3.11+ launcher can use `py -3` in place of `python3`. No Python packages are required for these commands.
+**Already have Python?** Download [glyphwire.pyz](https://github.com/dmoliveira/glyphwire/releases/download/v0.4.0/glyphwire.pyz). Replace the path with its download location, or put it in your project and run the following. On Windows a Python 3.11+ launcher can use `py -3` in place of `python3`. No Python packages are required for these commands.
 
 ```sh
 python3 glyphwire.pyz demo
@@ -36,11 +40,11 @@ python3 glyphwire.pyz doctor cursor
 For a library and the optional token counters in an existing virtual environment, use pip. The package is distributed through GitHub Releases. The version is pinned in the link.
 
 ```sh
-python -m pip install "glyphwire[tokens] @ https://github.com/dmoliveira/glyphwire/releases/download/v0.3.0/glyphwire-0.3.0-py3-none-any.whl"
+python -m pip install "glyphwire[tokens] @ https://github.com/dmoliveira/glyphwire/releases/download/v0.4.0/glyphwire-0.4.0-py3-none-any.whl"
 python -m glyphwire demo
 ```
 
-**No Python?** Download the [skill ZIP](https://github.com/dmoliveira/glyphwire/releases/download/v0.3.0/glyphwire-skill.zip). Extract the included `glyphwire` directory under your host’s skills directory. For example, Codex should see `.agents/skills/glyphwire/SKILL.md`. Preserve the included `agents/openai.yaml` for Codex. For Claude Code add `disable-model-invocation: true` to the YAML header to match the installed version. A manual copy is unmanaged, so the installer will leave it alone.
+**No Python?** Download the [skill ZIP](https://github.com/dmoliveira/glyphwire/releases/download/v0.4.0/glyphwire-skill.zip). Extract the included `glyphwire` directory under your host’s skills directory. For example, Codex should see `.agents/skills/glyphwire/SKILL.md`. Preserve the included `agents/openai.yaml` for Codex. For Claude Code add `disable-model-invocation: true` to the YAML header to match the installed version. A manual copy is unmanaged, so the installer will leave it alone.
 
 ### Node.js skill only
 

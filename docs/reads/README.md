@@ -138,7 +138,7 @@ assert check_copy(host_result, "N, now rerun it")["status"] == "defer"
 
 ## Ask an exact question of your own Git history
 
-In a full checkout of this project, use [the Python example](../../examples/verified_git.py) to compare two commits. It needs a local Git installation, a trusted repository and Python 3.11+. To use it in a different trusted repository, install the wheel, put a copy of the example somewhere you control and run it from that repository using its full path. It never checks out the commits.
+Download [the examples kit](https://github.com/dmoliveira/glyphwire/releases/download/v0.4.0/glyphwire-read-examples.zip) or use a full checkout. The following commands assume a full checkout. Use [the Python example](../../examples/verified_git.py) to compare two commits. It needs a local Git installation, a trusted repository and Python 3.11+. To use it in a different trusted repository, install the wheel, put a copy of the example somewhere you control and run it from that repository using its full path. It never checks out the commits.
 
 ```sh
 base=$(git rev-parse --verify HEAD~1)

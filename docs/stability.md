@@ -33,3 +33,16 @@ The clock boundaries and workloads differ. The intervals apply separately to eac
 The first studies use one local Qwen3 checkpoint. The coding-model comparison changes scale and training within Qwen. Both use the same busy computer. Timing intervals are conditional on these cases. A Git symbol lookup exercises a real command but the benchmark initiates the tool call. In the [CI test](workflow.md) a model chooses a tool itself. The fixtures contain deliberate faults and end with a job ID. In the [cold CLI trial](native-results.md), a local model used Claude Code to propose a narrowly specified Python edit. Independent checks flagged six lost correct answers under compact logs. The [code navigation companion](navigation.md) uses pinned repository files. A complete repository change independently graded by a project test suite remains outstanding. Both the mixed workflow and Git index expose answer regressions hidden by aggregate ties.
 
 Release only the claims that clear the criteria on their declared workloads. A good result on logs cannot justify claims about arbitrary repositories, edits, provider billing or private reasoning.
+
+## Why the 0.4.0 read study is still on hold
+
+The [new results](reads/reproduce.md) give strong evidence for direct, exact reads. The controlled phrase policy met both adjusted limits in both generators. On 300 commit comparisons from three unrelated repositories the frozen Git reader answered 1,194 of 1,200 fixed questions correctly, held six and returned no incorrect answers.
+
+Four gaps still matter for a general benchmark notebook.
+
+1. The approved vocabulary refused all 80 hand-written probes, including 32 answerable questions. Calibrated model routing produced 17 wrong replies with SmolLM2 and 25 with Qwen on those probes.
+2. In the fresh Codex MCP study the copied result lost an earlier success in each order. Blocking the error in replay is useful but does not restore the missing success. The application had already selected the exact filter.
+3. Both direct paths scored 800/800 with no model calls. The 95% interval for the direct time saving included zero. Verified delivery has no demonstrated speed advantage over that stronger baseline.
+4. Debian and macOS reproduced the decisions and Git totals on one physical computer. New model families, independent operators, different hardware and genuinely autonomous work would answer different questions.
+
+No public notebook has been submitted to Hugging Face or Kaggle.

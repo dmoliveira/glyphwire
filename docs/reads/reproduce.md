@@ -62,7 +62,7 @@ Both sweeps of the fresh model comparison gained 440 successes in total and lost
 | Full table and local lookup | 800 | 0 | 9.52 s | 4.73 ms | 39.61 ms | 96.99 ms | 1,717,736 |
 | Verify near source and display | 800 | 0 | 9.24 s | 5.52 ms | 37.73 ms | 69.17 ms | 22,754 |
 
-The direct time change was 3.0% with a 95% interval from −12.9% to +15.4%. The median rose. There was **no clear direct speed advantage**. If the application already has a typed lookup, the main reason to consider verification is correctness under unreliable delivery. Producer setup was 0.86 s for both cohorts together. Client and server startup took 1.31 s and warm-up took 1.31 s separately. The machine was shared. Neither hosted inference nor billing was measured.
+The [direct-path CSV](read-direct.csv) includes bytes, elapsed time and percentiles. The direct time change was 3.0% with a 95% interval from −12.9% to +15.4%. The median rose. There was **no clear direct speed advantage**. If the application already has a typed lookup, the main reason to consider verification is correctness under unreliable delivery. Producer setup was 0.86 s for both cohorts together. Client and server startup took 1.31 s and warm-up took 1.31 s separately. The machine was shared. Neither hosted inference nor billing was measured.
 
 ### Coverage is part of the result
 
@@ -85,6 +85,31 @@ The approved phrase follow-up used the 499 labeled examples to form 44 descripti
 The inventory check held 9,600 faulty variants. On fresh histories the independent content reference held all 12,000 detectable changes and accepted 4,800 equivalent presentations. It also accepted all 2,400 deliberately false originals. A reference establishes consistency with a previous value. Its producer and the original question still have to be trusted. The [fault CSV](read-integrity.csv) includes group totals and overlapping per-fault breakdowns. Do not sum both.
 
 The Git prototype first held all 256 requests because a single menu cannot return both counts and sets. Separate menus answered 206 correctly. Literal names still excluded four comparisons involving dotfiles. A host-owned path index returned 219 correct answers with zero wrong and 37 necessary holds. Every altered delivery was rejected, four variants per comparison. We tested the correction on the same history plus separate temporary repository tests for hidden names, spaces and Unicode. This is deterministic regression coverage. [Git CSV](read-git.csv)
+
+### Frozen test on three other projects
+
+The [frozen reader](https://github.com/dmoliveira/glyphwire/blob/a8c936f/examples/verified_git.py) and [test plan](https://github.com/dmoliveira/glyphwire/blob/8d7f509/docs/read-protocol.md#three-unrelated-histories-frozen-before-collecting-change-data) predate collection. We used 100 first-parent comparisons ending at each release. A project needed no wrong releases, no accepted alterations and at least 95% useful coverage. No project code was checked out or executed. Only [aggregate counts, revision IDs and evaluator identities](../../results/reads/external.json) were retained.
+
+| Public history | Changed paths across commits | Right, literal names | Right, indexed | Nonempty among right | Wrong | Held | Alterations held |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| [Requests v2.32.5](https://github.com/psf/requests/releases/tag/v2.32.5) | 269 | 214 | 398 | 161 | 0 | 2 | 400 / 400 |
+| [Flask 3.1.2](https://github.com/pallets/flask/releases/tag/3.1.2) | 431 | 246 | 398 | 154 | 0 | 2 | 400 / 400 |
+| [pytest 8.4.2](https://github.com/pytest-dev/pytest/releases/tag/8.4.2) | 369 | 326 | 398 | 149 | 0 | 2 | 400 / 400 |
+
+The matching 398/400 scores have an explanation. Each history had two comparisons where modified Python files alone gave a different list than all changed Python paths. A separate [Git diff control](../../bench/read_external_check.py) confirmed the number of those comparisons and every per-question nonempty count. Both the original collection and the control reproduced on macOS with Git 2.98.0 and Debian 13 with Git 2.47.3 on the same physical computer.
+
+Of 1,194 correct results, 464 were nonempty or positive and 730 were empty lists or zero counts. The count of changed paths was positive on all 300 comparisons. The `tests/` question intentionally checks only a literal directory name. It gave an empty list on every pytest comparison. This is a useful reminder to verify the **question** before trusting an answer. The [CSV](read-projects.csv) gives the counts per repository and policy. These are dependent observations on selected histories. There is no field error estimate.
+
+The default replay checks the metadata offline. To retrieve the pinned public Git histories and recompute the decisions and their control, run both commands. Each uses fresh temporary [bare, filtered Git clones](https://git-scm.com/docs/git-clone) and needs network access. No model weights or credentials are needed.
+
+```sh
+python -m bench.read_external --fetch
+python -m bench.read_external_check --fetch
+```
+
+### Timing audit
+
+A release test found that a rounding allowance could let a synthetic zero-duration record pass for a tool call under a microsecond. The [replay check](../../bench/read_paired_report.py) now rejects nonpositive clocks, uses the recorded nanoseconds for direct reads and allows half a microsecond per rounded model clock. The [regression test](../../tests/test_read_experiments.py) covers the fast case. All 3,584 recorded observations passed the stricter check. No reported number changed.
 
 ## Repeat fresh inference
 

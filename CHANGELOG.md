@@ -1,3 +1,46 @@
+# Glyphwire 0.4.0 · 30 December 2026
+
+[Interactive results](https://dmoliveira.github.io/glyphwire/reads/) · [Three-page PDF](https://dmoliveira.github.io/glyphwire/reads/glyphwire-reads.pdf) · [Installation](https://dmoliveira.github.io/glyphwire/install/) · [Reproduce](https://github.com/dmoliveira/glyphwire/blob/v0.4.0/docs/reads/reproduce.md)
+
+A lookup tool returned `N`. The model replied `STOP`, meaning no match. It made the same mistake in both test orders. Glyphwire 0.4.0 lets the host check an exact read and display the verified result directly.
+
+## Try five local examples
+
+Use [uv](https://docs.astral.sh/uv/getting-started/installation/) with Python 3.11 or later. The first run downloads the wheel. The demo needs no API key, model, tokenizer or project configuration.
+
+```sh
+uvx --from https://github.com/dmoliveira/glyphwire/releases/download/v0.4.0/glyphwire-0.4.0-py3-none-any.whl glyphwire read --demo
+```
+
+## What changed
+
+- `checked_read` accepts an answer only when the broadest and strictest supported filters agree. `ReadMenu` checks several registered questions. `PhraseBook` matches original, approved requests.
+- `ReadContract` checks an independent run, inventory and question. An optional producer reference can detect changed values after collection. It cannot detect a false original.
+- The [CLI, Python API and local MCP tool](https://github.com/dmoliveira/glyphwire/blob/v0.4.0/docs/reads/README.md) keep verified answers, genuine absences and holds distinct. A fixed tool can run with no model-supplied arguments. The host must choose the approved scope.
+- The [examples kit](https://github.com/dmoliveira/glyphwire/releases/download/v0.4.0/glyphwire-read-examples.zip) includes a committed Git change reader and a final-reply comparison. Treat results as data only.
+
+## What the measurements showed
+
+| Test | Right | Wrong | Held |
+|---|---:|---:|---:|
+| Mixed approved language, generated | 2,829 | 0 | 4,671 |
+| Hand-written language probes, same policy | 0 | 0 | 80 |
+| Fresh lookups, full table → Qwen | 180 | 220 | 0 |
+| Fresh lookups, verified result → Qwen | 399 | 1 | 0 |
+| Same final replies with an agreement check in replay | 399 | 0 | 1 |
+| Direct host lookup, with or without verification | 400 | 0 | 0 |
+| Four fixed Git questions across 300 comparisons in three other projects | 1,194 | 0 | 6 |
+
+The application supplied the filter in the [Codex MCP trial](https://dmoliveira.github.io/glyphwire/reads/#time). Across 800 pairs, local Qwen2.5 Coder 1.5B used **82.5% fewer tokens and 57.6% less time** with verified replies. It gained 440 answers and lost two, both on the same question. **The comparison failed our no-loss rule.** The two direct paths each got all 800 right with zero model calls. There was no clear timing advantage between them.
+
+On the [three other Git histories](https://dmoliveira.github.io/glyphwire/reads/#projects), 464 correct replies were nonempty. The rest were zero counts or empty lists. All 1,200 altered deliveries were rejected. Six real CLI clients passed 21 scripted delivery checks across seven configurations. These tests cover bounded reads. General coding speed, provider billing and unrestricted language reliability remain unmeasured.
+
+## Downloads
+
+Start with `glyphwire-reads.zip` for the offline report, six CSVs, print brief, eight-slide LinkedIn PDF and draft. The original 32-study workbook and earlier reports remain separate. `SHA256SUMS` covers every other release asset.
+
+[Research and limitations](https://github.com/dmoliveira/glyphwire/blob/v0.4.0/docs/read-protocol.md) · [MIT license](https://github.com/dmoliveira/glyphwire/blob/v0.4.0/LICENSE) · [Support via Stripe](https://buy.stripe.com/8x200i8bSgVe3Vl3g8bfO00)
+
 # Glyphwire 0.3.0 · 29 December 2026
 
 [Read the tables](https://dmoliveira.github.io/glyphwire/summary/) · [All 32 primary comparisons](https://github.com/dmoliveira/glyphwire/blob/v0.3.0/docs/summary/README.md) · [Explore the CLI trials](https://dmoliveira.github.io/glyphwire/native/) · [Choose your client](https://dmoliveira.github.io/glyphwire/install/)

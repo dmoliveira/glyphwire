@@ -1,0 +1,26 @@
+The right answer was N. The model said STOP.
+
+I was trying to make coding agents spend fewer tokens on routine work. One small lookup changed how I think about the problem.
+
+We used a real Codex MCP client, a local Qwen2.5 Coder 1.5B model and 400 new synthetic lookups. The host already knew the exact filter. STOP meant there was no match.
+
+• Read the full table → 180/400 correct.
+• Read the checked result → 399/400 correct.
+• Check the last reply against the tool → 399 correct, 0 wrong, 1 withheld in replay.
+• Display the checked result directly → 400/400 correct, no model call.
+
+Simple local lookup also got 400/400. That’s the baseline I’d start with.
+
+Across both test orders, the two model paths used 609,238 vs 106,400 tokens and took 406.3 s vs 172.4 s. That’s 82.5% fewer tokens and 57.6% less elapsed time in this local test. The same copy error cost us a previously correct answer twice, so the faster version failed our zero-loss rule.
+
+I also froze a read-only Git example and tested it on 300 commit comparisons across Requests, Flask and pytest. On four fixed questions it gave 1,194 correct replies, no wrong ones and six holds. Of the correct replies, 730 were zero counts or empty lists.
+
+There’s a limit. A separate approved vocabulary declined all 80 unfamiliar hand-written questions, including 32 answerable ones. I’d keep it for exact reads where the application can check the intent, evidence and result.
+
+I’ve published Glyphwire under MIT with the raw runs, failed approaches, charts and a five-example demo. These measurements cover lookup and reporting. Hosted costs and full coding sessions are still open questions.
+
+https://dmoliveira.github.io/glyphwire/reads/
+
+Where in your agent workflow does a model repeat a result the application already knows?
+
+#CodingAgents #OpenSource #LLM

@@ -1,0 +1,163 @@
+:root{--ink:#0b302a;--muted:#456157;--lime:#c9f98b;--sand:#fbfaf3;--green:#116c58;--line:#c5d3c8;--orange:#ffae75;--tint:#e8efe1;--warn:#a13d1d;--mono:Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+html,body,section,h1,h2,h3,p,table,ul,li{margin:0;padding:0}
+html{background:var(--sand);font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+a{color:inherit;text-decoration-thickness:.045em;text-underline-offset:.16em}
+em{font-family:Georgia,serif;letter-spacing:-.035em;font-weight:400}
+h1,h2,h3{letter-spacing:-.043em;line-height:1.025;font-weight:650}
+p{font-weight:410;line-height:1.42}
+strong,b{font-weight:660}
+small,p.dim{color:var(--muted)}
+.dark{background:#0a2b27;color:var(--sand)}
+.dark p.dim,.dark small{color:#d1e1d8}
+.lime,.dark em{color:var(--lime)}
+.peach{color:var(--orange)}
+.warn{color:var(--warn)}
+.tag,header span,footer span{font:600 12px/1.4 var(--mono);letter-spacing:.067em;text-transform:uppercase}
+.sheet{display:flex;flex-direction:column;position:relative;break-after:page}
+.sheet:last-child{break-after:auto}
+header,footer,.brand,.apart,.statrow,.legend{display:flex;align-items:center;justify-content:space-between}
+.brand{font-weight:700;letter-spacing:-.048em;gap:.38em}
+.brand svg{height:1.1em;width:1.1em}
+header{border-bottom:1px solid var(--line)}
+footer{margin-top:auto;border-top:1px solid var(--line)}
+.dark header,.dark footer{border-color:#4a6c5e}
+footer>a{text-decoration:none}
+footer span,.tag{color:var(--green)}
+.dark .tag,.dark footer span{color:var(--lime)}
+.line{display:flex;width:100%;border-radius:5px;overflow:hidden;background:var(--line)}
+.line i{display:block;background:var(--green)}
+.line .err{background:#d86740}
+.dark .line{background:#58796d}.dark .line i{background:var(--lime)}
+.line i.alt{background:#94b2a7}
+.dark .line i.alt{background:#b4cec3}
+.tint{background:var(--tint)}
+.paper{background:var(--sand);color:var(--ink)}
+.brief .sheet{width:210mm;height:296.8mm;padding:36px 48px 31px}
+.brief header{padding-bottom:15px}
+.brief .brand{font-size:24px}
+.brief main{padding:30px 0 0}
+.brief h1{font-size:47px;letter-spacing:-.049em}
+.brief h1 em{color:var(--green)}
+.brief p{font-size:16.3px}
+.brief p.intro{font-size:18px;color:var(--muted);margin-top:14px;line-height:1.39}
+.brief p.detail{font-size:14px;color:var(--muted);margin-top:11px;line-height:1.4}
+.brief h2{font-size:23px;letter-spacing:-.035em;margin:27px 0 12px}
+.brief h3{font-size:19px;letter-spacing:-.025em;margin:10px 0 8px}
+.brief footer{padding-top:14px;font-size:12px}
+.brief main>.dark,.brief main>.tint{border-radius:13px;padding:20px 23px;margin-top:21px}
+.brief .pair{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.brief .pair b{font-size:45px;letter-spacing:-.048em;display:block;line-height:1.16;margin-top:3px}
+.brief .pair p{font-size:14px;margin-top:4px}
+.brief .pair span{font-size:11px}
+.brief .twoline{padding:16px 19px;border-top:1px solid var(--line)}
+.brief table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.24}
+th,td{text-align:right;border-bottom:1px solid #d7e1d8}
+.brief th,.brief td{padding:9px 9px}
+th{font-weight:600;background:var(--tint)}
+th:first-child,td:first-child{text-align:left}
+td:first-child{font-weight:580}
+.brief .herofig{font-size:53px;letter-spacing:-.05em;font-weight:620;line-height:1.1}
+.brief .herofig span{font-size:24px;letter-spacing:-.025em;font-weight:450}
+.brief .line{height:17px;margin:12px 0}
+.brief .legend{font-size:15px}
+.brief .legend strong{color:var(--lime)}
+.brief .steps{display:grid;gap:14px;margin-top:22px}
+.brief .step{display:grid;grid-template-columns:50px 1fr;gap:12px;border-top:1px solid var(--line);padding-top:15px}
+.brief .step .num{font:500 27px/1 Georgia,serif;color:var(--green)}
+.brief .step h3{margin:0 0 5px}
+.brief .step p{font-size:15px;color:var(--muted)}
+.brief .source{font-size:13px;color:var(--muted);margin-top:16px}
+.brief .source a{color:var(--green);font-weight:600}
+.brief pre{margin:12px 0 0;font:14px/1.5 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+.deck .sheet{width:1080px;height:1350px;padding:64px 74px 60px}
+.deck .tag,.deck header span,.deck footer span{font-size:23px}
+.deck .brand{font-size:42px}
+.deck header{padding-bottom:28px;border-width:2px}
+.deck footer{padding-top:30px;border-width:2px}
+.deck footer a{font-size:24px;letter-spacing:-.022em}
+.deck main{padding-top:61px}
+.deck h1{font-size:91px;letter-spacing:-.055em}
+.deck h1 em{font-size:1.05em}
+.deck h1.big{font-size:104px}
+.deck h1.tight{font-size:81px}
+.deck p{font-size:37px;line-height:1.32;letter-spacing:-.018em}
+.deck p.lead{margin-top:33px}
+.deck p.note{font-size:31px;line-height:1.37;letter-spacing:-.009em;margin-top:34px}
+.deck .box{padding:40px 45px;border-radius:27px;margin-top:46px}
+.deck .huge{font-size:134px;line-height:1.1;letter-spacing:-.066em;font-weight:600}
+.deck .huge span{font-size:.4em;letter-spacing:-.036em}
+.deck .apart{gap:15px}
+.deck .tag{font-size:22px}
+.deck .caption{font-size:32px;line-height:1.35}
+.deck .row{display:grid;grid-template-columns:165px 1fr;align-items:start;gap:20px;padding:32px 0;border-top:2px solid var(--line)}
+.deck .row:last-child{border-bottom:2px solid var(--line)}
+.deck .row span{font:500 31px/1.2 var(--mono);color:var(--green)}
+.deck .row b{display:block;font-size:41px;letter-spacing:-.035em;line-height:1.1;margin-bottom:12px}
+.deck .row p{font-size:32px;color:var(--muted)}
+.deck .line{height:35px;border-radius:7px;margin:21px 0}
+.deck .legend{font-size:31px;letter-spacing:-.02em}
+.deck .rule{height:2px;background:#c9d7cd;margin:31px 0}
+.deck .dark .rule{background:#527364}
+.deck .illustration{display:grid;grid-template-columns:1fr 90px 1fr;align-items:center;text-align:center;margin:66px 0 56px}
+.deck .illustration>div{border:2px solid #66897d;border-radius:26px;display:flex;flex-direction:column;justify-content:center;align-items:center;height:302px;gap:26px}
+.deck .illustration .token{font:560 115px/1 var(--mono);letter-spacing:-.08em}
+.deck .illustration .arrow{font-size:56px}
+.deck .points{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:47px}
+.deck .point{padding:32px;border-radius:22px;background:var(--tint)}
+.deck .point b{display:block;font-size:75px;line-height:1;letter-spacing:-.06em;margin:17px 0}
+.deck .point p{font-size:30px}
+.deck .point .tag{font-size:21px}
+.deck .top{margin-top:47px}
+.deck .sample{font:29px/1.45 var(--mono);letter-spacing:-.02em;margin-top:19px}
+.deck h3{font-size:52px}
+.deck .verdict{padding:24px 33px;background:#ffe2c9;color:#703215;font-size:30px;line-height:1.33;border-radius:20px;margin-top:32px}
+.og{width:1200px;height:630px;padding:53px 62px;display:flex;flex-direction:column}
+.og header{padding-bottom:25px}
+.og header span{font-size:18px}
+.og .brand{font-size:35px}
+.og .content{display:grid;grid-template-columns:1.33fr 1fr;gap:55px;flex:1;align-items:center;padding-top:9px}
+.og h1{font-size:76px;letter-spacing:-.056em}
+.og p{font-size:25px;color:#d4e2da;margin-top:23px}
+.og .graph{border-radius:20px;border:1px solid #50746a;background:#133d35;padding:37px 32px}
+.og .graph .tag{font-size:15px}
+.og .graph b{display:block;font-size:85px;line-height:1.02;letter-spacing:-.05em;margin:19px 0 23px}
+.og .graph b span{font-size:32px;letter-spacing:-.03em}
+.og .line{height:21px}
+.og .legend{font-size:17px;margin-top:13px}
+.og .graph p{font-size:19px;letter-spacing:-.01em}
+/* Keep the full evidence and footer inside a single printed sheet. */
+.brief .sheet{padding:32px 47px 30px}
+.brief main{padding-top:23px}
+.brief h1{font-size:45px}
+.brief p{font-size:15.8px}
+.brief p.intro{font-size:17px;margin-top:12px}
+.brief p.detail{font-size:13.5px;margin-top:10px}
+.brief h2{margin:20px 0 10px}
+.brief main>.dark,.brief main>.tint{padding:16px 21px;margin-top:17px}
+.brief .pair b{font-size:42px}
+.brief th,.brief td{padding:7px 8px}
+.brief .source{margin-top:13px;font-size:12.6px}
+.brief .steps{gap:11px;margin-top:17px}
+.brief .step{padding-top:11px}
+.brief .step h3{font-size:18px}
+.brief .step p{font-size:14.3px}
+.brief pre{font-size:13px}
+.deck main{padding-top:53px}
+.deck .sheet:not(:first-child):not(:last-child) p.lead{font-size:35px;margin-top:26px}
+.deck .sheet:not(:first-child):not(:last-child) p.note{font-size:29px;margin-top:26px}
+.deck .sheet:not(:first-child):not(:last-child) .box{padding:32px 39px;margin-top:32px}
+.deck .points{margin-top:28px}
+.deck .point{padding:25px 30px}
+.deck .point b{font-size:68px;margin:13px 0}
+.deck .point p{font-size:28px}
+.deck .top{margin-top:35px}
+.deck .row{padding:27px 0}
+.deck .row p{font-size:31px}
+.deck .verdict{margin-top:26px;font-size:29px}
+.deck .huge{font-size:118px}
+.deck .rule{margin:20px 0}
+.deck .line{margin:17px 0}
+.og .graph .legend b{display:inline;font-size:17px;letter-spacing:0;line-height:1.3;margin:0}
+.og .graph{padding:34px}
+.og .content{min-height:0}
