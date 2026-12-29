@@ -8,12 +8,13 @@ from pathlib import Path
 from ._json import MAX_BYTES, dump, load
 from ._stdio import serve_tool
 from ._version import VERSION
+from .contracts import ReadContract
 from .reads import ReadMenu, checked_read
 
 NAME = "verified_read"
 
 
-def snapshot_file(source):
+def json_file(source):
     """Open one operator-selected regular JSON file once at startup."""
     path = Path(source)
     if path.suffix != ".json" or path.is_symlink() or not path.is_file():
@@ -23,8 +24,16 @@ def snapshot_file(source):
         info = os.fstat(stream.fileno())
         if not stat.S_ISREG(info.st_mode) or info.st_size > MAX_BYTES:
             raise ValueError("expected bounded file")
-        menu = ReadMenu(load(stream.read(MAX_BYTES + 1).decode()))
-    return path.resolve(strict=True), menu
+        data = load(stream.read(MAX_BYTES + 1).decode())
+    return path.resolve(strict=True), data
+
+
+def snapshot_file(source, contract=None):
+    path, data = json_file(source)
+    if contract is None:
+        return path, None, ReadMenu(data)
+    policy, spec = json_file(contract)
+    return path, policy, ReadContract(spec).check(data)
 
 
 def call(menu, method, params):
@@ -36,18 +45,23 @@ def call(menu, method, params):
         }
     if method == "ping":
         return {}
+    bound = type(menu) is dict
     if method == "tools/list":
+        desc = "Read a registered question on the startup snapshot."
+        schema = {"type": "object", "additionalProperties": False, "properties": {}}
+        if bound:
+            desc = "Read only the single question the host bound at startup. Supply no arguments."
+        else:
+            schema.update(
+                properties={"key": {"type": "string", "enum": list(menu.keys)}}, required=["key"]
+            )
         return {
             "tools": [
                 {
                     "name": NAME,
-                    "description": "Read a registered question on the startup snapshot. Return only the value for answer, no match for missing, or ask for clarification on defer. Reload when data changes.",
-                    "inputSchema": {
-                        "type": "object",
-                        "properties": {"key": {"type": "string", "enum": list(menu.keys)}},
-                        "required": ["key"],
-                        "additionalProperties": False,
-                    },
+                    "description": desc
+                    + " Use only the value for answer, no match for missing, or ask for clarification on defer. Reload when data changes.",
+                    "inputSchema": schema,
                     "annotations": {
                         "readOnlyHint": True,
                         "destructiveHint": False,
@@ -58,7 +72,11 @@ def call(menu, method, params):
         }
     if method != "tools/call" or params.get("name") != NAME:
         raise KeyError("unsupported method or tool")
-    args = params.get("arguments")
+    args = params.get("arguments", {})
+    if bound:
+        if type(args) is not dict or args:
+            raise ValueError("expected an empty object")
+        return {"content": [{"type": "text", "text": dump(menu)}]}
     if type(args) is not dict or set(args) != {"key"} or args["key"] not in menu.keys:
         raise ValueError("expected a registered name")
     return {"content": [{"type": "text", "text": dump(menu.resolve([args["key"]]))}]}
@@ -66,9 +84,21 @@ def call(menu, method, params):
 
 def run(args):
     if args.serve is not None:
-        _, menu = snapshot_file(args.serve)
-        serve_tool(menu, call, "Expected a registered key only")
+        _, _, menu = snapshot_file(args.serve, args.contract)
+        serve_tool(
+            menu,
+            call,
+            "Expected no arguments"
+            if args.contract is not None
+            else "Expected a registered key only",
+        )
         return
+    if args.contract is not None and args.key:
+        raise ValueError("a contract already binds one question")
+    contract = ReadContract(json_file(args.contract)[1]) if args.contract is not None else None
     data = load(sys.stdin.buffer.read(MAX_BYTES + 1).decode())
-    result = ReadMenu(data).resolve(args.key) if args.key else checked_read(data)
+    if contract is not None:
+        result = contract.check(data)
+    else:
+        result = ReadMenu(data).resolve(args.key) if args.key else checked_read(data)
     print(dump(result))

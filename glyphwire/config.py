@@ -26,6 +26,7 @@ def render(
     use_path=False,
     symbols=None,
     reads=None,
+    contract=None,
     required=False,
     startup_wait=None,
 ):
@@ -55,16 +56,20 @@ def render(
     else:
         # Never give a project-local glyphwire.py precedence over the installed CLI.
         entry = [sys.executable, "-P", "-m", "glyphwire"]
+    if contract is not None and reads is None:
+        raise ValueError("--contract requires --reads")
     if reads is not None:
         from .read_server import NAME, snapshot_file
 
         if demo or symbols is not None or tools or server or startup_wait is not None:
             raise ValueError("use --reads separately from other input modes")
         try:
-            source, _ = snapshot_file(reads)
+            source, policy, _ = snapshot_file(reads, contract)
         except (ValueError, OSError) as exc:
             raise ValueError("expected a local JSON read menu") from exc
         cmd = [*entry, "read", "--serve", str(source)]
+        if policy is not None:
+            cmd += ["--contract", str(policy)]
         permitted = [NAME]
     elif symbols is not None:
         from .symbols import NAME, selected_files

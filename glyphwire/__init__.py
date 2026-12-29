@@ -4,6 +4,7 @@ from .actions import Action, Offers, decode, encode
 from .calibration import CalibratedMenu
 from .catalog import Catalog
 from .compact import compact, expand_compact
+from .contracts import ReadContract
 from .delta import EditSlot
 from .guide import guide
 from .lookup import checked_table, lookup
@@ -17,6 +18,7 @@ from .vocabulary import bind, one_token_ids
 __all__ = [
     "Action",
     "CalibratedMenu",
+    "ReadContract",
     "ReadMenu",
     "checked_read",
     "EditSlot",

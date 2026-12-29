@@ -38,6 +38,11 @@ def main(argv=None):
     read = commands.add_parser(
         "read", help="check the answer under every optional filter on a complete snapshot"
     )
+    read.add_argument(
+        "--contract",
+        metavar="FILE.json",
+        help="verify independent run, event inventory and authorized query",
+    )
     read_mode = read.add_mutually_exclusive_group()
     read_mode.add_argument(
         "--serve",
@@ -107,6 +112,11 @@ def main(argv=None):
         "--reads",
         metavar="MENU.json",
         help="serve approved questions from an explicit local snapshot",
+    )
+    config.add_argument(
+        "--contract",
+        metavar="FILE.json",
+        help="bind --reads to one query and an independent expected event inventory",
     )
     config.add_argument("--host", required=True, choices=HOSTS, type=dialect)
     config.add_argument(
@@ -233,6 +243,7 @@ def main(argv=None):
                     startup_wait=args.startup_wait,
                     symbols=args.symbols,
                     reads=args.reads,
+                    contract=args.contract,
                     use_path=args.use_path,
                 )
             )
