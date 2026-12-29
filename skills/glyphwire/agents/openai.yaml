@@ -1,0 +1,7 @@
+interface:
+  display_name: "Glyphwire"
+  short_description: "Select a compact reply from an explicit host menu"
+  default_prompt: "Use $glyphwire for this one offered action. Return only an exact label, or the hold label for insufficient permission or no match."
+
+policy:
+  allow_implicit_invocation: false
