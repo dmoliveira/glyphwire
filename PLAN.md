@@ -27,3 +27,9 @@
 1. Exercise fresh installs and removal across named hosts, then separate file checks, discovery, connection, tool execution and measured local model decisions.
 2. Test cold starts and unavailable counters. Check the optional stdio demo, concurrent requests, ID matching and bounded shutdown.
 3. Test a real read-only Git operation on a fixed source revision. Include a short text control, absent results and the conversion cost. Keep every attempt.
+
+## Full local tool loop
+
+1. Freeze a small read-only CI diagnostic test. Generate real assertions over public examples with controlled faults. Use fresh cases and an independent scorer. Exercise a local model through the OpenAI Agents SDK including its tool selection, arguments, transport and answer.
+2. Preserve all orders, replies, original logs, token counts, timings and client versions. Test the selected adapter against original logs and a source-native short control. Recompute the same quality gates. A fixture is evidence only for this specific path.
+3. Keep the SDK optional and loopback-only. Demonstrate the integration with no cloud service, shell tool, credentials for an external provider or customer files. Keep the opt-in CLI usable without the SDK.
