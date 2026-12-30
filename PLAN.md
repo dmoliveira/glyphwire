@@ -111,3 +111,9 @@ The first finite-menu trial exposed a false preview with a missing target. Keep 
 - The screenings chose different formats. SmolLM2 returned every eligible reply on the prospective lookups. Qwen still lost 46 correct replies. Prefer deterministic display when the source and question are trusted. Do not adopt a universal short prompt.
 - Carry the tested Actions adapter into the wheel, standalone CLI and one-question MCP entry. Check producer and consumer separately, including a removed job and a changed question. Extend real-client checks with a numeric ID, zero count and a shortened job page.
 - Publish per-model costs, error categories and run order in the charts and CSV files. Check the wheel, CLI, installer examples, client configurations, public downloads and Pages. Keep notebook and external social posting on hold.
+
+## Asking for all matching job IDs
+
+- Keep the ten existing workflow questions and all holds fixed. A request for one ID must still defer on multiple matches. Accept a separate, explicit plural question. Never choose it on the operator’s behalf.
+- Run five plural requests on each of the same 120 workflow attempts as a separate regression check. Compare with an independent sorted list from the records. Keep empty pages held. Check the pinned result under reordering, deletion with an adjusted count, changed conclusions, changed scope and substitution of a count or singular request.
+- Separate a trusted in-process lookup from delivery across a boundary. Keep source, scope and complete inventory checks on both paths. Use a separately held receipt for a transfer. Compare exact results against the preview before interpreting any timing. Do not combine these checks with the prospective model trials.
