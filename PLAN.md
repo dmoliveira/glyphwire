@@ -117,3 +117,7 @@ The first finite-menu trial exposed a false preview with a missing target. Keep 
 - Keep the ten existing workflow questions and all holds fixed. A request for one ID must still defer on multiple matches. Accept a separate, explicit plural question. Never choose it on the operator’s behalf.
 - Run five plural requests on each of the same 120 workflow attempts as a separate regression check. Compare with an independent sorted list from the records. Keep empty pages held. Check the pinned result under reordering, deletion with an adjusted count, changed conclusions, changed scope and substitution of a count or singular request.
 - Separate a trusted in-process lookup from delivery across a boundary. Keep source, scope and complete inventory checks on both paths. Use a separately held receipt for a transfer. Compare exact results against the preview before interpreting any timing. Do not combine these checks with the prospective model trials.
+
+## Check the plural request on unseen repositories
+
+Keep the reader at `4c07a77` fixed. Before fetching any workflows from the new repositories, publish the project list, request texts, reference computation and thresholds. Test the same five outcomes in three forms on disjoint projects. Require exact answers and holds, keep every sampled attempt, and report separately from the original studies. Use the installed package for representative results and record failures.

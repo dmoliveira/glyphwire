@@ -1,0 +1,38 @@
+import unittest
+from unittest.mock import patch
+
+from bench.list_holdout import NEGATIVES, score
+from glyphwire.read_examples import examples
+
+
+class HoldoutTests(unittest.TestCase):
+    def setUp(self):
+        self.row = {"repo": "fixture", "run": 63, "attempt": 2, "response": examples()["jobs"]}
+
+    def sample(self):
+        result, decisions = score(self.row, None, None, set())
+        self.assertEqual(len(decisions), 15)
+        self.assertEqual(len(NEGATIVES), 10)
+        return result
+
+    def test_three_questions(self):
+        data = self.sample()
+        self.assertEqual((data["correct"], data["held"], data["wrong"]), (15, 0, 0))
+        self.assertEqual((data["verified"], data["blocked"], data["declined"]), (15, 75, 10))
+        self.assertEqual((data["list_empty"], data["list_single"], data["one_missing"]), (3, 2, 3))
+        self.row["response"]["jobs"][0]["conclusion"] = "failure"
+        data = self.sample()
+        self.assertEqual((data["correct"], data["held"], data["wrong"]), (14, 1, 0))
+        self.assertEqual((data["one_ambiguous"], data["list_multiple"]), (1, 1))
+        self.assertEqual((data["verified"], data["blocked"], data["declined"]), (14, 70, 10))
+
+    def test_incomplete(self):
+        self.row["response"]["total_count"] = 3
+        data = self.sample()
+        self.assertEqual((data["correct"], data["held"], data["unexpected_binding"]), (0, 15, 0))
+        self.assertEqual(data["list_unavailable"], 5)
+
+    def test_reject_wrong_type(self):
+        with patch("bench.list_holdout.answer", return_value={"status": "answer", "value": False}):
+            data = self.sample()
+        self.assertEqual((data["wrong"], data["declined"]), (15, 0))
