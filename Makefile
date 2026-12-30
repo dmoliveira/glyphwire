@@ -133,6 +133,8 @@ accuracy-verify: accuracy-quick
 	$(VENV)/python -m bench.actions_report
 	$(VENV)/python -m bench.actions_report --transfer
 	$(VENV)/python -m bench.binding_actions
+	$(VENV)/python -m bench.source_cost
+	$(VENV)/python -m bench.source_cost --read results/accuracy/source-repeat.jsonl
 	$(VENV)/python -m bench.binding_delivery
 	$(VENV)/python -m bench.finish_report --model coder
 	$(VENV)/python -m bench.finish_report --model smol

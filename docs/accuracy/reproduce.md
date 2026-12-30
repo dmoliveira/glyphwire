@@ -61,6 +61,10 @@ The [600 list checks](job-lists.csv) are a follow-up on the same workflows. Run 
 
 Of 580 correct lists, 84 had several IDs, 60 had one and 436 were empty. We held 20 requests with no job records. For each authorized list, reversing the rows preserved the result. A missing row with an adjusted count, a changed conclusion, a different attempt, a count request and a singular request were all blocked with the original binding. That gives 2,900 rejected changes. Keep the original 84 singular holds in the first experiment. These are different requests.
 
+### Cost of a trusted local read
+
+[Measure the Python reader](source-cost.md) separately from a full agent round trip. Run `python -m bench.source_cost` to replay the recorded checks. The benchmark compares the pre-release build with the version that checks each page once at its trusted source. The producer and consumer still verify any independent delivery.
+
 ### Independent request wording
 
 We committed [the inference rules](https://github.com/dmoliveira/glyphwire/commit/9430ae1) before accessing the labeled test split. A [format fix](https://github.com/dmoliveira/glyphwire/commit/2ad5cdc) accepts single quotes in a version header. The archive contains text from the [authors’ replication package](https://zenodo.org/records/11121853). The [analysis source](../../bench/intent_source.py) names the exact file and verifies the archive checksum before processing. This repository includes only counts and code. Run either command to verify them.
