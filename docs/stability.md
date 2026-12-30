@@ -2,6 +2,12 @@
 
 **Status · Hold.** The source, archive, negative results and interactive report are public. Hugging Face and Kaggle publication remains on hold. These are proposed criteria for that separate decision. They are stricter than the pass rule for a single comparison.
 
+## December update on shorter replies
+
+The [0.5.0 study](https://dmoliveira.github.io/glyphwire/accuracy/) still falls short of a public notebook. SmolLM2 improved on one synthetic comparison after a development screen, but the other model lost 46 correct answers. With a short literal as the control, SmolLM2 saved only 3.06% and 2.68% of tokens on the two public workflow samples. Most requests took longer. The independent language test covered 43.8% of repository questions. We have not established the effect on a second machine or in long sessions.
+
+Use direct display only for a narrow, authorized read with trusted evidence. Before a new deployment claim, freeze the workload mix and an ordinary, short, checked baseline. Keep the screen and retrieval costs. Test other model families on untouched projects, include non-answerable questions, and verify both the tool output and the final user-visible answer. Treat the existing cohorts as development data in any follow-up.
+
 ## What would support a headline claim?
 
 | Question | Proposed minimum |

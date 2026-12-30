@@ -9,6 +9,7 @@ from pathlib import Path
 from glyphwire import CIHistory
 from glyphwire._json import dump
 from glyphwire._version import VERSION
+from glyphwire.job_page import make_binding
 from glyphwire.read_examples import examples
 from glyphwire.read_server import bind_files
 
@@ -29,21 +30,42 @@ CASES = {
     ),
     "damaged": ("Which job failed?", {"status": "defer", "reason": "history"}),
     "changed": ("Which job failed?", {"status": "defer", "reason": "snapshot"}),
+    "job_id": ("Which job failed?", {"status": "answer", "value": 502}),
+    "zero_count": ("How many jobs timed out?", {"status": "answer", "value": 0}),
+    "job_removed": ("Which job failed?", {"status": "defer", "reason": "inventory"}),
 }
 
 
-class BindingCheck(ReadCheck):
-    rows = 5
+def length(mode):
+    if mode == "job_removed":
+        return 1
+    return 2 if mode in ("job_id", "zero_count") else 5
 
+
+class BindingCheck(ReadCheck):
     def __init__(self, host, mode):
         super().__init__(host, "answer")
         self.mode = mode
+        self.rows = length(mode)
         self.question, expected = CASES[mode]
         self.expected = dump(expected)
         self.final = {"answer": "VALUE", "missing": "ABSENT", "defer": "HOLD"}[expected["status"]]
 
     def files(self, project):
         files = examples()
+        if self.mode in ("job_id", "zero_count", "job_removed"):
+            data = files["jobs"]
+            for row in data["jobs"]:
+                row["name"] = MARK
+            spec = make_binding(63, 2, data, self.question)
+            if self.mode == "job_removed":
+                data["jobs"].pop(0)
+                data["total_count"] -= 1
+            source = project / "jobs page.json"
+            request = project / "workflow request.json"
+            source.write_text(dump(data))
+            request.write_text(dump(spec))
+            return ["--reads", str(source), "--bind", str(request)]
         data = files["history"]
         spec = files["ci-binding"]
         spec["question"] = self.question
@@ -88,7 +110,7 @@ def validate(rows, require_all=True):
             r["status"] == CASES[key[1]][1]["status"] and r["exact"] is True, "incorrect status"
         )
         require(
-            r["glyphwire"] == VERSION and r["model_calls"] == 0 and r["rows"] == 5,
+            r["glyphwire"] == VERSION and r["model_calls"] == 0 and r["rows"] == length(key[1]),
             "version or counts",
         )
         require(r["raw_marker_absent"] and r["question_absent"], "test marker appeared")

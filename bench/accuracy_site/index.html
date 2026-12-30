@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="light">
+<title>The one-letter error · Glyphwire {{VERSION}}</title>
+<meta name="description" content="A model turned a verified job ID into a false absence. Follow the fix across 1,609 public CI jobs and two local models. Explore the slower runs and unanswered questions.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The model saw N. It answered STOP.">
+<meta property="og:description" content="How much of a coding agent’s answer should a model write? An open study of short reads, smaller prompts and the cost of holding back.">
+<meta property="og:url" content="https://dmoliveira.github.io/glyphwire/accuracy/">
+<meta property="og:image" content="https://dmoliveira.github.io/glyphwire/accuracy/cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The model saw N. It answered STOP. A Glyphwire experiment on short, verified reads.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://dmoliveira.github.io/glyphwire/accuracy/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%230c3028'/%3E%3Cpath d='M8 9H32L8 31H32M8 20H32' fill='none' stroke='%23c7f77c' stroke-width='3'/%3E%3C/svg%3E">
+<style>{{STYLES}}</style>
+</head>
+<body>
+<a href="#story" class="skip">Jump to the study</a>
+<header>
+<nav class="wrap top" aria-label="Site">
+<a class="brand" href="https://dmoliveira.github.io/glyphwire/">{{LOGO}} Glyphwire</a>
+<span class="edition">Field notes &nbsp; / &nbsp; 05</span>
+<a href="https://dmoliveira.github.io/glyphwire/install/">Install</a>
+<a href="#downloads">Data</a>
+<a href="https://github.com/dmoliveira/glyphwire">GitHub ↗</a>
+</nav>
+<div class="wrap intro" id="story">
+<div>
+<div class="tag"><i></i> The one-letter error &nbsp; / &nbsp; v{{VERSION}}</div>
+<h1>The model saw <em>N.</em><br>It answered <b>STOP.</b></h1>
+<p>A coding agent had the right job ID. Its final message said there was no match. We reproduced that mistake twice and tested how to keep the answer intact.</p>
+<div class="ctas"><a class="button" href="#demo">Try the fix ↓</a><a href="glyphwire-accuracy.pdf" download>Get the slides ↗</a></div>
+</div>
+<figure class="trace">
+<div class="micro">One job &nbsp; · &nbsp; two ways to reply</div>
+<div class="flow"><div><small>Tool value</small><strong>N</strong></div><span>→</span><div><small>Model copies</small><strong class="bad">STOP</strong></div><span>→</span><div><small>Displayed</small><strong class="bad">∅</strong></div></div>
+<div class="flow"><div><small>Tool value</small><strong>N</strong></div><span>→</span><div><small>Model signals</small><strong>A</strong></div><span>→</span><div><small>Displayed</small><strong class="good">N</strong></div></div>
+<figcaption>Qwen2.5 Coder 1.5B · case <code>fresh-144</code><br>“A” lets the app show the value it kept.</figcaption>
+</figure>
+</div>
+<div class="stripe">
+<div class="wrap chapters"><a href="#demo">01 &nbsp; Replay</a><a href="#jobs">02 &nbsp; CI jobs</a><a href="#models">03 &nbsp; Models</a><a href="#coverage">04 &nbsp; Language</a><a href="#independent">05 &nbsp; Limits</a><a href="#clients">06 &nbsp; Clients</a></div>
+</div>
+</header>
+<noscript><p class="wrap">Enable JavaScript for the interactive figures. You can also read <a href="glyphwire-accuracy.pdf">the slides</a> or <a href="#downloads">download the data</a>.</p></noscript>
+<main>
+<section class="wrap" id="demo">
+<div class="kicker">01 &nbsp; / &nbsp; Replay a decision</div>
+<h2>What should happen after a retry?</h2>
+<p class="lede">On build 72, a Mac job timed out, then passed. Asking for the timed-out job gives different answers depending on whether retries count. Try changing the request.</p>
+<div class="card demo">
+<div class="demo-options"><div class="micro">Choose a case</div><div id="cases" role="group" aria-label="Sample request"></div></div>
+<div class="scenario">
+<div id="question"></div>
+<div id="history"></div>
+<div class="outcome" aria-live="polite"><div id="decision"></div><p id="explain"></p></div>
+</div>
+</div>
+<p class="note">These are precomputed Python results on a five-event fixture. The app checks the exact question, the build and an independent list of events. A hold asks for clarification or better evidence. Only a verified empty match means “missing”. <a href="https://github.com/dmoliveira/glyphwire/blob/v{{VERSION}}/docs/accuracy/README.md">Run the example ↗</a></p>
+</section>
+<div class="wash">
+<section class="wrap" id="jobs">
+<div class="kicker">02 &nbsp; / &nbsp; Real records, scripted requests</div>
+<h2>1,609 jobs. When is “none” true?</h2>
+<p class="lede">We tested 120 GitHub Actions workflows across six projects. For each run we asked for a count and a single ID for five possible outcomes. An empty set has a count of zero. Asking for its ID returns “missing”. Several matching jobs make a single ID ambiguous.</p>
+<div class="filters"><label for="job-filter">Sample</label><select id="job-filter"><option value="all">All 120 attempts</option><option value="control">First 60 attempts</option><option value="transfer">Next 60 attempts</option><option value="completed">Completed pushes</option><option value="failure">Additional failed runs</option><optgroup label="Repository"><option>pallets/flask</option><option>psf/requests</option><option>pytest-dev/pytest</option><option>pypa/pip</option><option>psf/black</option><option>pallets/werkzeug</option></optgroup></select></div>
+<div class="card">
+<div id="job-results" aria-live="polite"></div>
+<div class="line"></div>
+<div id="checks"></div>
+</div>
+<p class="note">We selected 12 completed pushes and eight additional failed workflows per project. The first sample covered Flask, Requests and pytest. The second covered pip, Black and Werkzeug. Four runs had no job rows, so all 40 questions on those runs were held. Results depend on complete and accurate source data. The questions use fixed wording. <a href="jobs.csv" download>Sample counts ↓</a></p>
+</section>
+</div>
+<section class="wrap" id="models">
+<div class="kicker">03 &nbsp; / &nbsp; The last model turn</div>
+<h2>Does one letter save time?</h2>
+<p class="lede">On synthetic lookups we compared copying an ID, translating a status word into a letter, echoing the letter itself and displaying the answer directly. The host already knew the lookup. Each path used one real Codex MCP call.</p>
+<aside class="takeaway"><h3>Same prompt. Opposite results.</h3>
+<p>On the letter test, SmolLM2 got 1,200 of 1,200 right. Qwen got <strong>128 of 1,200</strong> right. It explicitly asked to hold the other 1,072. We used 64 older examples per format to choose one before evaluating a separate, balanced set. Even a perfect score on those probes failed to predict every new answer.</p></aside>
+<div class="row-pick">
+<div><div class="micro">Local model · Q4</div><div class="switch" id="model-filter" role="group" aria-label="Model"></div></div>
+<div><div class="micro">Experiment</div><div class="switch" id="study-filter" role="group" aria-label="Experiment"></div></div>
+</div>
+<div id="protocol" class="small"></div><div id="screen" aria-live="polite"></div>
+<div class="scroll" tabindex="0" role="region" aria-label="Timing and accuracy table, scroll horizontally for all columns">
+<table id="arm-table"><caption>Correctness, real model tokens and local elapsed time by method</caption>
+<thead><tr><th>Method</th><th>Correct</th><th>Wrong</th><th>Held</th><th>Tokens</th><th>Median</th><th>p95</th><th>p99</th></tr></thead>
+<tbody id="arms"></tbody></table>
+</div>
+<p class="note">Tokens include the complete prompt and completion. Percentiles are in milliseconds per attempt. “Check copy” replays the copy responses with literal equality required. Its extra check has no measured time. Direct display still pays the tool cost.</p>
+<article class="dark">
+<div class="split"><h3 id="pair-name">Matched attempts</h3><div id="base-filter" class="switch" role="group" aria-label="Comparison baseline"></div></div>
+<div id="pair-result" aria-live="polite"></div>
+<figure class="chart"><div id="hist"></div><figcaption id="hist-label"></figcaption></figure>
+<div id="verdict"></div><div id="synthetic-splits"></div>
+</article>
+<div id="mistakes"></div>
+<details open><summary>What changed after the first run?</summary><div id="additional"></div></details>
+<details><summary>How to read the measurements</summary>
+<p>The client ran a local model via llama.cpp at temperature zero with constrained completions and no prompt caching. Each paired task ran twice in reverse order. Elapsed time includes one tool round trip and decoding the result. Generation paths add the local model round trip. Setup, warm-up and data preparation are excluded.</p>
+<p>The time saving compares totals. Positive means faster. The 95% intervals resample whole tasks with both repetitions together. Screening overhead is separate from matched comparisons. Timing passes only if both intervals are positive, for all pairs and for pairs both methods got right. Read the reliability result first. Faster failures are still failures. A stricter per-attempt check flags even one slowdown. Token counts depend on each model’s tokenizer.</p>
+<p>The machine ran other work during these tests. Load varied especially during the SmolLM2 screen follow-up. Use the order table to inspect both passes without excluding long waits. Timing is noisy. These tasks do not measure tool selection, code changes, prompt caching, private reasoning, hosted costs or a whole coding session. A policy that always returns A would hold every real absence. The host already has enough evidence to answer directly.</p>
+</details>
+<p class="note"><a href="reply-errors.csv" download>Error types ↓</a> &nbsp; <a href="model-runs.csv" download>Arm totals ↓</a> &nbsp; <a href="paired-changes.csv" download>Matched changes ↓</a> &nbsp; <a href="https://github.com/dmoliveira/glyphwire/tree/v{{VERSION}}/results/accuracy">Raw observations ↗</a></p>
+</section>
+<section class="wrap follow" id="short-control">
+<div class="kicker">03b &nbsp; / &nbsp; The shortest useful comparison</div>
+<h2>What if the baseline is short too?</h2>
+<p class="lede">Each model saw the same ten scripted questions on real job data. The baseline asks it to repeat just a number or M. The app checks every reply against the stored result. Direct display needs no generation.</p>
+<div id="job-study" class="switch" role="group" aria-label="Workflow experiment"></div>
+<p id="job-intro" aria-live="polite"></p>
+<div class="row-pick">
+<div><div class="micro">Local model</div><div id="job-model" class="switch" role="group" aria-label="Workflow model"></div></div>
+<div class="filters"><label for="job-kind">Result</label><select id="job-kind"><option value="available">All answerable</option><option value="id">A job ID</option><option value="positive_count">A positive count</option><option value="zero_count">A zero count</option><option value="missing">No matching ID</option><option value="ambiguous">Ambiguous ID</option><option id="unavailable" value="unavailable" disabled>No job records</option></select></div>
+</div>
+<div class="card">
+<div id="job-pairs" aria-live="polite"></div>
+<div class="scroll" tabindex="0" role="region" aria-label="Workflow measurements, scroll for all columns">
+<table><caption>Last turn on recorded workflow data</caption>
+<thead><tr><th>Method</th><th>Correct</th><th>Wrong</th><th>Held</th><th>Tokens</th><th>Median</th><th>Total time</th></tr></thead>
+<tbody id="job-arms"></tbody></table>
+</div>
+<p class="note" id="unchecked"></p><div id="workflow-splits"></div>
+</div>
+<p class="note">The model is skipped for ambiguous IDs and missing job records. Timing intervals resample whole workflow runs. Times include a real MCP call and are specific to this machine. The second sample changes both the projects and the candidate instruction. Compare methods within each sample. Neither sample measures an entire agent session. <a href="job-replies.csv" download>Measurements ↓</a> &nbsp; <a href="job-changes.csv" download>Paired changes ↓</a></p>
+<div class="takeaway" id="components">
+<h3>Where did the token savings come from?</h3>
+<p>SmolLM2 answered every eligible question correctly in both formats. Returning long job IDs accounted for most of its savings in both samples. Zero counts and confirmed absences saved no tokens.</p>
+<div id="component-figures" class="columns"></div>
+<p class="note">Each bar uses a different denominator. The first compares ID attempts with all eligible attempts. The second compares tokens saved on IDs with all tokens saved. Each bar includes both passes. <a href="job-components.csv" download>All result types and models ↓</a></p>
+</div>
+</section>
+<div class="wash">
+<section class="wrap" id="coverage">
+<div class="kicker">04 &nbsp; / &nbsp; Understanding the request</div>
+<h2>Which questions can we answer?</h2>
+<p class="lede">A correct final letter cannot rescue a misread question. We compared approved phrases with a grammar that assembles whole requests from reviewed fragments. Every matching interpretation must agree.</p>
+<div id="suite-filter" class="switch" role="group" aria-label="Language test set"></div>
+<div id="suite-info" class="small"></div>
+<div class="card">
+<div id="language-results" aria-live="polite"></div>
+</div>
+<p class="note">Coverage is correct replies divided by answerable questions. Holds include both necessary and avoidable ones. The default recognizes state labels only. The broader vocabulary treats causes as aliases for states, so “exit code 1” could simply mean “failed”. Use it only when those meanings have been agreed in advance.</p>
+<div class="columns">
+<div><h3>What the records prove</h3><p>In the stress test, the broader grammar alone released 2,399 results on data that should have been held. Checking the producer’s inventory and receipt blocked every one. Some damaged records still pointed to the right value. Releasing them still violated the rules.</p></div>
+<div><h3>What we checked separately</h3><p>A second implementation enumerated all allowed forms of 128 small grammars. The fast matcher agreed on 43,078 test inputs, including 5,715 with more than one parse. This checks implementation agreement. People can still disagree on the meaning of a phrase.</p></div>
+</div>
+<a class="small" href="language.csv" download>Download language results by policy ↓</a>
+</section>
+</div>
+<section class="wrap" id="independent">
+<div class="kicker">05 &nbsp; / &nbsp; Independent language test</div>
+<h2>Where the approach fell short</h2>
+<p class="lede">Can we suggest the right category for a real repository question? We trained on 337 examples. Of the 121 test requests, none matched the training set after normalization. This test scores category suggestions only.</p>
+<div class="card">
+<div class="split"><h3>121 requests · 10 categories</h3><span class="pill warn">Target missed</span></div>
+<div id="intent-chart"></div>
+<div class="line"></div>
+<p>The checked candidate made 53 correct suggestions, zero wrong ones and held back 68. That covers <strong>43.8%</strong>, below the 50% target fixed before testing. It rejected all 1,125 unsupported controls. We kept the router experimental.</p>
+</div>
+<p class="note">The test set has 110 distinct normalized wordings. The control column counts suggestions on other domains and altered requests, where any suggestion is a mistake. A larger number of correct suggestions can come at that cost. <a href="https://zenodo.org/records/11121853">Repository dataset ↗</a> &nbsp; <a href="intents.csv" download>Counts ↓</a></p>
+</section>
+<div class="wash">
+<section class="wrap" id="clients">
+<div class="kicker">06 &nbsp; / &nbsp; Integration tests</div>
+<h2>Can the client carry the result?</h2>
+<p class="lede">We launched real command-line clients with isolated settings and a scripted provider on localhost. Each client had to deliver exactly the typed tool reply while keeping the source rows and question out of the provider request.</p>
+<div id="client-matrix"></div>
+<p class="note">Ten cases cover an answer, confirmed absence, an ambiguous retry, an extra instruction, an unsupported cause, damaged history and a changed startup request. Three GitHub Actions fixtures check a numeric ID, a zero count and a removed job with an adjusted total. Copilot ran under two permission settings. This tests transport. It does not establish model behavior, GUI support or session speed. <a href="client-checks.csv" download>Client records ↓</a></p>
+</section>
+</div>
+</main>
+<footer id="downloads">
+<div class="wrap">
+<div class="kicker">Open evidence &nbsp; / &nbsp; MIT</div>
+<h2>Try it on a small read.</h2>
+<p>Keep the answer in the host when it already has the evidence. Use the smallest reply your client requires. Measure the holds too.</p>
+<div class="command"><code>uvx --from https://github.com/dmoliveira/glyphwire/releases/download/v{{VERSION}}/glyphwire-{{VERSION}}-py3-none-any.whl glyphwire read --demo</code></div>
+<div class="ctas"><a href="https://dmoliveira.github.io/glyphwire/install/" class="button">Install Glyphwire ↗</a><a href="https://github.com/dmoliveira/glyphwire/releases/tag/v{{VERSION}}">Release files ↗</a></div>
+<div class="resources">
+<div><h3>Get the study</h3><a href="glyphwire-accuracy.pdf" download>Slide deck · PDF</a><a href="cover.png" download>Share graphic · PNG</a><a href="job-ids.png" download>Job ID chart · PNG</a><a href="linkedin.txt" download>Post draft · TXT</a></div>
+<div><h3>Check the work</h3><a href="https://github.com/dmoliveira/glyphwire/blob/v{{VERSION}}/docs/accuracy/reproduce.md">Reproduction guide ↗</a><a href="https://github.com/dmoliveira/glyphwire/blob/v{{VERSION}}/docs/accuracy/protocol.md">Protocol and references ↗</a><a href="https://dmoliveira.github.io/glyphwire/reads/">Previous study ↗</a></div>
+<div><h3>Data tables</h3><a href="model-runs.csv" download>Model runs</a><a href="reply-errors.csv" download>Types of errors</a><a href="screening.csv" download>Screening costs</a><a href="job-replies.csv" download>Workflow replies</a><a href="job-components.csv" download>By result type</a><a href="job-changes.csv" download>Workflow changes</a><a href="paired-changes.csv" download>Paired changes</a><a href="timing-order.csv" download>Run order and timing</a><a href="jobs.csv" download>Public job samples</a><a href="language.csv" download>Language tests</a><a href="intents.csv" download>Intent tests</a><a href="client-checks.csv" download>Clients</a></div>
+</div>
+<div class="split small"><span>Glyphwire &nbsp; / &nbsp; dmoliveira &nbsp; / &nbsp; v{{VERSION}}</span><a href="third-party.txt">D3 and InternMap notices</a><a href="https://buy.stripe.com/8x200i8bSgVe3Vl3g8bfO00">Support via Stripe ↗</a></div>
+</div>
+</footer>
+<script type="application/json" id="data">{{DATA}}</script>
+<script>{{CHARTS}}</script>
+<script>{{JS}}</script>
+</body>
+</html>

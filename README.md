@@ -4,15 +4,52 @@
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-276663)](https://dmoliveira.github.io/glyphwire/install/)
 [![MIT license](https://img.shields.io/badge/license-MIT-276663)](LICENSE)
 [![Interactive results](https://img.shields.io/badge/benchmarks-interactive-476520)](https://dmoliveira.github.io/glyphwire/)
+[![Accuracy study](https://img.shields.io/badge/CI_jobs-1%2C609-145148)](https://dmoliveira.github.io/glyphwire/accuracy/#jobs)
 [![Support via Stripe](https://img.shields.io/badge/Support-Stripe-6157df)](https://buy.stripe.com/8x200i8bSgVe3Vl3g8bfO00)
 
 # Glyphwire
 
-A coding agent can answer `RB` for “Read file B” when the host supplies a small menu and checks the answer. The bigger opportunity in these tests was changing **what the model reads**.
+Glyphwire helps coding agents use fewer tokens on **checked, read-only tasks**. Give the model a small menu, for example `RB` for “Read file B”. When a trusted tool has already answered a specific question, the application can display the result directly.
 
-## 🧭 When should an agent answer?
+**[Explore the new study](https://dmoliveira.github.io/glyphwire/accuracy/)** · [Install for your agent](https://dmoliveira.github.io/glyphwire/install/) · [12 slides](docs/accuracy/glyphwire-accuracy.pdf) · [Share chart](docs/accuracy/job-ids.png) · [LinkedIn draft](docs/accuracy/linkedin.txt) · [Reproduce](docs/accuracy/reproduce.md) · [Release notes](CHANGELOG.md)
 
-[**The new study**](https://dmoliveira.github.io/glyphwire/reads/) starts with a retry. A job failed yesterday and passed today. “Which job failed?” can mean two things. Glyphwire checks both. If they disagree, it returns `defer` so the caller can clarify. An approved request, a complete snapshot and a deterministic answer let the host finish a read without a model call.
+## 🔎 The model saw `N`. It answered `STOP`.
+
+A model changed a valid job ID to “no match” twice. We kept the verified value in the application and tested three ways to finish the read. Display it directly, check a copy, or let the model signal `A` for answer, `M` for verified absence or `H` to hold. The host checks that signal before showing its own result. A mismatch holds the answer.
+
+On [1,609 public GitHub Actions jobs](https://dmoliveira.github.io/glyphwire/accuracy/#jobs) across 120 runs, direct display gave **1,076 correct replies, 124 holds and zero observed wrong replies**. We asked ten fixed questions per run. Of the holds, 84 had multiple matching IDs and 40 had no job records. The host rejected 4,304 damaged deliveries and another 720 unsupported questions. These counts apply to one trusted, complete attempt at a time.
+
+### Try it locally
+
+Python 3.11+ and [uv](https://docs.astral.sh/uv/getting-started/installation/) are enough. The wheel has no runtime dependencies for these reads. The fixture is built in. No model or API key is needed.
+
+```sh
+uv tool install https://github.com/dmoliveira/glyphwire/releases/download/v0.5.0/glyphwire-0.5.0-py3-none-any.whl
+glyphwire read --example jobs | glyphwire read --actions 63 2 --ask 'Which job failed?'
+```
+
+Expect `{"status":"answer","value":502}`. [Try a real workflow](docs/accuracy/README.md#read-a-github-actions-attempt) or [connect one question to an MCP client](https://dmoliveira.github.io/glyphwire/install/#binding). Supply the operator’s original question and trusted data. A `defer` result calls for clarification or better evidence. Never turn it into a claim of absence.
+
+### Does a shorter vocabulary work across models?
+
+We picked each model’s format on 64 earlier questions, then [tested it on 600 new synthetic lookups](https://dmoliveira.github.io/glyphwire/accuracy/#models) in both orders. These are local Codex MCP calls with a known lookup. The two model methods each use one generation per attempt.
+
+| Local model | Choice | Copy correct | Choice correct | Lost / gained | Fewer tokens | Less total time |
+|---|---|---:|---:|---:|---:|---:|
+| SmolLM2 1.7B | Exact letter | 768 | 1,200 | 0 / 432 | 32.6% | 31.7% |
+| Qwen2.5 Coder 1.5B | Status word | 1,184 | 1,154 | 46 / 16 | 11.1% | 13.6% |
+
+**Qwen failed the reliability check.** Even the chosen method held 46 previously correct answers. On an earlier test, the same letter instruction that gave SmolLM2 1,200 correct replies gave Qwen only 128. Direct display got all 1,200 right on both fresh evaluations, with no final model turn. Scoring covers the lookup through the reply. It excludes choosing a tool, changing code and other session work.
+
+The table excludes the [128 development turns per model](docs/accuracy/screening.csv). They cost 9,060 tokens for SmolLM2 and 14,420 for Qwen. Including the screen, SmolLM2 used 91,086 tokens versus 121,774 for copying. Under [shorter baseline prompts on real records](https://dmoliveira.github.io/glyphwire/accuracy/#short-control), SmolLM2’s token reductions were only 3.1% and 2.7% across two samples. Most individual attempts got slower despite lower total time. On the first sample, ID lookups represented 5.8% of eligible attempts and [89.3% of the tokens saved](docs/accuracy/job-components.csv).
+
+**What about wording?** On a development set with mixed wording, an optional [reviewed grammar](docs/accuracy/README.md#review-your-own-language) answered 3,324 of 3,376 eligible cases correctly, up from 2,829. Some aliases equate causes and states. The default accepts state descriptions only and covered 326 of 3,376. On a separate test of 121 real repository questions the experimental category router made 53 correct suggestions and held 68. It missed its 50% coverage target.
+
+[See the error breakdown](docs/accuracy/reply-errors.csv) · [Compare test orders](docs/accuracy/timing-order.csv) · [Methods and cited research](docs/accuracy/protocol.md) · [Offline report ZIP](https://github.com/dmoliveira/glyphwire/releases/download/v0.5.0/glyphwire-accuracy.zip)
+
+## 🧭 Earlier results from 0.4.0
+
+[**The verified reads study**](https://dmoliveira.github.io/glyphwire/reads/) starts with a retry. A job failed yesterday and passed today. “Which job failed?” can mean two things. Glyphwire checks both. If they disagree, it returns `defer` so the caller can clarify. An approved request, a complete snapshot and a deterministic answer let the host finish a read without a model call.
 
 | Approved language test | Correct replies | Wrong replies | Deferred | Answerable cases answered correctly |
 |---|---:|---:|---:|---:|
@@ -22,13 +59,13 @@ A coding agent can answer `RB` for “Read file B” when the host supplies a sm
 
 The first two tests used 7,500 generated requests apiece. Both share wording with the 499 labeled examples. The phrase book declined **every** unfamiliar hand-written request, including 32 it could have answered with better language coverage. A calibrated SmolLM2 router gave 17 wrong replies on those 80 challenges. Use the [read guide](docs/reads/README.md) to bind a question and inspect the [limits](docs/read-protocol.md). Free-form model routing stays experimental.
 
-**Try five offline checks** with Python 3.11+ and [uv](https://docs.astral.sh/uv/getting-started/installation/). The first run downloads the wheel. No model, token counter, API key or project changes are needed.
+**Run the original five checks without a persistent install.** The first run downloads the wheel. No model, token counter, API key or project changes are needed.
 
 ```sh
-uvx --from https://github.com/dmoliveira/glyphwire/releases/download/v0.4.0/glyphwire-0.4.0-py3-none-any.whl glyphwire read --demo
+uvx --from https://github.com/dmoliveira/glyphwire/releases/download/v0.5.0/glyphwire-0.5.0-py3-none-any.whl glyphwire read --demo
 ```
 
-## 🧪 The one-letter mistake
+### The original one-letter mistake
 
 The tool returned `N`. The model returned `STOP`, meaning “no match”. It happened in both orders of a [matched Codex MCP test](https://dmoliveira.github.io/glyphwire/reads/#time) using local Qwen2.5 Coder 1.5B. The application already knew the exact filter.
 
@@ -44,7 +81,7 @@ Across both orders, giving the model the verified result saved **82.5% of total 
 
 We also froze a [real Git example](examples/verified_git.py) and tested it on 300 commit comparisons across Requests, Flask and pytest. On four fixed questions, the host returned **1,194 correct answers, zero wrong and six deferrals**. Of those correct replies, 730 were valid zero counts or empty lists. The host rejected all 1,200 altered deliveries. [See the controls and per-project counts](https://dmoliveira.github.io/glyphwire/reads/#projects).
 
-**[New interactive report](https://dmoliveira.github.io/glyphwire/reads/)** · [Three-page brief](docs/reads/glyphwire-reads.pdf) · [LinkedIn slides](docs/reads/glyphwire-reads-linkedin.pdf) · [Post draft](docs/reads/linkedin.txt) · [Reproduce](docs/reads/reproduce.md) · [Python examples](https://github.com/dmoliveira/glyphwire/releases/download/v0.4.0/glyphwire-read-examples.zip)
+**[Previous interactive report](https://dmoliveira.github.io/glyphwire/reads/)** · [Three-page brief](docs/reads/glyphwire-reads.pdf) · [LinkedIn slides](docs/reads/glyphwire-reads-linkedin.pdf) · [Post draft](docs/reads/linkedin.txt) · [Reproduce](docs/reads/reproduce.md) · [Python examples](https://github.com/dmoliveira/glyphwire/releases/download/v0.5.0/glyphwire-read-examples.zip)
 
 ## 📊 The original 32 studies
 
@@ -65,13 +102,13 @@ On 48 separate synthetic log queries, each tested twice through the **Codex MCP 
 From your project directory, use [uv](https://docs.astral.sh/uv/getting-started/installation/) to install the skill in one command. Substitute your host from the table below.
 
 ```sh
-uvx --from https://github.com/dmoliveira/glyphwire/releases/download/v0.4.0/glyphwire-0.4.0-py3-none-any.whl glyphwire install codex
+uvx --from https://github.com/dmoliveira/glyphwire/releases/download/v0.5.0/glyphwire-0.5.0-py3-none-any.whl glyphwire install codex
 ```
 
 **Want the tool filter too?** Install the CLI with its tokenizer and run a real local stdio test. The test needs no account or model. The first count can download the public tokenizer vocabulary.
 
 ```sh
-uv tool install "glyphwire[tokens] @ https://github.com/dmoliveira/glyphwire/releases/download/v0.4.0/glyphwire-0.4.0-py3-none-any.whl"
+uv tool install "glyphwire[tokens] @ https://github.com/dmoliveira/glyphwire/releases/download/v0.5.0/glyphwire-0.5.0-py3-none-any.whl"
 glyphwire selftest --host codex
 glyphwire config --host codex --demo
 ```
@@ -81,6 +118,7 @@ Expect `"status":"pass"`, 183 → 100 content tokens and failed test ID `7`. The
 | Choose the part you want | How to use it |
 |---|---|
 | Read an approved question | Run `glyphwire read --demo`. Generate a starter file with `glyphwire read --example menu`. [Bind the tool to one question](docs/reads/README.md). |
+| Check a job count or ID | `glyphwire read --actions 63 2 --ask 'Which job failed?' < jobs.json` reads one trusted GitHub Actions page. [Bind a question](docs/accuracy/README.md#give-a-client-only-the-answer) for a client. |
 | Teach a model to answer a menu | `glyphwire install codex`, reload the project, then explicitly invoke the skill. It adds instructions and can cost more than it saves. |
 | Shorten named tool results | `glyphwire config --host claude --tool jobs=labels -- /absolute/path/to/server`. Replace the example server and tool with ones you trust. |
 | Check your own data without showing its contents | `glyphwire measure --format labels < jobs.log` reports tokens and local conversion time. It never sends the log to a model. |
@@ -89,7 +127,7 @@ Expect `"status":"pass"`, 183 → 100 content tokens and failed test ID `7`. The
 | Resolve an exact condition | `glyphwire lookup` returns a unique row ID directly. No model call is needed. |
 | Find an exact Python name | [`glyphwire symbols --name Cart src/cart.py`](docs/symbol-tool.md) looks only at files you name. Use `config --host codex --symbols src/cart.py` for a read-only server. |
 
-**Other installation options** · [Node.js](docs/install.md#nodejs-skill-only) · [Copy commands by host](https://dmoliveira.github.io/glyphwire/install/) · [Standalone Python file](https://github.com/dmoliveira/glyphwire/releases/download/v0.4.0/glyphwire.pyz) · [Skill ZIP](https://github.com/dmoliveira/glyphwire/releases/download/v0.4.0/glyphwire-skill.zip) · [pip, removal and checksums](docs/install.md)
+**Other installation options** · [Node.js](docs/install.md#nodejs-skill-only) · [Copy commands by host](https://dmoliveira.github.io/glyphwire/install/) · [Standalone Python file](https://github.com/dmoliveira/glyphwire/releases/download/v0.5.0/glyphwire.pyz) · [Skill ZIP](https://github.com/dmoliveira/glyphwire/releases/download/v0.5.0/glyphwire-skill.zip) · [pip, removal and checksums](docs/install.md)
 
 ## 🧩 Host support
 
@@ -105,7 +143,9 @@ Expect `"status":"pass"`, 183 → 100 content tokens and failed test ID `7`. The
 
 [Check your host and version](docs/install.md#host-coverage) · [Compare 12 and 128 records](https://dmoliveira.github.io/glyphwire/install/#delivery) · [Read the setup failures and fixes](docs/delivery.md)
 
-**Did the data reach the next turn?** A scripted local endpoint checked six real CLIs. Over three versions, 76 checks reconstructed every record and 14 deliberate denials returned no records. The 128-record tool result shrank by 46.4%. The estimated reduction across requests was much smaller for clients with longer instructions. These checks made zero inference calls and measure delivery only.
+**Can clients carry a bound answer?** A [scripted local provider](https://dmoliveira.github.io/glyphwire/accuracy/#clients) checked Codex CLI, Claude Code, DeepSeek Harness, Gemini CLI, OpenCode and GitHub Copilot CLI. Copilot ran in two configurations. These are transport checks with controlled replies. Hosted inference and desktop applications need separate evidence.
+
+**Did the data reach the next turn?** Earlier transport studies checked six real CLIs. Over three versions, 76 checks reconstructed every record and 14 deliberate denials returned no records. The 128-record tool result shrank by 46.4%. The estimated reduction across requests was much smaller for clients with longer instructions. These checks made zero inference calls and measure delivery only.
 
 **Cold start in Codex.** If your project depends on the tool from the first turn, `glyphwire config --host codex --demo --required` prints a configuration that waits for it. An unavailable required server can interrupt startup. Tool approval is a separate host decision.
 
@@ -131,7 +171,7 @@ The table uses a warm Qwen3 4B Instruct 2507 Q4_K_M on a busy Apple Silicon Mac.
 
 [![Interactive Glyphwire research report with measured log savings and links to the individual pairs](docs/report-preview.png)](https://dmoliveira.github.io/glyphwire/)
 
-[Compare CSV, TOON, Caveman and RTK components](https://dmoliveira.github.io/glyphwire/#benchmarks) · [Research and attribution](docs/prior-art.md) · [Results and failures](docs/results.md) · [Offline report ZIP](https://github.com/dmoliveira/glyphwire/releases/download/v0.4.0/glyphwire-report.zip)
+[Compare CSV, TOON, Caveman and RTK components](https://dmoliveira.github.io/glyphwire/#benchmarks) · [Research and attribution](docs/prior-art.md) · [Results and failures](docs/results.md) · [Offline report ZIP](https://github.com/dmoliveira/glyphwire/releases/download/v0.5.0/glyphwire-report.zip)
 
 ### Fresh CLI processes
 
@@ -181,12 +221,14 @@ For prompts without a grammar use `menu.instruct(question)`. The host still chec
 ```sh
 git clone https://github.com/dmoliveira/glyphwire.git
 cd glyphwire
-make demo proof      # Python 3.11+, archived comparisons, no model
+make accuracy-quick  # bounded examples, no model or network
+make demo proof      # earlier archived comparisons
 make setup           # uv, pinned environment
-make check verify    # tests, tokenizer probes and full evidence replay
+make check verify    # tests and earlier evidence
+make accuracy-verify # current evidence, without new inference
 ```
 
-The [reproduction guide](docs/reproducing.md) explains how to run the model, repeat the host checks and verify the public data. The [protocol](docs/protocol.md), [integration examples](docs/integration.md) and [stability criteria](docs/stability.md) explain when to use a format and when to leave data untouched.
+Start with the [0.5.0 reproduction guide](docs/accuracy/reproduce.md). The [earlier guide](docs/reproducing.md) explains how to run the model, repeat the host checks and verify the public data. The [protocol](docs/protocol.md), [integration examples](docs/integration.md) and [stability criteria](docs/stability.md) explain when to use a format and when to leave data untouched.
 
 ## ❤️ Support
 

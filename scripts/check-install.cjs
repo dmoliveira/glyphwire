@@ -47,7 +47,7 @@ module.exports = async function checkInstall(browser) {
           const nodeTarget=({codex:"codex","codex-app":"codex",cursor:"cursor",copilot:"github-copilot",antigravity:"antigravity",opencode:"opencode",gemini:"gemini-cli"})[host];
           if(el("nodeChoice").hidden!==(op!=="install"||!nodeTarget))throw Error("node availability");
           if(nodeTarget&&!el("nodeInstall").textContent.includes("--agent "+nodeTarget+" --copy --no-telemetry"))throw Error("node command");
-          const binding=el("bindingCode").textContent;
+          const binding=el("bindingCode").textContent, question=el("questionCode").textContent;
           const standalone=["pyz","uvx"].includes(method.value);
           const run=standalone?"python3 glyphwire.pyz":method.value==="pip"?"python -P -m glyphwire":"glyphwire";
           if (el("bindingDownload").hidden===standalone)throw Error("wrong CLI prerequisite");
@@ -56,6 +56,18 @@ module.exports = async function checkInstall(browser) {
             if(!binding.includes(run+" "+target))throw Error(binding);
           }
           if(!binding.includes('--expect "$ref"')||!binding.includes("--reads gw-demo/events.json"))throw Error("unbound example");
+          if (!question.startsWith("(\n  set -eC\n  mkdir gw-ci\n"))throw Error("missing CI folder check");
+          for(const target of ["read --example history","read --example ci-binding","config --host "+dialect+" --name ci-read"]) {
+            if(!question.includes(run+" "+target)) throw Error(question);
+          }
+          if(!question.includes("--reads gw-ci/events.json --bind gw-ci/plan.json"))throw Error(question);
+          const jobs=el("jobsCode").textContent;
+          if(!jobs.startsWith("(\n  set -eC\n  mkdir gw-jobs\n"))throw Error(jobs);
+          for(const target of ["read --example jobs","read --actions 63 2 --ask 'Which job failed?'","config --host "+dialect+" --name ci-read"]) {
+            if(!jobs.includes(run+" "+target))throw Error(jobs);
+          }
+          if(!jobs.includes("--make-binding < gw-jobs/events.json > gw-jobs/plan.json"))throw Error(jobs);
+          if(!jobs.includes("--reads gw-jobs/events.json --bind gw-jobs/plan.json"))throw Error(jobs);
           const demo=el("mcpDemo").textContent;
           const amount=dialect==="gemini"?"185 → 102":"183 → 100";
           if(el("demoCount").textContent!==amount)throw Error("self-test count for "+host);
@@ -99,6 +111,8 @@ module.exports = async function checkInstall(browser) {
   await page.locator("#binding summary").focus();
   await page.keyboard.press("Enter");
   assert.ok(await page.locator("#bindingCode").isVisible());
+  assert.ok(await page.locator("#questionCode").isVisible());
+  assert.ok(await page.locator("#jobsCode").isVisible());
   for(const width of [1366,1024,825,741,650,490,390,320]){
     await page.setViewportSize({width,height:960});
     const overflow=await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth);
@@ -109,7 +123,7 @@ module.exports = async function checkInstall(browser) {
       await page.locator("#delivery").screenshot({path:".local/delivery-"+width+".png"});
     }
   }
-  for(const [button,indicator] of [["copyRead","readStatus"],["copyBinding","bindingStatus"]]){
+  for(const [button,indicator] of [["copyRead","readStatus"],["copyBinding","bindingStatus"],["copyQuestion","questionStatus"],["copyJobs","jobsStatus"]]){
     await page.locator("#"+button).click();
     await page.locator("#"+indicator).filter({hasText:/copied|selected/i}).waitFor({timeout:10000});
   }
@@ -120,7 +134,7 @@ module.exports = async function checkInstall(browser) {
   await page.locator("#copyMcp").click();
   await page.locator("#mstatus").filter({hasText:/copied|selected/i}).waitFor({timeout:10000});
   assert.deepEqual(errors,[]);
-  console.log("Installer passed",trials,"variants, five preview cases, five copy actions, eight widths.");
+  console.log("Installer passed",trials,"variants, five preview cases, seven copy actions, eight widths.");
   await page.close();
 };
 
@@ -140,7 +154,7 @@ if(require.main===module && process.argv[2]==="--examples"){
             el("host").value=choice.value;
             el("method").value=method.value;
             el("method").dispatchEvent(new Event("change"));
-            rows.push({host:choice.value,method:method.value,code:el("bindingCode").textContent});
+            for (const kind of ["binding","question","jobs"]) rows.push({host:choice.value,method:method.value,kind,code:el(kind+"Code").textContent});
           }
         }
         return rows;

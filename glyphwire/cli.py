@@ -63,6 +63,18 @@ def main(argv=None):
     wording.add_argument(
         "--book", metavar="FILE.json", help="approved whole questions and registered keys for --ask"
     )
+    wording.add_argument(
+        "--actions",
+        nargs=2,
+        type=int,
+        metavar=("RUN", "ATTEMPT"),
+        help="read one trusted GitHub Actions jobs page from stdin with --ask",
+    )
+    read.add_argument(
+        "--make-binding",
+        action="store_true",
+        help="with --actions and --ask, issue a question file at the trusted source",
+    )
     read_mode = read.add_mutually_exclusive_group()
     read_mode.add_argument(
         "--serve",
@@ -83,7 +95,7 @@ def main(argv=None):
     read_mode.add_argument(
         "--ask",
         metavar="QUESTION",
-        help="match the whole request against --book or --grammar and read the menu from stdin",
+        help="match a whole request with --book, --grammar or --actions",
     )
     read_mode.add_argument(
         "--demo", action="store_true", help="run five local read checks without a model or files"
@@ -98,6 +110,8 @@ def main(argv=None):
             "binding",
             "history",
             "ci-binding",
+            "jobs",
+            "jobs-binding",
             "contract",
             "delivery",
         ),

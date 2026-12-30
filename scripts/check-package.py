@@ -81,10 +81,14 @@ def exercise(py, tmp, full):
             timeout=90,
         )
         check(json.loads(result) == offline["Which job failed?"], "exact phrase match")
-        for kind, example in (("binding", "menu"), ("ci-binding", "history")):
+        for kind, example_name in (
+            ("binding", "menu"),
+            ("ci-binding", "history"),
+            ("jobs-binding", "jobs"),
+        ):
             spec = project / (kind + " request.json")
             spec.write_text(run(*cmd, "read", "--example", kind))
-            data = run(*cmd, "read", "--example", example)
+            data = run(*cmd, "read", "--example", example_name)
 
             def ask(text, cmd=cmd, spec=spec):
                 return json.loads(
@@ -98,6 +102,34 @@ def exercise(py, tmp, full):
                     )
                 )
 
+            if kind == "jobs-binding":
+                check(ask(data) == dict(status="answer", value=502), "workflow job binding")
+                issued = subprocess.check_output(
+                    [
+                        *cmd,
+                        "read",
+                        "--actions",
+                        "63",
+                        "2",
+                        "--ask",
+                        "Which job failed?",
+                        "--make-binding",
+                    ],
+                    input=data,
+                    text=True,
+                    cwd=project,
+                    env=env,
+                    timeout=90,
+                )
+                check(json.loads(issued) == json.loads(spec.read_text()), "produce jobs reference")
+                changed = json.loads(data)
+                changed["jobs"].pop(0)
+                changed["total_count"] -= 1
+                check(
+                    ask(json.dumps(changed)) == dict(status="defer", reason="inventory"),
+                    "incomplete page",
+                )
+                continue
             check(ask(data) == offline["Which job failed?"], "bound question")
             if kind == "ci-binding":
                 changed = json.loads(data)

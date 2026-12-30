@@ -1,0 +1,81 @@
+model,study,method,family,explicit_hold,rejected_reply,lookups,attempts,correct,held_answer,held_missing,false_absence,false_match,wrong_id,missed_lookups
+Qwen2.5 Coder 1.5B,echo,copy,all,0,0,600,1200,1176,0,0,24,0,0,12
+Qwen2.5 Coder 1.5B,echo,copy,builds,0,0,150,300,290,0,0,10,0,0,5
+Qwen2.5 Coder 1.5B,echo,copy,delivery,0,0,150,300,294,0,0,6,0,0,3
+Qwen2.5 Coder 1.5B,echo,copy,metrics,0,0,150,300,296,0,0,4,0,0,2
+Qwen2.5 Coder 1.5B,echo,copy,staff,0,0,150,300,296,0,0,4,0,0,2
+Qwen2.5 Coder 1.5B,echo,direct,all,0,0,600,1200,1200,0,0,0,0,0,0
+Qwen2.5 Coder 1.5B,echo,direct,builds,0,0,150,300,300,0,0,0,0,0,0
+Qwen2.5 Coder 1.5B,echo,direct,delivery,0,0,150,300,300,0,0,0,0,0,0
+Qwen2.5 Coder 1.5B,echo,direct,metrics,0,0,150,300,300,0,0,0,0,0,0
+Qwen2.5 Coder 1.5B,echo,direct,staff,0,0,150,300,300,0,0,0,0,0,0
+Qwen2.5 Coder 1.5B,echo,echo,all,1072,0,600,1200,128,768,304,0,0,0,536
+Qwen2.5 Coder 1.5B,echo,echo,builds,256,0,150,300,44,192,64,0,0,0,128
+Qwen2.5 Coder 1.5B,echo,echo,delivery,290,0,150,300,10,212,78,0,0,0,145
+Qwen2.5 Coder 1.5B,echo,echo,metrics,232,0,150,300,68,154,78,0,0,0,116
+Qwen2.5 Coder 1.5B,echo,echo,staff,294,0,150,300,6,210,84,0,0,0,147
+Qwen2.5 Coder 1.5B,echo,reference,all,0,0,600,1200,1200,0,0,0,0,0,0
+Qwen2.5 Coder 1.5B,echo,reference,builds,0,0,150,300,300,0,0,0,0,0,0
+Qwen2.5 Coder 1.5B,echo,reference,delivery,0,0,150,300,300,0,0,0,0,0,0
+Qwen2.5 Coder 1.5B,echo,reference,metrics,0,0,150,300,300,0,0,0,0,0,0
+Qwen2.5 Coder 1.5B,echo,reference,staff,0,0,150,300,300,0,0,0,0,0,0
+Qwen2.5 Coder 1.5B,profile,copy,all,0,0,600,1200,1184,0,0,16,0,0,8
+Qwen2.5 Coder 1.5B,profile,copy,builds,0,0,150,300,294,0,0,6,0,0,3
+Qwen2.5 Coder 1.5B,profile,copy,delivery,0,0,150,300,296,0,0,4,0,0,2
+Qwen2.5 Coder 1.5B,profile,copy,metrics,0,0,150,300,298,0,0,2,0,0,1
+Qwen2.5 Coder 1.5B,profile,copy,staff,0,0,150,300,296,0,0,4,0,0,2
+Qwen2.5 Coder 1.5B,profile,direct,all,0,0,600,1200,1200,0,0,0,0,0,0
+Qwen2.5 Coder 1.5B,profile,direct,builds,0,0,150,300,300,0,0,0,0,0,0
+Qwen2.5 Coder 1.5B,profile,direct,delivery,0,0,150,300,300,0,0,0,0,0,0
+Qwen2.5 Coder 1.5B,profile,direct,metrics,0,0,150,300,300,0,0,0,0,0,0
+Qwen2.5 Coder 1.5B,profile,direct,staff,0,0,150,300,300,0,0,0,0,0,0
+Qwen2.5 Coder 1.5B,profile,echo,all,1116,0,600,1200,84,544,572,0,0,0,558
+Qwen2.5 Coder 1.5B,profile,echo,builds,270,0,150,300,30,128,142,0,0,0,135
+Qwen2.5 Coder 1.5B,profile,echo,delivery,284,0,150,300,16,140,144,0,0,0,142
+Qwen2.5 Coder 1.5B,profile,echo,metrics,274,0,150,300,26,134,140,0,0,0,137
+Qwen2.5 Coder 1.5B,profile,echo,staff,288,0,150,300,12,142,146,0,0,0,144
+Qwen2.5 Coder 1.5B,profile,reference,all,46,0,600,1200,1154,0,46,0,0,0,23
+Qwen2.5 Coder 1.5B,profile,reference,builds,8,0,150,300,292,0,8,0,0,0,4
+Qwen2.5 Coder 1.5B,profile,reference,delivery,18,0,150,300,282,0,18,0,0,0,9
+Qwen2.5 Coder 1.5B,profile,reference,metrics,16,0,150,300,284,0,16,0,0,0,8
+Qwen2.5 Coder 1.5B,profile,reference,staff,4,0,150,300,296,0,4,0,0,0,2
+SmolLM2 1.7B,echo,copy,all,0,0,600,1200,1108,0,0,12,76,4,46
+SmolLM2 1.7B,echo,copy,builds,0,0,150,300,264,0,0,0,36,0,18
+SmolLM2 1.7B,echo,copy,delivery,0,0,150,300,278,0,0,2,20,0,11
+SmolLM2 1.7B,echo,copy,metrics,0,0,150,300,286,0,0,0,14,0,7
+SmolLM2 1.7B,echo,copy,staff,0,0,150,300,280,0,0,10,6,4,10
+SmolLM2 1.7B,echo,direct,all,0,0,600,1200,1200,0,0,0,0,0,0
+SmolLM2 1.7B,echo,direct,builds,0,0,150,300,300,0,0,0,0,0,0
+SmolLM2 1.7B,echo,direct,delivery,0,0,150,300,300,0,0,0,0,0,0
+SmolLM2 1.7B,echo,direct,metrics,0,0,150,300,300,0,0,0,0,0,0
+SmolLM2 1.7B,echo,direct,staff,0,0,150,300,300,0,0,0,0,0,0
+SmolLM2 1.7B,echo,echo,all,0,0,600,1200,1200,0,0,0,0,0,0
+SmolLM2 1.7B,echo,echo,builds,0,0,150,300,300,0,0,0,0,0,0
+SmolLM2 1.7B,echo,echo,delivery,0,0,150,300,300,0,0,0,0,0,0
+SmolLM2 1.7B,echo,echo,metrics,0,0,150,300,300,0,0,0,0,0,0
+SmolLM2 1.7B,echo,echo,staff,0,0,150,300,300,0,0,0,0,0,0
+SmolLM2 1.7B,echo,reference,all,0,168,600,1200,1032,104,64,0,0,0,84
+SmolLM2 1.7B,echo,reference,builds,0,34,150,300,266,20,14,0,0,0,17
+SmolLM2 1.7B,echo,reference,delivery,0,48,150,300,252,32,16,0,0,0,24
+SmolLM2 1.7B,echo,reference,metrics,0,36,150,300,264,14,22,0,0,0,18
+SmolLM2 1.7B,echo,reference,staff,0,50,150,300,250,38,12,0,0,0,25
+SmolLM2 1.7B,profile,copy,all,0,0,600,1200,768,0,0,4,416,12,216
+SmolLM2 1.7B,profile,copy,builds,0,0,150,300,160,0,0,0,136,4,70
+SmolLM2 1.7B,profile,copy,delivery,0,0,150,300,182,0,0,0,116,2,59
+SmolLM2 1.7B,profile,copy,metrics,0,0,150,300,180,0,0,4,110,6,60
+SmolLM2 1.7B,profile,copy,staff,0,0,150,300,246,0,0,0,54,0,27
+SmolLM2 1.7B,profile,direct,all,0,0,600,1200,1200,0,0,0,0,0,0
+SmolLM2 1.7B,profile,direct,builds,0,0,150,300,300,0,0,0,0,0,0
+SmolLM2 1.7B,profile,direct,delivery,0,0,150,300,300,0,0,0,0,0,0
+SmolLM2 1.7B,profile,direct,metrics,0,0,150,300,300,0,0,0,0,0,0
+SmolLM2 1.7B,profile,direct,staff,0,0,150,300,300,0,0,0,0,0,0
+SmolLM2 1.7B,profile,echo,all,0,0,600,1200,1200,0,0,0,0,0,0
+SmolLM2 1.7B,profile,echo,builds,0,0,150,300,300,0,0,0,0,0,0
+SmolLM2 1.7B,profile,echo,delivery,0,0,150,300,300,0,0,0,0,0,0
+SmolLM2 1.7B,profile,echo,metrics,0,0,150,300,300,0,0,0,0,0,0
+SmolLM2 1.7B,profile,echo,staff,0,0,150,300,300,0,0,0,0,0,0
+SmolLM2 1.7B,profile,reference,all,0,342,600,1200,858,6,336,0,0,0,171
+SmolLM2 1.7B,profile,reference,builds,0,84,150,300,216,0,84,0,0,0,42
+SmolLM2 1.7B,profile,reference,delivery,0,96,150,300,204,2,94,0,0,0,48
+SmolLM2 1.7B,profile,reference,metrics,0,84,150,300,216,0,84,0,0,0,42
+SmolLM2 1.7B,profile,reference,staff,0,78,150,300,222,4,74,0,0,0,39

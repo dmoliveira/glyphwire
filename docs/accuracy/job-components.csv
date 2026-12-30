@@ -1,0 +1,17 @@
+study,model,kind,pairs,literal_ok,candidate_ok,baseline_tokens,candidate_tokens,saved_tokens,seconds_saved
+control,Qwen2.5 Coder 1.5B,id,64,0,0,6718,6016,702,-0.226053
+control,Qwen2.5 Coder 1.5B,positive_count,162,0,0,15640,15556,84,-0.245218
+control,Qwen2.5 Coder 1.5B,zero_count,438,0,0,42764,42764,0,-1.060197
+control,Qwen2.5 Coder 1.5B,missing,438,0,0,41888,41888,0,0.329699
+control,SmolLM2 1.7B,id,64,64,64,4220,2816,1404,4.181239
+control,SmolLM2 1.7B,positive_count,162,162,162,7460,7292,168,0.37505
+control,SmolLM2 1.7B,zero_count,438,438,438,20068,20068,0,-1.387429
+control,SmolLM2 1.7B,missing,438,438,438,19630,19630,0,0.009729
+transfer,Qwen2.5 Coder 1.5B,id,56,0,56,5888,6112,-224,0.019694
+transfer,Qwen2.5 Coder 1.5B,positive_count,126,0,126,12150,14002,-1852,-0.494286
+transfer,Qwen2.5 Coder 1.5B,zero_count,434,0,434,42320,48830,-6510,-1.020993
+transfer,Qwen2.5 Coder 1.5B,missing,434,0,434,41452,47962,-6510,-1.308181
+transfer,SmolLM2 1.7B,id,56,56,56,3700,2468,1232,14.361225
+transfer,SmolLM2 1.7B,positive_count,126,126,126,5754,5678,76,0.947008
+transfer,SmolLM2 1.7B,zero_count,434,434,434,19858,19858,0,-2.819645
+transfer,SmolLM2 1.7B,missing,434,434,434,19424,19424,0,-0.040735

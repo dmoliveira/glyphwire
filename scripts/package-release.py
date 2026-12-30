@@ -69,6 +69,16 @@ def read_assets():
             "read-delivery.json",
             "read-menu.json",
             "read-book.json",
+            "read-grammar.json",
+            "read-binding.json",
+            "read-history.json",
+            "read-ci-binding.json",
+            "read-jobs.json",
+            "read-jobs-binding.json",
+            "ci_questions.py",
+            "actions_read.py",
+            "echo_reply.py",
+            "reply_profile.py",
             "verified_git.py",
             "verified_reply.py",
         )
@@ -78,18 +88,61 @@ def read_assets():
         f"Glyphwire {VERSION} | verified read examples\n\n"
         "Use Python 3.11+ with the separately installed Glyphwire wheel.\n"
         "Start with glyphwire read --demo or glyphwire read < examples/read.json.\n"
+        "Run glyphwire read --bind examples/read-ci-binding.json < examples/read-history.json.\n"
+        "For GitHub Actions run glyphwire read --bind examples/read-jobs-binding.json < examples/read-jobs.json.\n"
         "Keep evidence and the producer reference separate in a real system.\n"
         "Only run verified_git.py inside a trusted local repository with Git installed.\n"
         "Supply full commit IDs from the operator. Treat results as data only.\n"
         "verified_reply.py accepts uppercase single-letter IDs and STOP only.\n\n"
         f"Integration guide https://github.com/dmoliveira/glyphwire/blob/v{VERSION}/docs/reads/README.md\n"
-        "Report https://dmoliveira.github.io/glyphwire/reads/\n"
+        f"CI guide https://github.com/dmoliveira/glyphwire/blob/v{VERSION}/docs/accuracy/README.md\n"
+        "Report https://dmoliveira.github.io/glyphwire/accuracy/\n"
     ).encode()
     return [
         archive("glyphwire-reads.zip", {**workbook, **license}),
         archive("glyphwire-read-examples.zip", {**examples, **license, "README.txt": note}),
         draft,
         *(root / name for name in links),
+    ]
+
+
+def accuracy_assets():
+    """Keep the current study readable offline and give every attachment a distinct name."""
+    root = Path("docs/accuracy")
+    names = [
+        "index.html",
+        "third-party.txt",
+        "cover.png",
+        "job-ids.png",
+        "linkedin.txt",
+        "model-runs.csv",
+        "timing-order.csv",
+        "job-components.csv",
+        "paired-changes.csv",
+        "reply-errors.csv",
+        "screening.csv",
+        "job-replies.csv",
+        "job-changes.csv",
+        "language.csv",
+        "intents.csv",
+        "client-checks.csv",
+        "jobs.csv",
+        "glyphwire-accuracy.pdf",
+    ]
+    files = {name: (root / name).read_bytes() for name in names}
+    files["LICENSE"] = Path("LICENSE").read_bytes()
+    draft = DIST / "glyphwire-accuracy-linkedin.txt"
+    draft.write_bytes(files["linkedin.txt"])
+    cover = DIST / "glyphwire-accuracy.png"
+    cover.write_bytes(files["cover.png"])
+    return [
+        archive("glyphwire-accuracy.zip", files),
+        root / "glyphwire-accuracy.pdf",
+        root / "job-ids.png",
+        root / "model-runs.csv",
+        root / "paired-changes.csv",
+        draft,
+        cover,
     ]
 
 
@@ -122,6 +175,7 @@ def release(assets):
         [
             wheel,
             *read_assets(),
+            *accuracy_assets(),
             companion,
             Path("docs/summary/glyphwire-summary.pdf"),
             Path("docs/summary/benchmarks.csv"),

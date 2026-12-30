@@ -2,6 +2,7 @@
 
 from .contracts import ReadContract
 from .history import CIHistory
+from .job_page import make_binding
 from .phrases import PhraseBook
 from .reads import ReadMenu
 
@@ -77,6 +78,20 @@ def examples():
             "receipt": CIHistory(72, event_ids).receipt(history),
         },
     }
+    data["jobs"] = {
+        "total_count": 2,
+        "jobs": [
+            {
+                "id": key,
+                "run_id": 63,
+                "run_attempt": 2,
+                "status": "completed",
+                "conclusion": outcome,
+            }
+            for key, outcome in ((501, "success"), (502, "failure"))
+        ],
+    }
+    data["jobs-binding"] = make_binding(63, 2, data["jobs"], "Which job failed?")
     return data
 
 

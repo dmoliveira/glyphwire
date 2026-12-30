@@ -72,7 +72,52 @@ See the [runnable example](../../examples/ci_questions.py). A reference made fro
 
 The four target states are `failed`, `timeout`, `cancelled` and `skipped`. The fifth, `passed`, is allowed in records. The broader vocabulary tested in the original experiment requires an explicit choice. Set `vocabulary="reviewed"` in the Python constructor or add `"vocabulary":"reviewed"` inside the `ci` object. Only use this after reviewing the meanings with the people who will ask the questions. In this opt-in dialect an error means failed, cancellation means manual interruption, and a skip means the job never started. Every phrase denotes a **state**, even when the words mention an example cause. For instance, this dialect treats “returned exit code 1” as an alias for failed. It does **not** inspect actual exit codes. Use a different menu if you must distinguish exit codes, human and automatic cancellations, or the cause of a failure. A category exclusion in this vocabulary excludes an interpretation. It does not remove attempts from a job history. [Read all approved phrases](../../glyphwire/history.py) before adoption.
 
-For [real GitHub Actions jobs](../../examples/actions_read.py) use the separate attempt-specific example. It reads exact conclusions, distinguishes count zero from absence, and makes no inference about what caused a cancellation. It uses neither the five-state CI example nor its assumptions about retries.
+## Read a GitHub Actions attempt
+
+The [installed reader](../../glyphwire/job_page.py) answers count and single-ID questions on one **trusted** GitHub Actions jobs page. This path uses the actual conclusion on each job. It makes no inference about causes, and treats each attempt independently. It reads stdin and makes no network requests.
+
+Try the packaged fixture in a new directory. The two completed jobs have IDs 501 and 502.
+
+```sh
+glyphwire read --example jobs > jobs.json
+glyphwire read --actions 63 2 --ask 'Which job failed?' < jobs.json
+glyphwire read --actions 63 2 --ask 'Which job timed out?' < jobs.json
+glyphwire read --actions 63 2 --ask 'How many jobs timed out?' < jobs.json
+```
+
+The outputs are `{"status":"answer","value":502}`, `{"status":"missing"}` and `{"status":"answer","value":0}`. An ID can be missing while the count is a real zero.
+
+| Ask about | Example count | Example ID |
+|---|---|---|
+| Failure | How many jobs failed? | Which job failed? |
+| Success | How many jobs succeeded? | Which job passed? |
+| Cancellation | How many jobs were cancelled? | Which job was canceled? |
+| Skip | How many jobs were skipped? | Which job was skipped? |
+| Timeout | How many jobs timed out? | Which job timed out? |
+
+Give the tool the operator’s intended run and attempt. It accepts 1–100 completed jobs on one page with a matching `total_count`, unique positive job IDs, the same run and attempt on every job, and known conclusions. It holds when the list is empty, incomplete or out of scope. A request for a single ID also holds when several jobs match. Extra instructions, unsupported wording and ambiguous choices do not authorize any action. Invalid command combinations and malformed JSON exit with code 2.
+
+To try a real public example, the [GitHub CLI](https://cli.github.com/manual/gh_api) can fetch the [attempt-specific page](https://docs.github.com/en/rest/actions/workflow-jobs#list-jobs-for-a-workflow-run-attempt). This network step keeps only the fields the reader needs. The example uses a public Requests run. GitHub can expire or remove a run. Substitute an authorized repository, run and attempt together when necessary.
+
+```sh
+gh api --method GET 'repos/psf/requests/actions/runs/52341538408/attempts/1/jobs?per_page=100' \
+  --jq '{total_count,jobs:[.jobs[]|{id,run_id,run_attempt,status,conclusion}]}' > requests-jobs.json &&
+glyphwire read --actions 52341538408 1 --ask 'Which job failed?' < requests-jobs.json
+```
+
+The recorded example returned `161885867991`. Exclude logs, runner names and step contents from the input. The CLI imposes a 1 MiB limit even on a complete page. Use an independently verified source for sensitive workflows. The direct command trusts the input at collection, including its count. A false count delivered together with an incomplete list can conceal missing rows.
+
+### Give a client only the answer
+
+Use the **original** two-job fixture from above. On the trusted producer create a reference before handing the page to another process. A deferred read cannot issue a binding. Only use the output file if that command succeeds.
+
+```sh
+glyphwire read --actions 63 2 --ask 'Which job failed?' --make-binding < jobs.json > jobs-request.json &&
+glyphwire read --bind jobs-request.json < jobs.json &&
+glyphwire config --host codex --name workflow-read --reads jobs.json --bind jobs-request.json
+```
+
+Keep `jobs-request.json` under separate operator control. It contains the original question, run and attempt, job inventory and a receipt covering the typed query and relevant fields. The consumer rechecks those fields. It accepts reordering before configuration but detects even a removed row with an adjusted count. At server startup the configuration pin additionally checks the entire parsed page and wording, including their order. The exposed tool is `verified_read({})`. The caller cannot change the filter, run or path. A fresh attempt requires a new approved binding, configuration and server. The producer must authenticate the source and authorize the request. Keep private metadata out of public examples.
 
 ## Review your own language
 
@@ -127,6 +172,30 @@ The [short adapter](../../examples/echo_reply.py) shows the exact-letter path, i
 > Return the tool letter unchanged. Reply H to hold.
 
 Restrict output to `A` for a confirmed answer, `M` for confirmed absence and `H` to hold. Call `finish` once on the matching request. Even a refusal, malformed reply or mismatch spends the ticket. Never replace a refusal with a stored answer. Skip inference on a deferred source. Use the [tested messages and output constraints](../../bench/finish_cases.py) in a host that supports them. A generic agent skill alone cannot enforce this behavior.
+
+**Test the exact prompt first.** With the same letter instruction, SmolLM2 answered 1,200 of 1,200 synthetic attempts. Qwen2.5 Coder returned a hold on 1,072. Forcing it to emit only A or M would remove the option to decline. Do not silently retry a hold.
+
+The [screening example](../../examples/reply_profile.py) compares two formats using independently labeled development cases. `Trial` records take a unique key, the expected status (`answer` or `missing`), the actual completion code and measured tokens. Here is the interface with two illustrative records per method. Use a representative development set in an actual evaluation.
+
+```python
+from examples.reply_profile import Trial, choose, finish
+
+method = choose({
+    "reference": [Trial("p", "answer", "A", 110), Trial("n", "missing", "M", 110)],
+    "echo": [Trial("p", "answer", "A", 95), Trial("n", "missing", "H", 95)],
+})
+assert method == "reference"
+verified = {"status": "answer", "value": "N"}
+def test_callback(instruction, tool_text, allowed):
+    assert tool_text == "answer" and "H" in allowed
+    return "A", "stop"
+
+assert finish(verified, method, test_callback) == verified
+```
+
+Both methods need the same keys and labels, with both outcomes represented. Inconsistent sets raise `ValueError`. A method must pass every probe. Ties favor fewer tokens. With no qualifying method, `choose` returns `None` and `finish` holds without calling the model. A selected method has one attempt. The callback must construct the tested conversation, constrain the completion and return a pair of completion text and finish reason. The test callback above only illustrates the interface. Use the example files from the [example kit](https://github.com/dmoliveira/glyphwire/releases/download/v0.5.0/glyphwire-read-examples.zip) or a checkout.
+
+The measured screen used 64 questions in both formats. Passing still cost Qwen 46 correct answers on fresh lookups. Treat the screen as an experiment. Validate the chosen policy separately on new questions for the specific model, tool and serving setup.
 
 The CLI configuration above supplies the verified read result to the client. It cannot override what a general-purpose agent says next. Use the callback in your own host when you control that final step.
 

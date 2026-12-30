@@ -614,3 +614,10 @@ footer .between {flex-wrap:wrap}
 #ciTabs {margin-top:18px}
 #ciRows .client-rail {grid-template-columns:minmax(0,1fr) 100px}
 #ciRows .client-rail svg {min-width:0}
+
+.latest-case{display:block;max-width:515px;background:#133c35;border:1px solid #406459;border-radius:13px;margin-top:23px;padding:15px 20px;color:#fff;text-decoration:none}
+.latest-case:hover{background:#1b4a3f;border-color:#bdea89}
+.latest-case span{display:block;font:600 11px/1.5 var(--mono);text-transform:uppercase;letter-spacing:.09em;color:var(--glow)}
+.latest-case strong{display:block;font-size:clamp(17px,1.5vw,20px);letter-spacing:-.025em;margin:4px 0;font-weight:610;line-height:1.3}
+.latest-case i{color:var(--glow);font-style:normal}
+.latest-case small{font-size:14px;line-height:1.4;color:#c8ddd1;display:block}

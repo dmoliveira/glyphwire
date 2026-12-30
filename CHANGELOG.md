@@ -1,3 +1,39 @@
+# Glyphwire 0.5.0 · 30 December 2026
+
+[Interactive report](https://dmoliveira.github.io/glyphwire/accuracy/) · [Setup for your agent](https://dmoliveira.github.io/glyphwire/install/) · [12 slides](https://dmoliveira.github.io/glyphwire/accuracy/glyphwire-accuracy.pdf) · [Job ID chart](https://dmoliveira.github.io/glyphwire/accuracy/job-ids.png) · [Reproduction guide](https://github.com/dmoliveira/glyphwire/blob/v0.5.0/docs/accuracy/reproduce.md)
+
+A model turned a valid job ID into “no match”. We reproduced the error, kept the answer in the application and tested when a final model turn helps.
+
+## Try a workflow read
+
+With Python 3.11+ and uv, install the wheel and run this local two-job example. It prints `{"status":"answer","value":502}` without a model, account or project changes.
+
+```sh
+uv tool install https://github.com/dmoliveira/glyphwire/releases/download/v0.5.0/glyphwire-0.5.0-py3-none-any.whl
+glyphwire read --example jobs | glyphwire read --actions 63 2 --ask 'Which job failed?'
+```
+
+## What changed
+
+- `glyphwire read --actions` reads one completed GitHub Actions attempt from a trusted source. Count zero, a verified missing ID and a hold are separate results.
+- `--make-binding` lets a producer issue a question file. `read --bind` checks an independently retained inventory and receipt. `config --reads … --bind …` prints a pinned, argument-free MCP tool for a single approved question. Nothing is registered automatically.
+- `CIHistory` checks retries and scope. `ReadGrammar` matches entire approved requests. The broader vocabulary is opt-in because causes and job states can differ. `ReadReply` lets a host consume one checked model signal without handing control of the value to the model.
+- The [guide](https://github.com/dmoliveira/glyphwire/blob/v0.5.0/docs/accuracy/README.md) includes a public workflow, failure cases, an offline fixture and deployment limits. The offline report contains local D3 charts and downloadable tables.
+
+## What held up
+
+Direct display gave **1,076 correct replies, 124 necessary holds and zero observed wrong replies** on 1,200 fixed questions about 1,609 public GitHub Actions jobs. The holds included 84 ambiguous IDs and 40 questions about empty job pages. A separate check blocked 4,304 damaged deliveries.
+
+On 600 new synthetic lookups in two orders, the format selected from earlier probes gave SmolLM2 1,200 correct replies, up from 768. It saved 32.6% of tokens and 31.7% of total time before screening costs. Qwen went from 1,184 to 1,154, losing 46 previously correct answers and gaining 16. Each screen used 128 model turns. The timing covers a local tool round trip through the final reply, excluding startup.
+
+On two samples with a much shorter baseline and real job values, SmolLM2 saved 3.1% and 2.7% of tokens. Total time fell 7.4% and 9.5%, while most attempts got slower. Qwen held every eligible reply on both sides of the identical-instruction test. No universal speedup is claimed. The independent repository router covered only 43.8% and missed its target.
+
+## Check the release
+
+Use `make accuracy-quick` for checks without a model and `make accuracy-verify` after `make setup` for the complete recorded comparisons. The [methods](https://github.com/dmoliveira/glyphwire/blob/v0.5.0/docs/accuracy/protocol.md) and [raw observations](https://github.com/dmoliveira/glyphwire/tree/v0.5.0/results/accuracy) include the failures. Client delivery uses isolated real CLIs with scripted local responses. Hosted inference, desktop UI behavior and complete coding sessions remain unmeasured.
+
+Download `glyphwire-accuracy.zip` for the offline study and `glyphwire-read-examples.zip` for the source examples. The wheel and `glyphwire.pyz` require Python 3.11+. Verify downloads against `SHA256SUMS`. [Support this work via Stripe](https://buy.stripe.com/8x200i8bSgVe3Vl3g8bfO00).
+
 # Glyphwire 0.4.0 · 30 December 2026
 
 [Interactive results](https://dmoliveira.github.io/glyphwire/reads/) · [Three-page PDF](https://dmoliveira.github.io/glyphwire/reads/glyphwire-reads.pdf) · [Installation](https://dmoliveira.github.io/glyphwire/install/) · [Reproduce](https://github.com/dmoliveira/glyphwire/blob/v0.4.0/docs/reads/reproduce.md)

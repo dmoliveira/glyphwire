@@ -22,7 +22,8 @@ class Trial:
 def choose(probes):
     """Supply both complete runs on the same trusted, independently labeled development set.
 
-    Return no choice on incomplete or discordant probes. Persist a choice only
+    Raise ValueError on mismatched inputs. Return None if neither format passes.
+    Persist a choice only
     for the model, prompt, grammar, tool schema and serving settings tested.
     """
     if type(probes) is not dict or set(probes) != set(PROMPTS):

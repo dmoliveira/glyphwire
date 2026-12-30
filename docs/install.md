@@ -1,6 +1,6 @@
 # Install Glyphwire
 
-[Select a host and copy commands](https://dmoliveira.github.io/glyphwire/install/) · [Downloads and checksums](https://github.com/dmoliveira/glyphwire/releases/tag/v0.4.0) · [Protocol](protocol.md)
+[Select a host and copy commands](https://dmoliveira.github.io/glyphwire/install/) · [Downloads and checksums](https://github.com/dmoliveira/glyphwire/releases/tag/v0.5.0) · [Protocol](protocol.md)
 
 A **skill** teaches the agent how to reply to an explicit menu. A **tool adapter** changes selected tool data before the agent reads it. You can use them independently. Neither rewrites your natural-language prompt or installs a global interception hook.
 
@@ -9,17 +9,44 @@ A **skill** teaches the agent how to reply to an explicit menu. A **tool adapter
 Preview [five outputs from the CLI](https://dmoliveira.github.io/glyphwire/install/#demo) before setup. With [uv](https://docs.astral.sh/uv/getting-started/installation/), run all five in one command.
 
 ```sh
-uvx --from https://github.com/dmoliveira/glyphwire/releases/download/v0.4.0/glyphwire-0.4.0-py3-none-any.whl glyphwire read --demo
+uvx --from https://github.com/dmoliveira/glyphwire/releases/download/v0.5.0/glyphwire-0.5.0-py3-none-any.whl glyphwire read --demo
 ```
 
-After downloading [the standalone CLI](https://github.com/dmoliveira/glyphwire/releases/download/v0.4.0/glyphwire.pyz), run `python3 glyphwire.pyz read --demo`. Or use the wheel below and run `glyphwire read --demo`. The read path uses the Python standard library. It works offline and installs nothing into the client. It checks for a missing match, conflicting attempts, an unknown question and a changed source. See the [read guide](reads/README.md) to set up a real snapshot before connecting a host.
+After downloading [the standalone CLI](https://github.com/dmoliveira/glyphwire/releases/download/v0.5.0/glyphwire.pyz), run `python3 glyphwire.pyz read --demo`. Or use the wheel below and run `glyphwire read --demo`. The read path uses the Python standard library. It works offline and installs nothing into the client. It checks for a missing match, conflicting attempts, an unknown question and a changed source. See the [read guide](reads/README.md) to set up a real snapshot before connecting a host.
+
+## Connect one original CI question
+
+After installing the CLI, [choose your host](https://dmoliveira.github.io/glyphwire/install/#binding) or try this in a trusted directory with Bash or zsh. It stops if the directory already exists.
+
+```sh
+(
+  set -eC
+  mkdir gw-ci
+  glyphwire read --example history > gw-ci/events.json
+  glyphwire read --example ci-binding > gw-ci/plan.json
+  glyphwire config --host codex --name ci-read \
+    --reads gw-ci/events.json --bind gw-ci/plan.json
+)
+```
+
+Review the printed entry before adding it to your client. The tool `verified_read({})` takes no arguments and returns `linux` for this example. A changed question or changed event at startup causes a hold. When you need a new snapshot, generate a fresh entry and restart. See [how to bind the evidence](accuracy/README.md) and [what the tests cover](https://dmoliveira.github.io/glyphwire/accuracy/). The skill is optional for these reads.
+
+## Check a workflow without setting up a model
+
+After installing the wheel, try the bundled two-job example.
+
+```sh
+glyphwire read --example jobs | glyphwire read --actions 63 2 --ask 'Which job failed?'
+```
+
+Expect `{"status":"answer","value":502}`. Use the [Actions guide](accuracy/README.md#read-a-github-actions-attempt) to fetch a public run or bind an independently verified job list. The **CI question** panel on the [setup page](https://dmoliveira.github.io/glyphwire/install/#binding) generates matching instructions for your host. Use one example at a time because the examples share the same server name.
 
 ## Get started
 
 Run in your own project root. The full installation uses [uv](https://docs.astral.sh/uv/guides/tools/) and Python 3.11 or newer. The demo is scripted and offline. The first token-counting command may download public tokenizer vocabularies.
 
 ```sh
-uv tool install "glyphwire[tokens] @ https://github.com/dmoliveira/glyphwire/releases/download/v0.4.0/glyphwire-0.4.0-py3-none-any.whl"
+uv tool install "glyphwire[tokens] @ https://github.com/dmoliveira/glyphwire/releases/download/v0.5.0/glyphwire-0.5.0-py3-none-any.whl"
 glyphwire demo
 glyphwire install codex --dry-run
 glyphwire install codex
@@ -31,10 +58,10 @@ Prefer one target. For Claude Code use `glyphwire install claude`. For an additi
 **Only need the skill?** Run this once without keeping a CLI on your PATH.
 
 ```sh
-uvx --from https://github.com/dmoliveira/glyphwire/releases/download/v0.4.0/glyphwire-0.4.0-py3-none-any.whl glyphwire install codex
+uvx --from https://github.com/dmoliveira/glyphwire/releases/download/v0.5.0/glyphwire-0.5.0-py3-none-any.whl glyphwire install codex
 ```
 
-**Already have Python?** Download [glyphwire.pyz](https://github.com/dmoliveira/glyphwire/releases/download/v0.4.0/glyphwire.pyz). Replace the path with its download location, or put it in your project and run the following. On Windows a Python 3.11+ launcher can use `py -3` in place of `python3`. No Python packages are required for these commands.
+**Already have Python?** Download [glyphwire.pyz](https://github.com/dmoliveira/glyphwire/releases/download/v0.5.0/glyphwire.pyz). Replace the path with its download location, or put it in your project and run the following. On Windows a Python 3.11+ launcher can use `py -3` in place of `python3`. No Python packages are required for these commands.
 
 ```sh
 python3 glyphwire.pyz demo
@@ -46,11 +73,11 @@ python3 glyphwire.pyz doctor cursor
 For a library and the optional token counters in an existing virtual environment, use pip. The package is distributed through GitHub Releases. The version is pinned in the link.
 
 ```sh
-python -m pip install "glyphwire[tokens] @ https://github.com/dmoliveira/glyphwire/releases/download/v0.4.0/glyphwire-0.4.0-py3-none-any.whl"
+python -m pip install "glyphwire[tokens] @ https://github.com/dmoliveira/glyphwire/releases/download/v0.5.0/glyphwire-0.5.0-py3-none-any.whl"
 python -m glyphwire demo
 ```
 
-**No Python?** Download the [skill ZIP](https://github.com/dmoliveira/glyphwire/releases/download/v0.4.0/glyphwire-skill.zip). Extract the included `glyphwire` directory under your host’s skills directory. For example, Codex should see `.agents/skills/glyphwire/SKILL.md`. Preserve the included `agents/openai.yaml` for Codex. For Claude Code add `disable-model-invocation: true` to the YAML header to match the installed version. A manual copy is unmanaged, so the installer will leave it alone.
+**No Python?** Download the [skill ZIP](https://github.com/dmoliveira/glyphwire/releases/download/v0.5.0/glyphwire-skill.zip). Extract the included `glyphwire` directory under your host’s skills directory. For example, Codex should see `.agents/skills/glyphwire/SKILL.md`. Preserve the included `agents/openai.yaml` for Codex. For Claude Code add `disable-model-invocation: true` to the YAML header to match the installed version. A manual copy is unmanaged, so the installer will leave it alone.
 
 ### Node.js skill only
 
@@ -65,6 +92,10 @@ The project-copy test covered `codex`, `claude-code`, `cursor`, `github-copilot`
 For Claude Code, prefer `glyphwire install claude`. It adds the explicit-only YAML setting that a generic skills copy omits. The Node command installs only the skill. The measured MCP filter requires the full Python package.
 
 ## Public release checks
+
+For 0.5.0 see the [installation and client evidence](accuracy/reproduce.md#check-the-clients-and-report), [release assets](https://github.com/dmoliveira/glyphwire/releases/tag/v0.5.0) and [checksums](https://github.com/dmoliveira/glyphwire/releases/download/v0.5.0/SHA256SUMS).
+
+### Previous release · 0.4.0
 
 [Try the five cases](https://dmoliveira.github.io/glyphwire/install/#demo) · [Release 0.4.0](https://github.com/dmoliveira/glyphwire/releases/tag/v0.4.0) · [Published checksums](https://github.com/dmoliveira/glyphwire/releases/download/v0.4.0/SHA256SUMS) · [Tested revision](https://github.com/dmoliveira/glyphwire/tree/05782578eda013968a0996a6f4d4c308f9407b3f)
 
@@ -82,13 +113,17 @@ We downloaded the published files with no GitHub sign-in. These checks cover ins
 
 We also checked the [downloadable Git example](https://github.com/dmoliveira/glyphwire/releases/download/v0.4.0/glyphwire-read-examples.zip) against each of the 13 first-parent changes since 0.3.0 and the combined change. Of 56 questions, 42 answers matched an independent Git diff and 14 were held. In every comparison, “changed Python files” meant different sets depending on whether additions counted. Four more checks held for a symbolic revision, a short ID, a missing object and an empty comparison. These checks overlap and are separate from the [three-project experiment](reads/reproduce.md#frozen-test-on-three-other-projects).
 
-### Try the installer example
+### Try the installer examples
 
-Choose your host on the [setup page](https://dmoliveira.github.io/glyphwire/install/#setup). Open **Try one verified question**. Read the commands before copying them into Bash or zsh. This example creates a new `gw-demo` directory and prints one local MCP entry. The `uvx` skill-only option uses the standalone download for this separate server.
+Choose your host on the [setup page](https://dmoliveira.github.io/glyphwire/install/#setup). Open **Connect a verified CI question**. Read the commands before copying them into Bash or zsh. Each creates its own fresh folder, stops if it already exists and prints one local MCP entry. The `uvx` skill-only option uses the standalone download for this separate server.
 
-The demo binds one read-only tool to a question about a sample build. The host can call `verified_read` with `{}`. It should return `{"status":"answer","value":"linux"}`. The example stores the producer reference in the configuration. Keep trusted references independent from real deliveries. Remove any demo registration before deleting the example files.
+| Sample | New directory | Expected result |
+|---|---|---|
+| Exact question on build 72 | `gw-ci` | `linux` |
+| GitHub Actions attempt | `gw-jobs` | `502` |
+| Explicit filter and receipt | `gw-demo` | `linux` |
 
-After publication we ran **120 checks** on macOS, covering 15 installer selections × four installation methods × Bash and zsh. These selections include shared locations. They do not represent 15 distinct native clients. Each generated entry returned the expected job, rejected additional arguments, held a changed source after restarting and left existing sample files intact on a second run. Chromium, Firefox and WebKit each checked all 240 setup combinations, the five displayed replies and five copy controls.
+Each example binds the read-only tool `verified_read({})`. Keep the producer’s reference independent from real deliveries and remove demo registrations before deleting the files. The test covers 15 installer selections, four setup methods, three examples and two shells. These selections include shared locations. Client integration and model quality are separate checks.
 
 ### Repeat the checks
 

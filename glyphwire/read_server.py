@@ -50,6 +50,10 @@ def bound_read(data, spec):
         raise ValueError("expected original question")
     if set(spec) == {"question", "grammar"}:
         return ReadGrammar(spec["grammar"]).resolve(ReadMenu(data), spec["question"])
+    if set(spec) == {"question", "actions"}:
+        from .job_page import bound_answer
+
+        return bound_answer(data, spec["question"], spec["actions"])
     if set(spec) == {"question", "ci"}:
         config = spec["ci"]
         if type(config) is not dict or set(config) not in (
@@ -61,7 +65,7 @@ def bound_read(data, spec):
             config["build"], config["expected"], vocabulary=config.get("vocabulary", "states")
         )
         return history.ask(spec["question"], data, config["receipt"])
-    raise ValueError("expected grammar or CI binding")
+    raise ValueError("expected grammar, actions or CI binding")
 
 
 def bind_files(source, binding):
@@ -120,6 +124,19 @@ def call(menu, method, params):
 
 
 def run(args):
+    if args.actions is not None or args.make_binding:
+        if (
+            args.actions is None
+            or args.ask is None
+            or any(x is not None for x in (args.bind, args.pin, args.contract, args.expect))
+        ):
+            raise ValueError("use --actions with --ask on a trusted page")
+        from .job_page import answer, make_binding
+
+        page = load(sys.stdin.buffer.read(MAX_BYTES + 1).decode())
+        operation = make_binding if args.make_binding else answer
+        print(dump(operation(*args.actions, page, args.ask)))
+        return
     if args.bind is not None or args.pin is not None:
         if (
             args.bind is None

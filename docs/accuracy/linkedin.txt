@@ -1,0 +1,28 @@
+The job ID was N. My coding agent said there was no match.
+
+I reproduced it twice. The tool had already found the answer. The model tried to copy one letter and returned STOP both times.
+
+So I tried a different division of work. The application keeps the verified answer. If a model turn is required, it can signal “answer”, “missing” or “hold”. A mismatch blocks display.
+
+I tested the same short prompt on 600 synthetic lookups in two orders through a local Codex MCP client.
+
+• SmolLM2 1.7B got 1,200 of 1,200 right, up from 1,108 with copying. Total tokens fell 34.3% and elapsed time fell 38.2%. 336 attempts still took longer.
+• Qwen2.5 Coder 1.5B got just 128 right, down from 1,176. It asked to hold the other 1,072.
+
+Even choosing a format that passed 64 earlier probes cost Qwen 46 correct answers on a fresh set.
+
+What if the original prompt is already short? On 551 answerable workflow questions tested twice, SmolLM2 got every reply right with both formats. Savings fell to 3.1%. Long job IDs were just 5.8% of attempts and accounted for 89.3% of the tokens saved.
+
+Across 1,609 public GitHub Actions jobs in six projects, direct display answered 1,076 fixed questions correctly and held 124. Of those holds, 84 had several possible job IDs and 40 had no job rows to inspect. Zero wrong answers observed.
+
+On the second sample, the preselected formats returned 1,050 of 1,050 eligible answers for SmolLM2 and 1,050 for Qwen. Direct display returned all 1,050 without another model call.
+
+These are bounded reads with a known tool. I haven’t measured an entire coding session. Understanding unfamiliar wording is still hard. Our separate routing test covered 43.8%, below its 50% target.
+
+Glyphwire is open source. The report includes the code, charts, failures and reproduction steps.
+
+https://dmoliveira.github.io/glyphwire/accuracy/
+
+Where does your agent repeat something a tool already knows?
+
+#CodingAgents #OpenSource #LLM

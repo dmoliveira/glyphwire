@@ -67,6 +67,7 @@ dashboard:
 	$(VENV)/python -m bench.dashboard
 
 site:
+	$(PYTHON) -m bench.accuracy_page
 	$(PYTHON) -m bench.read_page
 	$(PYTHON) -m bench.native_page
 	$(PYTHON) -m bench.summary
@@ -74,6 +75,7 @@ site:
 	$(PYTHON) -m bench.press
 
 site-check:
+	$(PYTHON) -m bench.accuracy_page --check
 	$(PYTHON) -m bench.read_page --check
 	$(PYTHON) -m bench.native_page --check
 	$(PYTHON) -m bench.summary --check
@@ -115,3 +117,31 @@ reads-verify: reads-quick
 	$(VENV)/python -m bench.read_report
 	$(VENV)/python -m bench.read_paired_report
 	$(VENV)/python -m bench.read_page --check
+
+.PHONY: accuracy-quick accuracy-verify
+
+# Exercise the request, evidence and reply checks with no models or accounts.
+accuracy-quick:
+	$(PYTHON) -m examples.ci_questions
+	$(PYTHON) -m glyphwire read --bind examples/read-ci-binding.json < examples/read-history.json
+	$(PYTHON) -m unittest -q tests.test_accuracy tests.test_actions_read tests.test_grammar tests.test_ci_questions tests.test_binding tests.test_finish tests.test_job_replies tests.test_reply_profile tests.test_timing_split tests.test_job_page
+
+# Validate the public observations without fresh inference. External intent
+# data is separately licensed and can be checked with bench.intent_eval.
+accuracy-verify: accuracy-quick
+	$(VENV)/python -m bench.language_report
+	$(VENV)/python -m bench.actions_report
+	$(VENV)/python -m bench.actions_report --transfer
+	$(VENV)/python -m bench.binding_actions
+	$(VENV)/python -m bench.binding_delivery
+	$(VENV)/python -m bench.finish_report --model coder
+	$(VENV)/python -m bench.finish_report --model smol
+	$(VENV)/python -m bench.echo_report --model coder
+	$(VENV)/python -m bench.echo_report --model smol
+	$(VENV)/python -m bench.job_report --model coder
+	$(VENV)/python -m bench.job_report --model smol
+	$(VENV)/python -m bench.profile_replies --model coder
+	$(VENV)/python -m bench.profile_replies --model smol
+	$(VENV)/python -m bench.job_report --transfer --model coder
+	$(VENV)/python -m bench.job_report --transfer --model smol
+	$(VENV)/python -m bench.accuracy_page --check

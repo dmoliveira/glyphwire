@@ -1,4 +1,4 @@
-"""Check the installer’s 60 bound-read commands with local CLI installations.
+"""Check the installer’s 180 bound-read commands with local CLI installations.
 
 Run from a trusted Glyphwire checkout. The examples come from the local installer
 page via Playwright. Only the independent template below is executed. Use a
@@ -15,6 +15,10 @@ import tempfile
 import tomllib
 from pathlib import Path
 
+VERSION = tomllib.loads((Path(__file__).resolve().parents[1] / "pyproject.toml").read_text())[
+    "project"
+]["version"]
+
 HOSTS = "codex codex-app claude antigravity cursor copilot deepseek muse opencode gemini cline cline-cli vibe shared all".split()
 RUNNERS = {
     "uv": "glyphwire",
@@ -24,12 +28,32 @@ RUNNERS = {
 }
 
 
-def template(host, method):
+def template(host, method, kind):
     """Use a fixed vocabulary for the only two variables in the example."""
     if host not in HOSTS:
         raise ValueError("unknown host")
     h = "generic" if host in ("all", "shared") else host
     run = RUNNERS[method]
+    if kind == "jobs":
+        return r"""(
+  set -eC
+  mkdir gw-jobs
+  {runner} read --example jobs > gw-jobs/events.json
+  {runner} read --actions 63 2 --ask 'Which job failed?' \
+    --make-binding < gw-jobs/events.json > gw-jobs/plan.json
+  {runner} config --host {host} --name ci-read \
+    --reads gw-jobs/events.json --bind gw-jobs/plan.json
+)""".replace("{runner}", run).replace("{host}", h)
+    if kind == "question":
+        return r"""(
+  set -eC
+  mkdir gw-ci
+  {runner} read --example history > gw-ci/events.json
+  {runner} read --example ci-binding > gw-ci/plan.json
+  {runner} config --host {host} --name ci-read \
+    --reads gw-ci/events.json --bind gw-ci/plan.json
+)""".replace("{runner}", run).replace("{host}", h)
+    assert kind == "binding"
     return r"""(
   set -eC
   mkdir gw-demo
@@ -74,7 +98,7 @@ def invoke(work, env, cmd, want):
     text = "".join(json.dumps(dict(f, id=i, jsonrpc="2.0")) + "\n" for i, f in enumerate(frames))
     reply = subprocess.check_output(cmd, cwd=work, env=env, input=text, text=True, timeout=30)
     a, b, c, d = map(json.loads, reply.splitlines())
-    assert a["result"]["serverInfo"]["version"] == "0.4.0"
+    assert a["result"]["serverInfo"]["version"] == VERSION
     (tool,) = b["result"]["tools"]
     assert tool["name"] == "verified_read" and tool["inputSchema"]["properties"] == {}
     assert json.loads(c["result"]["content"][0]["text"]) == want
@@ -82,8 +106,9 @@ def invoke(work, env, cmd, want):
 
 
 def check(pair):
-    shell, host, method, settings = pair
-    code = template(host, method)
+    shell, host, method, kind, settings = pair
+    code = template(host, method, kind)
+    folder = {"question": "gw-ci", "jobs": "gw-jobs", "binding": "gw-demo"}[kind]
     with tempfile.TemporaryDirectory(prefix="user project ") as tmp:
         work = Path(tmp).resolve()
         home = work / "home"
@@ -112,21 +137,26 @@ def check(pair):
         run = subprocess.run(sh, cwd=work, env=env, text=True, capture_output=True, timeout=45)
         assert run.returncode == 0, (host, method, shell, run.stderr, run.stdout)
         cmd = command(host, run.stdout)
-        assert str(work / "gw-demo/events.json") in cmd and str(work / "gw-demo/plan.json") in cmd
-        invoke(home, env, cmd, {"status": "answer", "value": "linux"})
-        data = work / "gw-demo/events.json"
-        plan = work / "gw-demo/plan.json"
+        assert str(work / folder / "events.json") in cmd and str(work / folder / "plan.json") in cmd
+        invoke(home, env, cmd, {"status": "answer", "value": 502 if kind == "jobs" else "linux"})
+        data = work / folder / "events.json"
+        plan = work / folder / "plan.json"
         saved = plan.read_bytes()
         original = json.loads(data.read_text())
-        original["rows"][0]["state"] = "skipped"
+        if kind == "jobs":
+            original["jobs"].pop(0)
+            original["total_count"] -= 1
+        else:
+            original["rows"][0]["state"] = "skipped"
         data.write_text(json.dumps(original))
-        invoke(home, env, cmd, {"status": "defer", "reason": "receipt"})
+        reason = "receipt" if kind == "binding" else "snapshot"
+        invoke(home, env, cmd, {"status": "defer", "reason": reason})
         again = subprocess.run(sh, cwd=work, env=env, text=True, capture_output=True, timeout=25)
         assert (
             again.returncode != 0 and not again.stdout and json.loads(data.read_text()) == original
         ), (host, method, shell, again)
-        assert len(list((work / "gw-demo").iterdir())) == 2 and plan.read_bytes() == saved
-        return shell + " " + host + " " + method
+        assert len(list((work / folder).iterdir())) == 2 and plan.read_bytes() == saved
+        return " ".join((shell, host, method, kind))
 
 
 def main():
@@ -145,6 +175,9 @@ def main():
     )
     parser.add_argument("--pyz", type=Path, default=Path("dist/glyphwire.pyz"))
     parser.add_argument("--shell", choices=("bash", "zsh", "both"), default="both")
+    parser.add_argument(
+        "--kind", choices=("all", "both", "binding", "question", "jobs"), default="all"
+    )
     args = parser.parse_args()
     if not __debug__:
         parser.error("run Python with checks enabled")
@@ -167,14 +200,24 @@ def main():
         ["node", "scripts/check-install.cjs", "--examples"], text=True, timeout=120
     )
     received = json.loads(raw)
-    expected = {(h, m): template(h, m) for h in HOSTS for m in RUNNERS}
+    expected = {
+        (h, m, k): template(h, m, k)
+        for h in HOSTS
+        for m in RUNNERS
+        for k in ("binding", "question", "jobs")
+    }
     if (
         len(received) != len(expected)
-        or any(expected[(r["host"], r["method"])] != r["code"] for r in received)
-        or set(expected) != {(r["host"], r["method"]) for r in received}
+        or any(expected[(r["host"], r["method"], r["kind"])] != r["code"] for r in received)
+        or set(expected) != {(r["host"], r["method"], r["kind"]) for r in received}
     ):
         raise ValueError("installer examples differ from the reviewed local commands")
-    tasks = [(sh, h, m, args) for h, m in expected for sh in shells]
+    tasks = [
+        (sh, h, m, k, args)
+        for h, m, k in expected
+        for sh in shells
+        if args.kind in ("all", k) or (args.kind == "both" and k != "jobs")
+    ]
     with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
         done = list(pool.map(check, tasks))
     assert len(set(done)) == len(tasks)

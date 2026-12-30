@@ -1,0 +1,9 @@
+model,study,candidate,scope,pairs,runs,time_saved_pct,low95,high95,tokens_saved_pct,lost,gained,extra,faster,slower
+Qwen2.5 Coder 1.5B,control,pointer,all,1102,60,-1.343,-3.365,0.647,0.735,0,0,0,527,575
+Qwen2.5 Coder 1.5B,control,pointer,same,0,0,,,,,0,0,0,0,0
+SmolLM2 1.7B,control,pointer,all,1102,60,7.446,5.45,9.35,3.06,0,0,0,429,673
+SmolLM2 1.7B,control,pointer,same,1102,60,7.446,5.45,9.35,3.06,0,0,0,429,673
+Qwen2.5 Coder 1.5B,transfer,reference,all,1050,56,-2.038,-3.03,-1.155,-14.828,0,1050,0,423,627
+Qwen2.5 Coder 1.5B,transfer,reference,same,0,0,,,,,0,0,0,0,0
+SmolLM2 1.7B,transfer,echo,all,1050,56,9.534,6.229,12.617,2.684,0,0,0,510,540
+SmolLM2 1.7B,transfer,echo,same,1050,56,9.534,6.229,12.617,2.684,0,0,0,510,540

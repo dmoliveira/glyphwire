@@ -132,7 +132,7 @@ footer .flex{flex-wrap:wrap;gap:20px}
 #binding summary{padding:18px 0;cursor:pointer;font-weight:610;font-size:18px;letter-spacing:-.025em}
 #binding[open] summary{padding-bottom:12px}
 #binding p{font-size:15px;color:#314e43}
-#boundGrid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:4%;padding-bottom:25px}
+#boundGrid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:28px 4%;padding-bottom:25px}
 #boundGrid>div{min-width:0}
 #boundGrid .dark{padding:17px 20px}
 #boundGrid pre{font-size:13px}
@@ -150,10 +150,10 @@ footer .flex{flex-wrap:wrap;gap:20px}
 <header><div class="wrap"><a class="brand" href="../"><svg width="35" height="33" viewBox="0 0 36 34" fill="none" aria-hidden="true"><path d="M6 6H30L6 28H30M6 17H30" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="6" r="4" fill="#ffb17f"/><circle cx="30" cy="28" r="4" fill="#ffb17f"/></svg>Glyphwire</a><nav><a href="../">Report</a><a href="../share/">Share</a><a href="https://github.com/dmoliveira/glyphwire">GitHub ↗</a></nav></div></header>
 <main>
 <section class="intro" id="demo"><div class="wrap">
-<div><div class="cap">v0.4.0 &nbsp; / &nbsp; Open source · MIT</div>
+<div><div class="cap">v0.5.0 &nbsp; / &nbsp; Open source · MIT</div>
 <h1>Try a read<br><em>before setup.</em></h1>
 <p>Explore five results from a read-only tool, or run them with <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a>. The first run downloads Glyphwire. No model, API key or project changes.</p>
-<pre id="readCommand" tabindex="0">uvx --from https://github.com/dmoliveira/glyphwire/releases/download/v0.4.0/glyphwire-0.4.0-py3-none-any.whl glyphwire read --demo</pre>
+<pre id="readCommand" tabindex="0">uvx --from https://github.com/dmoliveira/glyphwire/releases/download/v0.5.0/glyphwire-0.5.0-py3-none-any.whl glyphwire read --demo</pre>
 <div class="actions"><button type="button" class="copy" id="copyRead">Copy demo command</button><a href="#setup">Choose a host ↓</a><span role="status" id="readStatus"></span></div></div>
 <div class="terminal" id="readBox" data-status="answer">
 <div class="between"><label for="readCase">Preview a result</label><span class="time" id="readNumber">1 / 5</span></div>
@@ -198,22 +198,38 @@ footer .flex{flex-wrap:wrap;gap:20px}
 <div class="cap">Project files</div><div id="dest"></div>
 <div class="steps" role="group" aria-label="Operation"><button data-op="install" aria-pressed="true">Install</button><button data-op="preview" aria-pressed="false">Preview</button><button data-op="doctor" aria-pressed="false">Check</button><button data-op="uninstall" aria-pressed="false">Remove</button></div>
 <p id="detail"></p>
-<div id="fetch" class="fine" hidden><a href="https://github.com/dmoliveira/glyphwire/releases/download/v0.4.0/glyphwire.pyz" download>Download glyphwire.pyz ↓</a> · Run from the same folder.</div>
+<div id="fetch" class="fine" hidden><a href="https://github.com/dmoliveira/glyphwire/releases/download/v0.5.0/glyphwire.pyz" download>Download glyphwire.pyz ↓</a> · Run from the same folder.</div>
 <pre class="dark" id="commands" tabindex="0"></pre><div class="between tools"><button id="copy" class="copy">Copy commands</button><span id="status" role="status"></span></div>
 <p class="note fine" id="note"></p>
 <details id="nodeChoice" style="margin-top:20px"><summary style="cursor:pointer">Use Node.js for the skill only</summary>
 <p class="fine">Requires Node 22.20+ and Git. Run in a fresh project and review before confirming. This installer manages its own copy. <a href="https://github.com/dmoliveira/glyphwire/blob/main/docs/install.md#nodejs-skill-only">Read limitations ↗</a></p>
 <pre class="dark" id="nodeInstall" tabindex="0"></pre></details>
-<div class="fine" style="margin-top:15px"><a href="https://docs.astral.sh/uv/getting-started/installation/">Get uv ↗</a> &nbsp; · &nbsp; <a href="https://github.com/dmoliveira/glyphwire/releases/tag/v0.4.0">All downloads and checksums ↗</a></div>
+<div class="fine" style="margin-top:15px"><a href="https://docs.astral.sh/uv/getting-started/installation/">Get uv ↗</a> &nbsp; · &nbsp; <a href="https://github.com/dmoliveira/glyphwire/releases/tag/v0.5.0">All downloads and checksums ↗</a></div>
 </div>
 </div><div class="wrap"><details id="binding">
-<summary>Try one verified question with <span id="bindingName">Codex CLI</span></summary>
+<summary>Connect a verified CI question to <span id="bindingName">Codex CLI</span></summary>
 <div id="boundGrid"><div>
+<h3>Use the exact question</h3>
+<p>Pick one example below. All three use the sample server name <code>ci-read</code>. Review the entry before merging it into your settings.</p>
 <p id="bindingPrereq"></p>
-<a id="bindingDownload" href="https://github.com/dmoliveira/glyphwire/releases/download/v0.4.0/glyphwire.pyz" hidden>Download the standalone CLI ↓</a>
+<a id="bindingDownload" href="https://github.com/dmoliveira/glyphwire/releases/download/v0.5.0/glyphwire.pyz" hidden>Download the standalone CLI ↓</a>
+<p>Generate a new <code>gw-ci</code> directory with build 72 and its original question. These commands print a client entry for one read. They leave your settings unchanged and stop if the directory exists.</p>
+<p>The startup check covers the question and history. The only tool is <code>verified_read({})</code>. Expect <code>linux</code>. For another request or snapshot, generate a new entry and restart the server.</p>
+<a href="../accuracy/#demo">Try seven cases ↗</a> &nbsp; <a href="https://github.com/dmoliveira/glyphwire/blob/v0.5.0/docs/accuracy/README.md">Trust and limits ↗</a></div>
+<div class="dark"><pre id="questionCode" tabindex="0"></pre>
+<div class="between tools"><span id="questionStatus" class="fine" role="status"></span>
+<button type="button" class="copy" id="copyQuestion">Copy CI example</button></div></div>
+<div><h3>Read GitHub Actions jobs</h3>
+<p>Try two sample jobs from run 63, attempt 2. The failed job is <code>502</code>. The commands create <code>gw-jobs</code> and print one local server entry. They make no network calls.</p>
+<p>For your own data, issue the question file at the trusted source. Keep it separate from the job list. A missing job, ambiguous ID or different attempt can leave the question unanswered.</p>
+<a href="https://github.com/dmoliveira/glyphwire/blob/v0.5.0/docs/accuracy/README.md#read-a-github-actions-attempt">Try a public workflow ↗</a></div>
+<div class="dark"><pre id="jobsCode" tabindex="0"></pre>
+<div class="between tools"><span id="jobsStatus" class="fine" role="status"></span>
+<button type="button" class="copy" id="copyJobs">Copy jobs example</button></div></div>
+<div><h3>Use an explicit filter instead</h3>
 <p>The commands create a new <code>gw-demo</code> folder with two sample files. They stop if it exists. Review the printed MCP entry before adding it to your client. Your settings stay unchanged.</p>
 <p>The <code>verified_read</code> tool takes no arguments. It reports <code>linux</code> for the failed job. Restart the server to reload a snapshot. For real use, keep the producer’s reference separately.</p>
-<a href="https://github.com/dmoliveira/glyphwire/blob/v0.4.0/docs/reads/README.md">See the trust assumptions ↗</a></div>
+<a href="https://github.com/dmoliveira/glyphwire/blob/v0.5.0/docs/reads/README.md">See the trust assumptions ↗</a></div>
 <div class="dark"><pre id="bindingCode" tabindex="0"></pre>
 <div class="between tools"><span id="bindingStatus" class="fine" role="status"></span>
 <button type="button" class="copy" id="copyBinding">Copy example</button></div></div>
@@ -263,15 +279,15 @@ Which file handles billing?</pre><div class="between"><span id="pstatus" class="
 </div></section>
 <script type="application/json" id="deliveryData">{"codex":{"12":{"base":16953,"compact":16852,"text":[183,100]},"128":{"base":19192,"compact":17931,"text":[2179,1168]}},"claude":{"12":{"base":762,"compact":661,"text":[183,100]},"128":{"base":2990,"compact":1729,"text":[2179,1168]}},"dsh":{"12":{"base":10151,"compact":10050,"text":[183,100]},"128":{"base":12375,"compact":11114,"text":[2179,1168]}},"gemini":{"12":{"base":11267,"compact":11165,"text":[185,102]},"128":{"base":13515,"compact":12253,"text":[2181,1170]}},"opencode":{"12":{"base":1747,"compact":1646,"text":[183,100]},"128":{"base":3975,"compact":2714,"text":[2179,1168]}},"copilot":{"12":{"base":27933,"compact":27832,"text":[183,100]},"128":{"base":30147,"compact":28886,"text":[2179,1168]}},"copilot-only":{"12":{"base":4537,"compact":4436,"text":[183,100]},"128":{"base":6759,"compact":5498,"text":[2179,1168]}}}</script>
 <section><div class="wrap"><div class="cap">05 &nbsp; / &nbsp; Go further</div><h2>Choose what to change.</h2>
-<p class="fine" style="margin-top:24px"><a href="../reads/">Study the verified reads ↗</a> &nbsp; Run <code>glyphwire read --demo</code> after installing the CLI. The five offline examples need no model or tokenizer.</p>
+<p class="fine" style="margin-top:24px"><a href="../accuracy/">Explore the new accuracy study ↗</a> &nbsp; Run <code>glyphwire read --demo</code> after installing the CLI. The five offline examples need no model or tokenizer.</p>
 <div class="ways">
-<article><h3>Just the skill</h3><p>Without Python, extract the skill folder into your host’s skills directory. Manual copies stay outside installer management. See the guide for explicit invocation settings.</p><a href="https://github.com/dmoliveira/glyphwire/releases/download/v0.4.0/glyphwire-skill.zip">Download the skill ZIP ↓</a></article>
+<article><h3>Just the skill</h3><p>Without Python, extract the skill folder into your host’s skills directory. Manual copies stay outside installer management. See the guide for explicit invocation settings.</p><a href="https://github.com/dmoliveira/glyphwire/releases/download/v0.5.0/glyphwire-skill.zip">Download the skill ZIP ↓</a></article>
 <article><h3>Filter tool data</h3><p>Use the Python API or wrap an existing local MCP server. Choose allowed names and data formats explicitly. Keep the original result for review.</p><a href="https://github.com/dmoliveira/glyphwire/blob/main/docs/install.md#local-mcp-servers">Set up a stdio wrapper ↗</a></article>
 <article><h3>Measure the effect</h3><p>The skill adds instruction tokens. No install can guarantee a saving. Test on your tasks with a plain baseline, including cases where the answer should be no.</p><a href="../#evidence">Explore the measured pairs ↗</a></article>
 </div>
 </div></section>
 </main>
-<footer><div class="wrap"><strong>Glyphwire · v0.4.0</strong><div class="flex"><a href="../">Report</a><a href="../reads/">Verified reads</a><a href="../summary/">Summary</a><a href="../native/">CLI studies</a><a href="../share/">Share results</a><a href="https://buy.stripe.com/8x200i8bSgVe3Vl3g8bfO00">Support via Stripe ↗</a></div></div></footer>
+<footer><div class="wrap"><strong>Glyphwire · v0.5.0</strong><div class="flex"><a href="../">Report</a><a href="../reads/">Verified reads</a><a href="../summary/">Summary</a><a href="../native/">CLI studies</a><a href="../share/">Share results</a><a href="https://buy.stripe.com/8x200i8bSgVe3Vl3g8bfO00">Support via Stripe ↗</a></div></div></footer>
 <script>
 const $=id=>document.getElementById(id);
 const readCases = [
@@ -322,7 +338,7 @@ function drawReceipts(n){
 }
 document.querySelectorAll("[data-rows]").forEach(b=>b.addEventListener("click",()=>drawReceipts(b.dataset.rows)));
 drawReceipts(128);
-const wheel="https://github.com/dmoliveira/glyphwire/releases/download/v0.4.0/glyphwire-0.4.0-py3-none-any.whl";
+const wheel="https://github.com/dmoliveira/glyphwire/releases/download/v0.5.0/glyphwire-0.5.0-py3-none-any.whl";
 const spec='"glyphwire[tokens] @ '+wheel+'"';
 const choices=document.querySelectorAll("[data-op]");
 let op="install";
@@ -386,6 +402,29 @@ function update(){
  $("bindingName").textContent=$("clientName").textContent;
  $("bindingPrereq").textContent="Use a trusted directory in Bash or zsh. "+(standalone?"Put the standalone file in that directory first.":method==="pip"?"Use your active Python environment with Glyphwire installed.":"Install the CLI with uv first.")+(generic?" Confirm the generic JSON format works in your host.":"");
  $("bindingDownload").hidden=!standalone;
+ $("questionStatus").textContent="";
+ $("questionCode").textContent=[
+  "(",
+  "  set -eC",
+  "  mkdir gw-ci",
+  "  "+exe+" read --example history > gw-ci/events.json",
+  "  "+exe+" read --example ci-binding > gw-ci/plan.json",
+  "  "+exe+" config --host "+dialect+" --name ci-read \\",
+  "    --reads gw-ci/events.json --bind gw-ci/plan.json",
+  ")"
+ ].join("\n");
+ $("jobsStatus").textContent="";
+ $("jobsCode").textContent=[
+  "(",
+  "  set -eC",
+  "  mkdir gw-jobs",
+  "  "+exe+" read --example jobs > gw-jobs/events.json",
+  "  "+exe+" read --actions 63 2 --ask 'Which job failed?' \\",
+  "    --make-binding < gw-jobs/events.json > gw-jobs/plan.json",
+  "  "+exe+" config --host "+dialect+" --name ci-read \\",
+  "    --reads gw-jobs/events.json --bind gw-jobs/plan.json",
+  ")"
+ ].join("\n");
  $("bindingStatus").textContent="";
  $("bindingCode").textContent=[
   "(",
@@ -408,6 +447,8 @@ async function copy(source,status){
  const node=$(source);
  try{await navigator.clipboard.writeText(node.textContent);$(status).textContent="Copied."}catch{const sel=getSelection();sel.removeAllRanges();sel.selectAllChildren(node);$(status).textContent="Selected. Use Copy."}
 }
+$("copyJobs").onclick=()=>copy("jobsCode","jobsStatus");
+$("copyQuestion").onclick=()=>copy("questionCode","questionStatus");
 $("copyBinding").onclick=()=>copy("bindingCode","bindingStatus");
 $("copyMcp").onclick=()=>copy("mcpDemo","mstatus");
 $("copy").onclick=()=>copy("commands","status");$("copyPrompt").onclick=()=>copy("prompt","pstatus");

@@ -104,3 +104,10 @@ The first finite-menu trial exposed a false preview with a missing target. Keep 
 2. Freeze the acceptance rules and the evaluation code before scoring new language and model cases. Use previous challenges for development only. Check new phrases, corrupt evidence and complete counterexamples. Evaluate transfer on independently collected repository questions without reading their text or using gold entity tags to predict.
 3. Compare copying a result with a host-held answer on the actual local model and Codex MCP client if resources allow. Track lost answers, additional turns and failed cases, including any regressions against the simplest control.
 4. Publish the observed limits, reproducible checks and practical installation examples. Keep the notebook and any social posts on hold.
+
+## Release 0.5.0
+
+- Preserve the short literal control and the earlier selection plan. Check the screened formats once per model on 600 fresh, balanced lookups, then check transfer on new projects. Keep all source holds and both orders.
+- The screenings chose different formats. SmolLM2 returned every eligible reply on the prospective lookups. Qwen still lost 46 correct replies. Prefer deterministic display when the source and question are trusted. Do not adopt a universal short prompt.
+- Carry the tested Actions adapter into the wheel, standalone CLI and one-question MCP entry. Check producer and consumer separately, including a removed job and a changed question. Extend real-client checks with a numeric ID, zero count and a shortened job page.
+- Publish per-model costs, error categories and run order in the charts and CSV files. Check the wheel, CLI, installer examples, client configurations, public downloads and Pages. Keep notebook and external social posting on hold.
