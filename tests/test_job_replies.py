@@ -104,3 +104,39 @@ class JobReplies(unittest.TestCase):
         for args in ({}, t.tool() | {"key": "failed"}, t.tool() | {"run": True}):
             with self.assertRaises(ValueError):
                 call({}, "tools/call", {"name": TOOL, "arguments": args})
+
+    def test_preselected_transfer_keeps_literal_control(self):
+        from examples.reply_profile import PROMPTS
+
+        for kind in ("id", "missing", "positive_count", "zero_count"):
+            t = self.pick[kind]
+            for method in PROMPTS:
+                self.assertEqual(
+                    messages(t, "literal", t.result, method), messages(t, "literal", t.result)
+                )
+                actual = messages(t, "pointer", t.result, method)
+                self.assertEqual(actual[0]["content"], PROMPTS[method])
+                short = "M" if kind == "missing" else "A"
+                goal = t.result["status"] if method == "reference" else short
+                self.assertEqual(actual[-1]["content"], goal)
+                self.assertEqual(actual[1:-1], messages(t, "literal", t.result)[1:-1])
+                result, _ = decide(
+                    Replay(
+                        [
+                            dict(
+                                response=short,
+                                stop="stop",
+                                input=54,
+                                output=2,
+                                cached=0,
+                                prefill_ms=1.0,
+                                decode_ms=2.0,
+                            )
+                        ]
+                    ),
+                    t,
+                    "pointer",
+                    dump(t.result),
+                    method,
+                )
+                self.assertEqual(result, t.result)

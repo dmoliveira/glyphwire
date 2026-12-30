@@ -115,12 +115,12 @@ def grade(row):
     return output
 
 
-def validate(rows):
+def validate(rows, projects=PROJECTS):
     seen = set()
     for row in rows:
         if (
             set(row) != {"repo", "group", "run", "attempt", "response"}
-            or row["repo"] not in PROJECTS
+            or row["repo"] not in projects
             or row["group"] not in SETS
             or row["run"] in seen
             or row["run"] == PILOT
@@ -130,10 +130,12 @@ def validate(rows):
         page = row["response"]
         if set(page) != {"jobs", "total_count"} or any(set(j) != set(FIELDS) for j in page["jobs"]):
             raise ValueError("unexpected projection")
-    for project in PROJECTS:
+    for project in projects:
         for group, limit in SETS.items():
             n = sum(r["repo"] == project and r["group"] == group for r in rows)
-            if not 0 < n <= limit or (group == "completed" and n != limit):
+            if n > limit or (
+                projects == PROJECTS and (n == 0 or (group == "completed" and n != limit))
+            ):
                 raise ValueError("incomplete selection")
 
 

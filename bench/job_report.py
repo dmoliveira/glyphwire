@@ -17,13 +17,13 @@ from .audit import Replay
 from .delivery import require
 from .finish_cases import fingerprint
 from .finish_report import equal, nanos, summarize
-from .job_replies import ARMS, cases, decide, manifest, sequence, unchecked
+from .job_replies import ARMS, HOLD_KINDS, cases, decide, manifest, sequence, unchecked
 from .read_run import MODEL_HASHES
 
 SIZES = {"id": 32, "missing": 219, "zero_count": 219, "positive_count": 81, "ambiguous": 49}
 
 
-def replay(t, labels, r):
+def replay(t, labels, r, policy=None):
     extra = {"tool_ns", "elapsed_ns", "trace", "source", "reply"}
     require(
         set(r) == set(labels) | extra and equal(labels, {k: r[k] for k in labels}),
@@ -36,7 +36,7 @@ def replay(t, labels, r):
     require(equal(r["source"], fingerprint(tool)), "tool bytes")
     arm = r["arm"]
     trace = r["trace"]
-    held = t.kind == "ambiguous"
+    held = t.kind in HOLD_KINDS
     require(type(trace) is list and len(trace) == int(arm != "direct" and not held), "turn count")
     raw = None
     if trace:
@@ -58,7 +58,7 @@ def replay(t, labels, r):
         require(0 < turn["wall_ms"] * 1e6 <= r["elapsed_ns"] - r["tool_ns"] + 501, "bad model time")
         if arm == "literal":
             raw = unchecked(turn)
-    final, rebuilt = decide(Replay(trace), t, arm, tool)
+    final, rebuilt = decide(Replay(trace), t, arm, tool, policy)
     if trace:
         rebuilt[0]["wall_ms"] = trace[0]["wall_ms"]
     require(equal(trace, rebuilt) and equal(final, r["reply"]), "prompt, trace or response")
@@ -92,12 +92,15 @@ def replay(t, labels, r):
     )
 
 
-def read_data(base, model):
-    tasks = cases()
+def read_data(base, model, transfer=False):
+    tasks = cases(transfer)
+    length = len(tasks) * len(ARMS) * 2
     env = json.loads((base / "environment.json").read_text())
     require(env["client"].startswith("codex-cli ") and bool(env["build"]), "client")
-    require(equal(env, manifest(tasks, model, env["client"], env["build"])), "environment")
-    require(Counter(t.kind for t in tasks) == SIZES, "different population")
+    require(
+        equal(env, manifest(tasks, model, env["client"], env["build"], transfer)), "environment"
+    )
+    require(transfer or Counter(t.kind for t in tasks) == SIZES, "different population")
     sessions = [load(line) for line in (base / "sessions.jsonl").read_text().splitlines()]
     starts = [s["start"] for s in sessions]
     require(starts and starts[0] == 0 and starts == sorted(starts), "bad resume")
@@ -105,7 +108,7 @@ def read_data(base, model):
         require(
             set(s) == {"start", "producer_ns", "startup_ns", "warmup_ns"}
             and type(s["start"]) is int
-            and 0 <= s["start"] < 3600,
+            and 0 <= s["start"] < length,
             "invalid session",
         )
         require(all(nanos(v) for k, v in s.items() if k != "start"), "session time")
@@ -116,10 +119,10 @@ def read_data(base, model):
     records = []
     for i, ((t, labels), line) in enumerate(zip(sequence(tasks), raw.splitlines(), strict=True)):
         try:
-            records.append(replay(t, labels, load(line.decode())))
+            records.append(replay(t, labels, load(line.decode()), env.get("selected")))
         except (ValueError, TypeError, KeyError, RuntimeError) as exc:
             raise ValueError(f"changed workflow record {i}") from exc
-    require(len(records) == 3600, "missing records")
+    require(len(records) == length, "missing records")
     return dict(
         environment=env,
         sessions=sessions,
@@ -148,18 +151,20 @@ def paired(pairs):
     )
 
 
-def report(base, model, folder=None):
-    meta, rows = read_data(base, model)
-    eligible = [r for r in rows if r["kind"] != "ambiguous"]
+def report(base, model, folder=None, transfer=False):
+    meta, rows = read_data(base, model, transfer)
+    sizes = Counter(r["kind"] for r in rows if r["arm"] == "direct" and r["rep"] == 0)
+    count = sum(v for k, v in sizes.items() if k not in HOLD_KINDS)
+    eligible = [r for r in rows if r["kind"] not in HOLD_KINDS]
     details = {}
-    for k in ["available", *SIZES]:
+    for k in ["available", *sizes]:
         group = eligible if k == "available" else [r for r in rows if r["kind"] == k]
-        expected = 551 if k == "available" else SIZES[k]
+        expected = count if k == "available" else sizes[k]
         methods = {a: summarize([r for r in group if r["arm"] == a]) for a in ARMS}
         for a, v in methods.items():
             require(v["n"] == v["tool_calls"] == 2 * expected, "unmatched")
             require(
-                v["turns"] == (0 if k == "ambiguous" or a == "direct" else v["n"]), "turn mismatch"
+                v["turns"] == (0 if k in HOLD_KINDS or a == "direct" else v["n"]), "turn mismatch"
             )
         details[k] = dict(
             lookups=expected,
@@ -167,12 +172,13 @@ def report(base, model, folder=None):
             unchecked_literal=dict(Counter(r["raw"] for r in group if r["raw"])),
         )
     pairs = stats.pairs(eligible, "literal", "pointer")
-    require(len(pairs) == 1102, "missing pairs")
+    require(len(pairs) == 2 * count, "missing pairs")
     matched = stats.matched(pairs)
     strict = compare_results(matched, compact=True, by_order=True, strict_tasks=True)
     if folder:
         folder.mkdir(exist_ok=True, parents=True)
-        (folder / f"{model}-jobs.json").write_text(json.dumps(matched) + "\n")
+        key = "transfer" if transfer else "jobs"
+        (folder / f"{model}-{key}.json").write_text(json.dumps(matched) + "\n")
     allpairs = paired(pairs)
     same = paired([(a, b) for a, b in pairs if a["passed"] and b["passed"]])
     eligible_arms = details["available"]["arms"]
@@ -197,9 +203,11 @@ def main():
     p.add_argument("--input", type=Path)
     p.add_argument("--pairs", type=Path)
     p.add_argument("--write", action="store_true")
+    p.add_argument("--transfer", action="store_true")
     args = p.parse_args()
-    base = args.input or ROOT / ("jobs-" + args.model)
-    data = report(base, args.model, args.pairs)
+    prefix = "transfer-" if args.transfer else "jobs-"
+    base = args.input or ROOT / (prefix + args.model)
+    data = report(base, args.model, args.pairs, args.transfer)
     dest = base / "summary.json"
     if args.write:
         dest.write_text(json.dumps(data, sort_keys=True, indent=2) + "\n")

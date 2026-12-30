@@ -13,7 +13,7 @@ from glyphwire._json import dump
 
 from .codex_client import connected, isolated
 from .finish_cases import fingerprint
-from .job_replies import ARMS, SOURCE, TOOL, cases, decide, manifest, sequence
+from .job_replies import ARMS, TOOL, archive, cases, decide, manifest, sequence
 from .local import Local
 from .read_run import MODEL_HASHES
 
@@ -33,7 +33,7 @@ def collect(args, tasks, call, version, setup):
         checksum = hashlib.file_digest(fp, "sha256").hexdigest()
     if props["total_slots"] != 1 or checksum != MODEL_HASHES[args.model]:
         raise ValueError("unexpected local model or server")
-    meta = manifest(tasks, args.model, version, props["build_info"])
+    meta = manifest(tasks, args.model, version, props["build_info"], args.transfer)
     dest = args.out / "environment.json"
     raw = args.out / "observations.jsonl"
     if args.resume:
@@ -43,12 +43,12 @@ def collect(args, tasks, call, version, setup):
         args.out.mkdir(parents=True)
         dest.write_text(json.dumps(meta, indent=2) + "\n")
     prior = [json.loads(x) for x in raw.read_bytes().splitlines()] if raw.exists() else []
-    if len(prior) >= 3600:
+    if len(prior) >= len(tasks) * len(ARMS) * 2:
         raise ValueError("complete run or unexpected suffix")
     before = time.perf_counter_ns()
     sample = next(t for t in tasks if t.kind == "positive_count")
     for arm in ARMS:
-        decide(client, sample, arm, call(sample))
+        decide(client, sample, arm, call(sample), meta.get("selected"))
     setup.update(start=len(prior), warmup_ns=time.perf_counter_ns() - before)
     with (args.out / "sessions.jsonl").open("a") as fp:
         fp.write(dump(setup) + "\n")
@@ -63,7 +63,7 @@ def collect(args, tasks, call, version, setup):
                 start = time.perf_counter_ns()
                 text = call(t)
                 tool_ns = time.perf_counter_ns() - start
-                reply, trace = decide(client, t, labels["arm"], text)
+                reply, trace = decide(client, t, labels["arm"], text, meta.get("selected"))
                 elapsed_ns = time.perf_counter_ns() - start
                 if text != dump(t.result):
                     raise ValueError("workflow answer changed")
@@ -90,6 +90,7 @@ def main():
     p.add_argument("--model", choices=tuple(MODEL_HASHES), default="coder")
     p.add_argument("--out", type=Path)
     p.add_argument("--resume", action="store_true")
+    p.add_argument("--transfer", action="store_true")
     args = p.parse_args()
     if args.smoke and (args.out or args.resume):
         p.error("run smoke test separately")
@@ -100,7 +101,7 @@ def main():
     ):
         p.error("choose a new directory below runs/ or use --resume for an interrupted trial")
     before = time.perf_counter_ns()
-    tasks = cases()
+    tasks = cases(args.transfer)
     setup = {"producer_ns": time.perf_counter_ns() - before}
     with TemporaryDirectory(prefix="gw-jobs-") as tmp:
         home, project = Path(tmp).resolve() / "home", Path(tmp).resolve() / "project"
@@ -116,7 +117,7 @@ def main():
             sys.executable,
             "-I",
             str(Path(__file__).with_name("job_server.py").resolve()),
-            str(SOURCE.resolve()),
+            str(archive(args.transfer).resolve()),
         ]
         before = time.perf_counter_ns()
         with connected(project, env, {"recorded": (command, TOOL)}) as (_, invoke):
