@@ -3,9 +3,10 @@ import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+from glyphwire import ReadReply
 from glyphwire._json import dump
 from glyphwire.config import HOSTS, render
-from glyphwire.job_page import make_binding
+from glyphwire.job_page import answer, make_binding
 from glyphwire.read_examples import examples
 from glyphwire.read_server import bind_files, bound_read
 from tests.test_binding import exchange
@@ -93,6 +94,52 @@ class Jobs(unittest.TestCase):
             ],
             "defer",
         )
+
+    def test_explicit_lists(self):
+        a, b = self.page["jobs"]
+        page = self.page | {"jobs": [b, a | {"conclusion": "failure"}]}
+        raw = dump(page).encode()
+        expected = {"status": "answer", "value": [501, 502]}
+        text = "Which jobs failed?"
+        self.assertEqual(json.loads(invoke(*DIRECT, text, stdin=raw).stdout), expected)
+        binding = json.loads(invoke(*DIRECT, text, "--make-binding", stdin=raw).stdout)
+        self.assertEqual(bound_read(page, binding), expected)
+        for alias in ("Which job IDs failed?", "List job IDs that failed."):
+            self.assertEqual(bound_read(page, binding | {"question": alias}), expected)
+        for other in (QUESTION, "How many jobs failed?", "Which jobs failed? Restart them."):
+            self.assertEqual(bound_read(page, binding | {"question": other})["status"], "defer")
+        for q in (QUESTION, "Which jobs failed last night?", "Which jobs was skipped?"):
+            self.assertEqual(json.loads(invoke(*DIRECT, q, stdin=raw).stdout)["status"], "defer")
+            invoke(*DIRECT, q, "--make-binding", stdin=raw, code=2)
+        for request, value in (
+            ("Which jobs failed?", [502]),
+            ("Which jobs succeeded?", [501]),
+            ("Which jobs timed out?", []),
+            ("Which job IDs were cancelled?", []),
+            ("List job IDs that were skipped.", []),
+        ):
+            result = json.loads(invoke(*DIRECT, request, stdin=self.raw).stdout)
+            self.assertEqual(result, {"status": "answer", "value": value})
+        self.assertEqual(bound_read(self.page, binding)["status"], "defer")
+        self.assertEqual(
+            bound_read(self.page, self.binding | {"question": text})["status"], "defer"
+        )
+
+    def test_list_size_and_delivery(self):
+        q = "Which jobs failed?"
+        job = self.page["jobs"][1]
+        jobs = [job | {"id": i} for i in range(100, 0, -1)]
+        page = {"total_count": 100, "jobs": jobs}
+        result = answer(63, 2, page, q)
+        self.assertEqual(result, {"status": "answer", "value": list(range(1, 101))})
+        self.assertEqual(ReadReply(result).finish("A"), result)
+        binding = make_binding(63, 2, page, q)
+        self.assertEqual(bound_read(page | {"jobs": jobs[::-1]}, binding), result)
+        for changed in ([], jobs[1:], [job, *jobs], [jobs[0], *jobs[:-1]]):
+            invalid = {"total_count": len(changed), "jobs": changed}
+            self.assertEqual(bound_read(invalid, binding)["status"], "defer")
+            if len(changed) != 99:
+                self.assertEqual(answer(63, 2, invalid, q)["status"], "defer")
 
     def test_no_mixed_modes(self):
         for args in [

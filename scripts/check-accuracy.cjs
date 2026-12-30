@@ -91,6 +91,12 @@ async function main(){
       for(const key of ["failure","completed","control","transfer",...Object.keys(data.jobs.projects),"all"]){
         const j=data.jobs[key]||data.jobs.projects[key];
         await page.selectOption("#job-filter",key);
+        const sets=data.lists[key];
+        assert.equal(sets.n,j.n/2);
+        assert.equal(sets.held,(j.outside||0)/2);
+        assert.equal(sets.multiple,j.ambiguous||0);
+        assert.ok((await text("#job-lists")).includes(num(sets.correct)+" correct lists"));
+        assert.deepEqual(await page.locator("#job-lists .legend strong").allTextContents(),[sets.multiple,sets.single,sets.empty,sets.held].map(String));
         assert.deepEqual(await page.locator("#job-results .stat strong").allTextContents(),[j.n,j.correct,j.necessary||0,j.wrong||0].map(num));
       }
       for(const [model,m] of Object.entries(data.models)){

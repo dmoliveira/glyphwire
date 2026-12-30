@@ -55,6 +55,12 @@ python -m bench.actions_sample --transfer runs/next-jobs
 
 The official [attempt-specific job list](https://docs.github.com/en/rest/actions/workflow-jobs#list-jobs-for-a-workflow-run-attempt) uses one page of up to 100 jobs. The [second sample](../../results/accuracy/transfer-attempts.jsonl) and [controls](../../results/accuracy/transfer-actions.json) use the same projection and an independent per-state counting loop. The second set of mutation checks is descriptive. We validated the packaged reader after collection with the same data. `bench.binding_actions` checks all 1,200 direct answers or holds, tries issuing each binding, checks valid bindings against reversed rows, and removes a row while adjusting the reported count. To repeat using an installed executable too, run `python -m bench.binding_actions --cli "$PWD/.venv/bin/glyphwire"`. This launches 3,476 short CLI processes. The library-only check is much faster.
 
+### Explicit list requests
+
+The [600 list checks](job-lists.csv) are a follow-up on the same workflows. Run `python -m bench.job_sets` to compare the five plural questions per workflow with a separate sorted list from the source. To check a fresh CLI process for each read and producer request, plus each authorized consumer, add `--cli "$PWD/.venv/bin/glyphwire"`. This launches another 1,780 processes.
+
+Of 580 correct lists, 84 had several IDs, 60 had one and 436 were empty. We held 20 requests with no job records. For each authorized list, reversing the rows preserved the result. A missing row with an adjusted count, a changed conclusion, a different attempt, a count request and a singular request were all blocked with the original binding. That gives 2,900 rejected changes. Keep the original 84 singular holds in the first experiment. These are different requests.
+
 ### Independent request wording
 
 We committed [the inference rules](https://github.com/dmoliveira/glyphwire/commit/9430ae1) before accessing the labeled test split. A [format fix](https://github.com/dmoliveira/glyphwire/commit/2ad5cdc) accepts single quotes in a version header. The archive contains text from the [authors’ replication package](https://zenodo.org/records/11121853). The [analysis source](../../bench/intent_source.py) names the exact file and verifies the archive checksum before processing. This repository includes only counts and code. Run either command to verify them.

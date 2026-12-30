@@ -74,7 +74,7 @@ The four target states are `failed`, `timeout`, `cancelled` and `skipped`. The f
 
 ## Read a GitHub Actions attempt
 
-The [installed reader](../../glyphwire/job_page.py) answers count and single-ID questions on one **trusted** GitHub Actions jobs page. This path uses the actual conclusion on each job. It makes no inference about causes, and treats each attempt independently. It reads stdin and makes no network requests.
+The [installed reader](../../glyphwire/job_page.py) answers requests for a count, a single ID or a sorted list of IDs on one **trusted** GitHub Actions jobs page. This path uses the actual conclusion on each job. It makes no inference about causes, and treats each attempt independently. It reads stdin and makes no network requests.
 
 Try the packaged fixture in a new directory. The two completed jobs have IDs 501 and 502.
 
@@ -87,13 +87,17 @@ glyphwire read --actions 63 2 --ask 'How many jobs timed out?' < jobs.json
 
 The outputs are `{"status":"answer","value":502}`, `{"status":"missing"}` and `{"status":"answer","value":0}`. An ID can be missing while the count is a real zero.
 
-| Ask about | Example count | Example ID |
-|---|---|---|
-| Failure | How many jobs failed? | Which job failed? |
-| Success | How many jobs succeeded? | Which job passed? |
-| Cancellation | How many jobs were cancelled? | Which job was canceled? |
-| Skip | How many jobs were skipped? | Which job was skipped? |
-| Timeout | How many jobs timed out? | Which job timed out? |
+| Outcome | Count | Single ID | All matching IDs |
+|---|---|---|---|
+| Failure | How many jobs failed? | Which job failed? | Which jobs failed? |
+| Success | How many jobs succeeded? | Which job passed? | Which jobs passed? |
+| Cancellation | How many jobs were cancelled? | Which job was canceled? | Which jobs were canceled? |
+| Skip | How many jobs were skipped? | Which job was skipped? | Which jobs were skipped? |
+| Timeout | How many jobs timed out? | Which job timed out? | Which jobs timed out? |
+
+For an explicit list, use the plural question. `Which jobs failed?` returns `{"status":"answer","value":[502]}` here. `Which jobs timed out?` returns `{"status":"answer","value":[]}`. A complete page with zero matches supports an empty list. A page with no records still gives `defer`.
+
+A request for one ID stays on hold if two jobs match. Never substitute a plural request automatically. Obtain a new binding for a different question. The [list checks](job-lists.csv) use the same 120 workflow attempts and keep the singular checks separate.
 
 Give the tool the operator’s intended run and attempt. It accepts 1–100 completed jobs on one page with a matching `total_count`, unique positive job IDs, the same run and attempt on every job, and known conclusions. It holds when the list is empty, incomplete or out of scope. A request for a single ID also holds when several jobs match. Extra instructions, unsupported wording and ambiguous choices do not authorize any action. Invalid command combinations and malformed JSON exit with code 2.
 
@@ -108,6 +112,8 @@ glyphwire read --actions 52341538408 1 --ask 'Which job failed?' < requests-jobs
 The recorded example returned `161885867991`. Exclude logs, runner names and step contents from the input. The CLI imposes a 1 MiB limit even on a complete page. Use an independently verified source for sensitive workflows. The direct command trusts the input at collection, including its count. A false count delivered together with an incomplete list can conceal missing rows.
 
 ### Give a client only the answer
+
+Direct display checks a trusted page in memory. It needs no independent transfer. If data crosses a boundary, use a separate producer reference so that a change to the rows or question can be detected.
 
 Use the **original** two-job fixture from above. On the trusted producer create a reference before handing the page to another process. A deferred read cannot issue a binding. Only use the output file if that command succeeds.
 

@@ -12,7 +12,7 @@ from glyphwire._version import VERSION
 from glyphwire.read_examples import examples
 from glyphwire.read_server import bound_read
 
-from . import echo_cases, profile_cases, timing_split
+from . import echo_cases, job_sets, profile_cases, timing_split
 from .binding_delivery import validate
 from .finish_cases import truth
 from .finish_report import ROOT
@@ -674,8 +674,40 @@ def contributions(workflows, transfer):
     return table
 
 
+def explicit_lists(jobs):
+    """Check each list against the raw attempt and reconcile every filter with single IDs."""
+    rows = [r for transfer in (False, True) for r in job_sets.check_sample(transfer)[0]]
+    results = {}
+    for key, sample in {**jobs["projects"], **jobs}.items():
+        if key == "projects":
+            continue
+        chosen = [r for r in rows if key in ("all", r["sample"], r["study"], r["repo"])]
+        sizes = [r["matches"] for r in chosen if r["status"] == "answer"]
+        info = {
+            "n": len(chosen),
+            "correct": len(sizes),
+            "multiple": sum(n > 1 for n in sizes),
+            "single": sizes.count(1),
+            "empty": sizes.count(0),
+            "held": len(chosen) - len(sizes),
+            "blocked": sum(r["changed_held"] for r in chosen),
+        }
+        require(
+            info["n"] * 2 == sample["n"]
+            and info["multiple"] == sample.get("ambiguous", 0)
+            and info["single"] == sample.get("id", 0)
+            and info["empty"] == sample.get("missing", 0)
+            and info["held"] * 2 == sample.get("outside", 0)
+            and info["blocked"] == 5 * info["correct"],
+            "plural outcome disagrees with the single-ID sample",
+        )
+        results[key] = info
+    return results, rows
+
+
 def collect(preview=False):
     jobs, job_tables = public_jobs()
+    lists, list_rows = explicit_lists(jobs)
     intents = read("intents.json")
     negatives = intents["negative_suggestions"]
     counts = {k: sum(v[k] for v in negatives.values()) for k in [*intents["scores"], "n"]}
@@ -719,6 +751,7 @@ def collect(preview=False):
         "clients": client_summary,
         "workflows": workflows,
         "jobs": jobs,
+        "lists": lists,
         "transfer": transfer,
         "language": rows,
         "oracle": language["oracle"],
@@ -740,6 +773,7 @@ def collect(preview=False):
         "paired-changes.csv": pairs,
         "language.csv": rows,
         "jobs.csv": job_tables,
+        "job-lists.csv": list_rows,
         "intents.csv": [
             {"policy": k, **r, "unsupported_suggested": counts[k], "unsupported_n": counts["n"]}
             for k, r in intents["scores"].items()

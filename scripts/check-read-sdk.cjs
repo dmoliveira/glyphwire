@@ -27,19 +27,41 @@ async function main(){
       ["failed",{status:"answer",value:"linux"}], ["skipped",{status:"missing"}],
       ["timeout",{status:"defer",reason:"scope"}], ["failed_latest",{status:"answer",value:"linux"}],
     ];
+    const expectedBound={
+      jobs:{status:"answer",value:502},
+      fewer:{status:"defer",reason:"inventory"},
+      replaced:{status:"defer",reason:"snapshot"},
+      stale:{status:"defer",reason:"receipt"},
+      list:{status:"answer",value:[501,502]},
+      empty:{status:"answer",value:[]},
+    };
+    const pageFile=path.join(root,"two failed jobs.json");
+    const page=JSON.parse(fs.readFileSync(source.jobs,"utf8"));
+    for(const job of page.jobs) job.conclusion="failure";
+    fs.writeFileSync(pageFile,JSON.stringify(page));
     let questionCommand;
-    for(const mode of ["menu","bound","stale","question","replaced","jobs","fewer"]){
+    for(const mode of ["menu","bound","stale","question","replaced","jobs","fewer","list","empty"]){
       const bound=mode!=="menu";
       const question=mode==="question"||mode==="replaced";
       const jobs=mode==="jobs"||mode==="fewer";
-      const opts=jobs?[source.jobs,"--bind",source["jobs-binding"]]:question?[source.history,"--bind",source["ci-binding"]]:bound?[source.delivery,"--contract",source.contract,"--expect",receipt]:[source.menu];
+      const plural=mode==="list"||mode==="empty";
+      let opts;
+      if(plural){
+        const ask=mode==="list"?"Which jobs failed?":"Which jobs timed out?";
+        const reference=path.join(root,mode+" reference.json");
+        fs.writeFileSync(reference,run(["read","--actions","63","2","--ask",ask,"--make-binding"],fs.readFileSync(pageFile)));
+        opts=[pageFile,"--bind",reference];
+      }else if(jobs)opts=[source.jobs,"--bind",source["jobs-binding"]];
+      else if(question)opts=[source.history,"--bind",source["ci-binding"]];
+      else if(bound)opts=[source.delivery,"--contract",source.contract,"--expect",receipt];
+      else opts=[source.menu];
       const config=mode==="replaced"?questionCommand:run(["config","--host","generic","--reads",...opts]);
       if(mode==="question"){
         assert(!config.includes("What task failed"));
         questionCommand=config;
       }
-      if(jobs){
-        assert(!config.includes("Which job failed"));
+      if(jobs||plural){
+        assert(!config.includes("Which job"));
         assert(!config.includes("conclusion"));
       }
       const {command,args}=JSON.parse(config).mcpServers.glyphwire;
@@ -77,7 +99,7 @@ async function main(){
         for(const [i,reply] of replies.entries()){
           assert.ok(!reply.isError);
           assert.equal(reply.content.length,1);
-          const target=mode==="jobs"?{status:"answer",value:502}:mode==="fewer"?{status:"defer",reason:"inventory"}:mode==="replaced"?{status:"defer",reason:"snapshot"}:mode==="stale"?{status:"defer",reason:"receipt"}:expected[bound?0:i%4][1];
+          const target=expectedBound[mode]??expected[bound?0:i%4][1];
           assert.deepEqual(JSON.parse(reply.content[0].text),target);
         }
         for(const fields of [{key:"unsupported"},{path:"file.json"},{where:{new:true}},{question:"What job failed?"}]){

@@ -49,6 +49,11 @@
     by('job-results').innerHTML=stats([[n(j.n),'questions'],[n(j.correct),'correct replies'],[n(j.necessary||0),'held'],[n(j.wrong||0),'wrong replies']])+
       `<h3>${n(j.observed_jobs)} jobs across ${j.attempts} attempts</h3>`+
       bars(segments,j.n,'tall')+`<div class="legend">${segments.map(([v,c,label])=>`<span><i style="background:${c}"></i><strong>${v}</strong> ${label}</span>`).join('')}</div>`;
+    const list=data.lists[filter];
+    const outcomes=[[list.multiple,'#0b574a','lists with several IDs'],[list.single,'#258772','lists with one ID'],[list.empty,'#c1ea7f','empty lists'],[list.held,'#a25640','held']];
+    by('job-lists').innerHTML=`<p><strong>${n(list.correct)} correct lists</strong> from ${n(list.n)} requests · ${n(list.held)} held for missing records</p>`+
+      bars(outcomes,list.n,'tall')+
+      `<div class="legend">${outcomes.map(([v,c,label])=>`<span><i style="background:${c}"></i><strong>${v}</strong> ${label}</span>`).join('')}</div>`;
     by('checks').innerHTML=`<div class="micro">Separate controls</div><div class="checks">
       <p><strong>${n(j.changed)} of ${n(j.correct*4)}</strong>changed or incomplete inputs blocked</p>
       <p><strong>${n(j.unsupported_held)} of ${n(j.unsupported)}</strong>unsupported requests held</p>

@@ -15,7 +15,7 @@ glyphwire read --example jobs | glyphwire read --actions 63 2 --ask 'Which job f
 
 ## What changed
 
-- `glyphwire read --actions` reads one completed GitHub Actions attempt from a trusted source. Count zero, a verified missing ID and a hold are separate results.
+- `glyphwire read --actions` reads one completed GitHub Actions attempt from a trusted source. Count zero, a verified missing ID and a hold are separate results. The plural `Which jobs failed?` returns a sorted list. Asking for a single ID still holds if several match.
 - `--make-binding` lets a producer issue a question file. `read --bind` checks an independently retained inventory and receipt. `config --reads … --bind …` prints a pinned, argument-free MCP tool for a single approved question. Nothing is registered automatically.
 - `CIHistory` checks retries and scope. `ReadGrammar` matches entire approved requests. The broader vocabulary is opt-in because causes and job states can differ. `ReadReply` lets a host consume one checked model signal without handing control of the value to the model.
 - The [guide](https://github.com/dmoliveira/glyphwire/blob/v0.5.0/docs/accuracy/README.md) includes a public workflow, failure cases, an offline fixture and deployment limits. The offline report contains local D3 charts and downloadable tables.
@@ -23,6 +23,8 @@ glyphwire read --example jobs | glyphwire read --actions 63 2 --ask 'Which job f
 ## What held up
 
 Direct display gave **1,076 correct replies, 124 necessary holds and zero observed wrong replies** on 1,200 fixed questions about 1,609 public GitHub Actions jobs. The holds included 84 ambiguous IDs and 40 questions about empty job pages. A separate check blocked 4,304 damaged deliveries.
+
+When we asked for lists explicitly on those same workflows, the app returned 580 correct lists, including all 84 cases with multiple matching IDs. It held 20 list requests on pages without job records. This follow-up leaves the original singular results unchanged.
 
 On 600 new synthetic lookups in two orders, the format selected from earlier probes gave SmolLM2 1,200 correct replies, up from 768. It saved 32.6% of tokens and 31.7% of total time before screening costs. Qwen went from 1,184 to 1,154, losing 46 previously correct answers and gaining 16. Each screen used 128 model turns. The timing covers a local tool round trip through the final reply, excluding startup.
 

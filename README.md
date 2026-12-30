@@ -28,7 +28,9 @@ uv tool install https://github.com/dmoliveira/glyphwire/releases/download/v0.5.0
 glyphwire read --example jobs | glyphwire read --actions 63 2 --ask 'Which job failed?'
 ```
 
-Expect `{"status":"answer","value":502}`. [Try a real workflow](docs/accuracy/README.md#read-a-github-actions-attempt) or [connect one question to an MCP client](https://dmoliveira.github.io/glyphwire/install/#binding). Supply the operator’s original question and trusted data. A `defer` result calls for clarification or better evidence. Never turn it into a claim of absence.
+Expect `{"status":"answer","value":502}`. To request every matching ID, ask `Which jobs failed?`. This returns `[502]` in the fixture. If several jobs match, the singular question still holds.
+
+[Try a real workflow](docs/accuracy/README.md#read-a-github-actions-attempt) or [connect one question to an MCP client](https://dmoliveira.github.io/glyphwire/install/#binding). Supply the operator’s original question and trusted data. A `defer` result calls for clarification or better evidence. Never turn it into a claim of absence.
 
 ### Does a shorter vocabulary work across models?
 

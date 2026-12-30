@@ -13,9 +13,21 @@ _WORDS = {
 }
 _ALLOWED = (*_WORDS, "neutral", "stale", "action_required", "startup_failure")
 _PREFIX = {"one": ["which job", "what job id"], "count": ["how many jobs", "count jobs that"]}
-_TERMS = {**_PREFIX, **_WORDS}
+_TERMS = {
+    **_PREFIX,
+    **_WORDS,
+    "set": ["which jobs", "which job ids", "list job ids that"],
+    "plural_cancelled": ["were cancelled", "were canceled"],
+    "plural_skipped": ["were skipped"],
+}
 _RULES = [
     {"match": [mode, state], "keys": [mode + "_" + state]} for mode in _PREFIX for state in _WORDS
+] + [
+    {
+        "match": ["set", "plural_" + state if state in ("cancelled", "skipped") else state],
+        "keys": ["set_" + state],
+    }
+    for state in _WORDS
 ]
 GRAMMAR = ReadGrammar(dict(terms=_TERMS, rules=_RULES))
 HOLD = {"status": "defer", "reason": "source"}
@@ -61,7 +73,7 @@ def _spec(run, attempt, expected, mode, state):
     }
 
 
-def prepare(run, attempt, response, question):
+def _plan(run, attempt, response, question):
     """The host supplies scope and raw wording. Never let an agent preselect the result."""
     keys = GRAMMAR.keys_for(question)
     if len(keys) != 1:
@@ -69,6 +81,15 @@ def prepare(run, attempt, response, question):
     mode, state = keys[0].split("_", 1)
     data = source(run, attempt, response)
     spec = _spec(run, attempt, [r["id"] for r in data["rows"]], mode, state)
+    return spec, data
+
+
+def prepare(run, attempt, response, question):
+    """Issue a separate reference only when the producer has a definite answer."""
+    plan = _plan(run, attempt, response, question)
+    if plan is None:
+        return None
+    spec, data = plan
     contract = ReadContract(spec)
     if contract.check(data)["status"] == "defer":
         return None
@@ -76,12 +97,16 @@ def prepare(run, attempt, response, question):
 
 
 def answer(run, attempt, response, question):
+    """Display at the trusted source. Use make_binding and bound_answer across a boundary."""
     try:
-        plan = prepare(run, attempt, response, question)
-        if plan is None:
-            return {"status": "defer", "reason": "question"}
-        spec, token, delivery = plan
-        return ReadContract(spec).verify(delivery, token)
+        plan = _plan(run, attempt, response, question)
+        if plan is not None:
+            spec, data = plan
+            # Issuing and verifying our own receipt adds no independent evidence.
+            result = ReadContract(spec).check(data)
+            if result["status"] != "defer":
+                return result
+        return {"status": "defer", "reason": "question"}
     except ValueError:
         return HOLD.copy()
 

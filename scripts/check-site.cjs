@@ -171,6 +171,11 @@ module.exports = async function checkSite(browser) {
   const lost=await download("#exportPairs");
   assert.equal(lost.trim().split("\n").length,17);
   await page.locator("#pairMap button").first().click();
+  assert.equal(await count("#pairMap button:focus[aria-pressed=true]"),1);
+  await page.keyboard.press("ArrowLeft");
+  assert.match(await read("#pairTitle"),/8 of 8/i);
+  await page.keyboard.press("ArrowRight");
+  assert.match(await read("#pairTitle"),/1 of 8/i);
   await page.keyboard.press("ArrowRight");
   assert.match(await read("#pairTitle"),/2 of 8/i);
   await click('[data-scope="same"]');

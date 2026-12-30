@@ -1572,7 +1572,11 @@ function filterPairs(){
     const tile=node("button",null,"tile "+flag);
     tile.title=r.task+", sweep "+(r.rep+1)+", "+explain[flag];
     tile.setAttribute("aria-label",tile.title);
-    tile.onclick=()=>showPair(i);
+    tile.onclick=()=>{
+      // Keep arrow navigation available after a pointer selection in WebKit.
+      tile.focus({preventScroll:true});
+      showPair(i);
+    };
     tile.onkeydown=e=>{
       if(!["ArrowLeft","ArrowRight"].includes(e.key))return;
       e.preventDefault();showPair(i+(e.key==="ArrowRight"?1:-1));map.children[cursor].focus();

@@ -104,6 +104,15 @@ def exercise(py, tmp, full):
 
             if kind == "jobs-binding":
                 check(ask(data) == dict(status="answer", value=502), "workflow job binding")
+                plural = subprocess.check_output(
+                    [*cmd, "read", "--actions", "63", "2", "--ask", "Which jobs failed?"],
+                    input=data,
+                    text=True,
+                    cwd=project,
+                    env=env,
+                    timeout=90,
+                )
+                check(json.loads(plural) == dict(status="answer", value=[502]), "job ID list")
                 issued = subprocess.check_output(
                     [
                         *cmd,
