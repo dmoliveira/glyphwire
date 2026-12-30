@@ -128,6 +128,7 @@ def accuracy_assets():
         "client-checks.csv",
         "jobs.csv",
         "job-lists.csv",
+        "source-times.csv",
         "glyphwire-accuracy.pdf",
     ]
     files = {name: (root / name).read_bytes() for name in names}

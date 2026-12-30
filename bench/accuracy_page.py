@@ -12,7 +12,7 @@ from glyphwire._version import VERSION
 from glyphwire.read_examples import examples
 from glyphwire.read_server import bound_read
 
-from . import echo_cases, job_sets, profile_cases, timing_split
+from . import echo_cases, job_sets, profile_cases, source_cost, timing_split
 from .binding_delivery import validate
 from .finish_cases import truth
 from .finish_report import ROOT
@@ -705,9 +705,29 @@ def explicit_lists(jobs):
     return results, rows
 
 
+def source_times():
+    """Keep checks performed in the application separate from MCP or model timings."""
+    trials = (("Mac · first", "source-cost"), ("Mac · repeat", "source-repeat"))
+    output = []
+    tasks = source_cost.requests()
+    for label, source in trials:
+        records = [json.loads(s) for s in (ROOT / f"{source}.jsonl").read_bytes().splitlines()]
+        source_cost.verify(records, tasks)
+        for clock, suffix in (("elapsed", ""), ("cpu", "_cpu")):
+            for order in ("all", *source_cost.ARMS):
+                rows = [r for r in records if order == "all" or r["order"] == order]
+                metrics = source_cost.report(rows, suffix)
+                timing = dict(trial=label, clock=clock, first=order)
+                for arm in source_cost.ARMS:
+                    timing.update({f"{arm}_{k}": v for k, v in metrics.pop(arm).items()})
+                output.append({**timing, **metrics})
+    return output
+
+
 def collect(preview=False):
     jobs, job_tables = public_jobs()
     lists, list_rows = explicit_lists(jobs)
+    local_times = source_times()
     intents = read("intents.json")
     negatives = intents["negative_suggestions"]
     counts = {k: sum(v[k] for v in negatives.values()) for k in [*intents["scores"], "n"]}
@@ -752,6 +772,7 @@ def collect(preview=False):
         "workflows": workflows,
         "jobs": jobs,
         "lists": lists,
+        "sourceTimes": local_times,
         "transfer": transfer,
         "language": rows,
         "oracle": language["oracle"],
@@ -774,6 +795,7 @@ def collect(preview=False):
         "language.csv": rows,
         "jobs.csv": job_tables,
         "job-lists.csv": list_rows,
+        "source-times.csv": local_times,
         "intents.csv": [
             {"policy": k, **r, "unsupported_suggested": counts[k], "unsupported_n": counts["n"]}
             for k, r in intents["scores"].items()

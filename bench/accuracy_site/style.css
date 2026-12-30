@@ -41,3 +41,11 @@ body{font-size:17px}.wrap{width:90vw}.top{gap:14px;height:65px;font-size:14px}.b
 @media(max-width:700px){#components .columns{grid-template-columns:1fr}}
 
 .takeaway.list-result{background:#e3f1e4;margin:24px 0 12px}.list-result h3{margin:8px 0 10px}.list-result p{max-width:78ch}.list-result a{font-size:15px}#job-lists{margin:19px 0 4px}#job-lists p{margin-bottom:10px}
+
+#source-cost{padding:22px 28px;margin-block:24px 14px}#source-cost summary{cursor:pointer;font-size:21px;font-weight:600;letter-spacing:-.025em}
+#source-cost[open] summary{margin-bottom:14px}#source-cost>p{font-size:16px;max-width:84ch}#source-cost .micro{margin:22px 0 10px;color:var(--green)}
+.source-tools,.source-links{display:flex;align-items:center;flex-wrap:wrap;gap:10px 20px}.source-links{font-size:15px;margin-top:12px}
+.clock-trial{padding:20px 0;border-bottom:1px solid var(--rule)}.clock-trial h3{font-size:19px}.clock-trial .split{display:flex;gap:6px 16px;align-items:center;font-size:15px;color:var(--green);font-weight:600;margin-bottom:12px}
+.clock-trial p{font-size:15px;color:#425c53;margin-top:9px}.clock-row{display:grid;grid-template-columns:72px minmax(0,1fr) 104px;align-items:center;gap:12px;font-size:15px;margin-top:6px}
+.clock-row b{text-align:right;font-variant-numeric:tabular-nums}.clock-row div{background:#ebf1eb;border-radius:4px}.clock-row i{display:block;height:18px;border-radius:4px;background:#899e95}.clock-row.candidate i{background:#107760}
+@media(max-width:545px){#source-cost{padding:18px 16px}#source-cost summary{font-size:18px}.clock-row{grid-template-columns:55px minmax(0,1fr) 80px;gap:5px;font-size:13px}.clock-row i{height:13px}.source-tools .switch{gap:1px}.source-tools button{padding:7px 9px!important}}

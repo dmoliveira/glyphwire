@@ -88,6 +88,23 @@ async function main(){
         if(suite==="stress") assert((await text("#language-results")).includes("2,399"));
         await noOverflow(w);
       }
+      await page.locator("#source-cost summary").click();
+      for(const clock of ["cpu","elapsed"]){
+        await press("source-clock",clock);
+        const trials=data.sourceTimes.filter(r=>r.clock===clock && r.first==="all");
+        assert(trials.length>=2);
+        for(const metric of ["total_seconds","p99_ms","p95_ms","p50_ms"]){
+          await press("source-metric",metric);
+          const expected=trials.flatMap(r=>["baseline","candidate"].map(key=>r[key+"_"+metric].toFixed(3)+(metric==="total_seconds"?" s":" ms")));
+          assert.deepEqual(await page.locator("#source-chart .clock-row b").allTextContents(),expected);
+          const ratios=trials.map(r=>Math.abs(100*(1-r["candidate_"+metric]/r["baseline_"+metric])).toFixed(2)+"%");
+          const displayed=await page.locator("#source-chart .split span").allTextContents();
+          assert.deepEqual(displayed.map(s=>s.split(" ")[0]),ratios);
+          await noOverflow(w);
+        }
+      }
+      if(capture && (w===390||w===1440))await page.locator("#source-cost").screenshot({path:`${output}/source-${w}.png`});
+      await page.locator("#source-cost summary").click();
       for(const key of ["failure","completed","control","transfer",...Object.keys(data.jobs.projects),"all"]){
         const j=data.jobs[key]||data.jobs.projects[key];
         await page.selectOption("#job-filter",key);

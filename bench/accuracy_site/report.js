@@ -62,6 +62,28 @@
   by('job-filter').onchange=jobs;
   jobs();
 
+  let sourceClock='elapsed', sourceMetric='p50_ms';
+  function localChart(){
+    const rows=data.sourceTimes.filter(r=>r.clock===sourceClock && r.first==='all');
+    const arms=['baseline','candidate'], total=sourceMetric==='total_seconds';
+    const value=(r,arm)=>r[arm+'_'+sourceMetric];
+    const maximum=d3.max(rows.flatMap(r=>arms.map(arm=>value(r,arm))));
+    by('source-chart').innerHTML=rows.map(r=>{
+      const lines=arms.map(arm=>{
+        const length=value(r,arm), label=arm==='baseline'?'Preview':'Current';
+        return `<div class="clock-row ${arm}"><span>${label}</span><div aria-hidden="true"><i style="width:${scale(length,maximum)}"></i></div><b>${length.toFixed(3)} ${total?'s':'ms'}</b></div>`;
+      }).join('');
+      const base=value(r,'baseline'), diff=total?r.saved_pct:(base?100*(1-value(r,'candidate')/base):null);
+      const measure={p50_ms:'median',p95_ms:'p95',p99_ms:'p99',total_seconds:'total'}[sourceMetric];
+      const label=diff==null?'No baseline':diff===0?'No change':`${pct(Math.abs(diff))} ${diff>0?'lower':'higher'} ${measure}`;
+      return `<div class="clock-trial"><div class="split"><h3>${esc(r.trial)}</h3><span>${label}</span></div>${lines}
+        <p>The current reader took longer on ${n(r.slower)} of ${n(r.n)} pairs.</p></div>`;
+    }).join('');
+  }
+  choose('source-clock',{elapsed:'Elapsed',cpu:'CPU time'},sourceClock,k=>{sourceClock=k;localChart()});
+  choose('source-metric',{p50_ms:'Median',p95_ms:'p95',p99_ms:'p99',total_seconds:'Total'},sourceMetric,k=>{sourceMetric=k;localChart()});
+  localChart();
+
   function matrix(headings,rows){
     const cells=headings.map(label=>`<span>${label}</span>`).join('');
     return `<div class="matrix" role="list"><div aria-hidden="true" class="matrix-row head"><span>Method</span><span>Correct coverage</span>${cells}</div>`+
