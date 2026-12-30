@@ -11,16 +11,17 @@ from tempfile import TemporaryDirectory
 
 from glyphwire._json import dump
 
+from . import echo_cases, finish_cases
 from .codex_client import connected, isolated
 from .controls import example
-from .finish_cases import ARMS, cohorts, decide, fingerprint, manifest, sequence, truth
+from .finish_cases import decide, fingerprint, truth
 from .host import arguments
 from .local import Local
 from .read_paired_run import packet, produce
 from .read_run import MODEL_HASHES
 
 
-def run(out, smoke, resume, model):
+def run(out, smoke, resume, model, design=finish_cases):
     if not smoke:
         if (
             not out.resolve().is_relative_to(Path("runs").resolve())
@@ -29,7 +30,7 @@ def run(out, smoke, resume, model):
             raise ValueError("choose a child of runs/")
         if resume != out.exists():
             raise ValueError("choose a new location or resume an existing trial")
-    groups = cohorts()
+    groups = design.cohorts()
     warm = example("delivery", 0, 5081447)
     cases = [warm, *[t for batch in groups.values() for t in batch]]
     start = time.perf_counter_ns()
@@ -78,7 +79,7 @@ def run(out, smoke, resume, model):
                 checksum = hashlib.file_digest(handle, "sha256").hexdigest()
             if info["total_slots"] != 1 or checksum != MODEL_HASHES[model]:
                 raise ValueError("unexpected local model")
-            meta = manifest(groups) | dict(
+            meta = design.manifest(groups) | dict(
                 client=version, model=model, model_sha256=checksum, build=info["build_info"]
             )
             out.mkdir(parents=True, exist_ok=True)
@@ -93,7 +94,7 @@ def run(out, smoke, resume, model):
                 [json.loads(line) for line in raw.read_text().splitlines()] if raw.is_file() else []
             )
             before = time.perf_counter_ns()
-            for arm in ARMS:
+            for arm in design.ARMS:
                 decide(client, warm, arm, call(warm))
             setup = dict(
                 start=len(prior),
@@ -105,7 +106,7 @@ def run(out, smoke, resume, model):
                 handle.write(dump(setup) + "\n")
             print("starting", model, setup, flush=True)
             with raw.open("a", buffering=1) as handle:
-                for index, (t, identity) in enumerate(sequence(groups)):
+                for index, (t, identity) in enumerate(design.sequence(groups)):
                     if index < len(prior):
                         if any(prior[index][k] != v for k, v in identity.items()):
                             raise ValueError("invalid prefix")
@@ -138,13 +139,14 @@ def run(out, smoke, resume, model):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path)
+    parser.add_argument("--echo", action="store_true", help="run the follow-up letter study")
     parser.add_argument("--model", choices=sorted(MODEL_HASHES), default="coder")
     parser.add_argument("--smoke", action="store_true")
     parser.add_argument("--resume", action="store_true")
     args = parser.parse_args()
     if not args.smoke and not args.out:
         parser.error("need --out for collection")
-    run(args.out, args.smoke, args.resume, args.model)
+    run(args.out, args.smoke, args.resume, args.model, echo_cases if args.echo else finish_cases)
 
 
 if __name__ == "__main__":

@@ -17,6 +17,7 @@ from .read_run import sha
 SEEDS = (250301, 250303, 250307)
 ORDER = 250309
 ARMS = ("copy", "reference", "direct")
+SYSTEM_ECHO = "Return the tool letter unchanged. Reply H to hold."
 SYSTEM_REFERENCE = (
     "Select how the host displays its verified result. "
     "Reply A for answer, M for missing, H to hold. One letter only."
@@ -61,6 +62,9 @@ def messages(t, arm, text, ticket):
         instruction = SYSTEM_REFERENCE
         text = ticket.status
         options = ["A", "M", "H"]
+        if arm == "echo":
+            instruction = SYSTEM_ECHO
+            text = {"answer": "A", "missing": "M"}[ticket.status]
     chat = [
         {"role": "system", "content": instruction},
         {"role": "user", "content": t.request},
@@ -82,7 +86,7 @@ def messages(t, arm, text, ticket):
 
 def decode(t, arm, ticket, turn):
     word = turn["response"].strip(" \t\n\r") if turn["stop"] == "stop" else None
-    if arm == "reference":
+    if arm in ("reference", "echo"):
         return ticket.finish(word)
     if word == "STOP":
         return {"status": "missing"}
@@ -95,7 +99,7 @@ def decide(client, t, arm, text):
     verified = load(text)
     if arm == "direct" or verified["status"] == "defer":
         return verified, []
-    ticket = ReadReply(verified) if arm == "reference" else None
+    ticket = ReadReply(verified) if arm in ("reference", "echo") else None
     prompt, grammar = messages(t, arm, text, ticket)
     runner = Agent(t, arm, client, None, layout="lookclient")
     runner.history = prompt

@@ -71,3 +71,18 @@ Use ten fixed questions per attempt. For each of success, failure, cancellation,
 ### Constrained output
 
 [Scholak et al., PICARD](https://aclanthology.org/2021.emnlp-main.779/) illustrates restricting model output with a parser. Here llama.cpp constrains a tiny reply alphabet, while the application separately checks the meaning of the selected reply against its own result. Both copy and status prompts are constrained. A grammatically valid choice can still be wrong.
+
+### Follow-up after observing false absence proposals
+
+SmolLM2 proposed M for verified answers during the original comparison. The host held the conflicting choices. Keep that study and all its misses. Test a different message and prompt together in a separate run. The tool text is now the exact code A for a verified answer or M for a verified absence. The new instruction is “Return the tool letter unchanged. Reply H to hold.” Keep A, M and H as the allowed completions. Use the same one-use check and model settings. A defer from the source bypasses the model. This experiment cannot test arbitrary refusals or the interpretation of user intent.
+
+1. Run the new method once on **all 1,000 previous questions** per family. Compare accuracy with the first sweep of each earlier method. Do not compare time across experiments.
+2. Independently generate 200 new cases per seed for three new seeds. Use two complete sweeps in opposite order with four paths. Include the two original model prompts, the new prompt and direct rendering. The extra offline literal check reuses copy generations. Count one tool call each and zero or one model turns. Retain the full recorded data.
+3. Require zero incorrect releases, no lost successes relative to either model baseline or the literal replay, and no extra turns on the new questions. Compare speed against each model baseline separately. Use the same paired time and token criteria as the first study. Disclose slower individual attempts. The direct host path is still the control when an application can dispense with the model.
+4. Report disagreement counts, all holds and distinct task losses. Do not combine the old and new sets into a larger independent accuracy claim. Tests are synthetic, local and conditional on a correct read.
+
+### Product default
+
+After reviewing the initial CI results, we separated the broad registered dialect from what a raw CI state establishes. The default accepts only state wording. The reviewed dialect needs an explicit choice. Report default coverage on the same diagnostics in a separate column. Verify that every prior control, answer and decision digest remains identical. This comparison is a product check after seeing the development data.
+
+The preflight check found 28 distinct user strings among the 1,000 earlier cases. The sample argument, predicates and answers also affect the complete model prompt. The 600 follow-up cases have 150 records per family, with new wording per record. They combine a fixed lookup, a request for one letter and a no-match instruction in two orders. Each customer-facing string must be distinct, outside the previous 28, and consistent with the independently computed predicate. These are template variations within four families. They are not 600 different real-world intents.

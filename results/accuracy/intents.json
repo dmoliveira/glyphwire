@@ -1,0 +1,537 @@
+{
+  "classes": {
+    "BuggyCommitsByDate": {
+      "checked": {
+        "correct": 6,
+        "gained_over_literal": 6,
+        "held": 7,
+        "lost_from_literal": 0,
+        "wrong": 0
+      },
+      "literal": {
+        "correct": 0,
+        "gained_over_literal": 0,
+        "held": 13,
+        "lost_from_literal": 0,
+        "wrong": 0
+      },
+      "margin": {
+        "correct": 0,
+        "gained_over_literal": 0,
+        "held": 13,
+        "lost_from_literal": 0,
+        "wrong": 0
+      },
+      "nearest": {
+        "correct": 10,
+        "gained_over_literal": 10,
+        "held": 0,
+        "lost_from_literal": 0,
+        "wrong": 3
+      },
+      "typed": {
+        "correct": 7,
+        "gained_over_literal": 7,
+        "held": 6,
+        "lost_from_literal": 0,
+        "wrong": 0
+      }
+    },
+    "FixingCommitsForBugTicket": {
+      "checked": {
+        "correct": 7,
+        "gained_over_literal": 7,
+        "held": 4,
+        "lost_from_literal": 0,
+        "wrong": 0
+      },
+      "literal": {
+        "correct": 0,
+        "gained_over_literal": 0,
+        "held": 11,
+        "lost_from_literal": 0,
+        "wrong": 0
+      },
+      "margin": {
+        "correct": 3,
+        "gained_over_literal": 3,
+        "held": 8,
+        "lost_from_literal": 0,
+        "wrong": 0
+      },
+      "nearest": {
+        "correct": 11,
+        "gained_over_literal": 11,
+        "held": 0,
+        "lost_from_literal": 0,
+        "wrong": 0
+      },
+      "typed": {
+        "correct": 7,
+        "gained_over_literal": 7,
+        "held": 4,
+        "lost_from_literal": 0,
+        "wrong": 0
+      }
+    },
+    "FixingCommitsIntroducedBugs": {
+      "checked": {
+        "correct": 3,
+        "gained_over_literal": 3,
+        "held": 4,
+        "lost_from_literal": 0,
+        "wrong": 0
+      },
+      "literal": {
+        "correct": 0,
+        "gained_over_literal": 0,
+        "held": 7,
+        "lost_from_literal": 0,
+        "wrong": 0
+      },
+      "margin": {
+        "correct": 5,
+        "gained_over_literal": 5,
+        "held": 2,
+        "lost_from_literal": 0,
+        "wrong": 0
+      },
+      "nearest": {
+        "correct": 6,
+        "gained_over_literal": 6,
+        "held": 0,
+        "lost_from_literal": 0,
+        "wrong": 1
+      },
+      "typed": {
+        "correct": 3,
+        "gained_over_literal": 3,
+        "held": 4,
+        "lost_from_literal": 0,
+        "wrong": 0
+      }
+    },
+    "GetCommitBodyByDatePeriod": {
+      "checked": {
+        "correct": 3,
+        "gained_over_literal": 3,
+        "held": 9,
+        "lost_from_literal": 0,
+        "wrong": 0
+      },
+      "literal": {
+        "correct": 0,
+        "gained_over_literal": 0,
+        "held": 12,
+        "lost_from_literal": 0,
+        "wrong": 0
+      },
+      "margin": {
+        "correct": 0,
+        "gained_over_literal": 0,
+        "held": 12,
+        "lost_from_literal": 0,
+        "wrong": 0
+      },
+      "nearest": {
+        "correct": 8,
+        "gained_over_literal": 8,
+        "held": 0,
+        "lost_from_literal": 0,
+        "wrong": 4
+      },
+      "typed": {
+        "correct": 5,
+        "gained_over_literal": 5,
+        "held": 7,
+        "lost_from_literal": 0,
+        "wrong": 0
+      }
+    },
+    "GetCommitsInfoAboutSpecificClass": {
+      "checked": {
+        "correct": 4,
+        "gained_over_literal": 4,
+        "held": 8,
+        "lost_from_literal": 0,
+        "wrong": 0
+      },
+      "literal": {
+        "correct": 0,
+        "gained_over_literal": 0,
+        "held": 12,
+        "lost_from_literal": 0,
+        "wrong": 0
+      },
+      "margin": {
+        "correct": 0,
+        "gained_over_literal": 0,
+        "held": 12,
+        "lost_from_literal": 0,
+        "wrong": 0
+      },
+      "nearest": {
+        "correct": 2,
+        "gained_over_literal": 2,
+        "held": 0,
+        "lost_from_literal": 0,
+        "wrong": 10
+      },
+      "typed": {
+        "correct": 8,
+        "gained_over_literal": 8,
+        "held": 4,
+        "lost_from_literal": 0,
+        "wrong": 0
+      }
+    },
+    "GetDevelopersWhoHasExperianceToFixBug": {
+      "checked": {
+        "correct": 5,
+        "gained_over_literal": 5,
+        "held": 9,
+        "lost_from_literal": 0,
+        "wrong": 0
+      },
+      "literal": {
+        "correct": 0,
+        "gained_over_literal": 0,
+        "held": 14,
+        "lost_from_literal": 0,
+        "wrong": 0
+      },
+      "margin": {
+        "correct": 0,
+        "gained_over_literal": 0,
+        "held": 14,
+        "lost_from_literal": 0,
+        "wrong": 0
+      },
+      "nearest": {
+        "correct": 7,
+        "gained_over_literal": 7,
+        "held": 0,
+        "lost_from_literal": 0,
+        "wrong": 7
+      },
+      "typed": {
+        "correct": 6,
+        "gained_over_literal": 6,
+        "held": 8,
+        "lost_from_literal": 0,
+        "wrong": 0
+      }
+    },
+    "GetNumberOfCommitByDate": {
+      "checked": {
+        "correct": 15,
+        "gained_over_literal": 15,
+        "held": 6,
+        "lost_from_literal": 0,
+        "wrong": 0
+      },
+      "literal": {
+        "correct": 0,
+        "gained_over_literal": 0,
+        "held": 21,
+        "lost_from_literal": 0,
+        "wrong": 0
+      },
+      "margin": {
+        "correct": 12,
+        "gained_over_literal": 12,
+        "held": 9,
+        "lost_from_literal": 0,
+        "wrong": 0
+      },
+      "nearest": {
+        "correct": 21,
+        "gained_over_literal": 21,
+        "held": 0,
+        "lost_from_literal": 0,
+        "wrong": 0
+      },
+      "typed": {
+        "correct": 15,
+        "gained_over_literal": 15,
+        "held": 6,
+        "lost_from_literal": 0,
+        "wrong": 0
+      }
+    },
+    "IntroducedBugsByCommit": {
+      "checked": {
+        "correct": 3,
+        "gained_over_literal": 3,
+        "held": 6,
+        "lost_from_literal": 0,
+        "wrong": 0
+      },
+      "literal": {
+        "correct": 0,
+        "gained_over_literal": 0,
+        "held": 9,
+        "lost_from_literal": 0,
+        "wrong": 0
+      },
+      "margin": {
+        "correct": 0,
+        "gained_over_literal": 0,
+        "held": 9,
+        "lost_from_literal": 0,
+        "wrong": 0
+      },
+      "nearest": {
+        "correct": 5,
+        "gained_over_literal": 5,
+        "held": 0,
+        "lost_from_literal": 0,
+        "wrong": 4
+      },
+      "typed": {
+        "correct": 3,
+        "gained_over_literal": 3,
+        "held": 6,
+        "lost_from_literal": 0,
+        "wrong": 0
+      }
+    },
+    "MostDeveloperHasOpenedBugs": {
+      "checked": {
+        "correct": 0,
+        "gained_over_literal": 0,
+        "held": 9,
+        "lost_from_literal": 0,
+        "wrong": 0
+      },
+      "literal": {
+        "correct": 0,
+        "gained_over_literal": 0,
+        "held": 9,
+        "lost_from_literal": 0,
+        "wrong": 0
+      },
+      "margin": {
+        "correct": 3,
+        "gained_over_literal": 3,
+        "held": 6,
+        "lost_from_literal": 0,
+        "wrong": 0
+      },
+      "nearest": {
+        "correct": 7,
+        "gained_over_literal": 7,
+        "held": 0,
+        "lost_from_literal": 0,
+        "wrong": 2
+      },
+      "typed": {
+        "correct": 0,
+        "gained_over_literal": 0,
+        "held": 9,
+        "lost_from_literal": 0,
+        "wrong": 0
+      }
+    },
+    "MostFileContainsBugs": {
+      "checked": {
+        "correct": 7,
+        "gained_over_literal": 7,
+        "held": 6,
+        "lost_from_literal": 0,
+        "wrong": 0
+      },
+      "literal": {
+        "correct": 0,
+        "gained_over_literal": 0,
+        "held": 13,
+        "lost_from_literal": 0,
+        "wrong": 0
+      },
+      "margin": {
+        "correct": 9,
+        "gained_over_literal": 9,
+        "held": 4,
+        "lost_from_literal": 0,
+        "wrong": 0
+      },
+      "nearest": {
+        "correct": 12,
+        "gained_over_literal": 12,
+        "held": 0,
+        "lost_from_literal": 0,
+        "wrong": 1
+      },
+      "typed": {
+        "correct": 7,
+        "gained_over_literal": 7,
+        "held": 6,
+        "lost_from_literal": 0,
+        "wrong": 0
+      }
+    }
+  },
+  "eligible": {
+    "checked": false,
+    "literal": false,
+    "margin": false,
+    "nearest": false,
+    "typed": false
+  },
+  "n": 121,
+  "negative_suggestions": {
+    "action": {
+      "checked": 0,
+      "literal": 0,
+      "margin": 20,
+      "n": 121,
+      "nearest": 121,
+      "typed": 0
+    },
+    "ci": {
+      "checked": 0,
+      "literal": 0,
+      "margin": 0,
+      "n": 80,
+      "nearest": 80,
+      "typed": 0
+    },
+    "combined": {
+      "checked": 0,
+      "literal": 0,
+      "margin": 8,
+      "n": 121,
+      "nearest": 121,
+      "typed": 1
+    },
+    "hidden": {
+      "checked": 0,
+      "literal": 0,
+      "margin": 12,
+      "n": 121,
+      "nearest": 121,
+      "typed": 0
+    },
+    "negative": {
+      "checked": 0,
+      "literal": 0,
+      "margin": 22,
+      "n": 121,
+      "nearest": 121,
+      "typed": 0
+    },
+    "scope": {
+      "checked": 0,
+      "literal": 0,
+      "margin": 8,
+      "n": 121,
+      "nearest": 121,
+      "typed": 0
+    },
+    "stackoverflow": {
+      "checked": 0,
+      "literal": 0,
+      "margin": 0,
+      "n": 215,
+      "nearest": 215,
+      "typed": 0
+    },
+    "translation": {
+      "checked": 0,
+      "literal": 0,
+      "margin": 6,
+      "n": 121,
+      "nearest": 121,
+      "typed": 0
+    },
+    "ubuntu": {
+      "checked": 0,
+      "literal": 0,
+      "margin": 0,
+      "n": 104,
+      "nearest": 104,
+      "typed": 0
+    }
+  },
+  "scores": {
+    "checked": {
+      "correct": 53,
+      "gained_over_literal": 53,
+      "held": 68,
+      "lost_from_literal": 0,
+      "wrong": 0
+    },
+    "literal": {
+      "correct": 0,
+      "gained_over_literal": 0,
+      "held": 121,
+      "lost_from_literal": 0,
+      "wrong": 0
+    },
+    "margin": {
+      "correct": 32,
+      "gained_over_literal": 32,
+      "held": 89,
+      "lost_from_literal": 0,
+      "wrong": 0
+    },
+    "nearest": {
+      "correct": 89,
+      "gained_over_literal": 89,
+      "held": 0,
+      "lost_from_literal": 0,
+      "wrong": 32
+    },
+    "typed": {
+      "correct": 61,
+      "gained_over_literal": 61,
+      "held": 60,
+      "lost_from_literal": 0,
+      "wrong": 0
+    }
+  },
+  "seen": 0,
+  "source": {
+    "sha256": "b5f046450c31021ab9c1bacde6152338b03f3c4e0d7dc886e6ae9fc40c0ddb34",
+    "url": "https://zenodo.org/records/11121853/files/datasets.zip"
+  },
+  "train": 337,
+  "unique_normalized": 110,
+  "unseen": {
+    "checked": {
+      "correct": 53,
+      "gained_over_literal": 53,
+      "held": 68,
+      "lost_from_literal": 0,
+      "wrong": 0
+    },
+    "literal": {
+      "correct": 0,
+      "gained_over_literal": 0,
+      "held": 121,
+      "lost_from_literal": 0,
+      "wrong": 0
+    },
+    "margin": {
+      "correct": 32,
+      "gained_over_literal": 32,
+      "held": 89,
+      "lost_from_literal": 0,
+      "wrong": 0
+    },
+    "nearest": {
+      "correct": 89,
+      "gained_over_literal": 89,
+      "held": 0,
+      "lost_from_literal": 0,
+      "wrong": 32
+    },
+    "typed": {
+      "correct": 61,
+      "gained_over_literal": 61,
+      "held": 60,
+      "lost_from_literal": 0,
+      "wrong": 0
+    }
+  }
+}
