@@ -9,13 +9,14 @@ from pathlib import Path
 from glyphwire._json import dump
 
 PROJECTS = ("psf/requests", "pallets/flask", "pytest-dev/pytest")
+TRANSFER_PROJECTS = ("pypa/pip", "psf/black", "pallets/werkzeug")
 SETS = {"completed": 12, "failure": 8}
 PILOT = 52362450970
 FIELDS = ("id", "run_id", "run_attempt", "status", "conclusion")
 
 
 def request(repo, path):
-    if repo not in PROJECTS or not path.startswith("actions/runs"):
+    if repo not in (*PROJECTS, *TRANSFER_PROJECTS) or not path.startswith("actions/runs"):
         raise ValueError("unknown public source")
     return json.loads(
         subprocess.check_output(
@@ -26,9 +27,9 @@ def request(repo, path):
     )
 
 
-def select():
+def select(projects=PROJECTS):
     chosen = []
-    for project in PROJECTS:
+    for project in projects:
         seen = {PILOT}
         for status, limit in SETS.items():
             query = f"actions/runs?status={status}&per_page=50"
@@ -66,15 +67,21 @@ def fetch(choice):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
+    parser.add_argument(
+        "--transfer", action="store_true", help="use the second group of repositories"
+    )
     args = parser.parse_args()
+    projects = TRANSFER_PROJECTS if args.transfer else PROJECTS
     path = args.output
     if not path.resolve().is_relative_to(Path("runs").resolve()):
         parser.error("save runs under runs/")
     path.mkdir(parents=True, exist_ok=True)
     manifest = path / "selected.json"
     if not manifest.exists():
-        manifest.write_text(dump(select()) + "\n")
+        manifest.write_text(dump(select(projects)) + "\n")
     choices = json.loads(manifest.read_text())
+    if set(r["repo"] for r in choices) != set(projects):
+        raise ValueError("different sample")
     raw = path / "attempts.jsonl"
     prefix = [json.loads(s) for s in raw.read_text().splitlines()] if raw.exists() else []
     if [dict((k, v) for k, v in r.items() if k != "response") for r in prefix] != choices[
