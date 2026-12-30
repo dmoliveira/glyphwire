@@ -62,6 +62,21 @@
   by('job-filter').onchange=jobs;
   jobs();
 
+  function unseen(key){
+    const s=key==='all'?data.holdout.all:data.holdout.projects[key], total=s.attempts*5;
+    const rows=[['count','Count'],['one','One ID'],['list','All IDs']].map(([mode,label])=>{
+      const right=s[mode+'_correct'], hold=s[mode+'_held'];
+      return `<div class="holdout-row"><b>${label}</b>${bars([[right,'#107760'],[hold,'#f4b18a']],total)}
+        <span><strong>${n(right)} of ${n(total)}</strong> correct · ${n(hold)} held</span></div>`;
+    }).join('');
+    by('holdout-chart').innerHTML=`<div class="holdout-total"><b>${n(s.n)} questions</b> · <span>${n(s.correct)} correct</span> · <span>${n(s.held)} held</span> · <span>${n(s.wrong)} wrong</span></div>${rows}
+      <div class="legend"><span><i style="background:#107760"></i>Correct reply</span><span><i style="background:#f4b18a"></i>Held</span></div>
+      <p>Of ${n(s.list_correct)} correct lists, <b>${n(s.list_multiple)}</b> had several IDs, <b>${n(s.list_single)}</b> had one and <b>${n(s.list_empty)}</b> were empty.</p>
+      <p class="small">Glyphwire declined all ${n(s.declined)} unsupported requests and blocked all ${n(s.blocked)} changed deliveries in separate checks.</p>`;
+  }
+  choose('workflow-project',{'all':'All three','rust-lang/cargo':'Cargo','eslint/eslint':'ESLint','cli/cli':'GitHub CLI'},'all',unseen);
+  unseen('all');
+
   let sourceClock='elapsed', sourceMetric='p50_ms';
   function localChart(){
     const rows=data.sourceTimes.filter(r=>r.clock===sourceClock && r.first==='all');
@@ -73,7 +88,7 @@
         const length=value(r,arm), label=arm==='baseline'?'Preview':'Current';
         return `<div class="clock-row ${arm}"><span>${label}</span><div aria-hidden="true"><i style="width:${scale(length,maximum)}"></i></div><b>${length.toFixed(3)} ${total?'s':'ms'}</b></div>`;
       }).join('');
-      const base=value(r,'baseline'), diff=total?r.saved_pct:(base?100*(1-value(r,'candidate')/base):null);
+      const base=value(r,'baseline'), diff=base?100*(1-value(r,'candidate')/base):null;
       const measure={p50_ms:'median',p95_ms:'p95',p99_ms:'p99',total_seconds:'total'}[sourceMetric];
       const label=diff==null?'No baseline':diff===0?'No change':`${pct(Math.abs(diff))} ${diff>0?'lower':'higher'} ${measure}`;
       return `<div class="clock-trial"><div class="split"><h3>${esc(r.trial)}</h3><span>${label}</span></div>${lines}

@@ -26,6 +26,10 @@ Direct display gave **1,076 correct replies, 124 necessary holds and zero observ
 
 When we asked for lists explicitly on those same workflows, the app returned 580 correct lists, including all 84 cases with multiple matching IDs. It held 20 list requests on pages without job records. This follow-up leaves the original singular results unchanged.
 
+On [60 new workflows](https://dmoliveira.github.io/glyphwire/accuracy/#holdout), the reader gave 721 correct answers, held 179 and gave zero wrong answers. List coverage missed the 90% target at **86.7%**. All 40 list holds came from eight attempts with no job records.
+
+The [trusted Python reader](https://github.com/dmoliveira/glyphwire/blob/v0.5.0/docs/accuracy/source-cost.md) checked each page once and cut total function time by 48.8–54.6% across three matched runs on one computer. Some calls took longer. These timings exclude CLI startup, the network and model generation.
+
 On 600 new synthetic lookups in two orders, the format selected from earlier probes gave SmolLM2 1,200 correct replies, up from 768. It saved 32.6% of tokens and 31.7% of total time before screening costs. Qwen went from 1,184 to 1,154, losing 46 previously correct answers and gaining 16. Each screen used 128 model turns. The timing covers a local tool round trip through the final reply, excluding startup.
 
 On two samples with a much shorter baseline and real job values, SmolLM2 saved 3.1% and 2.7% of tokens. Total time fell 7.4% and 9.5%, while most attempts got slower. Qwen held every eligible reply on both sides of the identical-instruction test. No universal speedup is claimed. The independent repository router covered only 43.8% and missed its target.

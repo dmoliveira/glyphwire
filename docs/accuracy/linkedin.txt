@@ -1,26 +1,36 @@
 The job ID was N. My coding agent said there was no match.
 
-I reproduced it twice. The tool had already found the answer. The model tried to copy one letter and returned STOP both times.
+The tool found the right answer. Twice, the model tried to copy one letter and replied STOP.
 
-So I tried a different division of work. The application keeps the verified answer. If a model turn is required, it can signal “answer”, “missing” or “hold”. A mismatch blocks display.
+I built Glyphwire to test a different approach. The app keeps the verified value. A model can signal “answer”, “missing” or “hold”. If the signal disagrees with the evidence, the app holds the reply.
 
-I tested the same short prompt on 600 synthetic lookups in two orders through a local Codex MCP client.
+Would a one-letter signal also save tokens?
 
-• SmolLM2 1.7B got 1,200 of 1,200 right, up from 1,108 with copying. Total tokens fell 34.3% and elapsed time fell 38.2%. 336 attempts still took longer.
-• Qwen2.5 Coder 1.5B got just 128 right, down from 1,176. It asked to hold the other 1,072.
+I ran 600 synthetic lookups twice, in opposite orders, through a local Codex MCP client.
 
-Even choosing a format that passed 64 earlier probes cost Qwen 46 correct answers on a fresh set.
+• SmolLM2 1.7B went from 1,108 correct replies to 1,200. Total tokens fell 34.3% and elapsed time fell 38.2%. 336 attempts still took longer.
+• Qwen2.5 Coder 1.5B went from 1,176 correct to just 128. It asked to hold the other 1,072.
 
-What if the original prompt is already short? On 551 answerable workflow questions tested twice, SmolLM2 got every reply right with both formats. Savings fell to 3.1%. Long job IDs were just 5.8% of attempts and accounted for 89.3% of the tokens saved.
+With a short prompt and real job values, SmolLM2’s token savings fell to 3.1%.
 
-Across 1,609 public GitHub Actions jobs in six projects, direct display answered 1,076 fixed questions correctly and held 124. Of those holds, 84 had several possible job IDs and 40 had no job rows to inspect. Zero wrong answers observed.
+The most useful letter turned out to be an “s”.
 
-On the second sample, the preselected formats returned 1,050 of 1,050 eligible answers for SmolLM2 and 1,050 for Qwen. Direct display returned all 1,050 without another model call.
+“Which job failed?” asks for one ID.
+“Which jobs failed?” allows a list.
 
-These are bounded reads with a known tool. I haven’t measured an entire coding session. Understanding unfamiliar wording is still hard. Our separate routing test covered 43.8%, below its 50% target.
+Across 1,609 public GitHub Actions jobs, direct display gave 1,076 correct replies and held 124 requests. 84 asked for one ID when several matched. Asking separately for a list returned all the IDs in each of those cases.
 
-Glyphwire is open source. The report includes the code, charts, failures and reproduction steps.
+Then I froze the rules and tested 60 more workflows from Cargo, ESLint and GitHub CLI.
 
+900 fixed questions. 721 correct replies. 179 holds. 0 wrong answers observed.
+
+List coverage missed my 90% target at 86.7%. Eight attempts had no job records. The app couldn’t tell whether a match existed, so it held all 40 list questions on those attempts.
+
+My rule now is simple. When a tool can verify the exact answer, let the app display it directly.
+
+These tests cover specific reads. I haven’t measured the speed of a full coding session.
+
+Open-source code, charts, failures and instructions to reproduce the results 👇
 https://dmoliveira.github.io/glyphwire/accuracy/
 
 Where does your agent repeat something a tool already knows?

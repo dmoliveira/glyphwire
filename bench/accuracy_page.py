@@ -705,9 +705,40 @@ def explicit_lists(jobs):
     return results, rows
 
 
+def list_holdout():
+    """Validate the separate experiment and export comparable columns, including zeros."""
+    recorded = read("list-holdout.json")
+    require(
+        hashlib.sha256((ROOT / "list-attempts.jsonl").read_bytes()).hexdigest()
+        == recorded["source"],
+        "workflow sample differs from the recorded holdout",
+    )
+    totals = recorded["all"]
+    projects = recorded["projects"]
+    require(
+        not recorded["passes"]
+        and (totals["correct"], totals["held"], totals["wrong"]) == (721, 179, 0)
+        and totals["list_correct"] == 260
+        and totals["n"] == 900
+        and totals["incomplete"] == projects["cli/cli"]["incomplete"] == 8
+        and set(totals) == set().union(*projects.values())
+        and all(sum(row.get(k, 0) for row in projects.values()) == v for k, v in totals.items()),
+        "holdout disagrees with the published findings",
+    )
+    rows = [
+        {"project": label, **{k: stats.get(k, 0) for k in totals}}
+        for label, stats in (("all", totals), *projects.items())
+    ]
+    return recorded, rows
+
+
 def source_times():
     """Keep checks performed in the application separate from MCP or model timings."""
-    trials = (("Mac · first", "source-cost"), ("Mac · repeat", "source-repeat"))
+    trials = (
+        ("Mac · first", "source-cost"),
+        ("Mac · repeat", "source-repeat"),
+        ("Debian · VM", "source-debian"),
+    )
     output = []
     tasks = source_cost.requests()
     for label, source in trials:
@@ -727,6 +758,7 @@ def source_times():
 def collect(preview=False):
     jobs, job_tables = public_jobs()
     lists, list_rows = explicit_lists(jobs)
+    holdout, holdout_rows = list_holdout()
     local_times = source_times()
     intents = read("intents.json")
     negatives = intents["negative_suggestions"]
@@ -772,6 +804,7 @@ def collect(preview=False):
         "workflows": workflows,
         "jobs": jobs,
         "lists": lists,
+        "holdout": holdout,
         "sourceTimes": local_times,
         "transfer": transfer,
         "language": rows,
@@ -795,6 +828,7 @@ def collect(preview=False):
         "language.csv": rows,
         "jobs.csv": job_tables,
         "job-lists.csv": list_rows,
+        "holdout.csv": holdout_rows,
         "source-times.csv": local_times,
         "intents.csv": [
             {"policy": k, **r, "unsupported_suggested": counts[k], "unsupported_n": counts["n"]}

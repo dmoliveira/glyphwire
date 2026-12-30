@@ -91,10 +91,19 @@
 <div id="source-metric" class="switch" role="group" aria-label="Time statistic"></div>
 </div>
 <div id="source-chart" aria-live="polite"></div>
-<p class="note">Each run repeated the original 1,200 questions in both orders. Every decision matched. The same shared computer ran these tests, so timing varies. The clock excludes startup, network requests and the agent. Bar length uses a common scale starting at zero.</p>
+<p class="note">Each run repeated the original 1,200 questions in both orders. Every decision matched. Two runs used macOS and the third used a Debian virtual machine on the same busy computer. Timing varies. The clock excludes startup, network requests and the agent. Bar length uses a common scale starting at zero.</p>
 <div class="source-links"><a href="source-times.csv" download>Times by run and order ↓</a><a href="https://github.com/dmoliveira/glyphwire/blob/v{{VERSION}}/docs/accuracy/source-cost.md">Method and raw timings ↗</a></div>
 </details>
 <p class="note">We selected 12 completed pushes and eight additional failed workflows per project. The first sample covered Flask, Requests and pytest. The second covered pip, Black and Werkzeug. Four runs had no job rows, so all 40 questions on those runs were held. Results depend on complete and accurate source data. The questions use fixed wording. <a href="jobs.csv" download>Sample counts ↓</a></p>
+<article id="holdout" class="card" aria-labelledby="holdout-title">
+<div class="micro">New test &nbsp; / &nbsp; 60 more workflows · 515 jobs · no model</div>
+<h3 id="holdout-title">We missed the 90% list target.</h3>
+<p>We froze the reader and scoring rules before collecting data from three new projects. Glyphwire returned <strong>260 of 300 lists (86.7%)</strong>. Eight GitHub CLI attempts had no job rows. Those attempts account for all 40 list holds.</p>
+<div class="switch" id="workflow-project" role="group" aria-label="New workflow sample"></div>
+<div id="holdout-chart" aria-live="polite"></div>
+<p class="note">Each question type covers five job states per attempt. A list can include several IDs. A request for one ID stays on hold if several match. The target applies to lists across all three projects together.</p>
+<div class="source-links"><a href="holdout.csv" download>Results by project ↓</a><a href="https://github.com/dmoliveira/glyphwire/blob/v{{VERSION}}/docs/accuracy/reproduce.md#three-new-projects">How to replay the missed target ↗</a></div>
+</article>
 </section>
 </div>
 <section class="wrap" id="models">

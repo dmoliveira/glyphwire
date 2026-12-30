@@ -159,21 +159,31 @@ def evaluate(raw, cli=None):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--write", action="store_true")
+    mode = p.add_mutually_exclusive_group()
+    mode.add_argument("--write", action="store_true")
+    mode.add_argument(
+        "--replay",
+        action="store_true",
+        help="require an exact archive match, including any missed target",
+    )
     p.add_argument(
         "--cli", type=Path, help="also check one installed example per result type per project"
     )
     args = p.parse_args()
     data = evaluate(RAW.read_bytes(), args.cli.resolve(strict=True) if args.cli else None)
+    encoded = json.dumps(data, sort_keys=True, indent=2) + "\n"
     if args.write:
-        REPORT.write_text(json.dumps(data, sort_keys=True, indent=2) + "\n")
-    elif data != json.loads(REPORT.read_bytes()):
+        REPORT.write_text(encoded, encoding="utf-8")
+    elif encoded != REPORT.read_text(encoding="utf-8"):
         raise ValueError("list holdout changed")
     print("holdout", data["selection"], dict(data["all"]), data["passes"])
     if args.cli:
         print("installed cases", data["representatives"])
     if not data["passes"]:
-        raise SystemExit("list evaluation missed its target")
+        if args.replay:
+            print("exact replay of a missed target")
+        else:
+            raise SystemExit("list evaluation missed its target")
 
 
 if __name__ == "__main__":

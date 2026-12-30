@@ -4,7 +4,7 @@
 
 For a reply at the trusted source, Glyphwire can check one complete page once and display the result. In [the preview](https://github.com/dmoliveira/glyphwire/blob/76109ee7091acbe12c1b7f3ed1667db5384ee534/glyphwire/job_page.py), the same process issued its own receipt and immediately verified it against the same data. This repeated work provided no independent evidence. The [current reader](../../glyphwire/job_page.py) still checks the approved question, attempt, fields, job inventory and answer. Keep the producer reference and its checks whenever the data crosses a boundary.
 
-## Two runs on a shared Mac
+## Three runs on a shared Mac
 
 Each row covers **2,400 pairs** on the same 1,200 workflow questions in both orders. The clock covers one in-memory Python call. Both methods use zero model calls. The earlier model measurements keep their original times. This comparison does not measure a CLI launch, network request, user-facing agent turn or model speed.
 
@@ -12,8 +12,11 @@ Each row covers **2,400 pairs** on the same 1,200 workflow questions in both ord
 |---|---:|---:|---:|---:|---:|
 | [First](../../results/accuracy/source-cost.jsonl) | 19.488 → 8.848 s | 1.054 → 0.376 ms | 48.05 → 17.83 ms | 97.94 → 68.30 ms | 455 |
 | [Repeat](../../results/accuracy/source-repeat.jsonl) | 16.883 → 7.686 s | 0.599 → 0.253 ms | 38.85 → 20.42 ms | 103.94 → 53.90 ms | 450 |
+| [Debian 13 VM](../../results/accuracy/source-debian.jsonl) | 5.003 → 2.562 s | 0.334 → 0.163 ms | 6.86 → 2.77 ms | 48.74 → 21.95 ms | 380 |
 
-On this machine the elapsed totals fell by 54.6% and 54.5%. Process CPU time fell by 54.4% and 53.1%. Short requests can be slower, and the long tails reflect a busy computer. Both comparisons fail an every-pair latency check. The first trial imported the preview’s job reader with the current support modules. For the repeat we extracted the whole preview package. Only `job_page.py` differed between those library trees.
+On macOS the elapsed totals fell by 54.6% and 54.5%. Process CPU time fell by 54.4% and 53.1%. The Debian 13 virtual machine ran on the same hardware. Its elapsed total fell by 48.8% and process CPU time fell by 49.7%. The host was busy and the runs took place at different times. Compare the two readers **within** each run. These results cannot rank operating systems. All three comparisons include individual regressions.
+
+The first trial imported the preview’s job reader with the current support modules. For the repeat and the Debian run we extracted the whole preview package. Only `job_page.py` differed between those library trees. The [timing table](source-times.csv) also splits each trial by which method ran first.
 
 The check compared exact results for 640 answers, 436 confirmed absences and 124 holds. Both implementations also held 720 unsupported requests. All 1,076 transferable bindings agreed. The 600 plural questions are separate because only the current reader supports them.
 
@@ -24,6 +27,7 @@ Run from the repository root with Python 3.12.16, the version used for the timin
 ```sh
 python -m bench.source_cost
 python -m bench.source_cost --read results/accuracy/source-repeat.jsonl
+python -m bench.source_cost --read results/accuracy/source-debian.jsonl
 ```
 
 For a fresh measurement, use a full clone with the trusted preview commit available. The following commands extract its Python package into a new temporary directory and write a separate JSONL file there. They leave the installed CLI and original measurements alone.

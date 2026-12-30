@@ -97,7 +97,7 @@ The outputs are `{"status":"answer","value":502}`, `{"status":"missing"}` and `{
 
 For an explicit list, use the plural question. `Which jobs failed?` returns `{"status":"answer","value":[502]}` here. `Which jobs timed out?` returns `{"status":"answer","value":[]}`. A complete page with zero matches supports an empty list. A page with no records still gives `defer`.
 
-A request for one ID stays on hold if two jobs match. Never substitute a plural request automatically. Obtain a new binding for a different question. The [list checks](job-lists.csv) use the same 120 workflow attempts and keep the singular checks separate.
+A request for one ID stays on hold if two jobs match. In the [separate three-project check](reproduce.md#three-new-projects), 59 singular requests had this ambiguity and eight attempts had no job records. Never substitute a plural request automatically. Obtain a new binding for a different question. The [list checks](job-lists.csv) use the same 120 workflow attempts and keep the singular checks separate.
 
 Give the tool the operator’s intended run and attempt. It accepts 1–100 completed jobs on one page with a matching `total_count`, unique positive job IDs, the same run and attempt on every job, and known conclusions. It holds when the list is empty, incomplete or out of scope. A request for a single ID also holds when several jobs match. Extra instructions, unsupported wording and ambiguous choices do not authorize any action. Invalid command combinations and malformed JSON exit with code 2.
 

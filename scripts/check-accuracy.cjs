@@ -88,11 +88,23 @@ async function main(){
         if(suite==="stress") assert((await text("#language-results")).includes("2,399"));
         await noOverflow(w);
       }
+      assert.equal(data.holdout.passes,false);
+      assert((await text("#holdout-title")).includes("missed the 90%"));
+      for(const key of [...Object.keys(data.holdout.projects),"all"]){
+        const s=key==="all"?data.holdout.all:data.holdout.projects[key];
+        await press("workflow-project",key);
+        assert.equal(await text(".holdout-total"),`${num(s.n)} questions · ${num(s.correct)} correct · ${num(s.held)} held · ${num(s.wrong)} wrong`);
+        const values=["count","one","list"].map(mode=>`${s[mode+"_correct"]} of ${s.attempts*5} correct · ${s[mode+"_held"]} held`);
+        assert.deepEqual(await page.locator(".holdout-row>span").allTextContents(),values);
+        assert((await text("#holdout-chart .small")).includes(num(s.blocked)));
+        await noOverflow(w);
+      }
+      if(w===390||w===1440)await screen(w,"#holdout");
       await page.locator("#source-cost summary").click();
       for(const clock of ["cpu","elapsed"]){
         await press("source-clock",clock);
         const trials=data.sourceTimes.filter(r=>r.clock===clock && r.first==="all");
-        assert(trials.length>=2);
+        assert.equal(trials.length,3);
         for(const metric of ["total_seconds","p99_ms","p95_ms","p50_ms"]){
           await press("source-metric",metric);
           const expected=trials.flatMap(r=>["baseline","candidate"].map(key=>r[key+"_"+metric].toFixed(3)+(metric==="total_seconds"?" s":" ms")));

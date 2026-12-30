@@ -128,6 +128,7 @@ def accuracy_assets():
         "client-checks.csv",
         "jobs.csv",
         "job-lists.csv",
+        "holdout.csv",
         "source-times.csv",
         "glyphwire-accuracy.pdf",
     ]

@@ -1,7 +1,12 @@
+import io
+import json
 import unittest
+from contextlib import redirect_stdout
+from pathlib import Path
+from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
-from bench.list_holdout import NEGATIVES, score
+from bench.list_holdout import NEGATIVES, main, score
 from glyphwire.read_examples import examples
 
 
@@ -36,3 +41,23 @@ class HoldoutTests(unittest.TestCase):
         with patch("bench.list_holdout.answer", return_value={"status": "answer", "value": False}):
             data = self.sample()
         self.assertEqual((data["wrong"], data["declined"]), (15, 0))
+
+    def test_exact_replay_preserves_missed_target(self):
+        original = {"passes": False, "all": {"wrong": 0}, "selection": {}}
+        with TemporaryDirectory() as folder:
+            archive = Path(folder) / "holdout.json"
+            archive.write_text(json.dumps(original, sort_keys=True, indent=2) + "\n")
+            with (
+                patch("bench.list_holdout.evaluate", return_value=original),
+                patch("bench.list_holdout.RAW", archive),
+                patch("bench.list_holdout.REPORT", archive),
+                redirect_stdout(io.StringIO()) as output,
+            ):
+                with patch("sys.argv", ["holdout"]), self.assertRaisesRegex(SystemExit, "missed"):
+                    main()
+                with patch("sys.argv", ["holdout", "--replay"]):
+                    main()
+                    self.assertIn("exact replay of a missed target", output.getvalue())
+                    archive.write_text(archive.read_text().replace("false", "0"))
+                    with self.assertRaisesRegex(ValueError, "holdout changed"):
+                        main()

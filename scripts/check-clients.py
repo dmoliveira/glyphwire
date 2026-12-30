@@ -33,7 +33,7 @@ def check(condition, label):
         raise ValueError(f"could not verify {label}")
 
 
-def verify(root, cli, target):
+def verify(root, cli, target, *, jobs=False):
     program = PROGRAMS[target]
     home, project = root / "home", root / "project"
     home.mkdir()
@@ -68,7 +68,17 @@ def verify(root, cli, target):
     run(cli, "install", target)
     run(cli, "doctor", target)
     dialect = "cline-cli" if target == "cline" else target
-    rendered = run(cli, "config", "--host", dialect, "--demo")
+    if jobs:
+        page = project / "two jobs.json"
+        request = project / "job question.json"
+        page.write_text(run(cli, "read", "--example", "jobs"))
+        request.write_text(run(cli, "read", "--example", "jobs-binding"))
+        rendered = run(
+            cli, "config", "--host", dialect, "--reads", str(page), "--bind", str(request)
+        )
+        check("--pin" in rendered and "Which job failed" not in rendered, "pinned read")
+    else:
+        rendered = run(cli, "config", "--host", dialect, "--demo")
     config = tomllib.loads(rendered) if target == "vibe" else json.loads(rendered)
     if target == "opencode":
         (project / "opencode.json").write_text(json.dumps(config))
@@ -87,6 +97,12 @@ def verify(root, cli, target):
         else:
             spec = config["mcpServers"]["glyphwire"]
         command, args = spec["command"], spec["args"]
+        if jobs:
+            check(
+                args[-7:-1] == ["read", "--serve", str(page), "--bind", str(request), "--pin"]
+                and args[-1].startswith("gwb1-"),
+                "pinned workflow command",
+            )
         if target == "claude":
             run(program, "mcp", "add-json", "--scope", "local", "glyphwire", json.dumps(spec))
             info = run(program, "mcp", "get", "glyphwire")
@@ -176,22 +192,20 @@ def verify(root, cli, target):
             run(program, "mcp", "add", "glyphwire", "--user", "--", command, *args)
             servers = json.loads(run(program, "mcp", "list", "--user", "--json"))["servers"]
             check(any(s["name"] == "glyphwire" and s["enabled"] for s in servers), "enabled demo")
-            status = "user demo registered in temporary home"
+            status = "user MCP server registered in temporary home"
         elif target == "antigravity":
             run(program, "mcp", "add", "glyphwire", "--", command, *args)
             check(
                 re.search(r"glyphwire\s+stdio\s+enabled", run(program, "mcp", "list")),
                 "enabled demo",
             )
-            status = "stdio demo registered"
+            status = "stdio server enabled in temporary home"
         elif target == "cursor":
             run(program, "mcp", "add", "glyphwire", command, "--", *args)
             info = run(program, "mcp", "list-tools", "glyphwire")
-            check(
-                all(re.search(rf"- {name}\b", info) for name in ("checks", "original")),
-                "tool discovery",
-            )
-            status = "cursor-agent listed both tools (CLI only, see actual binary version above)"
+            tools = ("verified_read",) if jobs else ("checks", "original")
+            check(all(re.search(rf"- {name}\b", info) for name in tools), "tool discovery")
+            status = "cursor-agent listed " + ", ".join(tools) + " (CLI only)"
     run(cli, "uninstall", target)
     print(f"PASS {target} · {status}", flush=True)
 
@@ -200,7 +214,14 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("targets", nargs="+", choices=tuple(PROGRAMS))
     p.add_argument("--cli", default="glyphwire")
+    p.add_argument(
+        "--jobs",
+        action="store_true",
+        help="check the pinned workflow server on Muse, Antigravity or cursor-agent",
+    )
     args = p.parse_args()
+    if args.jobs and not set(args.targets) <= {"muse", "antigravity", "cursor"}:
+        p.error("the extra --jobs check covers muse, antigravity and cursor")
     cli = shutil.which(args.cli)
     if not cli:
         p.error("install the wheel or point --cli at an installed glyphwire")
@@ -212,7 +233,7 @@ def main():
             continue
         with tempfile.TemporaryDirectory(prefix="gw-test-") as tmp:
             try:
-                verify(Path(tmp).resolve(), str(Path(cli).resolve()), target)
+                verify(Path(tmp).resolve(), str(Path(cli).resolve()), target, jobs=args.jobs)
             except (ValueError, subprocess.SubprocessError, OSError) as exc:
                 failed.append(target)
                 print("FAIL", target, str(exc)[:300], file=sys.stderr, flush=True)

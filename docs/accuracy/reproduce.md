@@ -26,6 +26,7 @@ The target verifies the synthetic language populations, public job projections, 
 |---|---|---|
 | Is the read vocabulary too narrow? | [Language results](../../results/accuracy/language.json) and [policy counts](language.csv) | Individual synthetic decisions within each population |
 | Can the host detect damaged records? | [Public jobs](../../results/accuracy/attempts.jsonl) and [mutations](../../results/accuracy/actions.json) | One run attempt, ten scripted reads, separate changed-input controls |
+| Does this work on new projects? | [Frozen plan](protocol.md#new-workflows-after-the-plural-interface) and [results by project](holdout.csv) | One attempt with 15 questions, including explicit lists |
 | Can the router suggest the right category? | [Aggregates and source checksum](../../results/accuracy/intents.json) | Each original test utterance |
 | Can a client deliver an exact tool result? | [Client checks](../../results/accuracy/clients.jsonl) | One isolated process per configuration and case |
 | Can we return the right answer with fewer tokens? | [Arm totals](model-runs.csv) and [matched comparisons](paired-changes.csv) | One lookup in both orders, separately for each model and cohort |
@@ -60,6 +61,28 @@ The official [attempt-specific job list](https://docs.github.com/en/rest/actions
 The [600 list checks](job-lists.csv) are a follow-up on the same workflows. Run `python -m bench.job_sets` to compare the five plural questions per workflow with a separate sorted list from the source. To check a fresh CLI process for each read and producer request, plus each authorized consumer, add `--cli "$PWD/.venv/bin/glyphwire"`. This launches another 1,780 processes.
 
 Of 580 correct lists, 84 had several IDs, 60 had one and 436 were empty. We held 20 requests with no job records. For each authorized list, reversing the rows preserved the result. A missing row with an adjusted count, a changed conclusion, a different attempt, a count request and a singular request were all blocked with the original binding. That gives 2,900 rejected changes. Keep the original 84 singular holds in the first experiment. These are different requests.
+
+### Three new projects
+
+We [froze the sampler and scoring rules](https://github.com/dmoliveira/glyphwire/commit/2fcd313cd4a5551e1f14c08ba7eb3da92bab732b) before collecting these [60 additional attempts](../../results/accuracy/list-attempts.jsonl). The [reader](https://github.com/dmoliveira/glyphwire/commit/4c07a77) stayed fixed. Each project contributed 12 completed pushes and eight additional failures. We kept every selection. The 515 job records support a separate test of fixed questions and exact answers, with no model calls. Questions on the same workflow are correlated.
+
+**The list target failed.** We required 270 correct lists out of 300 and observed 260 (86.7%). All eight additional failures from `cli/cli` had no job rows. The reader held all 120 questions on those attempts. Zero rows alone cannot establish that a job state is absent. In the remaining attempts another 59 questions asked for one ID when several matched. Those requests also stayed on hold.
+
+| Project | Jobs | Correct counts | Correct single-ID replies | Correct lists | Held | Wrong |
+|---|---:|---:|---:|---:|---:|---:|
+| rust-lang/cargo | 256 | 100 / 100 | 68 / 100 | 100 / 100 | 32 / 300 | 0 |
+| eslint/eslint | 220 | 100 / 100 | 84 / 100 | 100 / 100 | 16 / 300 | 0 |
+| cli/cli | 39 | 60 / 100 | 49 / 100 | 60 / 100 | 131 / 300 | 0 |
+| **Total** | **515** | **260 / 300** | **201 / 300** | **260 / 300** | **179 / 900** | **0** |
+
+The 721 correct replies include 77 positive counts and 183 zeros, 18 single IDs and 183 confirmed absences, and 59 multi-ID lists, 18 single-ID lists and 183 empty lists. Every expected hold occurred. All 721 replies matched after reversing job order. The original bindings blocked all 3,605 changed deliveries. Both the reader and producer declined all 600 unsupported requests. See the [recorded scores and hashes](../../results/accuracy/list-holdout.json) and [project table](holdout.csv).
+
+```sh
+python -m bench.list_holdout --replay
+python -m bench.list_holdout --replay --cli "$PWD/.venv/bin/glyphwire"
+```
+
+The first command requires an exact match to the archived result, including the failed target. The second also exercises one installed example of each observed outcome per question type and project (27 examples). To enforce the original acceptance criteria, run `python -m bench.list_holdout` without `--replay`. It exits unsuccessfully on this sample. To sample newer runs in an unused directory, use `python -m bench.actions_sample --lists runs/new-workflows` with the GitHub CLI. This command collects a different set and leaves the archive intact.
 
 ### Cost of a trusted local read
 
@@ -195,6 +218,14 @@ python -m bench.binding_delivery --lists --out runs/ci-lists.jsonl
 
 All 21 combinations completed on the recorded run. A separate development run encountered an `OSError` on the first Codex multi-ID check. The retry passed. The exception detail was unavailable, so its cause remains unknown. Successful delivery does not establish what a hosted model will do with that result.
 
+### Discovery in additional CLIs
+
+The installed Muse Code 1.5.5 and Antigravity 1.6.4 CLIs listed the pinned workflow server as enabled in disposable homes. The installed `cursor-agent` identified itself as Grok 2.0.21 (unified) and enumerated `verified_read`. These three checks cover registration or tool discovery only. We have no corresponding desktop UI or model result. Run a subset if you have only some of these CLIs installed.
+
+```sh
+python scripts/check-clients.py --jobs --cli "$PWD/.venv/bin/glyphwire" muse antigravity cursor
+```
+
 ### Browser and package checks
 
 For browser tests, use the repository root, Node.js and the activated Python environment. The interactive report embeds the data and [D3 Array](https://github.com/d3/d3-array). Viewing a downloaded copy works offline with JavaScript enabled. The client and browser tools below are development dependencies only.
@@ -212,4 +243,4 @@ BROWSER=firefox node scripts/check-accuracy.cjs
 BROWSER=webkit node scripts/check-accuracy.cjs
 ```
 
-The shell checker reads all three binding examples for each of 15 selections and four installation methods from the local install page. It only executes independently specified commands after comparing the two. It needs Bash and zsh for the full matrix. Use `--shell bash` to exercise one shell. To rebuild the share assets in a working copy, run `python -m bench.accuracy_page` followed by `node scripts/render-accuracy.cjs`. The script generates the cover, job ID chart, 12 PDF slides and post draft locally. It never posts them. Charts and CSV files should be byte-reproducible on the tested interpreter. Browser rendering, installed fonts and PDF timestamps can affect the share files.
+The shell checker reads all three binding examples for each of 15 selections and four installation methods from the local install page. It only executes independently specified commands after comparing the two. It needs Bash and zsh for the full matrix. Use `--shell bash` to exercise one shell. To rebuild the share assets in a working copy, run `python -m bench.accuracy_page` followed by `node scripts/render-accuracy.cjs`. The script generates the cover, job ID chart, 12 PDF slides and post draft locally. To regenerate just the text without a browser, use `node scripts/render-accuracy.cjs --post-only`. Neither command posts anything. Charts and CSV files should be byte-reproducible on the tested interpreter. Browser rendering, installed fonts and PDF timestamps can affect the share files.

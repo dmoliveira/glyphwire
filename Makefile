@@ -135,6 +135,8 @@ accuracy-verify: accuracy-quick
 	$(VENV)/python -m bench.binding_actions
 	$(VENV)/python -m bench.source_cost
 	$(VENV)/python -m bench.source_cost --read results/accuracy/source-repeat.jsonl
+	$(VENV)/python -m bench.source_cost --read results/accuracy/source-debian.jsonl
+	$(VENV)/python -m bench.list_holdout --replay
 	$(VENV)/python -m bench.binding_delivery
 	$(VENV)/python -m bench.binding_delivery --lists
 	$(VENV)/python -m bench.finish_report --model coder

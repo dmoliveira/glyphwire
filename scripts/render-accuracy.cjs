@@ -1,5 +1,4 @@
 // Offline presentation derived from the same validated figures as the report.
-const {chromium}=require("playwright");
 const assert=require("node:assert/strict");
 const fs=require("node:fs");
 const preview=process.argv.includes("--preview");
@@ -189,30 +188,45 @@ const deck=slides.map(({section,theme,content},i)=>`<section class="slide ${them
 </section>`).join("");
 const doc=body=>`<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Glyphwire · The one-letter error</title><style>${css}</style></head><body>${body}</body></html>`;
 function post(){
-  const smol=data.transfer.smol.groups.available.arms;
+  const fresh=data.holdout.all;
+  const lists=fresh.attempts*5;
+  const known=data.lists.all;
+  assert.equal(data.holdout.passes,false);
+  assert.equal(fresh.list_held,fresh.incomplete*5);
+  assert.equal(known.multiple,ci.ambiguous);
   return `The job ID was N. My coding agent said there was no match.
 
-I reproduced it twice. The tool had already found the answer. The model tried to copy one letter and returned STOP both times.
+The tool found the right answer. Twice, the model tried to copy one letter and replied STOP.
 
-So I tried a different division of work. The application keeps the verified answer. If a model turn is required, it can signal “answer”, “missing” or “hold”. A mismatch blocks display.
+I built Glyphwire to test a different approach. The app keeps the verified value. A model can signal “answer”, “missing” or “hold”. If the signal disagrees with the evidence, the app holds the reply.
 
-I tested the same short prompt on 600 synthetic lookups in two orders through a local Codex MCP client.
+Would a one-letter signal also save tokens?
 
-• SmolLM2 1.7B got 1,200 of 1,200 right, up from 1,108 with copying. Total tokens fell ${percent(smolChange.tokens)} and elapsed time fell ${percent(smolChange.time)}. ${smolChange.slower} attempts still took longer.
-• Qwen2.5 Coder 1.5B got just 128 right, down from 1,176. It asked to hold the other 1,072.
+I ran 600 synthetic lookups twice, in opposite orders, through a local Codex MCP client.
 
-Even choosing a format that passed 64 earlier probes cost Qwen 46 correct answers on a fresh set.
+• SmolLM2 1.7B went from 1,108 correct replies to 1,200. Total tokens fell ${percent(smolChange.tokens)} and elapsed time fell ${percent(smolChange.time)}. ${smolChange.slower} attempts still took longer.
+• Qwen2.5 Coder 1.5B went from 1,176 correct to just 128. It asked to hold the other 1,072.
 
-What if the original prompt is already short? On 551 answerable workflow questions tested twice, SmolLM2 got every reply right with both formats. Savings fell to 3.1%. Long job IDs were just 5.8% of attempts and accounted for 89.3% of the tokens saved.
+With a short prompt and real job values, SmolLM2’s token savings fell to 3.1%.
 
-Across 1,609 public GitHub Actions jobs in six projects, direct display answered 1,076 fixed questions correctly and held 124. Of those holds, 84 had several possible job IDs and 40 had no job rows to inspect. Zero wrong answers observed.
+The most useful letter turned out to be an “s”.
 
-On the second sample, the preselected formats returned ${n(smol.pointer.ok)} of 1,050 eligible answers for SmolLM2 and 1,050 for Qwen. Direct display returned all 1,050 without another model call.
+“Which job failed?” asks for one ID.
+“Which jobs failed?” allows a list.
 
-These are bounded reads with a known tool. I haven’t measured an entire coding session. Understanding unfamiliar wording is still hard. Our separate routing test covered 43.8%, below its 50% target.
+Across ${n(ci.observed_jobs)} public GitHub Actions jobs, direct display gave ${n(ci.correct)} correct replies and held ${n(ci.necessary)} requests. ${n(ci.ambiguous)} asked for one ID when several matched. Asking separately for a list returned all the IDs in each of those cases.
 
-Glyphwire is open source. The report includes the code, charts, failures and reproduction steps.
+Then I froze the rules and tested ${n(fresh.attempts)} more workflows from Cargo, ESLint and GitHub CLI.
 
+${n(fresh.n)} fixed questions. ${n(fresh.correct)} correct replies. ${n(fresh.held)} holds. ${n(fresh.wrong)} wrong answers observed.
+
+List coverage missed my 90% target at ${percent(100*fresh.list_correct/lists)}. Eight attempts had no job records. The app couldn’t tell whether a match existed, so it held all ${n(fresh.list_held)} list questions on those attempts.
+
+My rule now is simple. When a tool can verify the exact answer, let the app display it directly.
+
+These tests cover specific reads. I haven’t measured the speed of a full coding session.
+
+Open-source code, charts, failures and instructions to reproduce the results 👇
 ${url}
 
 Where does your agent repeat something a tool already knows?
@@ -221,6 +235,11 @@ Where does your agent repeat something a tool already knows?
 `;
 }
 async function main(){
+  if(process.argv.includes("--post-only")){
+    fs.writeFileSync(dest+"linkedin.txt",post());
+    return;
+  }
+  const {chromium}=require("playwright");
   const browser=await chromium.launch({headless:true,timeout:120000});
   try{
     const p=await browser.newPage({viewport:{width:1200,height:630},deviceScaleFactor:1});
