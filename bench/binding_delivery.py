@@ -36,10 +36,17 @@ CASES = {
 }
 
 
+LIST_CASES = {
+    "many_ids": ("Which jobs failed?", {"status": "answer", "value": [501, 502]}),
+    "no_ids": ("Which jobs timed out?", {"status": "answer", "value": []}),
+    "lost_row": ("Which jobs failed?", {"status": "defer", "reason": "inventory"}),
+}
+
+
 def length(mode):
-    if mode == "job_removed":
+    if mode in ("job_removed", "lost_row"):
         return 1
-    return 2 if mode in ("job_id", "zero_count") else 5
+    return 2 if mode in ("job_id", "zero_count") or mode in LIST_CASES else 5
 
 
 class BindingCheck(ReadCheck):
@@ -47,18 +54,22 @@ class BindingCheck(ReadCheck):
         super().__init__(host, "answer")
         self.mode = mode
         self.rows = length(mode)
-        self.question, expected = CASES[mode]
+        self.question, expected = (LIST_CASES if mode in LIST_CASES else CASES)[mode]
         self.expected = dump(expected)
         self.final = {"answer": "VALUE", "missing": "ABSENT", "defer": "HOLD"}[expected["status"]]
 
     def files(self, project):
         files = examples()
-        if self.mode in ("job_id", "zero_count", "job_removed"):
+        if self.mode in ("job_id", "zero_count", "job_removed") or self.mode in LIST_CASES:
             data = files["jobs"]
+            if self.mode in LIST_CASES:
+                for row in data["jobs"]:
+                    row["conclusion"] = "failure"
+                data["jobs"].reverse()
             for row in data["jobs"]:
                 row["name"] = MARK
             spec = make_binding(63, 2, data, self.question)
-            if self.mode == "job_removed":
+            if self.mode in ("job_removed", "lost_row"):
                 data["jobs"].pop(0)
                 data["total_count"] -= 1
             source = project / "jobs page.json"
@@ -98,16 +109,16 @@ class BindingCheck(ReadCheck):
         return result
 
 
-def validate(rows, require_all=True):
+def validate(rows, require_all=True, *, cases=CASES):
     seen = set()
     for r in rows:
         key = r["host"], r["mode"]
         require(
-            key[0] in HOSTS and key[1] in CASES and key not in seen, "unknown or duplicate check"
+            key[0] in HOSTS and key[1] in cases and key not in seen, "unknown or duplicate check"
         )
         seen.add(key)
         require(
-            r["status"] == CASES[key[1]][1]["status"] and r["exact"] is True, "incorrect status"
+            r["status"] == cases[key[1]][1]["status"] and r["exact"] is True, "incorrect status"
         )
         require(
             r["glyphwire"] == VERSION and r["model_calls"] == 0 and r["rows"] == length(key[1]),
@@ -116,17 +127,25 @@ def validate(rows, require_all=True):
         require(r["raw_marker_absent"] and r["question_absent"], "test marker appeared")
         require(r["requests"] == 2 + int(r.get("auxiliary_probe", False)), "provider requests")
     if require_all:
-        require(seen == {(h, m) for h in HOSTS for m in CASES}, "missing client checks")
+        require(seen == {(h, m) for h in HOSTS for m in cases}, "missing client checks")
     return seen
 
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--out", type=Path, default=Path("results/accuracy/clients.jsonl"))
+    p.add_argument("--out", type=Path)
+    p.add_argument(
+        "--lists", action="store_true", help="check the three extra list cases separately"
+    )
     p.add_argument("--cli")
     p.add_argument("hosts", nargs="*")
-    p.add_argument("--mode", choices=list(CASES), action="append")
+    p.add_argument("--mode", choices=[*CASES, *LIST_CASES], action="append")
     args = p.parse_args()
+    cases = LIST_CASES if args.lists else CASES
+    if args.mode and not set(args.mode) <= cases.keys():
+        p.error("select modes from the same suite, using --lists for list questions")
+    if args.out is None:
+        args.out = Path("results/accuracy", "list-clients.jsonl" if args.lists else "clients.jsonl")
     rows = (
         [json.loads(line) for line in args.out.read_text().splitlines()]
         if args.out.exists()
@@ -135,7 +154,7 @@ def main():
     if not args.cli:
         if args.hosts or args.mode:
             p.error("select clients only with --cli")
-        print("verified", len(validate(rows)), "client and request combinations")
+        print("verified", len(validate(rows, cases=cases)), "client and request combinations")
         return
     if not args.hosts or any(h not in HOSTS for h in args.hosts):
         p.error("select installed clients from " + ", ".join(HOSTS))
@@ -151,16 +170,16 @@ def main():
         "expected installed CLI version",
     )
     args.out.parent.mkdir(parents=True, exist_ok=True)
-    seen = validate(rows, False)
+    seen = validate(rows, False, cases=cases)
     failures = []
     for host in args.hosts:
-        for mode in args.mode or CASES:
+        for mode in args.mode or cases:
             if (host, mode) in seen:
                 continue
             print("checking", host, mode, flush=True)
             try:
                 entry = run_client(BindingCheck(host, mode), cli)
-                validate([entry], False)
+                validate([entry], False, cases=cases)
             except Exception as exc:
                 detail = str(exc) if type(exc) is ValueError else type(exc).__name__
                 print("failed", host, mode, detail[:90], flush=True)

@@ -183,6 +183,20 @@ python -m bench.binding_delivery --out runs/ci-clients.jsonl
 
 A partial selection such as `codex` is useful for a development check. The second command requires the full set. A repeat with the same output skips validated combinations. Use a new filename for a new experiment. Versions can change and a provider may issue extra requests.
 
+### Separate list checks in real clients
+
+The [additional 21 checks](../../results/accuracy/list-clients.jsonl) used the same seven configurations and three new inputs. The first asks for two IDs supplied in reverse order and expects `[501,502]`. The second expects `[]` on a complete page. The third removes one job and adjusts the page count after the producer issues a reference. The client must receive `defer / inventory`. The provider checks that each exact reply appears once and that neither the original request nor a marker in the input appears. These are separate from the 70 original checks and use no model inference.
+
+```sh
+python -m bench.binding_delivery --lists
+python -m bench.binding_delivery --lists --cli "$PWD/.venv/bin/glyphwire" --out runs/ci-lists.jsonl codex claude dsh gemini opencode copilot copilot-only
+python -m bench.binding_delivery --lists --out runs/ci-lists.jsonl
+```
+
+All 21 combinations completed on the recorded run. A separate development run encountered an `OSError` on the first Codex multi-ID check. The retry passed. The exception detail was unavailable, so its cause remains unknown. Successful delivery does not establish what a hosted model will do with that result.
+
+### Browser and package checks
+
 For browser tests, use the repository root, Node.js and the activated Python environment. The interactive report embeds the data and [D3 Array](https://github.com/d3/d3-array). Viewing a downloaded copy works offline with JavaScript enabled. The client and browser tools below are development dependencies only.
 
 ```sh

@@ -124,7 +124,7 @@ reads-verify: reads-quick
 accuracy-quick:
 	$(PYTHON) -m examples.ci_questions
 	$(PYTHON) -m glyphwire read --bind examples/read-ci-binding.json < examples/read-history.json
-	$(PYTHON) -m unittest -q tests.test_accuracy tests.test_actions_read tests.test_grammar tests.test_ci_questions tests.test_binding tests.test_finish tests.test_job_replies tests.test_reply_profile tests.test_timing_split tests.test_job_page
+	$(PYTHON) -m unittest -q tests.test_accuracy tests.test_actions_read tests.test_grammar tests.test_ci_questions tests.test_binding tests.test_finish tests.test_job_replies tests.test_reply_profile tests.test_timing_split tests.test_job_page tests.test_list_delivery tests.test_list_holdout tests.test_source_cost
 
 # Validate the public observations without fresh inference. External intent
 # data is separately licensed and can be checked with bench.intent_eval.
@@ -136,6 +136,7 @@ accuracy-verify: accuracy-quick
 	$(VENV)/python -m bench.source_cost
 	$(VENV)/python -m bench.source_cost --read results/accuracy/source-repeat.jsonl
 	$(VENV)/python -m bench.binding_delivery
+	$(VENV)/python -m bench.binding_delivery --lists
 	$(VENV)/python -m bench.finish_report --model coder
 	$(VENV)/python -m bench.finish_report --model smol
 	$(VENV)/python -m bench.echo_report --model coder
