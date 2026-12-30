@@ -1,0 +1,73 @@
+{
+  "question": "What task failed?",
+  "grammar": {
+    "terms": {
+      "ask": [
+        "which",
+        "what",
+        "please tell me which"
+      ],
+      "job": [
+        "job",
+        "task"
+      ],
+      "failure": [
+        "failed",
+        "had a failure"
+      ],
+      "current": [
+        "is still failing"
+      ],
+      "timeout": [
+        "timed out",
+        "exceeded its time limit"
+      ],
+      "skip": [
+        "was skipped"
+      ]
+    },
+    "rules": [
+      {
+        "match": [
+          "ask",
+          "job",
+          "failure"
+        ],
+        "keys": [
+          "failed",
+          "failed_latest"
+        ]
+      },
+      {
+        "match": [
+          "ask",
+          "job",
+          "current"
+        ],
+        "keys": [
+          "failed_latest"
+        ]
+      },
+      {
+        "match": [
+          "ask",
+          "job",
+          "timeout"
+        ],
+        "keys": [
+          "timeout"
+        ]
+      },
+      {
+        "match": [
+          "ask",
+          "job",
+          "skip"
+        ],
+        "keys": [
+          "skipped"
+        ]
+      }
+    ]
+  }
+}

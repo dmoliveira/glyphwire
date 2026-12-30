@@ -68,3 +68,55 @@ class Finish(unittest.TestCase):
             values = list(executor.map(reply.finish, ["A"] * 48))
         self.assertEqual(sum(x.get("value") == "D" for x in values), 1)
         self.assertEqual(sum(x.get("reason") == "used" for x in values), 47)
+
+
+class EchoIntegration(unittest.TestCase):
+    def test_request_local_callback(self):
+        from bench.finish_cases import SYSTEM_ECHO
+        from examples.echo_reply import finish
+
+        for value in ("M", "H", "A", "STOP", "N", [1], [], 0):
+            for state, code in (("missing", "M"), ("answer", "A")):
+                source = dict(status=state)
+                if state == "answer":
+                    source["value"] = value
+                seen = []
+
+                def generate(prompt, tool_text, choices, seen=seen):
+                    seen.append((prompt, tool_text, choices))
+                    return (" \t" + tool_text + "\n", "stop")
+
+                self.assertEqual(finish(source, generate), source)
+                self.assertEqual(seen, [(SYSTEM_ECHO, code, ("A", "M", "H"))])
+
+    def test_bad_status_or_incomplete_response_never_releases(self):
+        from examples.echo_reply import finish
+
+        source = {"status": "answer", "value": "N"}
+        for value in (
+            None,
+            "A",
+            1,
+            ("A",),
+            ("A", "stop", 1),
+            ("A", "length"),
+            ("A", False),
+            ([], "stop"),
+            (b"A", "stop"),
+            ("M", "stop"),
+            ("H", "stop"),
+            ("A\nA", "stop"),
+            ("A\u200b", "stop"),
+        ):
+            self.assertEqual(finish(source, lambda *_, value=value: value)["status"], "defer")
+        for error in (ConnectionError, TimeoutError):
+
+            def unavailable(*_, error=error):
+                raise error()
+
+            self.assertEqual(finish(source, unavailable)["status"], "defer")
+
+        held = {"status": "defer", "reason": "scope"}
+        self.assertEqual(
+            finish(held, lambda *_: self.fail("unnecessary model call"))["status"], "defer"
+        )

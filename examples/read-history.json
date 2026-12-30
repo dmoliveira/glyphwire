@@ -1,0 +1,50 @@
+{
+  "complete": true,
+  "rows": [
+    {
+      "job": "windows",
+      "state": "passed",
+      "latest": true,
+      "id": "win-1",
+      "build": 72,
+      "attempt": 1,
+      "suite": "build"
+    },
+    {
+      "job": "linux",
+      "state": "failed",
+      "latest": false,
+      "id": "linux-1",
+      "build": 72,
+      "attempt": 1,
+      "suite": "build"
+    },
+    {
+      "job": "linux",
+      "state": "failed",
+      "latest": true,
+      "id": "linux-2",
+      "build": 72,
+      "attempt": 2,
+      "suite": "build"
+    },
+    {
+      "job": "mac",
+      "state": "timeout",
+      "latest": false,
+      "id": "mac-1",
+      "build": 72,
+      "attempt": 1,
+      "suite": "build"
+    },
+    {
+      "job": "mac",
+      "state": "passed",
+      "latest": true,
+      "id": "mac-2",
+      "build": 72,
+      "attempt": 2,
+      "suite": "build"
+    }
+  ]
+}

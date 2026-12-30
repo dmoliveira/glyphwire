@@ -6,9 +6,9 @@ import json
 from collections import Counter, defaultdict
 from pathlib import Path
 
-from examples.ci_questions import Pipeline, interpretations
 from glyphwire import PhraseBook, ReadMenu
 from glyphwire._json import dump
+from glyphwire.history import CIHistory, interpretations
 
 from .grammar_oracle import agreement
 from .language_cases import stress
@@ -28,7 +28,7 @@ def delivery(t):
     return {"rows": t.rows, "complete": t.complete}
 
 
-def judge(cases, whole, book):
+def judge(cases, whole, book, states=None):
     summary = defaultdict(Counter)
     parts = defaultdict(lambda: defaultdict(Counter))
     digest = hashlib.sha256()
@@ -39,12 +39,12 @@ def judge(cases, whole, book):
     for t, expected, kind, source in cases:
         if source is not prior:
             build = source.rows[0]["build"]
-            policy = Pipeline(build, [r["id"] for r in source.rows])
+            policy = CIHistory(build, [r["id"] for r in source.rows])
             receipt = policy.receipt(delivery(source)) if source.complete else None
             prior = source
         guarded = policy.checked_menu(delivery(t), receipt)
         menu = ReadMenu(t.snapshot()) if guarded is None else guarded
-        matches = interpretations(t.question, build)
+        matches = interpretations(t.question, build, vocabulary="reviewed")
         old = resolve(book, t, menu)
         new = menu.resolve(matches)
         results = {
@@ -55,6 +55,9 @@ def judge(cases, whole, book):
             "grammar_only": new,
         }
         target = label(expected)
+        if states is not None:
+            default = guarded.resolve(interpretations(t.question, build)) if guarded else None
+            observe(states, target, default if default and default["status"] != "defer" else None)
         for k, r in results.items():
             if r and r["status"] == "defer":
                 results[k] = None
@@ -98,9 +101,12 @@ def assess():
         **{k: ((t, g, why, t) for t, g, why in corpus(k)) for k in ("familiar", "shift")},
         "stress": stress(),
     }
-    data = {name: judge(cases, whole, book) for name, cases in suites.items()}
+    states = defaultdict(Counter)
+    data = {name: judge(cases, whole, book, states[name]) for name, cases in suites.items()}
     passed = all(d["passes"] for d in data.values()) and data["stress"]["gained"]["book"] > 0
-    return {"groups": data, "oracle": agreement(), "passes": passed}
+    if any(x["wrong"] for x in states.values()):
+        raise ValueError("a status-only read was incorrect")
+    return {"groups": data, "oracle": agreement(), "passes": passed, "states": states}
 
 
 def main():

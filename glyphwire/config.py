@@ -26,6 +26,7 @@ def render(
     use_path=False,
     symbols=None,
     reads=None,
+    binding=None,
     contract=None,
     expect=None,
     required=False,
@@ -61,17 +62,24 @@ def render(
         raise ValueError("--expect requires a producer receipt and --contract")
     if contract is not None and reads is None:
         raise ValueError("--contract requires --reads")
+    if binding is not None and (reads is None or contract is not None):
+        raise ValueError("--bind requires --reads without --contract")
     if reads is not None:
-        from .read_server import NAME, snapshot_file
+        from .read_server import NAME, bind_files, snapshot_file
 
         if demo or symbols is not None or tools or server or startup_wait is not None:
             raise ValueError("use --reads separately from other input modes")
         try:
-            source, policy, _ = snapshot_file(reads, contract, expect)
+            if binding is not None:
+                source, policy, pin, _ = bind_files(reads, binding)
+            else:
+                source, policy, _ = snapshot_file(reads, contract, expect)
         except (ValueError, OSError) as exc:
             raise ValueError("expected a local JSON read menu") from exc
         cmd = [*entry, "read", "--serve", str(source)]
-        if policy is not None:
+        if binding is not None:
+            cmd += ["--bind", str(policy), "--pin", pin]
+        elif policy is not None:
             cmd += ["--contract", str(policy)]
             if expect is not None:
                 cmd += ["--expect", expect]

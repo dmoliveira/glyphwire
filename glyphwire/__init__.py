@@ -7,6 +7,7 @@ from .compact import compact, expand_compact
 from .contracts import ReadContract
 from .delta import EditSlot
 from .guide import guide
+from .history import CIHistory
 from .lookup import checked_table, lookup
 from .phrases import PhraseBook
 from .read_grammar import ReadGrammar
@@ -21,6 +22,7 @@ from .vocabulary import bind, one_token_ids
 __all__ = [
     "Action",
     "CalibratedMenu",
+    "CIHistory",
     "PhraseBook",
     "ReadContract",
     "ReadGrammar",

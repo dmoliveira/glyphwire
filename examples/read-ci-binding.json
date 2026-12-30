@@ -1,0 +1,14 @@
+{
+  "question": "What task failed on build 72?",
+  "ci": {
+    "build": 72,
+    "expected": [
+      "win-1",
+      "linux-1",
+      "linux-2",
+      "mac-1",
+      "mac-2"
+    ],
+    "receipt": "gw1-1b5d1192de458a992ccc84697fe71ceed85cf2d192444a34a4f998ae7503fd9b"
+  }
+}

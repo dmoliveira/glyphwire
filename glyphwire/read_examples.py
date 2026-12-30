@@ -1,6 +1,7 @@
 """Small, self-contained examples for the wheel and single-file installation."""
 
 from .contracts import ReadContract
+from .history import CIHistory
 from .phrases import PhraseBook
 from .reads import ReadMenu
 
@@ -20,7 +21,7 @@ def examples():
         "timeout": {"select": "job", "where": {"state": "timeout"}, "optional": {"latest": True}},
     }
     events = ["win-1", "linux-1", "linux-2"]
-    return {
+    data = {
         "query": {"complete": True, "rows": rows[:3], "query": queries["failed"]},
         "menu": {"complete": True, "rows": rows, "queries": queries},
         "book": {
@@ -33,7 +34,7 @@ def examples():
             "terms": {
                 "ask": ["which", "what", "please tell me which"],
                 "job": ["job", "task"],
-                "failure": ["failed", "returned exit code 1"],
+                "failure": ["failed", "had a failure"],
                 "current": ["is still failing"],
                 "timeout": ["timed out", "exceeded its time limit"],
                 "skip": ["was skipped"],
@@ -58,6 +59,25 @@ def examples():
             ],
         },
     }
+    data["binding"] = {"question": "What task failed?", "grammar": data["grammar"]}
+    event_ids = [*events, "mac-1", "mac-2"]
+    history = {
+        "complete": True,
+        "rows": [
+            dict(row, id=key, build=72, attempt=int(key[-1]), suite="build")
+            for key, row in zip(event_ids, rows, strict=True)
+        ],
+    }
+    data["history"] = history
+    data["ci-binding"] = {
+        "question": "What task failed on build 72?",
+        "ci": {
+            "build": 72,
+            "expected": event_ids,
+            "receipt": CIHistory(72, event_ids).receipt(history),
+        },
+    }
+    return data
 
 
 def demo():

@@ -11,7 +11,9 @@ from pathlib import Path
 
 from bench import read_external as external
 from bench import read_page as report
-from glyphwire._version import VERSION
+
+# The archived commands must install the version that produced these observations.
+ARCHIVE_VERSION = "0.4.0"
 
 
 class Markup(HTMLParser):
@@ -65,7 +67,8 @@ class Archive(unittest.TestCase):
         self.assertEqual(png[:8], b"\x89PNG\r\n\x1a\n")
         self.assertEqual(struct.unpack(">II", png[16:24]), (1200, 630))
         self.assertIn(
-            f"/v{VERSION}/glyphwire-{VERSION}-py3-none-any.whl glyphwire read --demo", html
+            f"/v{ARCHIVE_VERSION}/glyphwire-{ARCHIVE_VERSION}-py3-none-any.whl glyphwire read --demo",
+            html,
         )
         raw = html.split('<script id="data" type="application/json">', 1)[1].split("</script>", 1)[
             0

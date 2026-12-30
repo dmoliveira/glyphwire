@@ -448,7 +448,9 @@ def host_command(state, url, home, project, env, cli, run):
     else:
         spec = json.loads(config)["mcpServers"]["glyphwire"]
     args = spec["command"] if host == "opencode" else spec["args"]
-    if state.op == "verified_read":
+    if state.op == "verified_read" and "--bind" in target:
+        state.verify_config(target, args)
+    elif state.op == "verified_read":
         require(
             args[-len(target) - 1 :] == ["read", "--serve", *target[1:]],
             "expected a fixed snapshot",

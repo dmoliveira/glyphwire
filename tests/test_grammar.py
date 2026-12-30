@@ -28,7 +28,7 @@ class Grammar(unittest.TestCase):
         for q in [
             "What task failed?",
             "   WhiCh   job failed.  ",
-            "please tell me which task returned EXIT code 1",
+            "please tell me which task had a failure",
             "Which job is still failing?",
         ]:
             self.assertEqual(self.grammar.resolve(self.menu, q), GOOD)

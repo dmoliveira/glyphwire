@@ -1,5 +1,6 @@
 """Read-only local MCP menu. Clients choose a registered key, never a file or query."""
 
+import hashlib
 import os
 import stat
 import sys
@@ -9,9 +10,10 @@ from ._json import MAX_BYTES, dump, load
 from ._stdio import serve_tool
 from ._version import VERSION
 from .contracts import ReadContract
+from .history import CIHistory
 from .phrases import PhraseBook
 from .read_grammar import ReadGrammar
-from .reads import ReadMenu, checked_read
+from .reads import ReadMenu, checked_read, defer
 
 NAME = "verified_read"
 
@@ -40,6 +42,35 @@ def snapshot_file(source, contract=None, expect=None):
     bound = ReadContract(spec)
     result = bound.verify(data, expect) if expect is not None else bound.check(data)
     return path, policy, result
+
+
+def bound_read(data, spec):
+    """The operator selects a reviewed grammar or explicitly opts into the CI dialect."""
+    if type(spec) is not dict or type(spec.get("question")) is not str:
+        raise ValueError("expected original question")
+    if set(spec) == {"question", "grammar"}:
+        return ReadGrammar(spec["grammar"]).resolve(ReadMenu(data), spec["question"])
+    if set(spec) == {"question", "ci"}:
+        config = spec["ci"]
+        if type(config) is not dict or set(config) not in (
+            {"build", "expected", "receipt"},
+            {"build", "expected", "receipt", "vocabulary"},
+        ):
+            raise ValueError("expected CI build, inventory and receipt")
+        history = CIHistory(
+            config["build"], config["expected"], vocabulary=config.get("vocabulary", "states")
+        )
+        return history.ask(spec["question"], data, config["receipt"])
+    raise ValueError("expected grammar or CI binding")
+
+
+def bind_files(source, binding):
+    """Pin the two JSON inputs and result, preserving types, order and the original wording."""
+    path, data = json_file(source)
+    policy, spec = json_file(binding)
+    result = bound_read(data, spec)
+    reference = hashlib.sha256(dump(["glyphwire/bind/v1", data, spec, result]).encode()).hexdigest()
+    return path, policy, "gwb1-" + reference, result
 
 
 def call(menu, method, params):
@@ -89,6 +120,26 @@ def call(menu, method, params):
 
 
 def run(args):
+    if args.bind is not None or args.pin is not None:
+        if (
+            args.bind is None
+            or (args.serve is None) != (args.pin is None)
+            or args.receipt
+            or args.demo
+            or any(
+                x is not None
+                for x in (
+                    args.contract,
+                    args.expect,
+                    args.example,
+                    args.ask,
+                    args.key,
+                    args.book,
+                    args.grammar,
+                )
+            )
+        ):
+            raise ValueError("use --bind alone or with --serve and --pin")
     wording = args.book if args.book is not None else args.grammar
     if args.demo or args.example is not None:
         if any(x is not None for x in (wording, args.expect, args.contract)):
@@ -112,20 +163,24 @@ def run(args):
     if args.receipt and args.expect is not None:
         raise ValueError("issue and verify the receipt separately")
     if args.serve is not None:
-        _, _, menu = snapshot_file(args.serve, args.contract, args.expect)
+        if args.bind is not None:
+            _, _, reference, result = bind_files(args.serve, args.bind)
+            menu = result if args.pin == reference else defer("snapshot")
+        else:
+            _, _, menu = snapshot_file(args.serve, args.contract, args.expect)
         serve_tool(
             menu,
             call,
-            "Expected no arguments"
-            if args.contract is not None
-            else "Expected a registered key only",
+            "Expected no arguments" if type(menu) is dict else "Expected a registered key only",
         )
         return
     if args.contract is not None and args.key:
         raise ValueError("a contract already binds one question")
     contract = ReadContract(json_file(args.contract)[1]) if args.contract is not None else None
     data = load(sys.stdin.buffer.read(MAX_BYTES + 1).decode())
-    if wording is not None:
+    if args.bind is not None:
+        result = bound_read(data, json_file(args.bind)[1])
+    elif wording is not None:
         matcher = PhraseBook if args.book is not None else ReadGrammar
         result = matcher(json_file(wording)[1]).resolve(ReadMenu(data), args.ask)
     elif contract is not None:

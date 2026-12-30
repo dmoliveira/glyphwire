@@ -81,6 +81,31 @@ def exercise(py, tmp, full):
             timeout=90,
         )
         check(json.loads(result) == offline["Which job failed?"], "exact phrase match")
+        for kind, example in (("binding", "menu"), ("ci-binding", "history")):
+            spec = project / (kind + " request.json")
+            spec.write_text(run(*cmd, "read", "--example", kind))
+            data = run(*cmd, "read", "--example", example)
+
+            def ask(text, cmd=cmd, spec=spec):
+                return json.loads(
+                    subprocess.check_output(
+                        [*cmd, "read", "--bind", str(spec)],
+                        text=True,
+                        input=text,
+                        env=env,
+                        cwd=project,
+                        timeout=90,
+                    )
+                )
+
+            check(ask(data) == offline["Which job failed?"], "bound question")
+            if kind == "ci-binding":
+                changed = json.loads(data)
+                changed["rows"][0]["state"] = "skipped"
+                check(
+                    ask(json.dumps(changed)) == {"status": "defer", "reason": "history"},
+                    "CI receipt",
+                )
         sample = (ROOT / "examples/edit-select.json").read_bytes()
         reply = subprocess.check_output(
             [*cmd, "edit-select"], cwd=project, env=env, input=sample, timeout=30

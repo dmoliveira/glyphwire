@@ -1,6 +1,6 @@
 """Post-release smoke test for the Glyphwire 0.4.0 Git example.
 
-Run with the 0.4.0 wheel installed in a virtual environment, at the root
+Run with the 0.4.0 or 0.5.0 wheel installed in a virtual environment, at the root
 of a trusted full project checkout. No downloads or model calls.
 """
 
@@ -70,8 +70,8 @@ def main():
         "--kit", type=Path, help="also compare the example in the downloaded release ZIP"
     )
     args = parser.parse_args()
-    if version("glyphwire") != "0.4.0":
-        parser.error("run under the 0.4.0 installation")
+    if version("glyphwire") not in ("0.4.0", "0.5.0"):
+        parser.error("run under a 0.4.0 or 0.5.0 installation")
     commits = (
         git("rev-list", "--first-parent", "--reverse", f"{BASE}..{RELEASE}").decode().splitlines()
     )

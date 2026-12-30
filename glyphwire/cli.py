@@ -48,6 +48,14 @@ def main(argv=None):
         metavar="RECEIPT",
         help="require an independently stored producer receipt for --contract",
     )
+    read.add_argument(
+        "--bind",
+        metavar="REQUEST.json",
+        help="use one trusted question file with stdin or pinned --serve",
+    )
+    read.add_argument(
+        "--pin", metavar="REFERENCE", help="require the exact menu and binding selected by config"
+    )
     wording = read.add_mutually_exclusive_group()
     wording.add_argument(
         "--grammar", metavar="FILE.json", help="reviewed term combinations for --ask"
@@ -82,7 +90,17 @@ def main(argv=None):
     )
     read_mode.add_argument(
         "--example",
-        choices=("query", "menu", "book", "grammar", "contract", "delivery"),
+        choices=(
+            "query",
+            "menu",
+            "book",
+            "grammar",
+            "binding",
+            "history",
+            "ci-binding",
+            "contract",
+            "delivery",
+        ),
         help="print one editable JSON example",
     )
     diagnostic = commands.add_parser(
@@ -142,6 +160,11 @@ def main(argv=None):
         "--reads",
         metavar="MENU.json",
         help="serve approved questions from an explicit local snapshot",
+    )
+    config.add_argument(
+        "--bind",
+        metavar="REQUEST.json",
+        help="pin the original question, grammar and --reads menu at configuration time",
     )
     config.add_argument(
         "--contract",
@@ -278,6 +301,7 @@ def main(argv=None):
                     startup_wait=args.startup_wait,
                     symbols=args.symbols,
                     reads=args.reads,
+                    binding=args.bind,
                     contract=args.contract,
                     expect=args.expect,
                     use_path=args.use_path,
