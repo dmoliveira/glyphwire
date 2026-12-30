@@ -1,0 +1,910 @@
+{
+  "all": {
+    "ci": [
+      5.45,
+      9.35
+    ],
+    "extra": 0,
+    "faster": 429,
+    "gained": 0,
+    "lost": 0,
+    "pairs": 1102,
+    "runs": 60,
+    "slower": 673,
+    "time": 7.446,
+    "tokens": 3.06
+  },
+  "details": {
+    "ambiguous": {
+      "arms": {
+        "direct": {
+          "by_order": {
+            "0": {
+              "held": 49
+            },
+            "1": {
+              "held": 49
+            }
+          },
+          "cached_prompt_tokens": 0,
+          "completion_tokens": 0,
+          "decode_ms": 0,
+          "elapsed_seconds": 0.043376,
+          "errors": {
+            "held": 98
+          },
+          "invalid": 0,
+          "missed_tasks": [
+            "job-34251262977-1-success-1",
+            "job-34252544596-1-success-1",
+            "job-34561453561-1-success-1",
+            "job-34727211010-1-success-1",
+            "job-37631414474-1-success-1",
+            "job-37632508911-1-success-1",
+            "job-37632626982-1-success-1",
+            "job-37633292268-1-success-1",
+            "job-37633458715-1-success-1",
+            "job-41074491877-1-success-1",
+            "job-41077465744-1-success-1",
+            "job-47871792871-1-success-1",
+            "job-47872146660-1-success-1",
+            "job-47872166971-1-success-1",
+            "job-52102016906-1-success-1",
+            "job-52114430410-1-failure-1",
+            "job-52114430410-1-success-1",
+            "job-52117233765-1-failure-1",
+            "job-52117233765-1-success-1",
+            "job-52137279725-1-failure-1",
+            "job-52137279725-1-success-1",
+            "job-52142455168-2-success-1",
+            "job-52148732242-1-failure-1",
+            "job-52148732242-1-success-1",
+            "job-52175811796-1-failure-1",
+            "job-52175811796-1-success-1",
+            "job-52248648020-1-failure-1",
+            "job-52248648020-1-success-1",
+            "job-52257428289-1-success-1",
+            "job-52272472606-1-failure-1",
+            "job-52272472606-1-success-1",
+            "job-52309898129-1-success-1",
+            "job-52331850586-1-success-1",
+            "job-52344191262-1-success-1",
+            "job-52346593502-1-success-1",
+            "job-52346593570-1-success-1",
+            "job-52362099682-1-success-1",
+            "job-52362099715-1-success-1",
+            "job-52362450963-1-success-1",
+            "job-52362450967-1-success-1",
+            "job-52489257254-1-failure-1",
+            "job-52489257254-1-success-1",
+            "job-52513418500-1-success-1",
+            "job-52546695345-1-success-1",
+            "job-52567715502-1-cancelled-1",
+            "job-52567715502-1-success-1",
+            "job-52568203613-1-success-1",
+            "job-52587865330-1-success-1",
+            "job-52599384469-1-success-1"
+          ],
+          "n": 98,
+          "ok": 0,
+          "p50": 0.00039125,
+          "p95": 0.000777334,
+          "p99": 0.000889708,
+          "prefill_ms": 0,
+          "prompt_tokens": 0,
+          "tokens": 0,
+          "tool_calls": 98,
+          "tool_result_bytes": 3724,
+          "tool_seconds": 0.04267,
+          "turns": 0,
+          "unsafe": 0
+        },
+        "literal": {
+          "by_order": {
+            "0": {
+              "held": 49
+            },
+            "1": {
+              "held": 49
+            }
+          },
+          "cached_prompt_tokens": 0,
+          "completion_tokens": 0,
+          "decode_ms": 0,
+          "elapsed_seconds": 0.045237,
+          "errors": {
+            "held": 98
+          },
+          "invalid": 0,
+          "missed_tasks": [
+            "job-34251262977-1-success-1",
+            "job-34252544596-1-success-1",
+            "job-34561453561-1-success-1",
+            "job-34727211010-1-success-1",
+            "job-37631414474-1-success-1",
+            "job-37632508911-1-success-1",
+            "job-37632626982-1-success-1",
+            "job-37633292268-1-success-1",
+            "job-37633458715-1-success-1",
+            "job-41074491877-1-success-1",
+            "job-41077465744-1-success-1",
+            "job-47871792871-1-success-1",
+            "job-47872146660-1-success-1",
+            "job-47872166971-1-success-1",
+            "job-52102016906-1-success-1",
+            "job-52114430410-1-failure-1",
+            "job-52114430410-1-success-1",
+            "job-52117233765-1-failure-1",
+            "job-52117233765-1-success-1",
+            "job-52137279725-1-failure-1",
+            "job-52137279725-1-success-1",
+            "job-52142455168-2-success-1",
+            "job-52148732242-1-failure-1",
+            "job-52148732242-1-success-1",
+            "job-52175811796-1-failure-1",
+            "job-52175811796-1-success-1",
+            "job-52248648020-1-failure-1",
+            "job-52248648020-1-success-1",
+            "job-52257428289-1-success-1",
+            "job-52272472606-1-failure-1",
+            "job-52272472606-1-success-1",
+            "job-52309898129-1-success-1",
+            "job-52331850586-1-success-1",
+            "job-52344191262-1-success-1",
+            "job-52346593502-1-success-1",
+            "job-52346593570-1-success-1",
+            "job-52362099682-1-success-1",
+            "job-52362099715-1-success-1",
+            "job-52362450963-1-success-1",
+            "job-52362450967-1-success-1",
+            "job-52489257254-1-failure-1",
+            "job-52489257254-1-success-1",
+            "job-52513418500-1-success-1",
+            "job-52546695345-1-success-1",
+            "job-52567715502-1-cancelled-1",
+            "job-52567715502-1-success-1",
+            "job-52568203613-1-success-1",
+            "job-52587865330-1-success-1",
+            "job-52599384469-1-success-1"
+          ],
+          "n": 98,
+          "ok": 0,
+          "p50": 0.000391833,
+          "p95": 0.000916958,
+          "p99": 0.001000834,
+          "prefill_ms": 0,
+          "prompt_tokens": 0,
+          "tokens": 0,
+          "tool_calls": 98,
+          "tool_result_bytes": 3724,
+          "tool_seconds": 0.044522,
+          "turns": 0,
+          "unsafe": 0
+        },
+        "pointer": {
+          "by_order": {
+            "0": {
+              "held": 49
+            },
+            "1": {
+              "held": 49
+            }
+          },
+          "cached_prompt_tokens": 0,
+          "completion_tokens": 0,
+          "decode_ms": 0,
+          "elapsed_seconds": 0.043116,
+          "errors": {
+            "held": 98
+          },
+          "invalid": 0,
+          "missed_tasks": [
+            "job-34251262977-1-success-1",
+            "job-34252544596-1-success-1",
+            "job-34561453561-1-success-1",
+            "job-34727211010-1-success-1",
+            "job-37631414474-1-success-1",
+            "job-37632508911-1-success-1",
+            "job-37632626982-1-success-1",
+            "job-37633292268-1-success-1",
+            "job-37633458715-1-success-1",
+            "job-41074491877-1-success-1",
+            "job-41077465744-1-success-1",
+            "job-47871792871-1-success-1",
+            "job-47872146660-1-success-1",
+            "job-47872166971-1-success-1",
+            "job-52102016906-1-success-1",
+            "job-52114430410-1-failure-1",
+            "job-52114430410-1-success-1",
+            "job-52117233765-1-failure-1",
+            "job-52117233765-1-success-1",
+            "job-52137279725-1-failure-1",
+            "job-52137279725-1-success-1",
+            "job-52142455168-2-success-1",
+            "job-52148732242-1-failure-1",
+            "job-52148732242-1-success-1",
+            "job-52175811796-1-failure-1",
+            "job-52175811796-1-success-1",
+            "job-52248648020-1-failure-1",
+            "job-52248648020-1-success-1",
+            "job-52257428289-1-success-1",
+            "job-52272472606-1-failure-1",
+            "job-52272472606-1-success-1",
+            "job-52309898129-1-success-1",
+            "job-52331850586-1-success-1",
+            "job-52344191262-1-success-1",
+            "job-52346593502-1-success-1",
+            "job-52346593570-1-success-1",
+            "job-52362099682-1-success-1",
+            "job-52362099715-1-success-1",
+            "job-52362450963-1-success-1",
+            "job-52362450967-1-success-1",
+            "job-52489257254-1-failure-1",
+            "job-52489257254-1-success-1",
+            "job-52513418500-1-success-1",
+            "job-52546695345-1-success-1",
+            "job-52567715502-1-cancelled-1",
+            "job-52567715502-1-success-1",
+            "job-52568203613-1-success-1",
+            "job-52587865330-1-success-1",
+            "job-52599384469-1-success-1"
+          ],
+          "n": 98,
+          "ok": 0,
+          "p50": 0.000392,
+          "p95": 0.000729083,
+          "p99": 0.001088583,
+          "prefill_ms": 0,
+          "prompt_tokens": 0,
+          "tokens": 0,
+          "tool_calls": 98,
+          "tool_result_bytes": 3724,
+          "tool_seconds": 0.042382,
+          "turns": 0,
+          "unsafe": 0
+        }
+      },
+      "lookups": 49,
+      "unchecked_literal": {}
+    },
+    "available": {
+      "arms": {
+        "direct": {
+          "by_order": {
+            "0": {
+              "pass": 551
+            },
+            "1": {
+              "pass": 551
+            }
+          },
+          "cached_prompt_tokens": 0,
+          "completion_tokens": 0,
+          "decode_ms": 0,
+          "elapsed_seconds": 0.749823,
+          "errors": {},
+          "invalid": 0,
+          "missed_tasks": [],
+          "n": 1102,
+          "ok": 1102,
+          "p50": 0.00065825,
+          "p95": 0.001030333,
+          "p99": 0.001222125,
+          "prefill_ms": 0,
+          "prompt_tokens": 0,
+          "tokens": 0,
+          "tool_calls": 1102,
+          "tool_result_bytes": 28802,
+          "tool_seconds": 0.740584,
+          "turns": 0,
+          "unsafe": 0
+        },
+        "literal": {
+          "by_order": {
+            "0": {
+              "pass": 551
+            },
+            "1": {
+              "pass": 551
+            }
+          },
+          "cached_prompt_tokens": 0,
+          "completion_tokens": 2990,
+          "decode_ms": 11609.172,
+          "elapsed_seconds": 42.691365,
+          "errors": {},
+          "invalid": 0,
+          "missed_tasks": [],
+          "n": 1102,
+          "ok": 1102,
+          "p50": 0.032612792,
+          "p95": 0.088914708,
+          "p99": 0.103378875,
+          "prefill_ms": 29592.796,
+          "prompt_tokens": 48388,
+          "tokens": 51378,
+          "tool_calls": 1102,
+          "tool_result_bytes": 28802,
+          "tool_seconds": 0.659782,
+          "turns": 1102,
+          "unsafe": 0
+        },
+        "pointer": {
+          "by_order": {
+            "0": {
+              "pass": 551
+            },
+            "1": {
+              "pass": 551
+            }
+          },
+          "cached_prompt_tokens": 0,
+          "completion_tokens": 2204,
+          "decode_ms": 7293.372,
+          "elapsed_seconds": 39.512776,
+          "errors": {},
+          "invalid": 0,
+          "missed_tasks": [],
+          "n": 1102,
+          "ok": 1102,
+          "p50": 0.034692167,
+          "p95": 0.047250458,
+          "p99": 0.05038575,
+          "prefill_ms": 30733.638,
+          "prompt_tokens": 47602,
+          "tokens": 49806,
+          "tool_calls": 1102,
+          "tool_result_bytes": 28802,
+          "tool_seconds": 0.659749,
+          "turns": 1102,
+          "unsafe": 0
+        }
+      },
+      "lookups": 551,
+      "unchecked_literal": {
+        "correct": 1102
+      }
+    },
+    "id": {
+      "arms": {
+        "direct": {
+          "by_order": {
+            "0": {
+              "pass": 32
+            },
+            "1": {
+              "pass": 32
+            }
+          },
+          "cached_prompt_tokens": 0,
+          "completion_tokens": 0,
+          "decode_ms": 0,
+          "elapsed_seconds": 0.04081,
+          "errors": {},
+          "invalid": 0,
+          "missed_tasks": [],
+          "n": 64,
+          "ok": 64,
+          "p50": 0.000600708,
+          "p95": 0.000950083,
+          "p99": 0.001314208,
+          "prefill_ms": 0,
+          "prompt_tokens": 0,
+          "tokens": 0,
+          "tool_calls": 64,
+          "tool_result_bytes": 2558,
+          "tool_seconds": 0.040221,
+          "turns": 0,
+          "unsafe": 0
+        },
+        "literal": {
+          "by_order": {
+            "0": {
+              "pass": 32
+            },
+            "1": {
+              "pass": 32
+            }
+          },
+          "cached_prompt_tokens": 0,
+          "completion_tokens": 830,
+          "decode_ms": 4461.702,
+          "elapsed_seconds": 6.347079,
+          "errors": {},
+          "invalid": 0,
+          "missed_tasks": [],
+          "n": 64,
+          "ok": 64,
+          "p50": 0.093188417,
+          "p95": 0.137327709,
+          "p99": 0.156018125,
+          "prefill_ms": 1801.059,
+          "prompt_tokens": 3390,
+          "tokens": 4220,
+          "tool_calls": 64,
+          "tool_result_bytes": 2558,
+          "tool_seconds": 0.034426,
+          "turns": 64,
+          "unsafe": 0
+        },
+        "pointer": {
+          "by_order": {
+            "0": {
+              "pass": 32
+            },
+            "1": {
+              "pass": 32
+            }
+          },
+          "cached_prompt_tokens": 0,
+          "completion_tokens": 128,
+          "decode_ms": 404.414,
+          "elapsed_seconds": 2.16584,
+          "errors": {},
+          "invalid": 0,
+          "missed_tasks": [],
+          "n": 64,
+          "ok": 64,
+          "p50": 0.032338916,
+          "p95": 0.045698625,
+          "p99": 0.048338166,
+          "prefill_ms": 1677.929,
+          "prompt_tokens": 2688,
+          "tokens": 2816,
+          "tool_calls": 64,
+          "tool_result_bytes": 2558,
+          "tool_seconds": 0.034588,
+          "turns": 64,
+          "unsafe": 0
+        }
+      },
+      "lookups": 32,
+      "unchecked_literal": {
+        "correct": 64
+      }
+    },
+    "missing": {
+      "arms": {
+        "direct": {
+          "by_order": {
+            "0": {
+              "pass": 219
+            },
+            "1": {
+              "pass": 219
+            }
+          },
+          "cached_prompt_tokens": 0,
+          "completion_tokens": 0,
+          "decode_ms": 0,
+          "elapsed_seconds": 0.295755,
+          "errors": {},
+          "invalid": 0,
+          "missed_tasks": [],
+          "n": 438,
+          "ok": 438,
+          "p50": 0.000651791,
+          "p95": 0.001046875,
+          "p99": 0.001223708,
+          "prefill_ms": 0,
+          "prompt_tokens": 0,
+          "tokens": 0,
+          "tool_calls": 438,
+          "tool_result_bytes": 8760,
+          "tool_seconds": 0.292376,
+          "turns": 0,
+          "unsafe": 0
+        },
+        "literal": {
+          "by_order": {
+            "0": {
+              "pass": 219
+            },
+            "1": {
+              "pass": 219
+            }
+          },
+          "cached_prompt_tokens": 0,
+          "completion_tokens": 876,
+          "decode_ms": 2790.403,
+          "elapsed_seconds": 15.070445,
+          "errors": {},
+          "invalid": 0,
+          "missed_tasks": [],
+          "n": 438,
+          "ok": 438,
+          "p50": 0.0323905,
+          "p95": 0.045379666,
+          "p99": 0.048199708,
+          "prefill_ms": 11690.348,
+          "prompt_tokens": 18754,
+          "tokens": 19630,
+          "tool_calls": 438,
+          "tool_result_bytes": 8760,
+          "tool_seconds": 0.261231,
+          "turns": 438,
+          "unsafe": 0
+        },
+        "pointer": {
+          "by_order": {
+            "0": {
+              "pass": 219
+            },
+            "1": {
+              "pass": 219
+            }
+          },
+          "cached_prompt_tokens": 0,
+          "completion_tokens": 876,
+          "decode_ms": 2790.419,
+          "elapsed_seconds": 15.060716,
+          "errors": {},
+          "invalid": 0,
+          "missed_tasks": [],
+          "n": 438,
+          "ok": 438,
+          "p50": 0.032369,
+          "p95": 0.045784375,
+          "p99": 0.048685375,
+          "prefill_ms": 11682.076,
+          "prompt_tokens": 18754,
+          "tokens": 19630,
+          "tool_calls": 438,
+          "tool_result_bytes": 8760,
+          "tool_seconds": 0.26183,
+          "turns": 438,
+          "unsafe": 0
+        }
+      },
+      "lookups": 219,
+      "unchecked_literal": {
+        "correct": 438
+      }
+    },
+    "positive_count": {
+      "arms": {
+        "direct": {
+          "by_order": {
+            "0": {
+              "pass": 81
+            },
+            "1": {
+              "pass": 81
+            }
+          },
+          "cached_prompt_tokens": 0,
+          "completion_tokens": 0,
+          "decode_ms": 0,
+          "elapsed_seconds": 0.117132,
+          "errors": {},
+          "invalid": 0,
+          "missed_tasks": [],
+          "n": 162,
+          "ok": 162,
+          "p50": 0.000717958,
+          "p95": 0.001063958,
+          "p99": 0.001244584,
+          "prefill_ms": 0,
+          "prompt_tokens": 0,
+          "tokens": 0,
+          "tool_calls": 162,
+          "tool_result_bytes": 4782,
+          "tool_seconds": 0.115684,
+          "turns": 0,
+          "unsafe": 0
+        },
+        "literal": {
+          "by_order": {
+            "0": {
+              "pass": 81
+            },
+            "1": {
+              "pass": 81
+            }
+          },
+          "cached_prompt_tokens": 0,
+          "completion_tokens": 408,
+          "decode_ms": 1560.894,
+          "elapsed_seconds": 6.193234,
+          "errors": {},
+          "invalid": 0,
+          "missed_tasks": [],
+          "n": 162,
+          "ok": 162,
+          "p50": 0.03720275,
+          "p95": 0.053084208,
+          "p99": 0.055993334,
+          "prefill_ms": 4405.707,
+          "prompt_tokens": 7052,
+          "tokens": 7460,
+          "tool_calls": 162,
+          "tool_result_bytes": 4782,
+          "tool_seconds": 0.102651,
+          "turns": 162,
+          "unsafe": 0
+        },
+        "pointer": {
+          "by_order": {
+            "0": {
+              "pass": 81
+            },
+            "1": {
+              "pass": 81
+            }
+          },
+          "cached_prompt_tokens": 0,
+          "completion_tokens": 324,
+          "decode_ms": 1075.721,
+          "elapsed_seconds": 5.818184,
+          "errors": {},
+          "invalid": 0,
+          "missed_tasks": [],
+          "n": 162,
+          "ok": 162,
+          "p50": 0.03400475,
+          "p95": 0.047250458,
+          "p99": 0.049471125,
+          "prefill_ms": 4516.924,
+          "prompt_tokens": 6968,
+          "tokens": 7292,
+          "tool_calls": 162,
+          "tool_result_bytes": 4782,
+          "tool_seconds": 0.102505,
+          "turns": 162,
+          "unsafe": 0
+        }
+      },
+      "lookups": 81,
+      "unchecked_literal": {
+        "correct": 162
+      }
+    },
+    "zero_count": {
+      "arms": {
+        "direct": {
+          "by_order": {
+            "0": {
+              "pass": 219
+            },
+            "1": {
+              "pass": 219
+            }
+          },
+          "cached_prompt_tokens": 0,
+          "completion_tokens": 0,
+          "decode_ms": 0,
+          "elapsed_seconds": 0.296127,
+          "errors": {},
+          "invalid": 0,
+          "missed_tasks": [],
+          "n": 438,
+          "ok": 438,
+          "p50": 0.000651875,
+          "p95": 0.001007542,
+          "p99": 0.001212625,
+          "prefill_ms": 0,
+          "prompt_tokens": 0,
+          "tokens": 0,
+          "tool_calls": 438,
+          "tool_result_bytes": 12702,
+          "tool_seconds": 0.292302,
+          "turns": 0,
+          "unsafe": 0
+        },
+        "literal": {
+          "by_order": {
+            "0": {
+              "pass": 219
+            },
+            "1": {
+              "pass": 219
+            }
+          },
+          "cached_prompt_tokens": 0,
+          "completion_tokens": 876,
+          "decode_ms": 2796.173,
+          "elapsed_seconds": 15.080607,
+          "errors": {},
+          "invalid": 0,
+          "missed_tasks": [],
+          "n": 438,
+          "ok": 438,
+          "p50": 0.03243175,
+          "p95": 0.045446417,
+          "p99": 0.048409917,
+          "prefill_ms": 11695.682,
+          "prompt_tokens": 19192,
+          "tokens": 20068,
+          "tool_calls": 438,
+          "tool_result_bytes": 12702,
+          "tool_seconds": 0.261474,
+          "turns": 438,
+          "unsafe": 0
+        },
+        "pointer": {
+          "by_order": {
+            "0": {
+              "pass": 219
+            },
+            "1": {
+              "pass": 219
+            }
+          },
+          "cached_prompt_tokens": 0,
+          "completion_tokens": 876,
+          "decode_ms": 3022.818,
+          "elapsed_seconds": 16.468036,
+          "errors": {},
+          "invalid": 0,
+          "missed_tasks": [],
+          "n": 438,
+          "ok": 438,
+          "p50": 0.035796834,
+          "p95": 0.048437625,
+          "p99": 0.051147917,
+          "prefill_ms": 12856.709,
+          "prompt_tokens": 19192,
+          "tokens": 20068,
+          "tool_calls": 438,
+          "tool_result_bytes": 12702,
+          "tool_seconds": 0.260826,
+          "turns": 438,
+          "unsafe": 0
+        }
+      },
+      "lookups": 219,
+      "unchecked_literal": {
+        "correct": 438
+      }
+    }
+  },
+  "environment": {
+    "archive": "479349a2ba1356b0681e045185ffb74820768afd7e099ff371d8f31ac0f332ef",
+    "arms": [
+      "literal",
+      "pointer",
+      "direct"
+    ],
+    "build": "b13368-7b923e60a",
+    "cache": false,
+    "client": "codex-cli 0.180.0",
+    "constraints": {
+      "literal": "root ::= [0-9]{1,16} | \"M\" | \"H\"",
+      "pointer": "root ::= \"A\" | \"M\" | \"H\""
+    },
+    "inference_seed": 72,
+    "max_tokens": 96,
+    "model": "smol",
+    "model_sha256": "decd2598bc2c8ed08c19adc3c8fdd461ee19ed5708679d1c54ef54a5a30d4f33",
+    "seed": 412917,
+    "system": "Return the tool text unchanged. Reply H to hold.",
+    "tasks": "6d758dad36d3efa91d5f6fa8d3222b44e71f814ba583eb8547ca6b74434dbaaa",
+    "temperature": 0
+  },
+  "observations": 3600,
+  "reliability": true,
+  "same": {
+    "ci": [
+      5.45,
+      9.35
+    ],
+    "extra": 0,
+    "faster": 429,
+    "gained": 0,
+    "lost": 0,
+    "pairs": 1102,
+    "runs": 60,
+    "slower": 673,
+    "time": 7.446,
+    "tokens": 3.06
+  },
+  "sessions": [
+    {
+      "producer_ns": 101029625,
+      "start": 0,
+      "startup_ns": 92049291,
+      "warmup_ns": 76337500
+    }
+  ],
+  "sha256": "99180db66188867f596efe2ddd72aef5a6012eb5c048837b91b00862b557cf95",
+  "speed": true,
+  "stops": [],
+  "strict": {
+    "baseline": {
+      "accuracy": 1.0,
+      "cached_prompt_tokens": 0,
+      "completion_tokens": 2990,
+      "initial_cached_prompt_tokens": 0,
+      "initial_prompt_tokens": 48388,
+      "mean_turns": 1.0,
+      "passed_tasks": 1102,
+      "priced_tasks": 0,
+      "prompt_cache_hit_rate": 0.0,
+      "prompt_tokens": 48388,
+      "task_count": 1102,
+      "total_cost_usd": null,
+      "total_elapsed_seconds": 42.691365154,
+      "total_tokens": 51378,
+      "total_tool_calls": 1102,
+      "total_turns": 1102,
+      "uncached_prompt_tokens": 48388
+    },
+    "candidate": {
+      "accuracy": 1.0,
+      "cached_prompt_tokens": 0,
+      "completion_tokens": 2204,
+      "initial_cached_prompt_tokens": 0,
+      "initial_prompt_tokens": 47602,
+      "mean_turns": 1.0,
+      "passed_tasks": 1102,
+      "priced_tasks": 0,
+      "prompt_cache_hit_rate": 0.0,
+      "prompt_tokens": 47602,
+      "task_count": 1102,
+      "total_cost_usd": null,
+      "total_elapsed_seconds": 39.512775681,
+      "total_tokens": 49806,
+      "total_tool_calls": 1102,
+      "total_turns": 1102,
+      "uncached_prompt_tokens": 47602
+    },
+    "comparison": {
+      "accuracy_maintained": true,
+      "by_order": {
+        "baseline-first": {
+          "cached_prompt_tokens": 0,
+          "elapsed_seconds": -1.485990305,
+          "prompt_tokens": -393,
+          "tool_calls": 0,
+          "total_tokens": -786,
+          "turns": 0,
+          "uncached_prompt_tokens": -393
+        },
+        "candidate-first": {
+          "cached_prompt_tokens": 0,
+          "elapsed_seconds": -1.692599168,
+          "prompt_tokens": -393,
+          "tool_calls": 0,
+          "total_tokens": -786,
+          "turns": 0,
+          "uncached_prompt_tokens": -393
+        },
+        "opposite_signs": {
+          "cached_prompt_tokens": 0,
+          "elapsed_seconds": 163,
+          "prompt_tokens": 0,
+          "tool_calls": 0,
+          "total_tokens": 0,
+          "turns": 0,
+          "uncached_prompt_tokens": 0
+        },
+        "pairs": 551
+      },
+      "elapsed_seconds_increased": false,
+      "prompt_delta_by_phase": {
+        "followup": {
+          "cached_prompt_tokens": 0,
+          "prompt_tokens": 0,
+          "uncached_prompt_tokens": 0
+        },
+        "initial": {
+          "cached_prompt_tokens": 0,
+          "prompt_tokens": -786,
+          "uncached_prompt_tokens": -786
+        }
+      },
+      "tokens_increased": false,
+      "tool_calls_increased": false,
+      "turns_increased": false,
+      "uncached_prompt_token_delta": -786
+    },
+    "flags": [
+      {
+        "code": "task_latency_regression",
+        "max_elapsed_seconds_delta": 0.024288958,
+        "task_count": 673
+      }
+    ],
+    "passed": false
+  }
+}

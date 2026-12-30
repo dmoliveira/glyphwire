@@ -10,7 +10,7 @@ from examples.actions_read import answer, prepare
 from glyphwire import ReadContract
 from glyphwire._json import dump
 
-from .actions_sample import FIELDS, PILOT, PROJECTS, SETS
+from .actions_sample import FIELDS, PILOT, PROJECTS, SETS, TRANSFER_PROJECTS
 
 ROOT = Path("results/accuracy")
 DEST = ROOT / "actions.json"
@@ -139,9 +139,9 @@ def validate(rows, projects=PROJECTS):
                 raise ValueError("incomplete selection")
 
 
-def report(raw):
+def report(raw, projects=PROJECTS):
     rows = [json.loads(line) for line in raw.splitlines()]
-    validate(rows)
+    validate(rows, projects)
     byset = defaultdict(Counter)
     byrepo = defaultdict(Counter)
     checks = []
@@ -176,11 +176,14 @@ def report(raw):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--write", action="store_true")
+    parser.add_argument("--transfer", action="store_true")
     args = parser.parse_args()
-    data = report((ROOT / "attempts.jsonl").read_bytes())
+    dest = ROOT / "transfer-actions.json" if args.transfer else DEST
+    filename = "transfer-attempts.jsonl" if args.transfer else "attempts.jsonl"
+    data = report((ROOT / filename).read_bytes(), TRANSFER_PROJECTS if args.transfer else PROJECTS)
     if args.write:
-        DEST.write_text(json.dumps(data, indent=2, sort_keys=True) + "\n")
-    elif json.loads(DEST.read_text()) != data:
+        dest.write_text(json.dumps(data, indent=2, sort_keys=True) + "\n")
+    elif json.loads(dest.read_text()) != data:
         raise ValueError("actions comparison changed")
     for k, s in data["groups"].items():
         print(k, dict(s))

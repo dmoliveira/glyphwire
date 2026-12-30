@@ -1,0 +1,25 @@
+{
+  "tasks": "0032a3393ece3663ec991008be3653bd9b9442ff452c9a80d1679e953f558fd2",
+  "archive": "3d02a40ed70743d92f9a8da32c90e7f3ef8f34e94fc6c76c594a3a811b8c1e07",
+  "arms": [
+    "literal",
+    "pointer",
+    "direct"
+  ],
+  "seed": 412917,
+  "system": "Return the tool text unchanged. Reply H to hold.",
+  "constraints": {
+    "literal": "root ::= [0-9]{1,16} | \"M\" | \"H\"",
+    "pointer": "root ::= \"A\" | \"M\" | \"H\""
+  },
+  "temperature": 0,
+  "inference_seed": 72,
+  "max_tokens": 96,
+  "cache": false,
+  "model": "coder",
+  "model_sha256": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+  "client": "codex-cli 0.180.0",
+  "build": "b13368-7b923e60a",
+  "selected": "reference",
+  "pointer_system": "Select how the host displays its verified result. Reply A for answer, M for missing, H to hold. One letter only."
+}

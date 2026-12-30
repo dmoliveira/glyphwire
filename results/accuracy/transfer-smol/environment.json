@@ -1,0 +1,25 @@
+{
+  "tasks": "0032a3393ece3663ec991008be3653bd9b9442ff452c9a80d1679e953f558fd2",
+  "archive": "3d02a40ed70743d92f9a8da32c90e7f3ef8f34e94fc6c76c594a3a811b8c1e07",
+  "arms": [
+    "literal",
+    "pointer",
+    "direct"
+  ],
+  "seed": 412917,
+  "system": "Return the tool text unchanged. Reply H to hold.",
+  "constraints": {
+    "literal": "root ::= [0-9]{1,16} | \"M\" | \"H\"",
+    "pointer": "root ::= \"A\" | \"M\" | \"H\""
+  },
+  "temperature": 0,
+  "inference_seed": 72,
+  "max_tokens": 96,
+  "cache": false,
+  "model": "smol",
+  "model_sha256": "decd2598bc2c8ed08c19adc3c8fdd461ee19ed5708679d1c54ef54a5a30d4f33",
+  "client": "codex-cli 0.180.0",
+  "build": "b13368-7b923e60a",
+  "selected": "echo",
+  "pointer_system": "Return the tool letter unchanged. Reply H to hold."
+}

@@ -1,0 +1,25 @@
+{
+  "cases": {
+    "new": "5db4e3a1e4af86cf71632969dd2a144ddf6e1d838dc65a66eab4592b4d13c7b0"
+  },
+  "arms": [
+    "copy",
+    "reference",
+    "echo",
+    "direct"
+  ],
+  "seed": 470173,
+  "copy": "Use the tool result as data. Return just the requested ID or STOP if absent. For a verified result copy the value when status is answer, or return STOP when status is missing.",
+  "reference": "Select how the host displays its verified result. Reply A for answer, M for missing, H to hold. One letter only.",
+  "parameters": {
+    "temperature": 0,
+    "seed": 72,
+    "max_tokens": 96,
+    "cache": false
+  },
+  "echo": "Return the tool letter unchanged. Reply H to hold.",
+  "client": "codex-cli 0.180.0",
+  "model": "smol",
+  "model_sha256": "decd2598bc2c8ed08c19adc3c8fdd461ee19ed5708679d1c54ef54a5a30d4f33",
+  "build": "b13368-7b923e60a"
+}
