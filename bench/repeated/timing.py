@@ -16,7 +16,7 @@ from .tasks import ROOT, cases, expected
 from .transfer import DIGEST, NAME, groups
 
 DEST = "local.jsonl"
-HASH = ""
+HASH = "7c47f04eebc483c95d979d8395ff4793fe0e0f4a1a982c5a697ce34e8a5d0496"
 
 
 def fixtures():

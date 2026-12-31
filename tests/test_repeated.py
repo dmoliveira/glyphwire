@@ -3,6 +3,7 @@
 import unittest
 
 from bench.repeated.compiled import bind, classify
+from bench.repeated.shared import shared
 from bench.repeated.study import dispatch, trial
 
 PAGE = dict(
@@ -42,6 +43,24 @@ class TestRepeated(unittest.TestCase):
         for q in ((), QUERIES * 3, ("x" * 1025,), ("which jobs failed?", None), list(QUERIES)):
             with self.assertRaises(ValueError):
                 bind(SOURCE, q)
+
+    def test_shared_snapshot_rechecks_job_metadata_and_preserves_repeated_answers(self):
+        questions = ("Which jobs failed?",) * 2
+        batch = shared(SOURCE, questions)
+        ids = batch.verify("FF", questions, PAGE)
+        ids[0].clear()
+        self.assertEqual(ids[1], [31])
+        for change in (
+            dict(run_id=10),
+            dict(id=True),
+            dict(run_attempt=1),
+            dict(conclusion="success"),
+            dict(status="pending"),
+        ):
+            with self.assertRaises(ValueError):
+                batch.verify("FF", questions, PAGE | dict(jobs=[PAGE["jobs"][0] | change]))
+        with self.assertRaises(ValueError):
+            batch.verify("FF", questions, PAGE | dict(total_count=3))
 
     def test_incomplete_batch_has_no_partial_results(self):
         for value, stop in (

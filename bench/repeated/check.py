@@ -6,6 +6,7 @@ from itertools import product
 from bench.read_challenge import challenges
 
 from .compiled import PREDICATES, PREFIXES, SYMBOL, bind, classify
+from .shared import shared
 from .tasks import cases, expected
 
 # Deliberate shift. Include supported combinations absent from the original workload
@@ -140,9 +141,23 @@ def batches(method=bind):
                 reject(batch, vector, qs, bad)
                 counts["page"] += 1
         yield qs, batch
-    print("batches", dict(counts))
+    if counts != dict(
+        returned=487,
+        empty=366,
+        available=504,
+        unsupported=180,
+        held_valid=17,
+        unavailable=36,
+        substitution=3600,
+        framing=720,
+        question=180,
+        page=504,
+    ):
+        raise ValueError("coverage or control count changed")
+    print(method.__name__, dict(counts))
 
 
 if __name__ == "__main__":
     wording()
-    list(batches())
+    for implementation in (bind, shared):
+        list(batches(implementation))
