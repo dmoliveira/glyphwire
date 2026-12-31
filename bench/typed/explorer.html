@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Glyphwire · Typed requests</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f3ef;color:#142b35;font:16px/1.5 system-ui,sans-serif}
+main{max-width:1080px;margin:auto;padding:36px 28px 60px}header,.row,nav{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+header{padding-bottom:18px;border-bottom:1px solid #b9c6c5}.tag,small{font:700 12px/1.5 ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase}
+.tag{color:#136c64}h1{font-size:clamp(34px,5vw,54px);letter-spacing:-.05em;line-height:1.08;margin:32px 0 12px}h2{font-size:24px;line-height:1.25;letter-spacing:-.03em;margin:10px 0}
+p{max-width:75ch;margin:10px 0 20px;color:#435c64}
+button,select{font:inherit;color:inherit;border:1px solid #a9bdbd;border-radius:7px;background:white;padding:7px 12px;cursor:pointer;max-width:100%}
+button:hover,select:hover{background:#d9f0e8}select{font-weight:600}label{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+section{padding:24px;background:white;border-radius:14px;border:1px solid #dce3e0;margin:18px 0}
+#plot{background:#132b36;color:#fff}.bars{display:grid;grid-template-columns:1fr 1fr 1fr;gap:28px}
+#plot small{color:#bddad8}.meter{height:10px;border-radius:4px;background:#2a4854;overflow:hidden}
+.meter div{background:#76ddbb;height:100%}.metric:nth-child(2) .meter div{background:#93bfff}.metric:nth-child(3) .meter div{background:#f9be7b}
+.metric .row{margin:13px 0 5px;font-size:15px;gap:4px}.note{font-size:14px;color:#546c74}
+#plot p{color:#c8d8da;margin:22px 0 0}.metric b,td{font-variant-numeric:tabular-nums}
+#question{margin:20px 0 8px;font-size:clamp(20px,3vw,29px);overflow-wrap:anywhere}#info{color:#38555d}
+table{width:100%;border-collapse:collapse;text-align:left;margin:16px 0}th,td{border-top:1px solid #d9e2df;padding:12px 8px;vertical-align:top}
+th{font-size:13px;font-weight:600;color:#46616b}td:first-child{font-weight:650}
+.ok{color:#106449}.bad{color:#984922}code{font:15px/1.5 ui-monospace,monospace}
+#result{white-space:pre-wrap;overflow-wrap:anywhere;display:block;background:#f0f5f3;padding:14px;border-radius:8px}
+#run{font-size:13px;color:#50646b}nav{gap:8px}footer{margin:25px 0}strong{font-weight:650}
+@media(max-width:750px){main{padding:18px 13px}section{padding:16px}.bars{grid-template-columns:1fr;gap:20px}
+table,tbody,tr,td{display:block}thead{display:none}tr{padding:8px 0;border-top:1px solid #d7e1dc}
+td{border:0;padding:3px 0;text-align:right}td:before{content:attr(data-label);float:left;color:#546c74;font-size:14px}
+td:first-child{text-align:left;padding-bottom:6px}td:first-child:before{content:""}#run{overflow-wrap:anywhere}}
+</style>
+<main>
+<header><strong class="tag">◧ Glyphwire / Research</strong>
+<label>Model <select id="model"><option value="coder">Qwen2.5 Coder 1.5B</option><option value="smol">SmolLM2 1.7B</option></select></label></header>
+<h1>Can two letters replace two words?</h1>
+<p>The model can propose <code>List Failed</code> or <code>LF</code>. A third method retries a rejected code in words. Only a verified request and matching result can reach the caller.</p>
+<section id="plot">
+<div class="bars" id="bars"></div>
+<p id="budget" class="note"></p>
+</section>
+<section>
+<div class="row"><h2>Inspect a request</h2>
+<label>Show <select id="filter">
+<option value="all">All attempts</option><option value="lost">Words right, initials wrong</option><option value="gain">Initials right, words wrong</option>
+<option value="fix">Retry fixed the proposal</option><option value="held">Correct but held</option><option value="released">Verified answer returned</option>
+<option value="outside">Should hold</option></select></label></div>
+<nav><button id="prev" aria-label="Previous request">← Previous</button><span id="position" aria-live="polite"></span><button id="next" aria-label="Next request">Next →</button></nav>
+<div id="detail">
+<h2 id="question"></h2>
+<div id="info"></div>
+<table><thead><tr><th>Method</th><th>Actual reply</th><th>Correct?</th><th>Delivery</th><th>Tokens</th><th>Time</th></tr></thead><tbody id="attempts"></tbody></table>
+<small>Verified answer</small><code id="result"></code><p id="run"></p>
+</div>
+</section>
+<footer class="note">120 generated requests · 90 distinct phrasings · two execution orders. The charts cover all 240 attempts per method for the selected model. Each tool decision concerns a public GitHub Actions workflow. Empty lists and zero counts are valid results. Times include local model calls, checking and retries, excluding startup. No external actions or live model calls occur in this report.</footer>
+</main>
+<script type="application/json" id="records">__OBSERVATIONS__</script>
+<script>
+const $=id=>document.getElementById(id), data=JSON.parse($('records').textContent)
+const names={words:'Words', initials:'Initials', retry:'With retry'}
+const keys=Object.keys(names)
+const elem=(tag,text,cls='')=>{const el=document.createElement(tag); el.textContent=text;el.className=cls;return el}
+const fmt=n=>n.toLocaleString('en-US')
+let subset=[],current=0
+function charts(rows){
+  $('bars').replaceChildren()
+  for(const [title,field,den] of [['Total tokens','tokens',0],['Correct proposals','correct',rows.length],['Verified answers','release',rows.filter(r=>r.answerable).length]]){
+    const m=elem('div','','metric'), totals=keys.map(k=>rows.reduce((s,r)=>s+Number(r.arms[k][field]),0))
+    m.append(elem('small',title+(den?' / '+den:'')))
+    keys.forEach((k,i)=>{
+      const row=elem('div','','row'), track=elem('div','','meter'),bar=elem('div','')
+      row.append(elem('span',names[k]),elem('b',fmt(totals[i])))
+      bar.style.width=(100*totals[i]/(den||Math.max(...totals)))+'%'
+      track.append(bar);m.append(row,track)
+    })
+    $('bars').append(m)
+  }
+  const total=rows.reduce((s,r)=>s+r.arms.words.tokens,0)
+  const input=rows.reduce((s,r)=>s+r.arms.words.input,0)
+  const extra=rows.filter(r=>r.arms.retry.turns===2).length
+  $('budget').textContent='Input accounted for '+(100*input/total).toFixed(1)+'% of the words baseline. The retry method needed a second model call on '+extra+' of '+rows.length+' attempts.'
+}
+function render(){
+  const r=subset[current]
+  $('prev').disabled=$('next').disabled=subset.length<2
+  $('detail').hidden=!r
+  $('position').textContent=r?(current+1)+' of '+subset.length:'No matching attempts'
+  if(!r)return
+  $('question').textContent=r.question
+  $('info').textContent='Expected '+r.target+' · Host '+(r.authorized?(r.bound?r.authorized:'data unavailable'):'unrecognized')
+  $('attempts').replaceChildren()
+  for(const key of keys){
+    const a=r.arms[key], row=elem('tr','')
+    const fields=[names[key],a.output,a.correct?'Yes':'No',a.release?'Returned':'Held',fmt(a.tokens),a.ms.toFixed(1)+' ms']
+    fields.forEach((v,i)=>{
+      const cell=elem('td',v,i===2?(a.correct?'ok':'bad'):'')
+      cell.dataset.label=document.querySelectorAll('th')[i].textContent
+      row.append(cell)
+    })
+    $('attempts').append(row)
+  }
+  $('result').textContent=keys.some(k=>r.arms[k].release)?JSON.stringify(r.result):'No method returned a result.'
+  $('run').textContent='Workflow '+r.run+' · request '+r.key+' · sweep '+(r.rep+1)
+}
+function select(){
+ const rows=data[$('model').value]
+ charts(rows)
+ subset=rows.filter(r=>{
+   const {words:w,initials:i,retry:t}=r.arms
+   return {
+     all:true,
+     lost:w.correct&&!i.correct,
+     gain:i.correct&&!w.correct,
+     fix:t.turns===2&&t.correct&&!t.first_correct,
+     held:r.answerable&&keys.some(k=>r.arms[k].correct&&!r.arms[k].release),
+     released:keys.some(k=>r.arms[k].release),
+     outside:r.target==='Hold'
+   }[$('filter').value]
+ })
+ current=0;render()
+}
+$('prev').onclick=()=>{current=(current+subset.length-1)%subset.length;render()}
+$('next').onclick=()=>{current=(current+1)%subset.length;render()}
+$('model').onchange=$('filter').onchange=select
+select()
+</script>
+</html>
