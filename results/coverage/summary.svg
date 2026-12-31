@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 608" role="img" aria-labelledby="t d">
+<title id="t">Can the host read the request, and can the tool send it faster?</title>
+<desc id="d">The host understood 115 of 225 new phrasings. Sending four independent reads in one Codex tool call reduced median client time from 5.10 to 1.38 milliseconds on the fresh workload.</desc>
+<rect width="1060" height="608" rx="20" fill="#101f31"/>
+<g font-family="system-ui, sans-serif" fill="#f5f8fb" font-size="18">
+<text x="42" y="50" fill="#79e5c5" font-weight="700" letter-spacing="2" font-size="15">GLYPHWIRE   /   LANGUAGE AND TOOL COST</text>
+<text x="42" y="102" font-weight="700" font-size="33">Which requests can the host recognize?</text>
+<text x="42" y="145" fill="#b7ccde">225 new questions · 45 sentence patterns · 5 job outcomes</text>
+<path d="M45 171 H1015 M45 362 H1015" stroke="#355168"/>
+<g fill="#2b4158">
+<rect x="296" y="203" width="528" height="18" rx="5"/>
+<rect x="296" y="255" width="528" height="18" rx="5"/>
+<rect x="296" y="307" width="528" height="18" rx="5"/>
+</g>
+<g fill="#79e5c5">
+<rect x="296" y="203" width="457.6" height="18" rx="5"/>
+<rect x="296" y="255" width="352" height="18" rx="5"/>
+</g>
+<g font-weight="600">
+<text x="44" y="219">“All failed jobs” forms</text>
+<text x="44" y="271">“Jobs that failed” forms</text>
+<text x="44" y="323">Free-form requests</text>
+<text x="850" y="219">65 / 75</text>
+<text x="850" y="271">50 / 75</text>
+<text x="850" y="323" fill="#ffca88">0 / 75</text>
+</g>
+<text x="42" y="407" font-size="25" font-weight="700">Codex MCP · median time for four independent reads</text>
+<text x="44" y="453">Four calls</text>
+<text x="44" y="499">One batch</text>
+<rect x="296" y="437" width="528" height="18" rx="5" fill="#9cbfff"/>
+<rect x="296" y="483" width="142.8" height="18" rx="5" fill="#79e5c5"/>
+<text x="850" y="453" font-weight="600">5.10 ms</text>
+<text x="850" y="499" font-weight="600">1.38 ms</text>
+<text x="44" y="549" fill="#b7ccde">Fresh workload · 150 paired batches · identical lists and holds</text>
+<text x="44" y="579" fill="#b7ccde">Local client and tool only. Excludes startup and model inference.</text>
+</g></svg>

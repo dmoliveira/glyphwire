@@ -20,7 +20,7 @@ from .server import TOOL
 from .study import OUT, samples
 
 NAME = "transport.jsonl"
-DIGEST = ""
+DIGEST = "9bc50e3b8b89c50494e45e02e848dff68b650baa967fa814edbd1b95d22dc6f7"
 
 
 def fixtures():
