@@ -15,7 +15,7 @@ from .tasks import ROOT, STATES, expected, recognize, release, schedule
 WORDS = (*STATES, "hold")
 LETTERS = tuple("FSCKTH")
 RUNS = Path("runs/repeated")
-HASHES = {}
+HASHES = {"coder": "3d492c906b59bdbd560ba72ca6975e035059a3d7ef637b191bb89224dc087b0f"}
 
 
 def request(questions, letters):
