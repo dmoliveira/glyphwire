@@ -202,7 +202,14 @@ def run(model, path):
 
 
 def replay(path):
-    rows = [json.loads(s) for s in path.read_bytes().splitlines()]
+    raw = path.read_bytes()
+    hashes = {
+        "coder": "a4e80e278f3a5d97982d9c17c43aa7dc5c876dfd574cd4601cc464da435f719a",
+        "smol": "26bddab420c42e3045b3fd14ec27d451be448a38519fc8dc1e66075688c1c139",
+    }
+    if path.parent == ROOT and hashlib.sha256(raw).hexdigest() != hashes[path.stem]:
+        raise ValueError("archived observations changed")
+    rows = [json.loads(s) for s in raw.splitlines()]
     for row, (rep, pos, arm, case) in zip(rows, schedule(), strict=True):
         key, text, pages, expected = case
         _, _, codes, available = prepare(text, pages, arm)
