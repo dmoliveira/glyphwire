@@ -13,6 +13,10 @@ Glyphwire helps coding agents use fewer tokens on **checked, read-only tasks**. 
 
 **[Explore the new study](https://dmoliveira.github.io/glyphwire/accuracy/)** · [Install for your agent](https://dmoliveira.github.io/glyphwire/install/) · [12 slides](docs/accuracy/glyphwire-accuracy.pdf) · [Share chart](docs/accuracy/job-ids.png) · [LinkedIn draft](docs/accuracy/linkedin.txt) · [Reproduce](docs/accuracy/reproduce.md) · [Release notes](CHANGELOG.md)
 
+## 🧪 Research branch · Can smaller test logs speed up repairs?
+
+[Explore the paired SQL repairs](results/agents/README.md). GPT-6 Luna and GPT-6.1 Terra passed all 32 sessions on eight issues. Compact reports saved **30.0% of total tokens**. Only 7 of 16 pairs finished faster, and uncached input grew 14.1%. The separate follow-up tests whether sending the exact path and SQL avoids wasted file lookups. This experiment leaves the released package unchanged.
+
 ## 🔎 The model saw `N`. It answered `STOP`.
 
 A model changed a valid job ID to “no match” twice. We kept the verified value in the application and tested three ways to finish the read. Display it directly, check a copy, or let the model signal `A` for answer, `M` for verified absence or `H` to hold. The host checks that signal before showing its own result. A mismatch holds the answer.
