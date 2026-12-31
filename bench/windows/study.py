@@ -23,13 +23,12 @@ OUT = Path("results/windows")
 NAME = "observations.jsonl"
 
 
-def git(*args):
-    return subprocess.check_output(["git", "--no-replace-objects", *args]).decode()
+def collect(repo=Path("."), tip=TIP, windows=WINDOWS):
+    def git(*args):
+        return subprocess.check_output(["git", "--no-replace-objects", *args], cwd=repo).decode()
 
-
-def collect():
-    refs = git("rev-list", "--first-parent", "-121", TIP).splitlines()[::-1]
-    if len(refs) != WINDOWS * WIDTH + 1:
+    refs = git("rev-list", "--first-parent", f"-{windows * WIDTH + 1}", tip).splitlines()[::-1]
+    if len(refs) != windows * WIDTH + 1:
         raise ValueError("full Git history required")
 
     def names(*args):
@@ -42,7 +41,7 @@ def collect():
         )
 
     tasks = []
-    for i in range(0, WINDOWS * WIDTH, WIDTH):
+    for i in range(0, windows * WIDTH, WIDTH):
         base, *tips = refs[i : i + WIDTH + 1]
         tasks.extend(
             [
@@ -65,7 +64,9 @@ def schedule():
                 yield dict(key=key, rep=rep, pos=pos, arm=arm)
 
 
-def reads(arm):
+def reads(arm, key):
+    if arm == "fixed":
+        return ["plain" if KINDS[key % len(KINDS)] == "activity" else "bitmap"]
     return range(WIDTH) if arm == "one" else [arm]
 
 
@@ -76,7 +77,7 @@ def digest(replies):
 def measure(invoke, key, arm, expected):
     replies, decoded = [], []
     start = perf_counter_ns()
-    for mode in reads(arm):
+    for mode in reads(arm, key):
         reply = invoke("gw", TOOL, key=key, read=mode)
         replies.append(reply)
         decoded.extend(decode(reply, key, mode if arm == "one" else None))
@@ -86,14 +87,14 @@ def measure(invoke, key, arm, expected):
     return dict(ns=elapsed, sha256=digest(replies))
 
 
-def run(path):
-    tasks = collect()
+def run(path, tasks, sequence=schedule, arms=ARMS):
     with TemporaryDirectory(prefix="glyphwire-history-") as tmp:
         root = Path(tmp).resolve()
         home, project = root / "home", root / "project"
         home.mkdir()
         project.mkdir()
         env = isolated(home)
+        Path(env["CODEX_HOME"]).mkdir()
         data = root / "tasks.jsonl"
         data.write_text("".join(dump(rows) + "\n" for rows in tasks))
         command = [
@@ -107,10 +108,10 @@ def run(path):
         ).strip()
         print(version, digest(tasks), flush=True)
         with connected(project, env, {"gw": (command, TOOL)}) as (_, invoke):
-            for arm in ARMS:
+            for arm in arms:
                 measure(invoke, 0, arm, tasks[0])
             with path.open("x", buffering=1) as out:
-                for n, trial in enumerate(schedule(), 1):
+                for n, trial in enumerate(sequence(), 1):
                     key = trial["key"]
                     row = trial | measure(invoke, key, trial["arm"], tasks[key])
                     out.write(dump(row) + "\n")
@@ -123,4 +124,4 @@ if __name__ == "__main__":
     parser.add_argument("directory", type=Path)
     args = parser.parse_args()
     args.directory.mkdir(parents=True, exist_ok=True)
-    run(args.directory / NAME)
+    run(args.directory / NAME, collect())

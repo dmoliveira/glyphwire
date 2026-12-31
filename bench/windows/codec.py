@@ -5,21 +5,24 @@ from glyphwire._json import dump, load
 WIDTH = 8
 
 
-def candidates(key, rows):
-    """A null repeats the previous list. Group paths sharing a membership bitmap."""
+def bitmap(key, rows):
     masks = {}
-    adjacent = []
     for i, names in enumerate(rows):
-        adjacent.append(None if i and names == rows[i - 1] else names)
         for path in names:
             masks[path] = masks.get(path, 0) | (1 << i)
     groups = {}
     for path in sorted(masks):
         groups.setdefault(masks[path], []).append(path)
+    return dump([key, "b", list(groups.items())])
+
+
+def candidates(key, rows):
+    """A null repeats the previous list. Group paths sharing a membership bitmap."""
+    adjacent = [None if i and names == rows[i - 1] else names for i, names in enumerate(rows)]
     return {
         "plain": dump([key, rows]),
         "repeat": dump([key, "r", adjacent]),
-        "bitmap": dump([key, "b", list(groups.items())]),
+        "bitmap": bitmap(key, rows),
     }
 
 

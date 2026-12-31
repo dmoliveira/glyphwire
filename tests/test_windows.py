@@ -85,3 +85,19 @@ class Windows(unittest.TestCase):
         self.assertEqual(len({(r["rep"], r["arm"], r["key"]) for r in trials}), len(trials))
         for a, b in zip(trials, reversed(trials), strict=True):
             self.assertEqual(a | dict(rep=1 - a["rep"], pos=len(ARMS) - 1 - a["pos"]), b)
+
+    def test_transfer_balanced(self):
+        from collections import Counter
+
+        from bench.windows import transfer
+        from bench.windows.study import reads
+
+        counts = Counter((r["key"], r["arm"], r["pos"]) for r in transfer.schedule())
+        self.assertEqual(set(counts.values()), {4})
+        self.assertEqual(len(counts), (WINDOWS + transfer.EXTRA) * len(KINDS) * 9)
+        self.assertEqual([reads("fixed", k)[0] for k in range(3)], ["bitmap", "bitmap", "plain"])
+        rows = [["a"]] * 8
+        reply = call(
+            ([rows], None), "tools/call", dict(name=TOOL, arguments=dict(key=0, read="bitmap"))
+        )
+        self.assertEqual(decode(reply["content"][0]["text"], 0), rows)

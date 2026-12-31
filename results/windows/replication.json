@@ -1,0 +1,706 @@
+{
+  "glyphwire/inventory": {
+    "controls": {
+      "o200k_base": {
+        "plain": 318454,
+        "repeat": 289775,
+        "bitmap": 42163,
+        "one": 318994,
+        "last": 41725
+      },
+      "cl100k_base": {
+        "plain": 311092,
+        "repeat": 283088,
+        "bitmap": 41214,
+        "one": 311632,
+        "last": 40765
+      }
+    },
+    "arms": {
+      "plain": {
+        "calls": 180,
+        "lists": 1440,
+        "formats": {
+          "plain": 15
+        },
+        "ms": 2652.467,
+        "percentiles_ms": [
+          6.423,
+          65.928,
+          96.719
+        ],
+        "request": [
+          225,
+          225
+        ],
+        "response": [
+          318454,
+          311092
+        ],
+        "payload": [
+          318679,
+          311317
+        ]
+      },
+      "bytes": {
+        "calls": 180,
+        "lists": 1440,
+        "formats": {
+          "bitmap": 15
+        },
+        "ms": 1718.756,
+        "percentiles_ms": [
+          4.292,
+          39.729,
+          92.172
+        ],
+        "request": [
+          225,
+          225
+        ],
+        "response": [
+          42163,
+          41214
+        ],
+        "payload": [
+          42388,
+          41439
+        ],
+        "token_savings": [
+          86.699,
+          86.689
+        ],
+        "time_saving": 35.202,
+        "ci": [
+          16.028,
+          51.424
+        ],
+        "faster": 126,
+        "qualified": true
+      },
+      "fixed": {
+        "calls": 180,
+        "lists": 1440,
+        "formats": {
+          "bitmap": 15
+        },
+        "ms": 1091.396,
+        "percentiles_ms": [
+          2.928,
+          22.869,
+          46.451
+        ],
+        "request": [
+          225,
+          225
+        ],
+        "response": [
+          42163,
+          41214
+        ],
+        "payload": [
+          42388,
+          41439
+        ],
+        "token_savings": [
+          86.699,
+          86.689
+        ],
+        "time_saving": 58.854,
+        "ci": [
+          45.654,
+          67.537
+        ],
+        "faster": 150,
+        "qualified": true
+      }
+    }
+  },
+  "glyphwire/review": {
+    "controls": {
+      "o200k_base": {
+        "plain": 30900,
+        "repeat": 28965,
+        "bitmap": 6708,
+        "one": 31440,
+        "last": 6247
+      },
+      "cl100k_base": {
+        "plain": 30232,
+        "repeat": 28325,
+        "bitmap": 6601,
+        "one": 30859,
+        "last": 6127
+      }
+    },
+    "arms": {
+      "plain": {
+        "calls": 180,
+        "lists": 1440,
+        "formats": {
+          "plain": 15
+        },
+        "ms": 891.221,
+        "percentiles_ms": [
+          1.93,
+          22.999,
+          33.308
+        ],
+        "request": [
+          225,
+          225
+        ],
+        "response": [
+          30900,
+          30232
+        ],
+        "payload": [
+          31125,
+          30457
+        ]
+      },
+      "bytes": {
+        "calls": 180,
+        "lists": 1440,
+        "formats": {
+          "bitmap": 15
+        },
+        "ms": 931.551,
+        "percentiles_ms": [
+          1.783,
+          19.332,
+          82.802
+        ],
+        "request": [
+          225,
+          225
+        ],
+        "response": [
+          6708,
+          6601
+        ],
+        "payload": [
+          6933,
+          6826
+        ],
+        "token_savings": [
+          77.725,
+          77.588
+        ],
+        "time_saving": -4.525,
+        "ci": [
+          -48.269,
+          25.205
+        ],
+        "faster": 96,
+        "qualified": false
+      },
+      "fixed": {
+        "calls": 180,
+        "lists": 1440,
+        "formats": {
+          "bitmap": 15
+        },
+        "ms": 832.169,
+        "percentiles_ms": [
+          1.665,
+          15.824,
+          45.959
+        ],
+        "request": [
+          225,
+          225
+        ],
+        "response": [
+          6708,
+          6601
+        ],
+        "payload": [
+          6933,
+          6826
+        ],
+        "token_savings": [
+          77.725,
+          77.588
+        ],
+        "time_saving": 6.626,
+        "ci": [
+          -28.389,
+          31.318
+        ],
+        "faster": 109,
+        "qualified": false
+      }
+    }
+  },
+  "glyphwire/activity": {
+    "controls": {
+      "o200k_base": {
+        "plain": 7564,
+        "repeat": 7594,
+        "bitmap": 6992,
+        "one": 8104,
+        "last": 844
+      },
+      "cl100k_base": {
+        "plain": 7321,
+        "repeat": 7351,
+        "bitmap": 6885,
+        "one": 7963,
+        "last": 834
+      }
+    },
+    "arms": {
+      "plain": {
+        "calls": 180,
+        "lists": 1440,
+        "formats": {
+          "plain": 15
+        },
+        "ms": 887.418,
+        "percentiles_ms": [
+          1.456,
+          23.269,
+          45.687
+        ],
+        "request": [
+          225,
+          225
+        ],
+        "response": [
+          7564,
+          7321
+        ],
+        "payload": [
+          7789,
+          7546
+        ]
+      },
+      "bytes": {
+        "calls": 180,
+        "lists": 1440,
+        "formats": {
+          "plain": 1,
+          "bitmap": 14
+        },
+        "ms": 877.063,
+        "percentiles_ms": [
+          1.554,
+          19.862,
+          49.983
+        ],
+        "request": [
+          225,
+          225
+        ],
+        "response": [
+          6971,
+          6856
+        ],
+        "payload": [
+          7196,
+          7081
+        ],
+        "token_savings": [
+          7.613,
+          6.162
+        ],
+        "time_saving": 1.167,
+        "ci": [
+          -33.367,
+          27.623
+        ],
+        "faster": 75,
+        "qualified": false
+      },
+      "fixed": {
+        "calls": 180,
+        "lists": 1440,
+        "formats": {
+          "plain": 15
+        },
+        "ms": 819.914,
+        "percentiles_ms": [
+          1.416,
+          20.092,
+          56.289
+        ],
+        "request": [
+          225,
+          225
+        ],
+        "response": [
+          7564,
+          7321
+        ],
+        "payload": [
+          7789,
+          7546
+        ],
+        "token_savings": [
+          0.0,
+          0.0
+        ],
+        "time_saving": 7.607,
+        "ci": [
+          -24.729,
+          33.292
+        ],
+        "faster": 93,
+        "qualified": false
+      }
+    }
+  },
+  "caveman/inventory": {
+    "controls": {
+      "o200k_base": {
+        "plain": 45957,
+        "repeat": 20362,
+        "bitmap": 6622,
+        "one": 46317,
+        "last": 6424
+      },
+      "cl100k_base": {
+        "plain": 46169,
+        "repeat": 20443,
+        "bitmap": 6640,
+        "one": 46529,
+        "last": 6452
+      }
+    },
+    "arms": {
+      "plain": {
+        "calls": 120,
+        "lists": 960,
+        "formats": {
+          "plain": 10
+        },
+        "ms": 806.131,
+        "percentiles_ms": [
+          2.066,
+          33.595,
+          59.288
+        ],
+        "request": [
+          150,
+          150
+        ],
+        "response": [
+          45957,
+          46169
+        ],
+        "payload": [
+          46107,
+          46319
+        ]
+      },
+      "bytes": {
+        "calls": 120,
+        "lists": 960,
+        "formats": {
+          "bitmap": 10
+        },
+        "ms": 661.185,
+        "percentiles_ms": [
+          2.162,
+          23.849,
+          50.221
+        ],
+        "request": [
+          150,
+          150
+        ],
+        "response": [
+          6622,
+          6640
+        ],
+        "payload": [
+          6772,
+          6790
+        ],
+        "token_savings": [
+          85.312,
+          85.341
+        ],
+        "time_saving": 17.98,
+        "ci": [
+          -30.563,
+          43.69
+        ],
+        "faster": 59,
+        "qualified": false
+      },
+      "fixed": {
+        "calls": 120,
+        "lists": 960,
+        "formats": {
+          "bitmap": 10
+        },
+        "ms": 574.334,
+        "percentiles_ms": [
+          1.729,
+          20.155,
+          31.79
+        ],
+        "request": [
+          150,
+          150
+        ],
+        "response": [
+          6622,
+          6640
+        ],
+        "payload": [
+          6772,
+          6790
+        ],
+        "token_savings": [
+          85.312,
+          85.341
+        ],
+        "time_saving": 28.754,
+        "ci": [
+          -8.588,
+          49.741
+        ],
+        "faster": 74,
+        "qualified": false
+      }
+    }
+  },
+  "caveman/review": {
+    "controls": {
+      "o200k_base": {
+        "plain": 6761,
+        "repeat": 5231,
+        "bitmap": 2073,
+        "one": 7121,
+        "last": 1840
+      },
+      "cl100k_base": {
+        "plain": 6722,
+        "repeat": 5209,
+        "bitmap": 2057,
+        "one": 7108,
+        "last": 1840
+      }
+    },
+    "arms": {
+      "plain": {
+        "calls": 120,
+        "lists": 960,
+        "formats": {
+          "plain": 10
+        },
+        "ms": 558.961,
+        "percentiles_ms": [
+          1.313,
+          17.735,
+          36.638
+        ],
+        "request": [
+          150,
+          150
+        ],
+        "response": [
+          6761,
+          6722
+        ],
+        "payload": [
+          6911,
+          6872
+        ]
+      },
+      "bytes": {
+        "calls": 120,
+        "lists": 960,
+        "formats": {
+          "bitmap": 10
+        },
+        "ms": 805.62,
+        "percentiles_ms": [
+          1.506,
+          42.179,
+          54.086
+        ],
+        "request": [
+          150,
+          150
+        ],
+        "response": [
+          2073,
+          2057
+        ],
+        "payload": [
+          2223,
+          2207
+        ],
+        "token_savings": [
+          67.834,
+          67.884
+        ],
+        "time_saving": -44.128,
+        "ci": [
+          -122.487,
+          2.434
+        ],
+        "faster": 51,
+        "qualified": false
+      },
+      "fixed": {
+        "calls": 120,
+        "lists": 960,
+        "formats": {
+          "bitmap": 10
+        },
+        "ms": 621.073,
+        "percentiles_ms": [
+          1.337,
+          23.933,
+          48.565
+        ],
+        "request": [
+          150,
+          150
+        ],
+        "response": [
+          2073,
+          2057
+        ],
+        "payload": [
+          2223,
+          2207
+        ],
+        "token_savings": [
+          67.834,
+          67.884
+        ],
+        "time_saving": -11.112,
+        "ci": [
+          -72.186,
+          29.081
+        ],
+        "faster": 60,
+        "qualified": false
+      }
+    }
+  },
+  "caveman/activity": {
+    "controls": {
+      "o200k_base": {
+        "plain": 2356,
+        "repeat": 2350,
+        "bitmap": 2177,
+        "one": 2718,
+        "last": 738
+      },
+      "cl100k_base": {
+        "plain": 2285,
+        "repeat": 2286,
+        "bitmap": 2161,
+        "one": 2693,
+        "last": 732
+      }
+    },
+    "arms": {
+      "plain": {
+        "calls": 120,
+        "lists": 960,
+        "formats": {
+          "plain": 10
+        },
+        "ms": 532.465,
+        "percentiles_ms": [
+          1.429,
+          18.486,
+          60.545
+        ],
+        "request": [
+          150,
+          150
+        ],
+        "response": [
+          2356,
+          2285
+        ],
+        "payload": [
+          2506,
+          2435
+        ]
+      },
+      "bytes": {
+        "calls": 120,
+        "lists": 960,
+        "formats": {
+          "bitmap": 9,
+          "repeat": 1
+        },
+        "ms": 439.61,
+        "percentiles_ms": [
+          1.432,
+          15.122,
+          37.015
+        ],
+        "request": [
+          150,
+          150
+        ],
+        "response": [
+          2169,
+          2148
+        ],
+        "payload": [
+          2319,
+          2298
+        ],
+        "token_savings": [
+          7.462,
+          5.626
+        ],
+        "time_saving": 17.439,
+        "ci": [
+          -2.684,
+          34.004
+        ],
+        "faster": 62,
+        "qualified": false
+      },
+      "fixed": {
+        "calls": 120,
+        "lists": 960,
+        "formats": {
+          "plain": 10
+        },
+        "ms": 498.75,
+        "percentiles_ms": [
+          1.459,
+          18.787,
+          31.991
+        ],
+        "request": [
+          150,
+          150
+        ],
+        "response": [
+          2356,
+          2285
+        ],
+        "payload": [
+          2506,
+          2435
+        ],
+        "token_savings": [
+          0.0,
+          0.0
+        ],
+        "time_saving": 6.332,
+        "ci": [
+          -57.121,
+          40.137
+        ],
+        "faster": 54,
+        "qualified": false
+      }
+    }
+  }
+}

@@ -4,7 +4,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from bench.windows.codec import WIDTH, choose  # noqa: E402
+from bench.windows.codec import WIDTH, bitmap, choose  # noqa: E402
 from glyphwire._json import dump, load  # noqa: E402
 from glyphwire._stdio import serve_tool  # noqa: E402
 
@@ -32,7 +32,7 @@ def call(context, method, params):
                 read={
                     "oneOf": [
                         {"type": "integer", "minimum": 0, "maximum": WIDTH - 1},
-                        {"type": "string", "enum": list(MODES)},
+                        {"type": "string", "enum": [*MODES, "bitmap"]},
                     ]
                 },
             ),
@@ -57,6 +57,8 @@ def call(context, method, params):
     rows = registry[key]
     if type(mode) is int and 0 <= mode < WIDTH:
         text = dump([key, mode, rows[mode]])
+    elif mode == "bitmap":
+        text = bitmap(key, rows)
     else:
         text = choose(key, rows, mode, tokenizer)
     return {"content": [{"type": "text", "text": text}]}
