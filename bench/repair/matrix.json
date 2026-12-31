@@ -1,0 +1,8 @@
+{
+  "candidates": ["x < 3", "x <= 3", "x == 3"],
+  "tests": [
+    {"evidence": [3, true, false], "current_pass": false, "passes": [false, true, true]},
+    {"evidence": [2, true, true], "current_pass": true, "passes": [true, true, false]},
+    {"evidence": [4, false, false], "current_pass": true, "passes": [true, true, true]}
+  ]
+}
