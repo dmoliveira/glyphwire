@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glyphwire • How much evidence fits in one tool reply?</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f5f5;color:#172f41;font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1190px;margin:auto;padding:36px 28px}
+header,.flex,.nums{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{color:#08695f;font-weight:740;font-size:13px;letter-spacing:.12em}
+h1{font-size:clamp(2.1rem,4.6vw,3.4rem);letter-spacing:-.04em;line-height:1.1;margin:24px 0 12px}
+p{color:#465e72;margin:10px 0;max-width:92ch}
+h2{font-size:23px;margin:0;letter-spacing:-.02em}
+nav{margin:28px 0 14px;display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between}
+select{border:1px solid #97a8b6;padding:7px 10px;border-radius:8px;font:inherit;background:white;color:inherit}
+label{font-size:15px;font-weight:600}article,section{background:white;border:1px solid #d5dee4;border-radius:18px;padding:24px}
+section{margin-top:22px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.chart{margin:18px 0}.track{height:15px;background:#edf1f4;border-radius:5px;overflow:hidden;margin:5px 0}
+.bar{height:100%;transition:width .2s ease}.filtered{background:#526d82}.bits{background:#466bbe}.adaptive{background:#078574}
+small,.small,footer{font-size:14px;color:#536b7d}
+footer{margin:26px 0}output{display:block;margin-top:12px;color:#00685d;font-weight:650}
+.hint{background:#edf7f5;color:#14554f;padding:12px 16px;border-radius:10px;max-width:none}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:9px 5px;border-bottom:1px solid #dce4e8;overflow-wrap:anywhere}
+td:first-child{width:46%}td:not(:first-child){white-space:nowrap}
+.wrong{background:#ffebd8;color:#90240d}
+.prior{color:#135e5d;font-weight:650}.scroll{overflow:auto}
+summary{font-weight:620;cursor:pointer}details{margin-top:16px}
+pre{padding:16px;background:#f2f5f8;white-space:pre-wrap;overflow-wrap:anywhere;max-height:21rem;overflow:auto;border-radius:10px;font-size:14px}
+@media(max-width:790px){main{padding:25px 14px}.grid{grid-template-columns:1fr}article,section{padding:16px}label,table{font-size:13px}td,th{padding:8px 3px}td:first-child{width:34%}select{padding:6px}.nums{gap:6px}}
+</style>
+<main>
+<header><span>GLYPHWIRE / MODEL LAB</span><span>60 RUNS · 80 COMMITS · 2 MODELS</span></header>
+<h1>What can a Git tool safely leave out?</h1>
+<p>We tested three ways to describe the same six files across eight commits. The adaptive tool sends commit numbers and adds a separate first-difference column when the history requires it.</p>
+<nav>
+<label>Review base <select id="cohort"><option value="all">All ten windows</option><option value="immediate">Immediate parent</option><option value="earlier">Four commits earlier</option></select></label>
+<label>Compare <select id="metric"><option value="tokens">Total model tokens</option><option value="seconds">Elapsed seconds</option><option value="output">Output tokens</option><option value="paths">Correct path answers</option></select></label>
+</nav>
+<div class="grid" id="charts"></div>
+<section>
+<div class="flex"><h2>Inspect the evidence</h2><label>Window <select id="window"></select></label><label>Tool format <select id="format"></select></label></div>
+<p class="hint" id="hint"></p>
+<p class="small">Each answer gives the first step different from the base, number of touches, and last touch. Zero means no match. Orange marks a model error.</p>
+<div class="scroll"><table><thead><tr><th>Requested path</th><th>Git</th><th>Luna</th><th>Terra</th></tr></thead><tbody id="answers"></tbody></table></div>
+<p id="detail" class="small"></p>
+<details open><summary>Exact tool reply</summary><pre id="tool"></pre></details>
+<details><summary>Prompt and final answers</summary><pre id="question"></pre></details>
+</section>
+<footer>Public Caveman Git history · Isolated read-only Codex threads · One trial per model, task and format. Timing includes tool preparation and model calls. Startup, initial Git reads and independent checks are excluded. Ten windows are a pilot sample.</footer>
+</main>
+<script>
+const data=__DATA__, by=id=>document.getElementById(id)
+const arms={filtered:"Filtered paths",bits:"Eight-bit strings",adaptive:"Adaptive steps"},models=Object.keys(data.models)
+const cohort=by('cohort'),metric=by('metric'),key=by('window'),format=by('format')
+function charts(){
+ const field=metric.value,group=cohort.value
+ const val=r=>field==='tokens'?r.input+r.output:r[field]
+ const max=Math.max(...models.flatMap(m=>Object.values(data.models[m]).map(rows=>val(rows[group]))))
+ by('charts').replaceChildren()
+ for(const [i,m] of models.entries()){
+  const card=document.createElement('article'),rows=data.models[m]
+  card.innerHTML='<h2>'+['GPT-6 Luna','GPT-6.1 Terra'][i]+'</h2>'
+  for(const [arm,label] of Object.entries(arms)){
+   const r=rows[arm][group],v=val(r)
+   const text=field==='seconds'?v.toFixed(2)+' s':field==='paths'?v+'/'+(r.n*6):v.toLocaleString("en-US")
+   card.innerHTML+='<div class="chart"><div class="nums"><b>'+label+'</b><span>'+text+'</span></div><div class="track"><div class="bar '+arm+'" style="width:'+100*v/max+'%"></div></div><small>'+r.input.toLocaleString('en-US')+' in + '+r.output.toLocaleString('en-US')+' out · '+r.seconds.toFixed(1)+' s · '+r.exact+'/'+r.n+' exact</small></div>'
+  }
+  const base=val(rows.filtered[group]),end=val(rows.adaptive[group])
+  const diff=field==='paths'?(end-base)+' net correct paths':(100*Math.abs(1-end/base)).toFixed(1)+'% '+(end<=base?'lower':'higher')
+  card.innerHTML+='<output>Adaptive vs. filtered · '+diff+'</output>'
+  by('charts').append(card)
+ }
+}
+for(const [a,label] of Object.entries(arms))format.add(new Option(label,a))
+format.value='adaptive'
+function show(){
+ const row=data.answers[key.value],runs=models.map(m=>data.trials.find(r=>r.model===m&&r.task_id==key.value&&r.arm===format.value))
+ by('hint').textContent=row.variant==='separate'?'Earlier base. A file can differ at step 1 even with no touches in this window. The adaptive reply keeps the first differences.':'Immediate base. For every requested file the first touch equals the first difference. The adaptive reply can omit the repeated values.'
+ by('answers').replaceChildren()
+ row.paths.forEach((p,i)=>{
+  const tr=by('answers').insertRow()
+  tr.insertCell().textContent=p
+  const ref=tr.insertCell()
+  ref.textContent=row.expected[i].join(' · ')
+  if(row.expected[i][0]&&!row.expected[i][1])ref.className='prior'
+  for(const r of runs){
+   const cell=tr.insertCell()
+   let value
+   try{value=JSON.parse(r.reply)[i]}catch{}
+   cell.textContent=Array.isArray(value)?value.join(' · '):'Invalid'
+   if(JSON.stringify(value)!==JSON.stringify(row.expected[i]))cell.className='wrong'
+  }
+ })
+ by('detail').textContent=runs.map((r,i)=>['Luna','Terra'][i]+' used '+r.steps.reduce((n,s)=>n+s[0],r.output)+' tokens in '+r.seconds.toFixed(2)+' s').join('   /   ')
+ by('tool').textContent=row.evidence[format.value]
+ by('question').textContent=data.prompt+JSON.stringify(row.paths)+'\n\n'+runs.map(r=>r.model+'\n'+r.reply).join('\n\n')
+}
+function selectGroup(){
+ key.replaceChildren()
+ for(const w of Object.keys(data.answers))if(cohort.value==='all'||(w%2?'earlier':'immediate')===cohort.value)key.add(new Option(w,w))
+ if(cohort.value==='all')key.value='1'
+ charts()
+ show()
+}
+cohort.onchange=selectGroup
+metric.onchange=charts
+key.onchange=format.onchange=show
+selectGroup()
+</script>
+</html>
