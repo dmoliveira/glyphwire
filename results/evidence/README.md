@@ -1,0 +1,11 @@
+# Do shorter Git tool replies help Luna and Terra?
+
+## Protocol before model scoring
+
+Codex CLI 0.180.0, GPT-6 Luna and GPT-6.1 Terra, low effort, ephemeral isolated threads, one read-only dynamic tool. Use six disjoint Glyphwire windows from the [prior Git experiment](../windows/README.md), numbered 0, 4, 6, 7, 11 and 13 from zero. These cover the largest and smallest cumulative review payloads and four intermediate sizes. This is development data, selected after inspecting path counts and before any scored answers.
+
+Each task has six exact paths in shuffled order. Five represent different histories, preferring repeated changes, and one is an absent near match. For each path ask for the first step where it differs from the common base, the number of individual commits that touched it and the last such commit. Steps are one-based. Zero means no match. Use Git with rename detection off. Require the whole six-row JSON answer in order and one successful tool request. Report per-row accuracy separately. Never repair a reply or give extra credit for correct syntax.
+
+Compare full lists, the same lists restricted to the six requested paths, and pairs of eight-character membership strings in request order. Include all decoding instructions in the tool result. The question is identical across conditions. Run each of the six format permutations once per model and alternate which model runs first. No answer retries. Record infrastructure failures separately. Count every reported input and output token including cached input, plus cache reads as a separate column. Time from turn submission through completion including tool preparation, excluding thread setup and initial Git collection. Record extra requests and compare all pairs and joint successes by window. Use the matched evaluator, and 4,000 paired bootstrap draws clustered by window. No inference about edited code or autonomous performance.
+
+A candidate needs no lost tasks or correct rows, no extra model requests, at least 20% total token savings, a lower 95% time saving bound above 10% on all and jointly successful pairs and no more than 5% p95 regression on either model to support a speed claim here. With six windows this is a pilot. Keep stable releases unchanged.
