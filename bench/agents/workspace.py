@@ -12,10 +12,10 @@ FUNCTIONS = set(
 )
 
 
-def authorize(action, a, b, database, source):
+def authorize(action, a, b, database, source, *, tables):
     ok = (
         action == db.SQLITE_SELECT
-        or (action == db.SQLITE_READ and a in {"customers", "orders"})
+        or (action == db.SQLITE_READ and a in tables)
         or (action == db.SQLITE_FUNCTION and b in FUNCTIONS)
     )
     return db.SQLITE_OK if ok else db.SQLITE_DENY
@@ -36,6 +36,22 @@ def query(conn, sql):
         return {"error": str(exc)[:160]}
 
 
+def restrict(conn, tables):
+    conn.execute("PRAGMA temp_store=MEMORY")
+    conn.execute("PRAGMA query_only=ON")
+    for limit, n in [
+        (db.SQLITE_LIMIT_LENGTH, 4096),
+        (db.SQLITE_LIMIT_SQL_LENGTH, 2048),
+        (db.SQLITE_LIMIT_COLUMN, 16),
+        (db.SQLITE_LIMIT_EXPR_DEPTH, 30),
+        (db.SQLITE_LIMIT_COMPOUND_SELECT, 4),
+        (db.SQLITE_LIMIT_VDBE_OP, 5000),
+        (db.SQLITE_LIMIT_ATTACHED, 0),
+    ]:
+        conn.setlimit(limit, n)
+    conn.set_authorizer(lambda *args: authorize(*args, tables=tables))
+
+
 def check(files, seeds):
     rows = []
     for seed in seeds:
@@ -44,19 +60,7 @@ def check(files, seeds):
             conn.executescript(SCHEMA)
             conn.executemany("INSERT INTO customers VALUES (?,?)", customers)
             conn.executemany("INSERT INTO orders VALUES (?,?,?,?,?)", orders)
-            conn.execute("PRAGMA temp_store=MEMORY")
-            conn.execute("PRAGMA query_only=ON")
-            for limit, n in [
-                (db.SQLITE_LIMIT_LENGTH, 4096),
-                (db.SQLITE_LIMIT_SQL_LENGTH, 2048),
-                (db.SQLITE_LIMIT_COLUMN, 16),
-                (db.SQLITE_LIMIT_EXPR_DEPTH, 30),
-                (db.SQLITE_LIMIT_COMPOUND_SELECT, 4),
-                (db.SQLITE_LIMIT_VDBE_OP, 5000),
-                (db.SQLITE_LIMIT_ATTACHED, 0),
-            ]:
-                conn.setlimit(limit, n)
-            conn.set_authorizer(authorize)
+            restrict(conn, {"customers", "orders"})
             for name, want in expected(customers, orders).items():
                 actual = query(conn, files[f"reports/{name}.sql"])
                 row = dict(fixture=seed, report=name, passed=dump(actual) == dump(want))
@@ -81,8 +85,11 @@ def encode(rows, arm):
 
 class Workspace:
     def __init__(self, task, arm):
-        self.files = project(task)
-        self.target = f"reports/{task}.sql"
+        self.setup(project(task), f"reports/{task}.sql", arm)
+
+    def setup(self, files, target, arm):
+        self.files = files
+        self.target = target
         self.arm = arm
         self.read = set()
         self.written = set()
@@ -110,14 +117,18 @@ class Workspace:
             self.green = False
             return "Saved"
         if name == "run_tests" and not args:
-            rows = check(self.files, PUBLIC)
+            rows = self.tests(False)
             self.green = all(r["passed"] for r in rows)
             if not self.written and not self.green:
                 self.reproduced = True
-            if self.arm == "source":
-                return self.with_source(rows)
-            return encode(rows, self.arm)
+            return self.present(rows)
         return "Invalid arguments or path"
+
+    def tests(self, hidden):
+        return check(self.files, HIDDEN if hidden else PUBLIC)
+
+    def present(self, rows):
+        return self.with_source(rows) if self.arm == "source" else encode(rows, self.arm)
 
     def with_source(self, rows):
         """Include only the current files referenced by failed public checks."""
@@ -130,7 +141,7 @@ class Workspace:
         return dump(payload | {"failing_files": sources}) if sources else dump(payload)
 
     def grade(self):
-        hidden = check(self.files, HIDDEN)
+        hidden = self.tests(True)
         return dict(
             reproduced=self.reproduced,
             read=self.target in self.read,

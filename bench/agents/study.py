@@ -66,6 +66,10 @@ def digest(text):
 
 def trial(client, plan):
     ws = Workspace(plan["task"], plan["arm"])
+    return collect(client, plan, ws, REPORTS[plan["task"]][0])
+
+
+def collect(client, plan, ws, issue):
     actions = []
 
     def respond(name, args):
@@ -75,7 +79,7 @@ def trial(client, plan):
 
     result = client.session(
         plan["model"],
-        "Fix this report. " + REPORTS[plan["task"]][0],
+        "Fix this report. " + issue,
         TOOLS,
         BASE,
         DEV,
