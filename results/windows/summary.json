@@ -1,0 +1,463 @@
+{
+  "inventory": {
+    "controls": {
+      "o200k_base": {
+        "plain": 318454,
+        "repeat": 289775,
+        "bitmap": 42163,
+        "one": 318994,
+        "last": 41725
+      },
+      "cl100k_base": {
+        "plain": 311092,
+        "repeat": 283088,
+        "bitmap": 41214,
+        "one": 311632,
+        "last": 40765
+      }
+    },
+    "arms": {
+      "one": {
+        "calls": 240,
+        "lists": 240,
+        "formats": {
+          "one": 15
+        },
+        "ms": 742.437,
+        "percentiles_ms": [
+          21.332,
+          50.006,
+          76.086
+        ],
+        "request": [
+          1800,
+          1800
+        ],
+        "response": [
+          318994,
+          311632
+        ],
+        "payload": [
+          320794,
+          313432
+        ],
+        "token_savings": [
+          -0.664,
+          -0.679
+        ],
+        "time_saving": -253.414,
+        "ci": [
+          -363.673,
+          -178.198
+        ],
+        "faster": 0,
+        "qualified": false
+      },
+      "plain": {
+        "calls": 30,
+        "lists": 240,
+        "formats": {
+          "plain": 15
+        },
+        "ms": 210.076,
+        "percentiles_ms": [
+          6.171,
+          18.931,
+          23.422
+        ],
+        "request": [
+          225,
+          225
+        ],
+        "response": [
+          318454,
+          311092
+        ],
+        "payload": [
+          318679,
+          311317
+        ]
+      },
+      "bytes": {
+        "calls": 30,
+        "lists": 240,
+        "formats": {
+          "bitmap": 15
+        },
+        "ms": 171.345,
+        "percentiles_ms": [
+          3.962,
+          19.98,
+          28.298
+        ],
+        "request": [
+          225,
+          225
+        ],
+        "response": [
+          42163,
+          41214
+        ],
+        "payload": [
+          42388,
+          41439
+        ],
+        "token_savings": [
+          86.699,
+          86.689
+        ],
+        "time_saving": 18.437,
+        "ci": [
+          -18.486,
+          44.019
+        ],
+        "faster": 26,
+        "qualified": false
+      },
+      "tokens": {
+        "calls": 30,
+        "lists": 240,
+        "formats": {
+          "bitmap": 15
+        },
+        "ms": 530.159,
+        "percentiles_ms": [
+          15.38,
+          32.306,
+          33.925
+        ],
+        "request": [
+          225,
+          225
+        ],
+        "response": [
+          42163,
+          41214
+        ],
+        "payload": [
+          42388,
+          41439
+        ],
+        "token_savings": [
+          86.699,
+          86.689
+        ],
+        "time_saving": -152.365,
+        "ci": [
+          -216.479,
+          -97.99
+        ],
+        "faster": 2,
+        "qualified": false
+      }
+    }
+  },
+  "review": {
+    "controls": {
+      "o200k_base": {
+        "plain": 30900,
+        "repeat": 28965,
+        "bitmap": 6708,
+        "one": 31440,
+        "last": 6247
+      },
+      "cl100k_base": {
+        "plain": 30232,
+        "repeat": 28325,
+        "bitmap": 6601,
+        "one": 30859,
+        "last": 6127
+      }
+    },
+    "arms": {
+      "one": {
+        "calls": 240,
+        "lists": 240,
+        "formats": {
+          "one": 15
+        },
+        "ms": 539.077,
+        "percentiles_ms": [
+          13.799,
+          56.187,
+          97.707
+        ],
+        "request": [
+          1800,
+          1800
+        ],
+        "response": [
+          31440,
+          30859
+        ],
+        "payload": [
+          33240,
+          32659
+        ],
+        "token_savings": [
+          -6.795,
+          -7.23
+        ],
+        "time_saving": -474.28,
+        "ci": [
+          -888.763,
+          -230.179
+        ],
+        "faster": 2,
+        "qualified": false
+      },
+      "plain": {
+        "calls": 30,
+        "lists": 240,
+        "formats": {
+          "plain": 15
+        },
+        "ms": 93.87,
+        "percentiles_ms": [
+          1.658,
+          11.482,
+          23.084
+        ],
+        "request": [
+          225,
+          225
+        ],
+        "response": [
+          30900,
+          30232
+        ],
+        "payload": [
+          31125,
+          30457
+        ]
+      },
+      "bytes": {
+        "calls": 30,
+        "lists": 240,
+        "formats": {
+          "bitmap": 15
+        },
+        "ms": 77.729,
+        "percentiles_ms": [
+          1.718,
+          7.352,
+          13.789
+        ],
+        "request": [
+          225,
+          225
+        ],
+        "response": [
+          6708,
+          6601
+        ],
+        "payload": [
+          6933,
+          6826
+        ],
+        "token_savings": [
+          77.725,
+          77.588
+        ],
+        "time_saving": 17.195,
+        "ci": [
+          -15.57,
+          40.375
+        ],
+        "faster": 14,
+        "qualified": false
+      },
+      "tokens": {
+        "calls": 30,
+        "lists": 240,
+        "formats": {
+          "bitmap": 15
+        },
+        "ms": 130.14,
+        "percentiles_ms": [
+          3.09,
+          10.005,
+          26.378
+        ],
+        "request": [
+          225,
+          225
+        ],
+        "response": [
+          6708,
+          6601
+        ],
+        "payload": [
+          6933,
+          6826
+        ],
+        "token_savings": [
+          77.725,
+          77.588
+        ],
+        "time_saving": -38.639,
+        "ci": [
+          -80.138,
+          -11.151
+        ],
+        "faster": 2,
+        "qualified": false
+      }
+    }
+  },
+  "activity": {
+    "controls": {
+      "o200k_base": {
+        "plain": 7564,
+        "repeat": 7594,
+        "bitmap": 6992,
+        "one": 8104,
+        "last": 844
+      },
+      "cl100k_base": {
+        "plain": 7321,
+        "repeat": 7351,
+        "bitmap": 6885,
+        "one": 7963,
+        "last": 834
+      }
+    },
+    "arms": {
+      "one": {
+        "calls": 240,
+        "lists": 240,
+        "formats": {
+          "one": 15
+        },
+        "ms": 720.9,
+        "percentiles_ms": [
+          17.069,
+          58.275,
+          95.872
+        ],
+        "request": [
+          1800,
+          1800
+        ],
+        "response": [
+          8104,
+          7963
+        ],
+        "payload": [
+          9904,
+          9763
+        ],
+        "token_savings": [
+          -27.154,
+          -29.38
+        ],
+        "time_saving": -757.133,
+        "ci": [
+          -1124.665,
+          -531.166
+        ],
+        "faster": 0,
+        "qualified": false
+      },
+      "plain": {
+        "calls": 30,
+        "lists": 240,
+        "formats": {
+          "plain": 15
+        },
+        "ms": 84.106,
+        "percentiles_ms": [
+          1.752,
+          6.777,
+          14.324
+        ],
+        "request": [
+          225,
+          225
+        ],
+        "response": [
+          7564,
+          7321
+        ],
+        "payload": [
+          7789,
+          7546
+        ]
+      },
+      "bytes": {
+        "calls": 30,
+        "lists": 240,
+        "formats": {
+          "bitmap": 14,
+          "plain": 1
+        },
+        "ms": 80.097,
+        "percentiles_ms": [
+          1.949,
+          7.474,
+          7.881
+        ],
+        "request": [
+          225,
+          225
+        ],
+        "response": [
+          6971,
+          6856
+        ],
+        "payload": [
+          7196,
+          7081
+        ],
+        "token_savings": [
+          7.613,
+          6.162
+        ],
+        "time_saving": 4.767,
+        "ci": [
+          -28.931,
+          29.332
+        ],
+        "faster": 16,
+        "qualified": false
+      },
+      "tokens": {
+        "calls": 30,
+        "lists": 240,
+        "formats": {
+          "bitmap": 13,
+          "plain": 2
+        },
+        "ms": 110.42,
+        "percentiles_ms": [
+          2.652,
+          7.66,
+          12.896
+        ],
+        "request": [
+          225,
+          225
+        ],
+        "response": [
+          6968,
+          6845
+        ],
+        "payload": [
+          7193,
+          7070
+        ],
+        "token_savings": [
+          7.652,
+          6.308
+        ],
+        "time_saving": -31.287,
+        "ci": [
+          -75.27,
+          -0.741
+        ],
+        "faster": 8,
+        "qualified": false
+      }
+    }
+  }
+}
