@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=1200">
+<title>Glyphwire · What should a coding agent see when a test fails?</title>
+<style>
+@page{size:1200px 1500px;margin:0}
+*{box-sizing:border-box}
+body{margin:0;background:#e5eae3;color:#123632;font-family:-apple-system,BlinkMacSystemFont,Arial,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+main{width:1200px;height:1500px;margin:auto;background:#f8f8ef;display:flex;flex-direction:column}
+header,footer,.line,.row{display:flex;align-items:center;justify-content:space-between}
+header{font-size:34px;letter-spacing:-1.2px;font-weight:700}
+header b{background:#c2ff86;color:#0c3734;padding:6px 12px 9px;border-radius:13px;letter-spacing:-2px;margin-right:13px}
+small,.tag,footer,.labels{font:600 22px/1.4 ui-monospace,Menlo,monospace;letter-spacing:1px}
+.hero{background:#0b3333;color:white;padding:58px 68px 55px}
+.hero small{color:#c7ddd2}
+h1{font-size:80px;line-height:1.025;letter-spacing:-4px;margin:55px 0 24px}
+h1 em{color:#c2ff86;font-style:normal}
+p{margin:0;font-size:31px;line-height:1.34;letter-spacing:-.55px}
+.hero p{color:#daeae3;max-width:1040px}
+.method{margin:42px 68px 0}
+.tag{color:#00664f;text-transform:uppercase}
+.method p{margin-top:11px}
+.chart{margin:40px 68px 0;border-top:2px solid #b5c8bb;padding:23px 0 0}
+.row{display:grid;grid-template-columns:330px 1fr 142px 131px;gap:16px;font-size:30px;line-height:1.2;letter-spacing:-.6px;font-weight:570;min-height:70px;font-variant-numeric:tabular-nums}
+.labels{font-size:20px;text-transform:uppercase;letter-spacing:.75px;color:#486660;min-height:38px}
+.row span:last-child,.row span:nth-child(3){text-align:right}
+.rail{height:30px;border-radius:5px;background:#e2e8dd}.bar{background:#526a76;height:100%;border-radius:5px}
+.feature{color:#006550;font-weight:750}.feature .bar{background:#008568}
+.numbers{background:#e1f3ce;border-radius:20px;display:grid;grid-template-columns:1fr 1fr 1fr;margin:28px 68px 0;padding:25px 0 30px}
+.numbers div{padding-left:34px;border-left:2px solid #bfd9ae;font-size:25px;letter-spacing:-.4px}
+.numbers div:first-child{border-left:0}
+strong{display:block;font-size:62px;letter-spacing:-2.5px;line-height:1.2}
+.note{font-size:25px;line-height:1.38;color:#39574f;margin:23px 68px 0}
+footer{margin:auto 68px 0;border-top:2px solid #b5c8bb;font-size:20px;padding:22px 0 36px;letter-spacing:0}
+</style>
+<main>
+<div class="hero">
+<header><div><b>gw</b>Glyphwire</div><small>FIELD NOTES &nbsp; / &nbsp; SQL REPAIRS &nbsp; 01</small></header>
+<h1>What should an AI agent<br>see <em>when a test fails?</em></h1>
+<p>GPT-6 Luna and GPT-6.1 Terra each repaired eight SQL bugs. Shorter logs saved tokens, but Luna sometimes guessed the wrong file path.</p>
+</div>
+<div class="method">
+<div class="tag">The experiment</div>
+<p>We kept every failure and grouped the passing checks. In a follow-up, we attached the exact file path and SQL to each failing report. The agents wrote and tested their own fixes.</p>
+</div>
+<div class="chart">
+<div class="row labels"><span>16 runs per format</span><span>Total model tokens</span><span>Tokens</span><span>Time</span></div>
+<div class="row"><span>Full logs</span><div class="rail"><div class="bar"></div></div><span>104,316</span><span>190.9s</span></div>
+<div class="row"><span>Compact logs</span><div class="rail"><div class="bar" style="width:69.965%;background:#819596"></div></div><span>72,985</span><span>195.6s</span></div>
+<div class="row feature"><span>Compact + path + SQL</span><div class="rail"><div class="bar" style="width:58.89%"></div></div><span>61,432</span><span>157.9s</span></div>
+</div>
+<div class="numbers">
+<div><strong>41.1%</strong>fewer total tokens</div>
+<div><strong>17.3%</strong>less elapsed time</div>
+<div><strong>48/48</strong>repairs passed</div>
+</div>
+<p class="note">Savings compare the follow-up with full logs. Cache reads count toward total tokens. Uncached input fell 4.2%. The follow-up ran last on the same issues, so timing may reflect run order. All repairs passed withheld tests.</p>
+<footer><span>github.com/dmoliveira/glyphwire</span><span>8 issues &nbsp;×&nbsp; 2 models &nbsp;×&nbsp; 3 formats</span></footer>
+</main></html>

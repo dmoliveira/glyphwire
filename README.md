@@ -15,7 +15,11 @@ Glyphwire helps coding agents use fewer tokens on **checked, read-only tasks**. 
 
 ## 🧪 Research branch · Can smaller test logs speed up repairs?
 
-[Explore the paired SQL repairs](results/agents/README.md). GPT-6 Luna and GPT-6.1 Terra passed all 32 sessions on eight issues. Compact reports saved **30.0% of total tokens**. Only 7 of 16 pairs finished faster, and uncached input grew 14.1%. The separate follow-up tests whether sending the exact path and SQL avoids wasted file lookups. This experiment leaves the released package unchanged.
+[Explore the paired SQL repairs](results/agents/README.md). GPT-6 Luna and GPT-6.1 Terra passed all 32 sessions on eight issues. Compact reports saved **30.0% of total tokens**. Only 7 of 16 pairs finished faster, and uncached input grew 14.1%. The separate follow-up attached both the path and SQL.
+
+[**Download the two-card PDF**](results/paths/glyphwire-repairs.pdf) · [36 fresh sessions in balanced order](results/paths/) · [LinkedIn caption](results/paths/linkedin.txt)
+
+In the balanced experiment, compact logs with the exact path used 30.0% fewer total tokens than full logs, with three first-edit errors in 12 runs. Adding SQL gave 12/12 correct first edits and the fewest total tokens. Neither format established a reliable speedup. The released package is unchanged.
 
 ## 🔎 The model saw `N`. It answered `STOP`.
 

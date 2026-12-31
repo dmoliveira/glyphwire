@@ -2,7 +2,7 @@
 
 **Both models repaired every issue. A lossless summary cut total tokens by 30.0%, yet uncached input grew 14.1% and total time grew 2.4%.** Only seven of 16 paired repairs were faster. We would keep this format experimental.
 
-[Interactive D3 report](index.html) · [Study plan](PROTOCOL.md) · [Primary observations](trials.jsonl) · [Follow-up observations](pilot.jsonl) · [Paired metrics](summary.json) · [Source](../../bench/agents)
+[Share card](card.png) · [PDF](card.pdf) · [Balanced follow-up](../paths/) · [Interactive D3 report](index.html) · [Study plan](PROTOCOL.md) · [Primary observations](trials.jsonl) · [Follow-up observations](pilot.jsonl) · [Paired metrics](summary.json) · [Source](../../bench/agents)
 
 ![Full and compact logs compared on SQL repairs](preview.png)
 
@@ -51,7 +51,7 @@ These are observations on reused issues. We chose the format after seeing the pa
 
 **What did the agents use?** Calls to list files fell from 16 in each original format to four with source. Both models reopened the exact SQL they had just received in all 16 sessions. The instruction to inspect the file may have encouraged that. A path alone may be enough to save navigation. In an offline replay, adding only a list of failing paths to the compact payload cost 168 extra o200k_base tokens across those sessions. Adding paths and SQL cost 750. We did not measure model behavior with paths alone.
 
-The next test should compare paths alone, paths with source and full logs in rotated order on fresh projects. Keep the same correctness and extra-request checks, and track uncached input separately. Send source only when the caller already has permission to read it.
+[The follow-up](../paths/) compares paths alone, paths with source and full logs in rotated order on fresh projects. Keep the same correctness and extra-request checks, and track uncached input separately. Send source only when the caller already has permission to read it.
 
 ## How to reproduce
 

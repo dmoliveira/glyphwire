@@ -1,0 +1,21 @@
+What should a coding agent see when a test fails?
+
+I tested this with Glyphwire, GPT-6 Luna and GPT-6.1 Terra. In the first study, grouping passing checks saved 30% of total tokens. Repairs actually took a little longer.
+
+Then we attached the failing file’s path and SQL. The runs took 17.3% less time than full logs. One catch — that version always ran last.
+
+So we tested six new bugs across two small projects and rotated all six format orders. Across 36 sessions, every final repair passed the withheld checks. The first edits told a different story.
+
+• Full logs — 11/12 correct first edits
+• Compact logs + path — 9/12, using 30.0% fewer total tokens
+• Compact logs + path + SQL — 12/12, using 36.1% fewer total tokens
+
+The speedup didn’t hold up consistently. The version with SQL even used 6.3% more uncached input than full logs.
+
+The detail I found most useful was in the four failed first edits. Every one guessed a database column name. My next experiment would give the agent the exact column names it needs when a test fails.
+
+The cards show both studies. The code, observations and replay instructions are available here.
+
+https://github.com/dmoliveira/glyphwire/tree/research/repair-paths/results/paths
+
+#CodingAgents #AIEngineering #OpenSource

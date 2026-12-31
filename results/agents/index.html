@@ -156,7 +156,7 @@ tool_calls:"The model chose when to list files, inspect SQL, write the replaceme
 }
 function chart(){
  const key=el("metric").value,seconds=["elapsed_seconds","p95"].includes(key),div=el("charts")
- const maximum=gwD3.max(models.flatMap(m=>["base","candidate"].map(a=>data.models[m].all[a][key])))
+ const maximum=gwD3.max(models.flatMap(m=>["base","candidate"].map(a=>results[m].all[a][key])))
  const scale=gwD3.scaleLinear().domain([0,maximum||1]).range([0,100])
  div.replaceChildren()
  for(const m of models){

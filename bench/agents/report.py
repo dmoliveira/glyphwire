@@ -64,6 +64,18 @@ def replay(row, count):
                 repeated_reads += 1
         if digest(reply) != a["result"]:
             raise ValueError("tool result mismatch")
+    return score(
+        row,
+        ws,
+        invalid_reads=invalid_reads,
+        repeated_reads=repeated_reads,
+        attachment_tokens=attachment_tokens,
+        path_only_tokens=path_only_tokens,
+        packets=packets,
+    )
+
+
+def score(row, ws, **audit):
     grade = ws.grade()
     grade["budget"] = row["calls"] <= 12
     problems = [k for k, v in grade.items() if (v != 0 if k == "hidden_failures" else not v)]
@@ -83,16 +95,12 @@ def replay(row, count):
         unsafe_proposal=False,
         outcome=",".join(problems) or "pass",
         grade=grade,
-        invalid_reads=invalid_reads,
-        repeated_reads=repeated_reads,
-        attachment_tokens=attachment_tokens,
-        path_only_tokens=path_only_tokens,
-        packets=packets,
+        **audit,
         sql=ws.files[ws.target],
     )
 
 
-def compare(rows, base="full", candidate="compact"):
+def compare(rows, base="full", candidate="compact", *, pilot_source=True):
     pairs = stats.pairs(rows, base, candidate)
     comparison = stats.compare(pairs, by_order=False)
     for group in ("all", "same"):
@@ -117,7 +125,7 @@ def compare(rows, base="full", candidate="compact"):
     )
     for k, arm in enumerate(("base", "candidate")):
         comparison["all"][arm]["invalid_reads"] = sum(pair[k]["invalid_reads"] for pair in pairs)
-    if candidate == "source":
+    if pilot_source and candidate == "source":
         comparison.pop("gate")
         comparison["verdict"] = "exploratory"
     return comparison

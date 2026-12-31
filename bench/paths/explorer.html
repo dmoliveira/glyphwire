@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Glyphwire • Paths and source</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f5ef;color:#112f33;font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--ink:#112f33;--deep:#1e46af;--green:#00725b;--line:#d3dcd6;--soft:#4a6468}
+main{max-width:1180px;margin:auto;padding:26px 38px 42px}header,nav,.top,.label,.keys{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{padding-bottom:17px;border-bottom:1px solid #b8c7bf}header strong{font-size:21px;letter-spacing:-.7px}header b{background:var(--ink);color:#9bf3ca;padding:4px 8px;border-radius:7px;margin-right:9px;font-family:monospace}
+small,.eyebrow,label,.keys{font:600 12px/1.5 ui-monospace,monospace;letter-spacing:.5px;color:var(--soft)}
+.eyebrow,label,small{text-transform:uppercase}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(36px,4.35vw,58px);letter-spacing:-.052em;line-height:1.07;margin:28px 0 10px}h2{font-size:24px;letter-spacing:-.7px}h3{font-size:17px}p{color:var(--soft)}.intro{max-width:870px;font-size:18px;line-height:1.45}
+.cards,.cols{display:grid;gap:14px;margin-top:23px;grid-template-columns:repeat(3,minmax(0,1fr))}
+article,section{background:#fff;border:1px solid var(--line);border-radius:15px;padding:20px 22px;min-width:0}
+article:first-child{background:var(--ink);color:#9ef6c7;border-color:var(--ink)}article:first-child p,article:first-child small{color:#ecf7f4}
+article strong{display:block;font-size:35px;letter-spacing:-1.4px;margin:4px 0;font-variant-numeric:tabular-nums}article p,.note,.sub{font-size:14px}
+section{margin-top:16px}select{border:1px solid #b1c3bf;border-radius:7px;background:#fcfdfb;color:var(--ink);font-weight:600;font-family:inherit;font-size:15px;padding:8px 10px;max-width:100%;cursor:pointer}
+nav{justify-content:flex-start;gap:8px}.cols{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;margin:16px 0 0}
+.keys{justify-content:start;gap:20px;margin-top:9px}.keys span:before{content:"";display:inline-block;width:10px;height:10px;background:var(--deep);margin-right:6px}.keys span+span:before{background:var(--green)}
+.track{display:grid;align-items:center;grid-template-columns:73px 1fr 76px;gap:10px;font-size:14px;margin:6px 0}.track strong{text-align:right;font-variant-numeric:tabular-nums}.rail{background:#f0f3f4;border-radius:4px}.bar{height:13px;background:var(--deep);border-radius:4px}.compact .bar{background:var(--green)}
+.note{margin-top:12px;border-top:1px solid var(--line);padding-top:12px}.sub{margin:8px 0 0}.detail{margin:14px 0 0}
+pre{font:13px/1.55 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:#edf2ef;border-radius:8px;padding:13px;margin:10px 0}
+.pill{border-radius:6px;background:#e0f3e8;color:#005c4a;font:600 12px ui-monospace,monospace;padding:5px 8px}
+.bad{background:#ffe4d2;color:#873b12}
+ol{padding:0;list-style:none;margin:10px 0}li{padding:4px 0;border-top:1px solid #e9efeb;font:13px/1.5 ui-monospace,monospace;overflow-wrap:anywhere}
+footer{font-size:14px;color:var(--soft);padding:18px 4px}.run h3{margin-right:4px}.muted{color:var(--soft)}.label{margin-bottom:6px}.sql{background:#113338;color:#c1f7d9}
+@media(max-width:760px){main{padding:16px}.cards,.cols{grid-template-columns:1fr;gap:10px}article,section{padding:15px}header{gap:12px}.intro{font-size:16px}article strong{font-size:30px}.cols{gap:17px}nav{width:100%}select{flex:1}.track{grid-template-columns:65px 1fr 66px}.run{border-top:1px solid var(--line);padding-top:12px}.keys{gap:10px}}
+.source .bar,.keys span:last-child:before{background:#af5919}
+.result{display:block;margin-top:5px;font-size:13px;color:#7d3d0e}
+.run{min-width:0}.order{font:600 12px ui-monospace,monospace;color:#496963}
+section .cards{gap:24px}.run li small{letter-spacing:0;text-transform:none}
+h3{margin:6px 0}.run pre{font-size:12px}
+</style>
+<main>
+<header><strong><b>gw</b>Glyphwire</strong><span class="eyebrow">Field notes &nbsp; / &nbsp; SQL repairs &nbsp; 02</span></header>
+<h1>Is the file path enough?</h1>
+<p class="intro">We tested six new bugs in library and weather reports. Each model received full test logs, a compact log with the failing path, and the same compact log with the path and SQL. All six orders ran once per model.</p>
+<div class="cards">
+<article><small>Final repairs verified</small><strong id="passed"></strong><p>32 public and 48 withheld checks per run</p></article>
+<article><small>First edits correct</small><strong id="first"></strong><p>Replayed against both test suites</p></article>
+<article><small>Faster with paths vs full</small><strong id="wins"></strong><p id="decision"></p></article>
+</div>
+<section>
+<div class="top"><h2>Six repairs per format</h2><nav><label for="metric">Measure</label><select id="metric"></select></nav></div>
+<div class="keys"><span>Full JSON</span><span>Compact + path</span><span>Compact + path + SQL</span></div>
+<div class="cols" id="charts" aria-live="polite"></div>
+<p class="note" id="context"></p>
+</section>
+<section>
+<div class="top"><h2>Follow each attempt</h2><nav><select id="model" aria-label="Model"></select><select id="task" aria-label="Issue"></select></nav></div>
+<p class="detail" id="issue"></p>
+<pre id="before"></pre>
+<div class="cards" id="runs" aria-live="polite"></div>
+</section>
+<footer>36 isolated Codex sessions · One trial per model, task and format. Times include tool work within the turn. Paired 95% intervals resample six issues 4,000 times. The issues share two synthetic projects. The first-edit analysis was added after observing retries.</footer>
+</main>
+<script>__D3__</script>
+<script>
+const data=__DATA__;
+const el=id=>document.getElementById(id),fmt=gwD3.format(",d"),pct=x=>x.toFixed(1)+"%",models=Object.keys(data.models)
+const title=m=>m.replace("gpt-","GPT-").replace("-luna"," Luna").replace("-terra"," Terra")
+const val=(n,v)=>el(n).textContent=v
+const make=(parent,kind,text,cls="")=>{const node=document.createElement(kind);node.className=cls;node.textContent=text;parent.append(node);return node}
+const labels={full:"Full",paths:"Path",source:"Path + SQL"},arms=Object.keys(labels)
+const metrics={
+ tokens:["Total tokens","Input and output summed over all requests, including cache reads. Shorter prompts can also have fewer cache hits."],
+ uncached_input:["Uncached input","Provider input tokens minus reported cache reads. This count excludes output and does not measure price."],
+ cached_prompt_tokens:["Cached input","Input reported as read from cache. Reuse can vary even with similar requests."],
+ completion_tokens:["Output tokens","All output tokens reported by the provider across each sequence of requests."],
+ elapsed_seconds:["Total seconds","Each bar sums six sessions. A time savings interval spanning zero is consistent with either faster or slower work."],
+ p95:["p95 seconds","With six observations per format the nearest-rank p95 equals the slowest session."],
+ turns:["Model requests","One step per reported model request. Extra requests at equal or better accuracy count against adoption."],
+ tool_calls:["Tool calls","Every list, read, write and test call, including retries."],
+ invalid_reads:["Invalid reads","A file read failed because the requested path did not exist."],
+ target_reads:["Target reads","How often the model explicitly read the affected file, excluding the contents attached to failing tests."],
+ first_correct:["Correct first edits","The first saved query passed all public and withheld checks in a separate replay."],
+ schema_first:["Schema read before edit","Sessions where the model opened schema.sql before saving the first edit."],
+ writes:["Query writes","Every saved replacement query, including unsuccessful attempts."]
+}
+const count=k=>arms.reduce((s,a)=>s+data.totals[a][k],0)
+val("passed",count("passed")+" / 36")
+val("first",count("first_correct")+" / 36")
+val("wins",models.reduce((s,m)=>s+data.models[m].paths_vs_full.all.faster,0)+" / 12 pairs")
+val("decision",models.filter(m=>data.models[m].paths_vs_full.gate).length+" of 2 models passed all path criteria")
+function chart(){
+ const key=el("metric").value,seconds=["elapsed_seconds","p95"].includes(key),div=el("charts")
+ const group=m=>[data.models[m].paths_vs_full.all.base,data.models[m].paths_vs_full.all.candidate,data.models[m].source_vs_full.all.candidate]
+ const maximum=gwD3.max(models.flatMap(m=>group(m).map(g=>g[key])))
+ const scale=gwD3.scaleLinear().domain([0,maximum||1]).range([0,100])
+ div.replaceChildren()
+ for(const m of models){
+  const block=make(div,"div",""),result=data.models[m],g=result.paths_vs_full.all
+  const head=make(block,"div","","label")
+  make(head,"h3",title(m))
+  make(head,"span",g.candidate.ok+" / 6 verified with path","pill")
+  group(m).forEach((r,i)=>{
+   const line=make(block,"div","","track "+["full","compact","source"][i])
+   make(line,"span",labels[arms[i]])
+   const bar=make(make(line,"div","","rail"),"div","","bar")
+   gwD3.select(bar).style("width",scale(r[key])+"%")
+   make(line,"strong",seconds?r[key].toFixed(2)+"s":fmt(r[key]))
+  })
+  make(block,"p","Path vs full · "+pct(g.token_saving)+" fewer total tokens · "+result.paths_vs_full.extra_turns.length+" pairs with extra requests","sub")
+  make(block,"p","Time saved with path vs full, 95% interval "+g.time_ci.map(pct).join(" to "),"sub")
+ }
+ val("context",metrics[key][1])
+}
+function repair(){
+ const task=el("task").value,model=el("model").value,div=el("runs"),info=data.tasks[task]
+ val("issue",info.issue);val("before",info.path+"\n"+info.before.trim());div.replaceChildren()
+ for(const arm of arms){
+  const r=data.trials.find(r=>r.model===model&&r.task===task&&r.arm===arm)
+  const run=make(div,"div","","run"),head=make(run,"div","","label")
+  make(head,"h3",labels[r.arm])
+  make(head,"strong",r.passed?"Verified":"Failed","pill"+(r.passed?"":" bad"))
+  make(run,"span","Run "+(r.pos+1)+" of 3 · "+(r.first_correct?"First edit correct":"First edit failed"),"order")
+  make(run,"p",fmt(r.prompt_tokens+r.output)+" tokens · "+r.seconds.toFixed(2)+"s · "+r.steps.length+" requests","sub")
+  const list=make(run,"ol","")
+  r.log.forEach((a,i)=>{
+   const item=make(list,"li",(i+1)+"  "+a.tool+" "+a.path)
+   if(a.sql)make(item,"pre",a.sql.trim(),"sql")
+   if(a.failures!==undefined)make(item,"small"," "+a.failures+" failed")
+   if(a.errors?.length)make(item,"span",a.errors.join(" · "),"result")
+  })
+  make(run,"p",fmt(r.prompt_tokens-r.cached_prompt_tokens)+" uncached input · "+fmt(r.cached_prompt_tokens)+" cached · "+fmt(r.output)+" output","sub")
+ }
+}
+for(const [k,[name]] of Object.entries(metrics))el("metric").add(new Option(name,k))
+for(const m of models)el("model").add(new Option(title(m),m))
+for(const [t,info] of Object.entries(data.tasks))el("task").add(new Option(info.project+" / "+t,t))
+el("task").value="renewals"
+el("model").value=models[1]
+el("metric").onchange=chart;el("task").onchange=el("model").onchange=repair;chart();repair()
+</script>
+</html>

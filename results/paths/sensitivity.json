@@ -1,0 +1,35 @@
+{
+  "paths_vs_full": {
+    "median_seconds_saved": 1.0096,
+    "leave_one_issue_out_percent_saved": {
+      "fines": 5.47,
+      "occupancy": 7.566,
+      "renewals": 9.734,
+      "freeze": 6.335,
+      "spread": 5.22,
+      "peaks": 8.71
+    }
+  },
+  "source_vs_full": {
+    "median_seconds_saved": 0.2752,
+    "leave_one_issue_out_percent_saved": {
+      "fines": -11.57,
+      "occupancy": -12.477,
+      "renewals": -13.667,
+      "freeze": -7.849,
+      "spread": -12.643,
+      "peaks": 12.469
+    }
+  },
+  "paths_vs_source": {
+    "median_seconds_saved": 0.1896,
+    "leave_one_issue_out_percent_saved": {
+      "fines": 15.273,
+      "occupancy": 17.82,
+      "renewals": 20.587,
+      "freeze": 13.151,
+      "spread": 15.858,
+      "peaks": -4.295
+    }
+  }
+}
