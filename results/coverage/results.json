@@ -1,0 +1,112 @@
+{
+  "delivery": {
+    "challenge": {
+      "blocked": 1585,
+      "compiled": 317,
+      "compiled_empty": 238,
+      "eligible": 623,
+      "negative": 675,
+      "prior": 0,
+      "prior_empty": 0,
+      "unavailable": 52
+    },
+    "development": {
+      "blocked": 840,
+      "compiled": 487,
+      "compiled_empty": 366,
+      "eligible": 504,
+      "negative": 180,
+      "prior": 487,
+      "prior_empty": 366,
+      "unavailable": 36
+    },
+    "former_transfer": {
+      "blocked": 665,
+      "compiled": 405,
+      "compiled_empty": 264,
+      "eligible": 405,
+      "negative": 450,
+      "prior": 270,
+      "prior_empty": 176,
+      "unavailable": 45
+    }
+  },
+  "negative": {
+    "action": 225,
+    "artifact": 5,
+    "branch": 5,
+    "cause": 5,
+    "count": 5,
+    "exception": 225,
+    "filter": 5,
+    "invisible": 225,
+    "multi": 5,
+    "negation": 225,
+    "one": 5,
+    "only": 5,
+    "resource": 5,
+    "scope": 225,
+    "status": 5,
+    "translation": 225
+  },
+  "outside": {
+    "stackoverflow": {
+      "n": 215,
+      "recognized": 0,
+      "unique": 215
+    },
+    "test": {
+      "n": 121,
+      "recognized": 0,
+      "unique": 113
+    },
+    "train": {
+      "n": 337,
+      "recognized": 0,
+      "unique": 334
+    },
+    "ubuntu": {
+      "n": 104,
+      "recognized": 0,
+      "unique": 104
+    }
+  },
+  "positive": {
+    "adjective": {
+      "compiled": 65,
+      "literal": 0,
+      "prior": 0,
+      "total": 75
+    },
+    "free": {
+      "compiled": 0,
+      "literal": 0,
+      "prior": 0,
+      "total": 75
+    },
+    "relative": {
+      "compiled": 50,
+      "literal": 0,
+      "prior": 0,
+      "total": 75
+    }
+  },
+  "table_size": 1932,
+  "timing_sha256": "924dc36968e76dc7040d22345472d955aaa182ba6faa259a7654f425b9cf15be",
+  "usage": {
+    "coder": {
+      "all": 1440,
+      "saved_calls": 974,
+      "saved_input": 69560,
+      "saved_output": 2516,
+      "tokens": 106436
+    },
+    "smol": {
+      "all": 1440,
+      "saved_calls": 974,
+      "saved_input": 72514,
+      "saved_output": 2530,
+      "tokens": 110698
+    }
+  }
+}
