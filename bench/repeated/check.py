@@ -100,12 +100,12 @@ def reject(batch, vector, queries, page):
     raise ValueError("altered batch accepted")
 
 
-def batches():
+def batches(method=bind):
     counts = Counter()
     for _, source, items in cases():
         page = source["response"]
         qs = tuple(q for _, q, _ in items)
-        batch = bind(source, qs)
+        batch = method(source, qs)
         vector = batch.vector
         answers = batch.verify(vector, qs, page)
         for (_, _, state), result, choice in zip(items, answers, batch.states, strict=True):

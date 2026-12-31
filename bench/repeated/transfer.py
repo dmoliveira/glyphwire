@@ -17,7 +17,7 @@ from .tasks import ROOT, expected, recognize, release
 
 PROJECTS = ("python/cpython", "nodejs/node", "astral-sh/ruff")
 NAME = "transfer.jsonl"
-DIGEST = ""
+DIGEST = "6ce73ef88e30b5f9bddcdd8149945448d5d2742005e76b38fc01464a30d6c5e4"
 
 
 def get(repo, path):
@@ -85,6 +85,16 @@ def collect():
             print(item["repo"], len(jobs), flush=True)
 
 
+def groups(row):
+    items = [(s, q) for s, questions in FRESH.items() for q in questions] + [
+        ("hold", q) for q in NEGATIVES
+    ]
+    Random(row["run"]).shuffle(items)
+    for i in range(0, len(items), 6):
+        group = items[i : i + 6]
+        yield group
+
+
 def check(path):
     raw = path.read_bytes()
     digest = hashlib.sha256(raw).hexdigest()
@@ -98,13 +108,8 @@ def check(path):
         raise ValueError("wrong sample")
     counts = Counter()
     for row in rows:
-        items = [(s, q) for s, questions in FRESH.items() for q in questions] + [
-            ("hold", q) for q in NEGATIVES
-        ]
-        Random(row["run"]).shuffle(items)
         counts["jobs"] += len(row["response"]["jobs"])
-        for i in range(0, len(items), 6):
-            group = items[i : i + 6]
+        for group in groups(row):
             queries = tuple(q for _, q in group)
             batch = bind(row, queries)
             answers = batch.verify(batch.vector, queries, row["response"])
