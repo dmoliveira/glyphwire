@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glyphwire • Choosing evidence for repairs</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums;background:#f4f5f1;color:#182e40}
+main{max-width:1170px;margin:auto;padding:32px}header,.head,.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+header{font-size:13px;letter-spacing:.12em;font-weight:750;color:#006a60}h1,h2,h3{line-height:1.13;margin:0;letter-spacing:-.035em}h1{font-size:clamp(2.1rem,4.6vw,3.5rem);margin:24px 0 14px}h2{font-size:24px}
+p{max-width:92ch;color:#4b6071;margin:12px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}section,article{border:1px solid #d8e0df;background:#fff;border-radius:18px;padding:24px;margin-top:15px;min-width:0}
+select,button{padding:7px 12px;border:1px solid #a3b3bf;border-radius:8px;background:#fff;color:inherit;cursor:pointer;font:inherit}button:focus,select:focus{outline:2px solid #0d8d82}button:hover{background:#e7f4f1}
+label{font-size:15px;font-weight:620}.head{margin-top:20px}section .head{margin-top:0}.row{margin-top:18px}
+.track{height:14px;background:#eef3f5;overflow:hidden;border-radius:4px;margin:6px 0}.bar{height:100%}.log{background:#52687b}.rows{background:#4467bd}.witnesses{background:#008374}
+small,footer{font-size:14px;color:#456075}footer{margin:24px 0}nav{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0;font-size:14px}
+output{display:block;background:#e7f6f3;color:#07594d;padding:13px 16px;border-radius:8px;font-weight:650;overflow-wrap:anywhere}
+.test{display:grid;grid-template-columns:26px 64px minmax(0,1fr);padding:9px 6px;align-items:center;border-bottom:1px solid #e2eaeb;cursor:pointer}
+input{width:16px;height:16px;accent-color:#007465}code{font:14px/1.5 ui-monospace,monospace;overflow-wrap:anywhere}.fail{color:#a03a20}.pass{color:#286a59}
+summary{font-weight:620;cursor:pointer}details{margin-top:18px}pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:26rem;overflow:auto;font-size:14px;padding:16px;background:#f3f6f8;border-radius:10px}.results{margin:16px 0;overflow-wrap:anywhere}
+@media(max-width:755px){main{padding:22px 14px}.grid{grid-template-columns:1fr;gap:0}section,article{padding:16px}.row{font-size:15px}button{padding:7px}small{font-size:13px}code{font-size:12px}.test{grid-template-columns:24px 46px minmax(0,1fr);font-size:13px}}
+</style>
+<main>
+<header><span>GLYPHWIRE / REPAIR LAB</span><span>10 FUNCTIONS · 60 MODEL RUNS</span></header>
+<h1>Which tests are worth sending?</h1>
+<p>One operator was changed in each of ten Python functions. Luna and Terra picked a repair using three views of the same public tests. The host checked each edit against the original function on 198 withheld inputs across the ten tasks.</p>
+<div class="head"><b>Ten repairs per format</b><label>Compare <select id="metric"><option value="tokens">Total model tokens</option><option value="seconds">Wall time</option><option value="passed">Successful repairs</option><option value="output">Output tokens</option></select></label></div>
+<div class="grid" id="charts"></div>
+<section>
+<div class="head"><h2>Which edits still fit?</h2><label>Function <select id="task"></select></label></div>
+<p>Try “Failures only”, then “Selected tests”. A passing test can rule out a tempting fix. Toggle any example to recompute the surviving edits. This simulation uses the local test matrix and makes no model calls.</p>
+<nav><button id="failures">Failures only</button><button id="subset">Selected tests</button><button id="all">All public tests</button><button id="none">Clear</button></nav>
+<output id="status" aria-live="polite"></output>
+<details><summary>Surviving edits by slot and replacement</summary><pre id="survivors"></pre></details>
+<details open><summary>Broken function and request</summary><pre id="prompt"></pre></details>
+<p>Each row contains arguments, expected result and observed result.</p>
+<div id="examples"></div>
+</section>
+<section>
+<div class="head"><h2>Recorded answers</h2><label>Tool reply <select id="arm"></select></label></div>
+<div id="answers" class="results"></div>
+<details open><summary>Exact tool response</summary><pre id="packet"></pre></details>
+</section>
+<footer>Codex app-server · Isolated low-effort threads · One operator per task. Time includes tool formatting and model calls. Fixture setup and withheld grading are excluded. These results concern a finite edit menu on one project.</footer>
+</main>
+<script>
+const data=__DATA__,by=id=>document.getElementById(id)
+const labels={log:"Verbose unittest",rows:"All test rows",witnesses:"Selected tests"}
+const models=Object.keys(data.models),names=["GPT-6 Luna","GPT-6.1 Terra"]
+const task=by("task"),arm=by("arm"),metric=by("metric")
+function charts(){
+ const field=metric.value,val=r=>field==="tokens"?r.input+r.output:r[field]
+ const max=Math.max(...models.flatMap(m=>Object.values(data.models[m]).map(val)))
+ by("charts").replaceChildren()
+ for(const [i,m] of models.entries()){
+  const card=document.createElement("article")
+  card.innerHTML="<h2>"+names[i]+"</h2>"
+  for(const [a,label] of Object.entries(labels)){
+   const r=data.models[m][a],v=val(r)
+   const text=field==="seconds"?v.toFixed(2)+" s":field==="passed"?v+"/10":v.toLocaleString("en-US")
+   card.innerHTML+='<div class="row"><b>'+label+'</b><span>'+text+'</span></div><div class="track"><div class="bar '+a+'" style="width:'+100*v/max+'%"></div></div><small>'+r.input.toLocaleString("en-US")+' in + '+r.output.toLocaleString("en-US")+' out · '+r.seconds.toFixed(1)+' s · '+r.passed+'/10 repaired</small>'
+  }
+  by('charts').append(card)
+ }
+}
+for(const k of Object.keys(data.tasks)) task.add(new Option(k,k))
+for(const [a,label] of Object.entries(labels))arm.add(new Option(label,a))
+task.value="_number"
+arm.value="witnesses"
+function answer(){
+ const t=data.tasks[task.value]
+ by("packet").textContent=t.tool[arm.value]
+ by("answers").replaceChildren()
+ for(const [i,m] of models.entries()){
+  const r=data.trials.find(r=>r.model===m&&r.task_id===task.value&&r.arm===arm.value)
+  const line=document.createElement('p')
+  line.textContent=names[i]+" returned "+r.reply+" · "+r.hidden+"/"+t.hidden+" withheld · "+(r.prompt_tokens+r.output)+" tokens · "+r.seconds.toFixed(2)+" s"
+  line.className=r.passed?"pass":"fail"
+  by("answers").append(line)
+ }
+}
+function evaluate(){
+ const t=data.tasks[task.value],inputs=[...document.querySelectorAll('input:checked')],keep=new Set(t.keys.keys())
+ let failure=false
+ for(const el of inputs){
+  const row=t.examples[Number(el.value)]
+  for(const x of row.excluded)keep.delete(x)
+  if(row.failed)failure=true
+ }
+ by("status").textContent=inputs.length+" of "+t.visible+" tests · "+keep.size+" of "+t.variants+" possible edits remain · "+(!failure?"No failure shown":keep.size===1?"Unique fit":"Hold for more evidence")
+ by("survivors").textContent=[...keep].map(i=>JSON.stringify(t.keys[i])).join("\n")
+}
+function select(mode){
+ const t=data.tasks[task.value]
+ document.querySelectorAll('input').forEach(el=>{
+  const r=t.examples[Number(el.value)]
+  el.checked=mode==="all"||mode==="failures"&&r.failed||mode==="subset"&&r.selected
+ })
+ evaluate()
+}
+function show(){
+ const t=data.tasks[task.value]
+ by("prompt").textContent=t.prompt
+ by("examples").replaceChildren()
+ t.examples.forEach((r,i)=>{
+  const label=document.createElement("label"),el=document.createElement("input"),status=document.createElement("b"),code=document.createElement("code")
+  label.className="test";el.type="checkbox";el.value=i;el.onchange=evaluate
+  status.textContent=r.failed?"FAIL":"PASS";status.className=r.failed?"fail":"pass"
+  code.textContent=r.text;label.append(el,status,code);by("examples").append(label)
+ })
+ select("subset")
+ answer()
+}
+for(const mode of ["failures","subset","all","none"])by(mode).onclick=()=>select(mode)
+task.onchange=show;arm.onchange=answer;metric.onchange=charts
+charts();show()
+</script>
+</html>
