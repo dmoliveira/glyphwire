@@ -28,8 +28,6 @@ def route(text, pages):
         keys = GRAMMAR.keys_for(text)
     except ValueError:
         return "defer"
-    if not available:
-        return "hold"
     if len(keys) != 1:
         return "clarify"
     return keys[0] if keys[0] in available else "hold"
