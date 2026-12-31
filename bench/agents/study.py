@@ -1,6 +1,6 @@
 """Run counterbalanced pairs, preserving the exact tools requested for replay."""
 
-import sys
+import argparse
 from hashlib import sha256
 from pathlib import Path
 from random import Random
@@ -54,6 +54,12 @@ def schedule():
                 yield dict(model=model, task=task, arm=arm, pos=pos)
 
 
+def pilot_schedule():
+    for plan in schedule():
+        if plan["pos"] == 0:
+            yield plan | dict(arm="source", pos=2)
+
+
 def digest(text):
     return sha256(text.encode()).hexdigest()
 
@@ -80,9 +86,9 @@ def trial(client, plan):
     return dict(**plan, **result, actions=actions)
 
 
-def main(path):
+def main(path, pilot=False):
     done = [load(s) for s in path.read_text().splitlines()] if path.exists() else []
-    plans = list(schedule())
+    plans = list(pilot_schedule() if pilot else schedule())
     if len(done) > len(plans) or any(
         not p.items() <= r.items() for p, r in zip(plans, done, strict=False)
     ):
@@ -95,4 +101,8 @@ def main(path):
 
 
 if __name__ == "__main__":
-    main(Path(sys.argv[1]))
+    parser = argparse.ArgumentParser()
+    parser.add_argument("path", type=Path)
+    parser.add_argument("--pilot", action="store_true")
+    options = parser.parse_args()
+    main(options.path, options.pilot)

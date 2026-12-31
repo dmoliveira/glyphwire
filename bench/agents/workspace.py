@@ -114,8 +114,20 @@ class Workspace:
             self.green = all(r["passed"] for r in rows)
             if not self.written and not self.green:
                 self.reproduced = True
+            if self.arm == "source":
+                return self.with_source(rows)
             return encode(rows, self.arm)
         return "Invalid arguments or path"
+
+    def with_source(self, rows):
+        """Include only the current files referenced by failed public checks."""
+        payload = load(encode(rows, "compact"))
+        sources = {}
+        for failure in payload["failures"]:
+            path = f"reports/{failure['report']}.sql"
+            sources[path] = self.files[path]
+        self.read.update(sources)
+        return dump(payload | {"failing_files": sources}) if sources else dump(payload)
 
     def grade(self):
         hidden = check(self.files, HIDDEN)
