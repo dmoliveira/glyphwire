@@ -15,3 +15,7 @@ Run two sweeps, reversing task and arm order. Count request JSON and result text
 Also measure the cost of handing **just the last complete list** to a downstream reader after host decoding. Compare against a direct last-only request. No claim that an LLM can interpret compressed history.
 
 Add a fourth arm before collecting measurements. It picks the shortest UTF-8 payload from the same three encodings, avoiding live tokenization. Measure any token penalty against the exact selector. Reconstruct the complete history on the host, including for this arm. Randomize all four arms together.
+
+## Follow-up protocol
+
+The first timing intervals cross zero for the byte selector. It picked the bitmap in every inventory and review window. Freeze a cheaper rule before testing another repository. For inventory and cumulative review, build the bitmap directly. Leave activity as plain JSON. Compare this rule to plain batching and byte selection on Glyphwire and the last 80 first-parent commits at [Caveman](https://github.com/JuliusBrussee/caveman/tree/84cc3c14fa1e10182adaced856e003406ccd250d). Use only Git path metadata. This measures transfer across histories and does not evaluate the Caveman product. Use six shuffled orders and their reversals per project, with each possible arm order represented equally for each window. Apply the original thresholds for each workload separately. Retain slow observations. Treat Glyphwire as development. A transferable speed result needs to pass on both repositories. Also report tail latency.
