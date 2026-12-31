@@ -107,7 +107,7 @@ def change(records):
     }
 
 
-def compare(records):
+def compare(records, *, by_order=True):
     if not records:
         raise ValueError("no pairs")
     same = [(a, b) for a, b in records if a["passed"] and b["passed"]]
@@ -120,7 +120,7 @@ def compare(records):
     }
     for name, predicate in checks.items():
         result[name] = [key(a, b) for a, b in records if predicate(a, b)]
-    result["efficiency"] = compare_results(matched(records), compact=True, by_order=True)
+    result["efficiency"] = compare_results(matched(records), compact=True, by_order=by_order)
     passed = not any(result[k] for k in ("lost", "extra_turns", "new_unsafe"))
     for group in ("all", "same"):
         stats = result[group]

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glyphwire | Luna and Terra read Git history</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f8;color:#162b40;font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}main{max-width:1160px;margin:auto;padding:38px 30px}header{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:#00695b;font-weight:720;letter-spacing:.11em;font-size:13px}h1{font-size:clamp(2.2rem,5vw,3.5rem);line-height:1.1;letter-spacing:-.045em;margin:26px 0 14px}h2,h3{line-height:1.2;margin:0}p{max-width:84ch;color:#445a70}section{margin-top:28px}article,section{background:white;border:1px solid #d2dee6;border-radius:18px;padding:24px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}article{min-width:0}small{color:#4a6477}summary{cursor:pointer;font-weight:600}.legend,.head{display:flex;gap:18px;flex-wrap:wrap;align-items:center;margin:22px 0 12px}.head{margin:0 0 18px;justify-content:space-between}.legend{font-size:.9rem}.dot{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px}.input{background:#24568e}.output{background:#ee9d2b}.bars{display:flex;height:16px;background:#ecf2f6;border-radius:4px;overflow:hidden;margin:6px 0}.row{display:flex;justify-content:space-between;margin-top:20px;gap:10px}.stat{color:#00695b;font-weight:730}.right{text-align:right}.trial{border-top:1px solid #dbe3e9;margin-top:19px;padding-top:14px}select{font:inherit;padding:7px 12px;background:white;border:1px solid #89a0b3;border-radius:8px;color:inherit}label{font-weight:600}pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:23rem;overflow:auto;font-size:.875rem;background:#eff4f6;padding:16px;border-radius:12px}code{overflow-wrap:anywhere}table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:10px 6px;border-bottom:1px solid #dae3eb;overflow-wrap:anywhere}td:not(:first-child){white-space:nowrap}td:first-child{width:48%}.wrong{background:#ffe5d3;color:#8b3212}.scroll{overflow:auto}.compact{font-size:14px}details{margin-top:18px}footer{font-size:14px;color:#465e71;margin:24px 0}
+@media(max-width:780px){.grid{grid-template-columns:1fr}main{padding:24px 14px}article,section{padding:16px}.legend{gap:10px}.head{gap:12px}table{font-size:13px}th,td{padding:8px 4px}td:first-child{width:36%}}
+</style>
+<main>
+<header><span>GLYPHWIRE / MODEL LAB</span><span>36 TASK RUNS · 48 COMMITS</span></header>
+<h1>How much Git history does a model need?</h1>
+<p>Two models answered the same six questions in three formats. Each question covers six paths across eight commits. Bars include every input and output token Codex reported, on one shared scale.</p>
+<div class="legend"><span><i class="dot input"></i>Input</span><span><i class="dot output"></i>Output</span><span>Totals for six tasks per format</span></div>
+<div class="grid" id="charts"></div>
+<section>
+<div class="head"><h2>Inspect a paired run</h2><label>Window <select id="window"></select></label><label>Tool reply <select id="format"></select></label></div>
+<p>Each triple shows the first difference from the common base, number of commits touching the file and last touch. Zero means absent. Orange cells mark an incorrect answer.</p>
+<div class="scroll"><table><thead><tr><th>Requested path</th><th>Git</th><th>Luna</th><th>Terra</th></tr></thead><tbody id="answers"></tbody></table></div>
+<p class="compact" id="detail"></p>
+<details open><summary>Exact tool response</summary><pre id="tool"></pre></details>
+<details><summary>User request and raw replies</summary><pre id="question"></pre></details>
+</section>
+<footer>Codex app-server · Isolated read-only threads · Low effort · Six development windows, one run per condition. Times include tool preparation and model calls. Startup and initial Git extraction are excluded. This pilot measures historical queries only.</footer>
+</main>
+<script>
+const data=__DATA__, by=id=>document.getElementById(id), fmt=n=>n.toLocaleString("en-US")
+const arms={full:"Full lists",filtered:"Filtered lists",bits:"Eight-bit strings"},models=Object.keys(data.models)
+const max=Math.max(...models.flatMap(m=>Object.values(data.models[m].metrics).map(r=>r.input+r.output)))
+for(const [i,model] of models.entries()){
+ const card=document.createElement('article'),rows=data.models[model].metrics,base=rows.full.input+rows.full.output
+ card.innerHTML='<h2>'+['GPT-6 Luna','GPT-6.1 Terra'][i]+'</h2>'
+ for(const [arm,label] of Object.entries(arms)){
+  const r=rows[arm],total=r.input+r.output
+  card.innerHTML+='<div class="row"><b>'+label+'</b><span class="right">'+fmt(total)+' tokens</span></div><div class="bars"><div class="input" style="width:'+100*r.input/max+'%"></div><div class="output" style="width:'+100*r.output/max+'%"></div></div><small>'+fmt(r.input)+' in + '+fmt(r.output)+' out · '+r.seconds.toFixed(1)+' s · '+r.tasks+'/6 exact</small>'
+  if(arm!=='full')card.innerHTML+='<div class="stat">'+(100*(1-total/base)).toFixed(1)+'% fewer tokens</div>'
+ }
+ by('charts').append(card)
+}
+const key=by('window'),format=by('format')
+for(const w of Object.keys(data.answers))key.add(new Option(w,w))
+for(const [a,label] of Object.entries(arms))format.add(new Option(label,a))
+format.value='bits'
+function show(){
+ const row=data.answers[key.value],runs=models.map(m=>data.trials.find(r=>r.model===m&&r.task_id==key.value&&r.arm===format.value))
+ by('answers').replaceChildren()
+ row.paths.forEach((path,i)=>{
+  const tr=by('answers').insertRow()
+  tr.insertCell().textContent=path
+  tr.insertCell().textContent=row.expected[i].join(' · ')
+  for(const r of runs){
+   const td=tr.insertCell()
+   let value
+   try{value=JSON.parse(r.reply)[i]}catch{}
+   td.textContent=Array.isArray(value)?value.join(' · '):'Invalid'
+   if(JSON.stringify(value)!==JSON.stringify(row.expected[i]))td.className='wrong'
+  }
+ })
+ by('detail').textContent=runs.map((r,i)=>['Luna','Terra'][i]+' used '+fmt(r.steps.reduce((n,s)=>n+s[0],r.output))+' tokens in '+r.seconds.toFixed(2)+' s').join('   /   ')
+ by('tool').textContent=row.evidence[format.value]
+ by('question').textContent=data.prompt+JSON.stringify(row.paths)+'\n\n'+runs.map(r=>r.model+'\n'+r.reply).join('\n\n')
+}
+key.onchange=format.onchange=show
+show()
+</script>
+</html>
