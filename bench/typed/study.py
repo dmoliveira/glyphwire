@@ -16,7 +16,10 @@ from .tasks import expected, schedule
 
 ROOT = Path("results/typed")
 RUNS = Path("runs/typed")
-HASHES = {}
+HASHES = {
+    "coder": "a26b16a8a77b7ef30d9220c76f35f8c602712243518f33fe7dc74ef8a91d23da",
+    "smol": "bf79ffa69019516fcefd4a2797a13f084a22da8f63b4a7cab03d57f988b779d7",
+}
 
 
 def label(value):
