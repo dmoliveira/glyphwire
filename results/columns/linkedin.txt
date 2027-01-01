@@ -1,0 +1,21 @@
+Adding 25–26 tokens to a failed test log saved 41% of total model tokens in a small coding-agent experiment.
+
+The extra context was six column names.
+
+In our previous Glyphwire study, every failed first edit guessed a database field that didn’t exist. So we ran GPT-6 Luna and GPT-6.1 Terra on eight new SQL bugs, 32 sessions in all. We rotated the order. Both versions showed the same failures and file paths. One also listed the names SQLite reported for the table.
+
+• Correct first edits went from 11/16 to 16/16.
+• Unknown-column errors went from five to zero.
+• Model requests dropped from 114 to 80.
+• Total tokens fell 41.0%, uncached input fell 22.1% and elapsed time fell 23.7%.
+
+Every final repair passed the withheld tests, including the ones that took two tries.
+
+The controls are why I’d use this selectively. On the two tasks where the query already contained the names needed, adding them again used 2.8% more tokens.
+
+These are two small synthetic projects. The timing results fell short of our threshold for rollout. The next question is whether an agent can tell when the extra context is worth sending.
+
+Code, measurements and replay instructions
+https://github.com/dmoliveira/glyphwire/tree/research/verified-columns/results/columns
+
+#CodingAgents #AIEngineering #OpenSource

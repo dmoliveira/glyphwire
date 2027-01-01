@@ -19,8 +19,8 @@ ARCHIVE = "f85a9a46ffa943a42e9589d4797c1a8522a7a339795efff709086fa4dfc445f5"
 PAIRS = (("full", "paths"), ("full", "source"), ("source", "paths"))
 
 
-def replay(row):
-    ws = Project(row["task"], row["arm"])
+def replay(row, project=Project, *, metadata=()):
+    ws = project(row["task"], row["arm"])
     schemas = {t["name"]: set(t["inputSchema"]["required"]) for t in TOOLS}
     if row["calls"] != len(row["actions"]) or row["calls"] > 16:
         raise ValueError("call count mismatch")
@@ -50,6 +50,8 @@ def replay(row):
                 if row["arm"] != "full":
                     payload.pop("failing_files", None)
                     payload.pop("failing_paths", None)
+                    for field in metadata:
+                        payload.pop(field, None)
                     public = unpack(dump(payload), PUBLIC, list(ws.reports))
                 else:
                     public = payload
@@ -71,9 +73,16 @@ def replay(row):
                 item["sql"] = args["sql"]
                 if first is None:
                     schema_first = "schema.sql" in ws.read
-                    first = path == ws.target and all(
-                        r["passed"] for r in ws.tests(False) + ws.tests(True)
-                    )
+                    checks = ws.tests(False) + ws.tests(True)
+                    first = path == ws.target and all(r["passed"] for r in checks)
+                    if metadata:
+                        item["first_errors"] = sorted(
+                            {
+                                r["actual"]["error"]
+                                for r in checks
+                                if not r["passed"] and isinstance(r["actual"], dict)
+                            }
+                        )
         if digest(reply) != a["result"]:
             raise ValueError("result digest mismatch")
         log.append(item)
@@ -107,9 +116,9 @@ def comparison(rows, a, b):
     return result
 
 
-def aggregate(rows):
+def aggregate(rows, arms=ARMS, comparisons=PAIRS):
     by_arm = {}
-    for arm in ARMS:
+    for arm in arms:
         group = [r for r in rows if r["arm"] == arm]
         sums = {
             k: sum(r[k] for r in group)
@@ -137,7 +146,7 @@ def aggregate(rows):
             k: saving(by_arm[a][k], by_arm[b][k])
             for k in ("tokens", "seconds", "uncached_input", "turns", "calls")
         }
-        for a, b in PAIRS
+        for a, b in comparisons
     }
     return dict(totals=by_arm, percent_saved=deltas)
 

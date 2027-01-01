@@ -13,7 +13,13 @@ Glyphwire helps coding agents use fewer tokens on **checked, read-only tasks**. 
 
 **[Explore the new study](https://dmoliveira.github.io/glyphwire/accuracy/)** · [Install for your agent](https://dmoliveira.github.io/glyphwire/install/) · [12 slides](docs/accuracy/glyphwire-accuracy.pdf) · [Share chart](docs/accuracy/job-ids.png) · [LinkedIn draft](docs/accuracy/linkedin.txt) · [Reproduce](docs/accuracy/reproduce.md) · [Release notes](CHANGELOG.md)
 
-## 🧪 Research branch · Can smaller test logs speed up repairs?
+## 🧪 Research branch · Do verified names help coding agents?
+
+[**Read the latest experiment**](results/columns/) · [Three-study PDF](results/columns/glyphwire-studies.pdf) · [Share card](results/columns/card.png) · [LinkedIn draft](results/columns/linkedin.txt)
+
+In 32 new Codex sessions, adding six verified column names to compact failure logs with file paths raised correct first edits from 11/16 to 16/16. Total tokens fell 41.0% and elapsed time fell 23.7%. The two control tasks used more tokens, and the timing intervals missed our rollout threshold. The feature remains experimental.
+
+### Earlier studies
 
 [Explore the paired SQL repairs](results/agents/README.md). GPT-6 Luna and GPT-6.1 Terra passed all 32 sessions on eight issues. Compact reports saved **30.0% of total tokens**. Only 7 of 16 pairs finished faster, and uncached input grew 14.1%. The separate follow-up attached both the path and SQL.
 
