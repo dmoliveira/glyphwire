@@ -1,0 +1,27 @@
+Our shortest prompts lost their token advantage in three retries.
+
+One of the bugs we tested produced “1.5 hour” instead of “1.5 hours”. The pluralizer rounded the count down before checking whether it was one.
+
+GPT-6 Luna sent this entire patch in our exact-text format.
+
+[["math.floor(float(count))","float(count)"]]
+
+The host found the unique match, applied the replacement in memory and ran the checks.
+
+We tested GPT-6 Luna and GPT-6.1 Terra on 24 historical Python bugs from 14 open-source projects. Each model saw each bug in three formats. We counted 150 primary requests, including every retry.
+
+Full lines   23,314 tokens · 42/48 passed
+Trimmed lines   17,851 tokens · 45/48 passed
+Exact text   17,949 tokens · 44/48 passed
+
+Keeping the line numbers and hiding docstrings, blank lines and standalone comments saved 23.4% of total tokens against full lines. No retries. Quoting exact text saved another 778 input tokens but used 876 more output tokens after retries.
+
+All 48 trimmed patches passed seven local checks. Independent tests caught 3 mistakes. One was a command-line help bug. The fix worked for ordinary arguments, then wrapped the same argument in a second set of brackets when it was marked as deprecated.
+
+We gave the agents a known function and a failing example. We reserved 312 additional cases for independent grading. These are small, localized repairs, and the speed comparison was inconclusive.
+
+The dashboard lets you inspect every prompt, response, diff and failure.
+
+https://github.com/dmoliveira/glyphwire/tree/research/checked-edits/results/edits
+
+#CodingAgents #LLMEvaluation #OpenSource

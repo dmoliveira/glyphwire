@@ -4,11 +4,11 @@ import ast
 import unittest
 from collections import Counter
 
-from bench.edits import protocol as p
-from bench.edits.cases import CASES, calls
-from bench.edits.report import aggregate, bootstrap, compare
-from bench.edits.selection import choose, counts, variants
-from bench.edits.trial import control_plan, references, results, validate
+from bench.checked_edits import protocol as p
+from bench.checked_edits.cases import CASES, calls
+from bench.checked_edits.report import aggregate, bootstrap, compare
+from bench.checked_edits.selection import choose, counts, variants
+from bench.checked_edits.trial import control_plan, references, results, validate
 from bench.upstream.patches import identity
 from glyphwire._json import dump
 
@@ -227,7 +227,7 @@ class PreviewTests(unittest.TestCase):
     text = 'raise ValueError("never executed")\nclass T:\n    def f(self, y):\n        "help"\n        return y+1\n'
 
     def test_preview_works_on_unimportable_module(self):
-        from bench.edits.preview import prepare, preview
+        from bench.checked_edits.preview import prepare, preview
 
         meta, s = prepare(self.text, "T.f")
         self.assertNotIn("help", meta["source"])
@@ -238,7 +238,7 @@ class PreviewTests(unittest.TestCase):
         self.assertEqual(out["status"], "unexecuted preview")
 
     def test_source_binding_and_structure(self):
-        from bench.edits.preview import prepare, preview
+        from bench.checked_edits.preview import prepare, preview
 
         meta, _ = prepare(self.text, "T.f")
         with self.assertRaisesRegex(ValueError, "stale"):
@@ -254,7 +254,7 @@ class PreviewTests(unittest.TestCase):
                 preview(self.text, "T.f", meta["binding"], dump(edit))
 
     def test_unsupported_input(self):
-        from bench.edits.preview import prepare
+        from bench.checked_edits.preview import prepare
 
         for text in (
             "def f(): pass",
@@ -269,7 +269,7 @@ class PreviewTests(unittest.TestCase):
 
 class SensitivityTests(unittest.TestCase):
     def test_error_class_check_rejects_mixed_mismatches(self):
-        from bench.edits.report import exception_sensitivity
+        from bench.checked_edits.report import exception_sensitivity
 
         ref = references()["column"]["fixed"]
         live = dict(
@@ -286,10 +286,148 @@ class SensitivityTests(unittest.TestCase):
 
 class RandomBaselineTests(unittest.TestCase):
     def test_uniform_pair_distribution(self):
-        from bench.edits.selection import random_tail
+        from bench.checked_edits.selection import random_tail
 
         # Each issue has five pairs out of fifteen that include one useful check.
         result = random_tail([[[1]], [[2]], []], 2)
         self.assertAlmostEqual(result["at_least"], 1 / 9)
         self.assertAlmostEqual(result["mean"], 2 / 3)
         self.assertEqual(random_tail([[]], 0)["at_least"], 1)
+
+
+class ExploratoryTests(unittest.TestCase):
+    def test_docstring_split_leaves_body_and_marks_review(self):
+        from bench.checked_edits.followup import separate
+
+        row = dict(task="fraction", job=1, attempt=1, model="test", view="full", status="address")
+        doc = [1742, "        Truncate to the required precision."]
+        code = [1745, "        value = 1"]
+
+        def split(pairs):
+            return separate(row | dict(reply=dump(pairs)))
+
+        out = split([doc, code])
+        self.assertEqual(out["reply"], dump([code]))
+        self.assertEqual(out["review"], [doc])
+        for pairs in (
+            [doc],
+            [code],
+            [doc, code, code],
+            [doc, doc, code],
+            [doc, code, [1739, ""]],
+            [code, doc, [1747, ""]],
+            [doc, [1745, "=invalid"]],
+        ):
+            self.assertIsNone(split(pairs))
+
+    def test_counted_exact_nodes_only(self):
+        from bench.checked_edits.counted import counted
+        from bench.upstream.prepare import snippet
+
+        name = p.PINS["name"]["before"]
+        old = "obj.__class__"
+        triple = [old, "type(obj)", 4]
+        self.assertEqual(counted(name, triple), name["body"].replace(old, "type(obj)"))
+        tag = p.PINS["tag"]["before"]
+        self.assertEqual(
+            counted(tag, ['"fat32"', '"fat3"', 3]), tag["body"].replace('"fat32"', '"fat3"')
+        )
+        for bad in (0, 1, True, 4.0, "4", 5, 65):
+            with self.assertRaises(ValueError):
+                counted(name, [old, "type(obj)", bad])
+        for bad in ([old, "a\nb", 4], ["__class__", "kind", 4], [old, old, 4]):
+            with self.assertRaises(ValueError):
+                counted(name, bad)
+        for text in (
+            "def f(x):\n    return x.m # x.m",
+            "def f(x):\n    return x.m, x.me",
+            "def f(x):\n    return x.m,lambda x:x.m",
+        ):
+            with self.assertRaises(ValueError):
+                counted(snippet(text, "f"), ["x.m", "x.n", 2])
+
+    def test_count_restricted_to_declared_format(self):
+        from bench.checked_edits.counted import parse, spec
+
+        s = spec("status", {})[0]
+        triple = ['"waiting"', '"done"', 3]
+        ans = dump([triple])
+        self.assertIsNone(parse("status", s, "unique", ans)[1])
+        self.assertIsNone(parse("status", s, "counted", dump([triple, triple]))[1])
+        kind, body = parse("status", s, "counted", ans)
+        self.assertEqual(kind, "counted")
+        # A correct count can still give the wrong behavior in the other branch.
+        self.assertEqual(body.count('"done"'), 3)
+
+    def test_contrast_balance_and_new_probes(self):
+        from bench.checked_edits import contrast as c
+
+        refs = references()
+        c.validate_probes(refs)
+        plan = list(c.schedule(refs))
+        self.assertEqual(len(plan), 36)
+        for m in p.MODELS:
+            styles = [x["style"] for x, _ in plan if x["model"] == m]
+            self.assertCountEqual([tuple(styles[i : i + 3]) for i in range(0, 18, 3)], c.ORDER)
+        for meta, parts in plan:
+            k = meta["key"]
+            if meta["style"] == "original":
+                self.assertEqual(parts, p.message(k, "trim", refs[k]))
+            self.assertTrue(all(q not in parts[2] for q in c.probes()[k]))
+
+
+class NumberedPreviewTests(unittest.TestCase):
+    def test_numbered_address_is_visible_and_bound(self):
+        from bench.checked_edits.preview import prepare, preview
+
+        src = 'def f(x):\n    "Use x"\n    y=x\n    # leave alone\n    return y\n'
+        request, _ = prepare(src, "f", "trim")
+        self.assertEqual(request["source"], "1|def f(x):\n3|    y=x\n5|    return y")
+        key = request["binding"]
+        self.assertNotEqual(key, prepare(src, "f")[0]["binding"])
+        reply = dump([["3", "    y=2*x"]])
+        out = preview(src, "f", key, reply, "trim")
+        self.assertIn("+    y=2*x", out["diff"])
+        self.assertIn("# leave alone", out["diff"])
+        with self.assertRaisesRegex(ValueError, "stale"):
+            preview(src, "f", key, reply)
+        for i in (0, 1, 2, 4, 6, "03", True, 3.0, ["5"]):
+            with self.assertRaises(ValueError):
+                preview(src, "f", key, dump([[i, "    return None"]]), "trim")
+        with self.assertRaises(ValueError):
+            preview(src, "f", key, dump([["3", "    pass"], [3, "    pass"]]), "trim")
+
+    def test_replay_all_trimmed_diffs(self):
+        import difflib
+
+        from bench.checked_edits.latency import fixture
+        from bench.checked_edits.preview import prepare, preview
+        from bench.checked_edits.sources import OUT
+        from bench.checked_edits.trial import records
+
+        n = 0
+        for row in records(OUT / "live.jsonl"):
+            if row["view"] != "trim":
+                continue
+            n += 1
+            key = row["task"]
+            source, name, header = fixture(key)
+            pad = "\n" * (p.PINS[key]["before"]["start"] - 1 - header.count("\n"))
+            source = pad + source
+            msg, _ = prepare(source, name, "trim")
+            self.assertEqual(msg["source"], p.view(key, "trim"))
+            result = preview(source, name, msg["binding"], row["reply"], "trim")
+            after = pad + header + p.decode(key, "trim", row["reply"])[0] + "\n"
+            self.assertEqual(
+                result["diff"],
+                "\n".join(
+                    difflib.unified_diff(
+                        source.splitlines(),
+                        after.splitlines(),
+                        fromfile="before",
+                        tofile="preview",
+                        lineterm="",
+                    )
+                ),
+            )
+        self.assertEqual(n, 48)

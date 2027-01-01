@@ -1,0 +1,460 @@
+{
+  "digests": {
+    "diagnostics": "6c35d5dd57c12564a7d968a0721b700e7002150ac05c3261cd6c636dfb88f3dd",
+    "diagnostic-grades": "12a92605796137eaf56777993092411fb601d029a62539e9de21ec89aec84394",
+    "counted": "27349efc70bafdec8ca6da06581d68058a65354c499ef39fd0fa34866859d416",
+    "counted-grades": "82d514c2d8761082bfe9d6979601a8156aa4800ea8dd14ba2cf8164a5da51cba"
+  },
+  "diagnostics": {
+    "no_feedback": {
+      "n": 6,
+      "passed": 3,
+      "input": 2150,
+      "output": 378,
+      "tokens": 2528
+    },
+    "original": {
+      "n": 6,
+      "passed": 3,
+      "input": 2583,
+      "output": 406,
+      "tokens": 2989
+    },
+    "english": {
+      "n": 6,
+      "passed": 6,
+      "input": 2756,
+      "output": 329,
+      "tokens": 3085
+    },
+    "fields": {
+      "n": 6,
+      "passed": 6,
+      "input": 2706,
+      "output": 357,
+      "tokens": 3063
+    }
+  },
+  "items": [
+    {
+      "job": 87,
+      "format": "english",
+      "attempt": 2,
+      "input": 584,
+      "output": 85,
+      "tokens": 669,
+      "passed": true
+    },
+    {
+      "job": 87,
+      "format": "fields",
+      "attempt": 2,
+      "input": 584,
+      "output": 113,
+      "tokens": 697,
+      "passed": true
+    },
+    {
+      "job": 122,
+      "format": "fields",
+      "attempt": 2,
+      "input": 381,
+      "output": 52,
+      "tokens": 433,
+      "passed": true
+    },
+    {
+      "job": 122,
+      "format": "english",
+      "attempt": 2,
+      "input": 391,
+      "output": 52,
+      "tokens": 443,
+      "passed": true
+    },
+    {
+      "job": 126,
+      "format": "english",
+      "attempt": 2,
+      "input": 381,
+      "output": 41,
+      "tokens": 422,
+      "passed": true
+    },
+    {
+      "job": 126,
+      "format": "fields",
+      "attempt": 2,
+      "input": 371,
+      "output": 41,
+      "tokens": 412,
+      "passed": true
+    },
+    {
+      "job": 129,
+      "format": "fields",
+      "attempt": 2,
+      "input": 396,
+      "output": 60,
+      "tokens": 456,
+      "passed": true
+    },
+    {
+      "job": 129,
+      "format": "english",
+      "attempt": 2,
+      "input": 406,
+      "output": 60,
+      "tokens": 466,
+      "passed": true
+    },
+    {
+      "job": 131,
+      "format": "english",
+      "attempt": 2,
+      "input": 441,
+      "output": 63,
+      "tokens": 504,
+      "passed": true
+    },
+    {
+      "job": 131,
+      "format": "fields",
+      "attempt": 2,
+      "input": 431,
+      "output": 63,
+      "tokens": 494,
+      "passed": true
+    },
+    {
+      "job": 144,
+      "format": "fields",
+      "attempt": 2,
+      "input": 543,
+      "output": 28,
+      "tokens": 571,
+      "passed": true
+    },
+    {
+      "job": 144,
+      "format": "english",
+      "attempt": 2,
+      "input": 553,
+      "output": 28,
+      "tokens": 581,
+      "passed": true
+    },
+    {
+      "job": 122,
+      "format": "split",
+      "attempt": 1,
+      "input": 0,
+      "output": 0,
+      "tokens": 0,
+      "passed": true
+    },
+    {
+      "job": 122,
+      "format": "split",
+      "attempt": 2,
+      "input": 0,
+      "output": 0,
+      "tokens": 0,
+      "passed": true
+    },
+    {
+      "job": 126,
+      "format": "split",
+      "attempt": 1,
+      "input": 0,
+      "output": 0,
+      "tokens": 0,
+      "passed": true
+    },
+    {
+      "job": 144,
+      "format": "split",
+      "attempt": 1,
+      "input": 0,
+      "output": 0,
+      "tokens": 0,
+      "passed": true
+    },
+    {
+      "job": 144,
+      "format": "split",
+      "attempt": 2,
+      "input": 0,
+      "output": 0,
+      "tokens": 0,
+      "passed": true
+    }
+  ],
+  "split": [
+    {
+      "job": 122,
+      "format": "split",
+      "attempt": 1,
+      "input": 0,
+      "output": 0,
+      "tokens": 0,
+      "passed": true,
+      "avoided": 434,
+      "original_pass": false
+    },
+    {
+      "job": 122,
+      "format": "split",
+      "attempt": 2,
+      "input": 0,
+      "output": 0,
+      "tokens": 0,
+      "passed": true,
+      "avoided": 0,
+      "original_pass": false
+    },
+    {
+      "job": 126,
+      "format": "split",
+      "attempt": 1,
+      "input": 0,
+      "output": 0,
+      "tokens": 0,
+      "passed": true,
+      "avoided": 391,
+      "original_pass": true
+    },
+    {
+      "job": 144,
+      "format": "split",
+      "attempt": 1,
+      "input": 0,
+      "output": 0,
+      "tokens": 0,
+      "passed": true,
+      "avoided": 577,
+      "original_pass": false
+    },
+    {
+      "job": 144,
+      "format": "split",
+      "attempt": 2,
+      "input": 0,
+      "output": 0,
+      "tokens": 0,
+      "passed": true,
+      "avoided": 0,
+      "original_pass": false
+    }
+  ],
+  "repeat": [
+    {
+      "key": "name",
+      "model": "gpt-6-luna",
+      "style": "unique",
+      "prompt": "f7ef06aabaae3fc4069bd1159dd4740ad68fa491ab4a41b363bb5a19d0b11725",
+      "kind": "unique",
+      "passed": true,
+      "input": 235,
+      "output": 81,
+      "tokens": 316,
+      "protected_failure": false
+    },
+    {
+      "key": "name",
+      "model": "gpt-6-luna",
+      "style": "counted",
+      "prompt": "d221afc529f7c2c5bfd819c3d63385bb22126a7d5d46bc808a82d89654c45dcb",
+      "kind": "counted",
+      "passed": true,
+      "input": 259,
+      "output": 19,
+      "tokens": 278,
+      "protected_failure": false
+    },
+    {
+      "key": "name",
+      "model": "gpt-6.1-terra",
+      "style": "counted",
+      "prompt": "d221afc529f7c2c5bfd819c3d63385bb22126a7d5d46bc808a82d89654c45dcb",
+      "kind": "count or boundary",
+      "passed": false,
+      "input": 259,
+      "output": 16,
+      "tokens": 275,
+      "protected_failure": false
+    },
+    {
+      "key": "name",
+      "model": "gpt-6.1-terra",
+      "style": "unique",
+      "prompt": "f7ef06aabaae3fc4069bd1159dd4740ad68fa491ab4a41b363bb5a19d0b11725",
+      "kind": "unique",
+      "passed": true,
+      "input": 235,
+      "output": 119,
+      "tokens": 354,
+      "protected_failure": false
+    },
+    {
+      "key": "format",
+      "model": "gpt-6.1-terra",
+      "style": "unique",
+      "prompt": "d671db9eefb5c32579ed90cfc22e34f81d5675427b2f9923b64f46cfca0e824b",
+      "kind": "unique",
+      "passed": true,
+      "input": 156,
+      "output": 24,
+      "tokens": 180,
+      "protected_failure": false
+    },
+    {
+      "key": "format",
+      "model": "gpt-6.1-terra",
+      "style": "counted",
+      "prompt": "8575e8c0a56306bdf77566b4cdb4c61c0738dad404ff591e51532bc58a92b95b",
+      "kind": "unique",
+      "passed": true,
+      "input": 180,
+      "output": 24,
+      "tokens": 204,
+      "protected_failure": false
+    },
+    {
+      "key": "format",
+      "model": "gpt-6-luna",
+      "style": "counted",
+      "prompt": "8575e8c0a56306bdf77566b4cdb4c61c0738dad404ff591e51532bc58a92b95b",
+      "kind": "unique",
+      "passed": true,
+      "input": 180,
+      "output": 27,
+      "tokens": 207,
+      "protected_failure": false
+    },
+    {
+      "key": "format",
+      "model": "gpt-6-luna",
+      "style": "unique",
+      "prompt": "d671db9eefb5c32579ed90cfc22e34f81d5675427b2f9923b64f46cfca0e824b",
+      "kind": "unique",
+      "passed": true,
+      "input": 156,
+      "output": 37,
+      "tokens": 193,
+      "protected_failure": false
+    },
+    {
+      "key": "tag",
+      "model": "gpt-6-luna",
+      "style": "unique",
+      "prompt": "879267f2c8b808ba1cfd36b5d05cefd62a7278af423970ee63129acfdd87ced7",
+      "kind": "ambiguous",
+      "passed": false,
+      "input": 433,
+      "output": 88,
+      "tokens": 521,
+      "protected_failure": false
+    },
+    {
+      "key": "tag",
+      "model": "gpt-6-luna",
+      "style": "counted",
+      "prompt": "b57371bd917c0b579f8ea3df3339d5b906f71a4c613542b5a809eb00e13611d3",
+      "kind": "counted",
+      "passed": true,
+      "input": 457,
+      "output": 20,
+      "tokens": 477,
+      "protected_failure": false
+    },
+    {
+      "key": "tag",
+      "model": "gpt-6.1-terra",
+      "style": "counted",
+      "prompt": "b57371bd917c0b579f8ea3df3339d5b906f71a4c613542b5a809eb00e13611d3",
+      "kind": "counted",
+      "passed": true,
+      "input": 457,
+      "output": 17,
+      "tokens": 474,
+      "protected_failure": false
+    },
+    {
+      "key": "tag",
+      "model": "gpt-6.1-terra",
+      "style": "unique",
+      "prompt": "879267f2c8b808ba1cfd36b5d05cefd62a7278af423970ee63129acfdd87ced7",
+      "kind": "unique",
+      "passed": true,
+      "input": 433,
+      "output": 88,
+      "tokens": 521,
+      "protected_failure": false
+    },
+    {
+      "key": "status",
+      "model": "gpt-6.1-terra",
+      "style": "unique",
+      "prompt": "bfede28f6c90d2ca56dde490c8270e26dce661fb4cb2b0bee612da68b80c4798",
+      "kind": "unique",
+      "passed": true,
+      "input": 170,
+      "output": 40,
+      "tokens": 210,
+      "protected_failure": false
+    },
+    {
+      "key": "status",
+      "model": "gpt-6.1-terra",
+      "style": "counted",
+      "prompt": "721d1f225b331863347d6a1e52dd97be8b663635916216ccb5a49771f09909f6",
+      "kind": "unique",
+      "passed": true,
+      "input": 194,
+      "output": 26,
+      "tokens": 220,
+      "protected_failure": false
+    },
+    {
+      "key": "status",
+      "model": "gpt-6-luna",
+      "style": "counted",
+      "prompt": "721d1f225b331863347d6a1e52dd97be8b663635916216ccb5a49771f09909f6",
+      "kind": "unique",
+      "passed": true,
+      "input": 194,
+      "output": 29,
+      "tokens": 223,
+      "protected_failure": false
+    },
+    {
+      "key": "status",
+      "model": "gpt-6-luna",
+      "style": "unique",
+      "prompt": "bfede28f6c90d2ca56dde490c8270e26dce661fb4cb2b0bee612da68b80c4798",
+      "kind": "unique",
+      "passed": true,
+      "input": 170,
+      "output": 29,
+      "tokens": 199,
+      "protected_failure": false
+    }
+  ],
+  "formats": {
+    "unique": {
+      "n": 8,
+      "passed": 7,
+      "input": 1988,
+      "output": 506,
+      "tokens": 2494
+    },
+    "counted": {
+      "n": 8,
+      "passed": 7,
+      "input": 2180,
+      "output": 178,
+      "tokens": 2358
+    }
+  }
+}

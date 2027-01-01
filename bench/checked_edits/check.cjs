@@ -29,6 +29,15 @@ async function main(){
      set("model",i);set("subset",j);
      const rs=rows.filter(r=>(!i||r.model===by("model").value)&&(!j||r.changed===(j===1)));
      check(by("heat").children.length===[24,20,4][j],"heat size");
+     for(let pair=0;pair<3;pair++){
+      set("pair",pair);
+      const [a,b]=by("pair").value.split("_").map(k=>rs.filter(r=>r.arm===k));
+      const score=g=>g.filter(r=>r.passed).length+"/"+g.length;
+      const sum=g=>g.reduce((x,r)=>x+r.tokens,0);
+      check(by("full").textContent===score(a)&&by("literal").textContent===score(b),"pair scores");
+      check(by("saving").textContent===(100*Math.abs(1-sum(b)/sum(a))).toFixed(1)+"%","pair savings");
+      layout()
+     }
      for(let m=0;m<9;m++){
       set("metric",m);
       const k=by("metric").value;

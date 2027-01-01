@@ -34,9 +34,9 @@ def notices():
             seen.add(name)
             links.append(f"[{file.split('/')[-1]}]({name})")
         lines.append(
-            f"| {k} | [{p['slug']} / ¶{p['symbol']}¶]({url}) | [{p['fix'][:8]}]({base}/commit/{p['fix']}) | {tests} | {' · '.join(links)} |"
+            f"| {k} | [{p['slug']} / `{p['symbol']}`]({url}) | [{p['fix'][:8]}]({base}/commit/{p['fix']}) | {tests} | {' · '.join(links)} |"
         )
-    return "\n".join(lines).replace("¶", chr(96)) + "\n"
+    return "\n".join(lines) + "\n"
 
 
 def make(results):
@@ -224,7 +224,7 @@ def extra(report, selection):
         "",
         "We added these after initial observations. They do not change the original outcomes or the number of calls.",
         "",
-        f"- Ignoring only the class of a raised exception on the actual final attempts would change {len(report['exception_only'])} grades. The affected jobs are "
+        "- Ignoring only the class of a raised exception on the actual final attempts would change the grade for the following job IDs — "
         + (", ".join(str(x["job"]) for x in report["exception_only"]) or "none")
         + ".",
         f"- Choosing a uniformly random pair independently on each issue would reach at least the selected synthetic score in {selection['random_synthetic']['at_least']:.1%} of possible assignments. We compute the exact distribution of the sum over the 15 possible pairs for each issue. This concerns check choice on fixed data, not the probability of success on future bugs.",

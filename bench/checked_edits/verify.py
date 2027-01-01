@@ -42,10 +42,20 @@ def verify(quick=False):
         flush=True,
     )
     if not quick:
+        from . import contrast_report, secondary
         from .bundle import verify as check_bundle
         from .publish import assets
 
         trace = bind(raw)[-1]
+        contrast = contrast_report.analyze()
+        same(read("contrast-summary"), contrast, "prompt contrast")
+        require(
+            (OUT / "CONTRAST-RESULTS.md").read_text() == contrast_report.tables(contrast),
+            "contrast tables",
+        )
+        pilots = secondary.analysis()
+        same(read("secondary"), pilots, "additional experiments")
+        require((OUT / "SECONDARY.md").read_text() == secondary.tables(pilots), "followup tables")
         same(
             summarize((OUT / "variants.jsonl").read_text(), trace), read("selection"), "stress test"
         )

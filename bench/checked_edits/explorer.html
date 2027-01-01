@@ -82,15 +82,16 @@ nav .label{font-size:10px}.thirds{grid-template-columns:1fr 1fr}.thirds div:firs
 <main>
 <section><div class="label">01 &nbsp; / &nbsp; Live results</div>
 <h2>Three ways to edit one function</h2>
-<p><b>Full lines</b> includes the original numbered function. <b>Trimmed lines</b> hides comments, blank lines and the docstring. <b>Exact text</b> removes numbering too. It asks for a unique old string and its replacement.</p>
+<p>In <b>full lines</b> the agent sees the numbered function. <b>Trimmed lines</b> keep the numbers and omit standalone comments, blank lines and the docstring. For <b>exact text</b> we also remove the numbers. The agent quotes a unique string and its replacement.</p>
 <p id="outcome"></p>
 <div class="filters">
 <label>Model<select id="model"><option value="">Both models</option><option value="gpt-6-luna">GPT-6 Luna</option><option value="gpt-6.1-terra">GPT-6.1 Terra</option></select></label>
 <label>Source<select id="subset"><option value="all">All 24 functions</option><option value="changed">20 with removable lines</option><option value="same">4 identical numbered views</option></select></label>
 <label>Measure<select id="metric"><option value="tokens">Total tokens</option><option value="input">Input tokens</option><option value="output">Output tokens</option><option value="uncached">Uncached input</option><option value="elapsed">Total time</option><option value="generation">Generation time</option><option value="gate">Local checks</option><option value="turns">Model calls</option><option value="retries">Retries</option></select></label>
 </div>
+<label style="display:block;margin-top:14px">Compare<select id="pair"><option value="full_trim">Trimmed lines against full lines</option><option value="full_literal">Exact text against full lines</option><option value="trim_literal">Exact text against trimmed lines</option></select></label>
 <div class="panel" id="chart" aria-live="polite">
-<div class="box thirds"><div><small>Exact vs full</small><strong id="saving"></strong><span id="savingUnit"></span></div><div><small>Full lines</small><strong id="full"></strong>passed</div><div><small>Exact text</small><strong id="literal"></strong>passed</div></div>
+<div class="box thirds"><div><small>Total tokens</small><strong id="saving"></strong><span id="savingUnit"></span></div><div><small id="nameA"></small><strong id="full"></strong>passed</div><div><small id="nameB"></small><strong id="literal"></strong>passed</div></div>
 <div class="chart axis"><small>Format</small><span></span><small id="unit">Tokens</small><small>Passed</small></div>
 <div id="bars"></div><p id="legend" class="small"></p><p id="contrast" class="note"></p><p id="timing" class="small"></p>
 </div>
@@ -114,6 +115,7 @@ nav .label{font-size:10px}.thirds{grid-template-columns:1fr 1fr}.thirds div:firs
 </div></section>
 <section><span class="label">04 &nbsp; / &nbsp; Validation</span>
 <h2>What escaped the checks?</h2>
+<p>Ten patches passed the live checks but failed on three bugs. One fix missed other CPU architectures. Three allowed a trailing colon in a clock time. Six doubled the brackets around a deprecated command-line argument. Each bug required a change in a situation the six preservation checks left out.</p>
 <p id="gateNote"></p>
 <div class="panel"><div id="gates" class="selection"></div>
 <p class="note" id="retry"></p><p class="small" id="diag"></p></div>
@@ -128,7 +130,7 @@ nav .label{font-size:10px}.thirds{grid-template-columns:1fr 1fr}.thirds div:firs
 <p>Each attempt starts a fresh, tool-free Codex thread. Time includes prompt construction, model generation, edit validation and one isolated WebAssembly guest. Initial setup, writing logs between calls and independent grading are excluded. Host load varied during the run.</p>
 <p>Each model saw all six format orders in equal numbers. Every failed live check triggered a fresh full-source call with the previous edit and a brief diagnostic. We compare observed return values and exception classes against the maintainer version on selected inputs.</p>
 </section></main>
-<footer><div class="flex"><b>Glyphwire &nbsp; / &nbsp; Study 21</b><span><a href="__PUBLIC__">Report</a><a href="__FILES__/TABLES.md">Data</a><a href="__FILES__/PROTOCOL.md">Protocol</a><a href="__FILES__/SELECTION.md">Check selection</a><a href="__FILES__/NOTICES.md">Sources</a><a href="__FILES__/REPRODUCE.md">Reproduce</a></span></div></footer>
+<footer><div class="flex"><b>Glyphwire &nbsp; / &nbsp; Study 21</b><span><a href="__PUBLIC__">Report</a><a href="__FILES__/TABLES.md">Data</a><a href="__FILES__/PROTOCOL.md">Protocol</a><a href="__FILES__/SELECTION.md">Check selection</a><a href="__FILES__/SECONDARY.md">Follow-ups</a><a href="__FILES__/CONTRAST-RESULTS.md">More examples</a><a href="__FILES__/RESEARCH.md">Research</a><a href="__FILES__/NOTICES.md">Sources</a><a href="__FILES__/REPRODUCE.md">Reproduce</a></span></div></footer>
 <script>__D3__</script>
 <script>
 const data=__DATA__;
@@ -143,10 +145,12 @@ const filter=()=>data.rows.filter(r=>(!el("model").value||r.model===el("model").
 function draw(){
  const rs=filter(),m=el("metric").value,time=["elapsed","generation","gate"].includes(m);
  const groups=Object.fromEntries(keys.map(k=>[k,rs.filter(r=>r.arm===k)])),g=groups;
- const a=sum(g.full,"tokens"),b=sum(g.literal,"tokens");
+ const [base,other]=el("pair").value.split("_"),A=g[base],B=g[other];
+ const a=sum(A,"tokens"),b=sum(B,"tokens");
+ el("nameA").textContent=names[base];el("nameB").textContent=names[other];
  el("saving").textContent=pct(a,b);
  el("savingUnit").textContent=b===a?"same token count":b<a?"fewer tokens":"more tokens";
- el("full").textContent=score(g.full);el("literal").textContent=score(g.literal);
+ el("full").textContent=score(A);el("literal").textContent=score(B);
  el("unit").textContent=time?"Seconds":["turns","retries"].includes(m)?"Count":"Tokens";
  const length=gwD3.scaleLinear().domain([0,Math.max(1,gwD3.max(keys,k=>sum(g[k],m)))]).range([0,100]);
  const bar=el("bars");bar.replaceChildren();
@@ -157,11 +161,11 @@ function draw(){
   row.append(node("span",names[k],"lead"),track,node("b",time?n.toFixed(2):fmt(n)),node("span",score(g[k])));bar.append(row)
  }
  el("legend").textContent=m==="tokens"?"Orange shows output tokens. The remainder is input, including any cache reads.":m==="elapsed"?"Orange shows time in the local checker. The remainder includes prompt preparation and generation.":"All actual attempts count, including failed proposals.";
- const pairs=g.full.map(r=>[r,g.literal.find(v=>matches(v,r))]);
+ const pairs=A.map(r=>[r,B.find(v=>matches(v,r))]);
  const count=fn=>pairs.filter(([x,y])=>fn(x,y)).length;
  const lost=count((x,y)=>x.passed&&!y.passed),gained=count((x,y)=>!x.passed&&y.passed);
- el("contrast").textContent="Of "+pairs.length+" matched pairs, exact text used fewer tokens in "+count((x,y)=>y.tokens<x.tokens)+" and finished faster in "+count((x,y)=>y.elapsed<x.elapsed)+". Full lines alone passed "+lost+". Exact text alone passed "+gained+".";
- el("timing").textContent="Exact text took "+savings(sum(g.full,"elapsed"),sum(g.literal,"elapsed"),"less","more")+" time than full lines. It needed an extra call for an equal or better grade in "+count((x,y)=>y.turns>x.turns&&y.passed>=x.passed)+" of these pairs.";
+ el("contrast").textContent="Of "+pairs.length+" matched pairs, "+names[other].toLowerCase()+" used fewer tokens in "+count((x,y)=>y.tokens<x.tokens)+" and finished faster in "+count((x,y)=>y.elapsed<x.elapsed)+". "+names[base]+" alone passed "+lost+". "+names[other]+" alone passed "+gained+".";
+ el("timing").textContent=names[other]+" used "+savings(sum(A,"elapsed"),sum(B,"elapsed"),"less","more")+" time compared with "+names[base].toLowerCase()+". The second format needed an extra call for an equal or better grade in "+count((x,y)=>y.turns>x.turns&&y.passed>=x.passed)+" of these pairs.";
  const grid=el("heat");grid.replaceChildren();
  let n=0;
  for(const [key,t] of Object.entries(data.tasks)){
@@ -224,8 +228,8 @@ function inspect(job){
  highlight()
 }
 function report(){
- const c=data.comp,limit=data.limits,t=data.totals,d=data.diagnostic,s=data.selection;
- el("outcome").textContent="Across "+data.attempts+" primary calls, exact text used "+savings(t.full.tokens,t.literal.tokens,"fewer","more")+" tokens than full lines. "+data.conclusion;
+ const c=data.comparisons.full_trim,limit=data.limits,t=data.totals,d=data.diagnostic,s=data.selection;
+ el("outcome").textContent="Across "+data.attempts+" primary calls, trimmed lines used "+savings(t.full.tokens,t.trim.tokens,"fewer","more")+" tokens than full lines. "+data.conclusion+" After retries, exact text cost "+fmt(t.literal.tokens-t.trim.tokens)+" more tokens than trimmed lines.";
  el("gateNote").textContent="For each of the "+data.attempts+" primary replies we checked whether the host would have accepted a patch that failed at least one reserved test. The counts below include first attempts. These are observations on the same replies, without simulating any additional retries.";
  for(const [title,n] of [["Example only",limit["1"].hidden_failures],["+ two checks",limit["3"].hidden_failures],["+ all six",limit["7"].hidden_failures],["Local rejects",data.attempts-limit["7"].accepted]]){
   const item=node("div","");item.append(node("small",title),node("b",String(n)));el("gates").append(item)
@@ -237,13 +241,13 @@ function report(){
  el("selection").textContent="Across "+m.eligible+" distinct synthetic outcomes that passed the example and failed an independent case, the first two ordinary checks caught "+m.ordinary+". Two checks selected using the old code caught "+m.chosen+". A random pair averaged "+m.random.toFixed(1)+". All six caught "+m.six+".";
  el("transfer").textContent=s.model.eligible?"On "+s.model.eligible+" real first replies meeting those criteria, the ordinary two caught "+s.model.ordinary+" and the selected two caught "+s.model.chosen+".":"No model first reply met those criteria. The synthetic experiment cannot establish a benefit on real model outputs.";
  const ci=k=>c.intervals[k].map(x=>x.toFixed(1)+"%").join(" to ");
- el("interval").textContent="The 95% bootstrap interval for token savings using exact text instead of full lines was "+ci("tokens")+". For total time saved it was "+ci("elapsed")+". We resampled whole bugs with both models together, 100,000 times.";
+ el("interval").textContent="The 95% bootstrap interval for token savings from trimmed versus full lines was "+ci("tokens")+". For total time saved it was "+ci("elapsed")+". We resampled whole bugs with both models together, 100,000 times.";
 }
 for(const r of data.rows){
  el("jobs").add(new Option("#"+r.job+" · "+data.tasks[r.task].symbol+" · "+model(r)+" · "+names[r.arm],r.job))
 }
 el("jobs").onchange=()=>inspect(Number(el("jobs").value));
-for(const id of ["model","subset","metric"])el(id).onchange=draw;
+for(const id of ["model","subset","metric","pair"])el(id).onchange=draw;
 el("only").onclick=()=>{const b=el("only");b.setAttribute("aria-pressed",String(b.getAttribute("aria-pressed")!=="true"));draw()};
 report();draw();inspect(data.example);
 </script>

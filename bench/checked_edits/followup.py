@@ -190,6 +190,7 @@ def evidence(records, results):
             dict(
                 job=r["job"],
                 format=r["format"],
+                attempt=r.get("attempt", 2),
                 input=count,
                 output=reply,
                 tokens=count + reply,
@@ -242,7 +243,7 @@ def main(root, action):
             require(target.read_text() == content, "grade drift")
         else:
             target.write_text(content)
-        print(json.dumps(evidence(batches, scored), indent=2))
+    print(json.dumps(evidence(batches, scored), indent=2))
 
 
 if __name__ == "__main__":
