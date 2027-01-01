@@ -1,0 +1,63 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Glyphwire 23 · Who should choose the file?</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6ee;color:#103c39;font:17px/1.5 system-ui,sans-serif}
+main,header div{max-width:1080px;margin:auto;padding:32px 5%}header{background:#0c3535;color:#fff}
+h1{font-size:clamp(36px,6vw,67px);line-height:1.04;letter-spacing:-.055em;margin:28px 0 18px}
+header b,em{color:#c6f893;font-style:normal}header p{max-width:730px;color:#deece3}
+small,b,label,summary{font-weight:650}nav,.grid{display:flex;gap:16px;flex-wrap:wrap}label{flex:1;min-width:164px}
+select{display:block;width:100%;padding:12px;border:1px solid #8caf9c;border-radius:8px;color:inherit;background:white;font:inherit;margin-top:4px}
+section{background:white;border:1px solid #d3e1d7;border-radius:16px;margin:20px 0;padding:clamp(14px,3vw,26px)}
+h2,h3{letter-spacing:-.035em;line-height:1.17;margin:0 0 16px}h3{margin-top:20px}p{margin:10px 0}
+article{flex:1;min-width:0}pre{font:13px/1.5 ui-monospace,monospace;background:#f1f5ef;border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere;padding:12px}
+summary{cursor:pointer}details{margin:12px 0}a{color:#006655}#chart div{padding:8px 0}#chart i{display:block;border-radius:5px;height:19px;margin:5px 0}
+#chart span{display:block;font-size:15px}#chart strong{font-size:21px}footer{padding-bottom:40px;font-size:15px}
+@media(max-width:650px){.grid{display:block}article{border-top:1px solid #bcd3c6}body{font-size:16px}}
+</style>
+<header><div><b>GLYPHWIRE &nbsp; / &nbsp; FIELD NOTES &nbsp; 23</b>
+<h1>Who should <em>choose the file?</em></h1>
+<p>We gave two coding models three files to choose from. Sometimes the host sent a likely match first. Count every read, every repeated prompt and every failed repair.</p></div></header>
+<main><nav>
+<label>Experiment<select id="mode"><option value="single">One file · 12 bugs</option><option value="joint">Two files · 3 pairs</option></select></label>
+<label>Model<select id="model"><option value="">Both models</option><option>gpt-6-luna</option><option>gpt-6.1-terra</option></select></label>
+<label>Host selection<select id="group"></select></label></nav>
+<section><h2 id="title"></h2><div id="chart"></div><p id="caption"></p></section>
+<section><h2>Inspect a matched pair</h2><label>Task and model<select id="pair"></select></label><p id="context"></p>
+<div class="grid" id="grid"></div></section>
+<footer>Elapsed time covers the model session through its answer. Timing excludes setup and guest grading. These selected examples cannot establish a general speedup. <a href="https://github.com/dmoliveira/glyphwire/tree/research/module-routing/results/routing23">Methods, licenses and code</a></footer></main>
+<script>__D3__</script>
+<script>
+const data=__DATA__,el=id=>document.getElementById(id),{select,scaleLinear,max}=gwD3;
+function options(id,items){el(id).replaceChildren(...items.map(([v,t])=>new Option(t,v)))}
+function reset(){
+ options('group',[['','All cases'],...(el('mode').value==='single'?[['literal-hit','Literal match'],['weak-hit','Weak match · right'],['weak-miss','Weak match · wrong']]:[['full','Both supplied'],['partial','One supplied']])]);render()
+}
+function render(){
+ const one=el('mode').value==='single',rows=data[el('mode').value].filter(r=>(!el('model').value||el('model').value===r.model)&&(!el('group').value||el('group').value===r.group));
+ const base=rows.filter(r=>r.arm==='demand'),alt=rows.filter(r=>r.arm===(one?'eager':'selective'));
+ const groups=one?[['Demand',base],['Eager',alt],['Selective replay',rows.filter(r=>r.arm===(r.sure?'eager':'demand'))]]:[['Demand',base],['Selective',alt],['Bundle',rows.filter(r=>r.arm==='bundle')]];
+ const bars=groups.map(([name,rs])=>{const sum=k=>rs.reduce((a,r)=>a+r[k],0);return {name,n:rs.length,t:sum('tokens'),pass:sum('passed'),s:sum('seconds'),calls:sum('calls'),turns:sum('turns'),cache:sum('cached')}});
+ el('title').textContent=base.length+' matched '+(base.length===1?'pair':'pairs')+' · total tokens';
+ const width=scaleLinear().domain([0,max(bars,b=>b.t)]).range([0,100]);
+ select('#chart').selectAll('*').remove();
+ const blocks=select('#chart').selectAll('div').data(bars).enter().append('div');
+ blocks.append('strong').text(b=>b.name+' · '+b.t.toLocaleString('en-US')+(b===bars[0]?'':' ('+((b.t/bars[0].t-1)*100).toFixed(1)+'%)'));
+ blocks.append('i').style('width',b=>width(b.t)+'%').style('background',(_,i)=>['#526a76','#087864','#5972aa'][i]);
+ blocks.append('span').text(b=>b.pass+'/'+b.n+' passed · '+b.turns+' turns · '+b.calls+' calls · '+b.cache+' cached tokens · '+b.s.toFixed(1)+' s');
+ el('caption').textContent=one?'Demand lets the agent ask. Eager supplies the top guess. Selective reuses Eager for a unique top literal match and Demand otherwise. These are two live arms.':'Selective sent literal matches and kept the tool. In a later follow-up, Bundle sent all three excerpts with no tools. All pairs share one project.';
+ options('pair',base.map(r=>[r.key,r.task.replace(',',' + ')+' · '+r.model]));inspect()
+}
+function inspect(){
+ const rows=data[el('mode').value].filter(r=>r.key===el('pair').value).sort((a,b)=>['demand','selective','eager','bundle'].indexOf(a.arm)-['demand','selective','eager','bundle'].indexOf(b.arm));
+ el('context').textContent=rows[0].note;
+ const grid=el('grid');grid.replaceChildren();
+ for(const r of rows){
+ const article=document.createElement('article');grid.append(article);
+ function add(tag,text,parent=article){const node=document.createElement(tag);node.textContent=text;parent.append(node);return node}
+ add('h3',r.arm.toUpperCase()+' · '+(r.passed?'Pass':'Fail'));
+ add('p',r.tokens+' tokens · '+r.seconds.toFixed(2)+' s');
+ add('p','Supplied '+(r.given||'none')+' · Reads '+(r.reads.join(' → ')||'none'));
+ for(const [name,value] of Object.entries(r.details)){const box=add('details','');add('summary',name,box);add('pre',value,box)}
+ }}
+el('mode').onchange=reset;el('model').onchange=render;el('group').onchange=render;el('pair').onchange=inspect;reset()
+</script></html>

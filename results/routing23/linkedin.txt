@@ -1,0 +1,16 @@
+Should a coding agent ask for a file, or should the host send its best guess?
+
+I tested 12 historical Python bugs with GPT-6 Luna and GPT-6.1 Terra. Each agent chose among three files. We counted repeated context, tool calls and failed repairs.
+
+• On six clear function matches, sending source up front saved 27.9% of tokens. Both approaches passed all six.
+• On 12 wrong guesses, agents always retrieved the right file. Recovery cost 12.9% more tokens than asking from the start.
+• A conservative replay saved 6.9% overall and preserved all 21 baseline passes across 24 comparisons.
+
+The biggest surprise came from a separate two-file experiment. Two rejected responses contained one extra character after a complete JSON array. In a diagnostic replay, both arrays passed all 29 checks. The original failures stay in the results.
+
+My next question is whether constraining output during generation can prevent those failures on new projects. This small study doesn't establish a general speedup.
+
+Explore the prompts, patches, checks and charts
+https://github.com/dmoliveira/glyphwire/tree/research/module-routing/results/routing23
+
+#CodingAgents #AIEngineering #OpenSource
