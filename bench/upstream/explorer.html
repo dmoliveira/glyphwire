@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Glyphwire 19 · Same score, different bugs</title>
+<style>
+:root{--ink:#102f31;--green:#056859;--line:#c9d6cb;--paper:#f5f6ef;--lime:#c6fe91;--muted:#4d6463}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.52 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}main,header>div,footer>div{max-width:1130px;margin:auto;padding:0 32px}header{color:white;background:#0a3030}header>div{padding-block:38px 44px}.brand,.cap,dt,label,.kicker{font:600 12px/1.5 ui-monospace,Menlo,monospace;letter-spacing:1.1px;text-transform:uppercase}.brand,.title,.two{display:flex;align-items:center;justify-content:space-between;gap:18px}.brand b{font:bold 21px/1.6 Arial;letter-spacing:-.6px;text-transform:none}.brand i{font-style:normal;color:#0a3030;background:var(--lime);border-radius:8px;padding:4px 8px;margin-right:9px}.brand span{color:#bcd6c9}h1,h2,h3,p{margin:0;text-wrap:pretty}h1{font-size:clamp(38px,6vw,77px);line-height:1.03;letter-spacing:-.059em;margin:34px 0 18px}h1 em{font-style:normal;color:var(--lime)}.lead{max-width:800px;font-size:clamp(17px,2vw,21px);color:#cde0da}h2{font-size:clamp(25px,3vw,35px);line-height:1.13;letter-spacing:-1.2px}h3{font-size:22px;letter-spacing:-.65px}.kicker{color:var(--green);display:block;margin-bottom:8px}section{margin-top:42px}.box{border:1px solid var(--line);border-radius:18px;background:#fff;padding:25px;min-width:0}p{color:var(--muted)}h2+p,h3+p{margin-top:10px}.box .controls label:first-child{flex:1.55}.controls{display:flex;flex-wrap:wrap;gap:14px;margin:20px 0}label{color:var(--muted);flex:1;min-width:min(100%,180px)}select{display:block;width:100%;margin-top:5px;background:white;border:1px solid #9fb5ae;border-radius:10px;font-weight:600;line-height:1.5;font-family:-apple-system,BlinkMacSystemFont,Arial,sans-serif;font-size:16px;letter-spacing:0;text-transform:none;padding:11px 9px;color:var(--ink)}select:focus-visible{outline:3px solid #00766d}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#bad3ab;border-radius:15px;overflow:hidden;margin:0 0 23px}.stats>div{padding:19px;background:#e2f5d3}dt{color:#365f50}dd{font-weight:700;margin:0;font-size:clamp(26px,4vw,49px);letter-spacing:-.06em;line-height:1.2;font-variant-numeric:tabular-nums}.bar{display:grid;grid-template-columns:180px minmax(0,1fr) 102px;align-items:center;gap:18px;padding:11px 0;border-bottom:1px solid #e2eae3;font-variant-numeric:tabular-nums}.bar>strong{text-align:right;white-space:nowrap}.bar>div{background:#edf1ea;border-radius:5px;overflow:hidden}.bar i{display:block;height:27px;background:#779190;border-radius:4px}.bar:last-child{color:var(--green);font-weight:700}.bar:last-child i{background:#008369}.small,.meta{font-size:14px;color:var(--muted)}.meta{margin-top:17px}.title{align-items:flex-start}.title>div{flex:1}.pill{background:#e7efe9;border-radius:7px;padding:6px 10px;font-size:14px;font-weight:600;white-space:nowrap}.two{align-items:stretch;margin-top:18px}.two>div{flex:1;min-width:0}.story{background:#113d3e;color:white;padding:24px;border-radius:16px}.story p,.story .small{color:#d4e5d9}.story strong{color:var(--lime)}.code{margin-top:12px;font:14px/1.6 ui-monospace,Menlo,monospace;overflow-wrap:anywhere;white-space:pre-wrap;padding:14px;background:#f1f5ef;border-radius:10px}.bad{color:#963819}.good{color:var(--green)}.flow{margin:14px 0 7px;display:flex;flex-wrap:wrap;gap:6px;font-size:14px}.flow b{padding:6px 10px;border-radius:7px;background:#e7eeea}.flow b:last-child{background:#dcf3c8}.detail{font-size:15px;color:var(--muted);margin-top:8px}#grid{display:grid;gap:6px;margin-top:18px}.heat{display:grid;grid-template-columns:minmax(190px,2fr) repeat(2,minmax(80px,1fr));gap:6px;align-items:center}.heat span{padding:8px 9px;border-radius:6px;font-size:15px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.heat span:not(:first-child){text-align:center}.heat .win{color:#074a3f;background:#d4eece}.heat .loss{color:#88371f;background:#fae2d3}.heat:first-child{font-weight:650}.heat:last-child{padding-bottom:4px}footer{margin-top:50px;padding:30px 0;background:#e3eadf}a{color:var(--green);text-underline-offset:3px}
+@media(max-width:700px){main,header>div,footer>div{padding-inline:16px}.box{padding:17px}.two,.title{display:grid;grid-template-columns:minmax(0,1fr)}.bar{grid-template-columns:1fr auto;gap:6px}.bar>div{grid-row:2;grid-column:1/-1}.bar i{height:16px}.stats>div{padding:12px 7px}dt{letter-spacing:0;font-size:10px}.heat{grid-template-columns:minmax(88px,1.5fr) repeat(2,minmax(63px,1fr))}.heat span{font-size:13px;padding:7px 3px}.brand span{font-size:11px;letter-spacing:0}section{margin-top:28px}h1{font-size:41px}label{min-width:100%}.code{font-size:12px}.pill{white-space:normal}}
+header .brand a{color:#d4eadc}.bar:last-child{color:inherit;font-weight:inherit}.bar:last-child i{background:#779190}.bar.selected{font-weight:700;color:var(--green)}.bar.selected i{background:#00765f}
+.note{margin:16px 0 0}.flags{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.flags span{background:#e5f1df;border-radius:8px;padding:6px 9px;font-size:14px}.flags .bad{background:#fce4d6}.heat span{font-size:14px}.heat .flat{background:#f3f3eb;color:var(--muted)}.heat button{border:0;background:transparent;padding:6px 0;font:inherit;font-weight:600;text-align:left;color:var(--green);text-decoration:underline;text-underline-offset:3px;cursor:pointer;overflow-wrap:anywhere;min-width:0}
+.heat button small{display:block;color:var(--muted);font-size:12px;font-weight:400}.code{margin-bottom:0;max-height:460px;overflow-y:auto}.detail,.pill{overflow-wrap:anywhere}.code .add{color:#005a45;background:#d8f2d6}.code .del{color:#963819;background:#ffe4da}
+#example{scroll-margin-top:22px}summary{cursor:pointer;font-weight:600;color:var(--green)}details{margin-top:16px}.story a{color:var(--lime)}.tagline{margin-top:22px;color:#bcd6c9;font-size:14px;letter-spacing:.5px}.paircopy{font-size:16px}
+@media(max-width:700px){.heat span{font-size:12px}.heat button{font-size:14px}.stats dd{font-size:clamp(20px,6.2vw,32px)}.brand span{font-size:10px}.bar strong{font-size:16px}.stats>div{padding:13px 7px}.controls{gap:8px}.box .controls label:first-child{flex:1}.tagline{letter-spacing:0}}
+</style>
+<header><div><div class="brand"><b><i>gw</i>Glyphwire</b><span>Research notes / 19</span></div>
+<h1>Same score.<br><em>Different bugs.</em></h1>
+<p class="lead">Removing prose from Python functions cut total tokens by 35.9%. Each prompt passed 39 of 40 attempts. One repair got better and another broke. The shorter prompt failed our reliability test.</p>
+<div class="tagline">10 historical bugs &nbsp; / &nbsp; 5 projects &nbsp; / &nbsp; GPT-6 Luna + GPT-6.1 Terra &nbsp; / &nbsp; 120 fresh calls</div>
+</div></header>
+<main>
+<section><span class="kicker">01 / Cost and correctness</span>
+<h2>What did the shorter prompt buy?</h2>
+<p>Both prompts gave the model one shot at a patch. The shorter view hid docstrings, standalone comments and blank lines. The model still saw every executable line, the signature and each failing example.</p>
+<div class="controls">
+<label>Run<select id="block"><option value="0">Both runs</option><option value="1">First · all four formats</option><option value="2">Repeated in reverse</option></select></label>
+<label>Model<select id="model"><option value="">Both models</option><option value="gpt-6-luna">GPT-6 Luna</option><option value="gpt-6.1-terra">GPT-6.1 Terra</option></select></label>
+<label>Chart<select id="metric"><option value="tokens">Total tokens</option><option value="input">Input tokens</option><option value="output">Output tokens</option><option value="passed">Upstream passes</option><option value="generation">Generation time</option><option value="validation">Test time</option><option value="seconds">Generation + tests</option></select></label>
+</div>
+<div class="box" aria-live="polite">
+<dl class="stats"><div><dt>Tokens saved</dt><dd id="tokens"></dd></div><div><dt>Full passes</dt><dd id="full"></dd></div><div><dt>Short passes</dt><dd id="short"></dd></div></dl>
+<div id="bars"></div>
+<p class="meta" id="caption"></p><p class="meta" id="timing"></p>
+</div>
+<div class="two">
+<div class="story"><h3>Our first idea lost three repairs</h3><p>We first tested grouping examples with identical outcomes and removing prose together. It cut total tokens by <strong>36.2%</strong> but only <strong>17 of 20</strong> patches passed. Hiding prose alone kept all 20 passes in the first run.</p></div>
+<div class="box"><h3>Why run it again?</h3><p>Grouping added just 75 tokens of savings across 20 attempts. We kept examples separate and repeated the comparison in reverse order. The same ten bugs let us check consistency. We still need fresh projects.</p></div>
+</div></section>
+<section class="box"><span class="kicker">02 / Paired results</span>
+<h2>Which fixes changed?</h2><p class="paircopy">Compare the full function with prose removed. Select a function to open its patch. The counts below follow the run and model filters above.</p>
+<div id="grid"></div><p id="matched" class="meta"></p>
+</section>
+<section id="example"><span class="kicker">03 / Inspect any of 120 patches</span>
+<h2>One patch silently dropped real values</h2>
+<p>The function <code>replace</code> leaked padding on empty inputs. One patch removed every <code>None</code>, including real items. It passed all ten selected upstream tests. Eight additional cases exposed the loss.</p>
+<div class="box" style="margin-top:18px">
+<div class="controls">
+<label>Historical bug<select id="issue"></select></label>
+<label>Model<select id="agent"><option value="gpt-6.1-terra">GPT-6.1 Terra</option><option value="gpt-6-luna">GPT-6 Luna</option></select></label>
+<label>Run<select id="which"><option value="1">First</option><option value="2">Reversed</option></select></label>
+<label>Format<select id="arm"></select></label>
+</div>
+<div class="title"><h3 id="symbol"></h3><a id="commit">Maintainer fix ↗</a></div>
+<div id="flags" class="flags"></div><p id="verdict" class="detail"></p>
+<pre class="code" id="diff" tabindex="0"></pre>
+<p id="detail" class="meta"></p>
+<details><summary>Read the model input and raw reply</summary><pre id="prompt" class="code" tabindex="0"></pre><pre id="reply" class="code" tabindex="0"></pre></details>
+</div></section>
+<section>
+<span class="kicker">04 / What if we retried once?</span>
+<h2>Price a second attempt</h2>
+<p>Choose a starting prompt. For each of the 40 pairs, the replay takes a second patch only if the first fails a project test. It uses the other recorded response and counts both calls. We did not run a live retry.</p>
+<div class="box note">
+<label>Replay policy<select id="policy">
+<option value="body+">Start short, retry with full function</option>
+<option value="whole+">Start full, retry with shorter function</option>
+<option value="body">Short only</option>
+<option value="whole">Full only</option>
+</select></label>
+<dl class="stats note" aria-live="polite"><div><dt>Total tokens</dt><dd id="cost"></dd></div><div><dt>Requests</dt><dd id="calls"></dd></div><div><dt>Passes</dt><dd id="success"></dd></div></dl>
+<p class="meta" id="route"></p>
+<p class="meta">This replay assumes a fresh call would behave like its recorded counterpart. Both orders reuse the same two answers. A defect missed by the project tests would still escape.</p>
+</div></section>
+<section>
+<span class="kicker">05 / Limits</span><h2>What would we deploy?</h2>
+<div class="two"><div class="box"><h3>Keep independent tests</h3><p id="audit"></p></div>
+<div class="box"><h3>Keep the full view by default</h3><p>These small functions came with locations and reproductions. Comments can contain requirements. No reliable speedup emerged. The host still has to review and validate every proposed edit.</p></div></div>
+<p class="meta">We selected ten Python fixes and reproduced 23 failing tests among 148 selected checks on their parents. The maintainer versions passed all 148. The models saw 27 separate reproductions. The repeated run followed the first results. Timing adds separately recorded generation and test processes, excluding manual review and setup. Input includes cache reads. The 95% intervals resample whole bugs, keeping both models and both runs together.</p>
+</section>
+</main>
+<footer><div><b>Glyphwire &nbsp; / &nbsp; Study 19</b><p><a href="__PUBLIC__">Study and raw records</a> · <a href="__PUBLIC__/PROTOCOL.md">Original protocol</a> · <a href="__PUBLIC__/REPEAT.md">Follow-up</a> · <a href="__PUBLIC__/REPRODUCE.md">Reproduce</a></p></div></footer>
+<script>__D3__</script>
+<script>
+const data=__DATA__, el=id=>document.getElementById(id);
+const labels={whole:"Full function",group:"Group examples",body:"Remove prose",both:"Both changes"};
+const names={"gpt-6-luna":"Luna","gpt-6.1-terra":"Terra"};
+const arms=b=>b===1?Object.keys(labels):["whole","body"];
+const sum=(rows,k)=>rows.reduce((n,r)=>n+Number(r[k]),0);
+const pct=(a,b)=>(100*(1-b/a)).toFixed(1)+"%";
+const passes=a=>sum(a,"passed")+"/"+a.length;
+const format=(v,k)=>["generation","validation","seconds"].includes(k)?v.toFixed(1)+" s":v.toLocaleString("en-US");
+function element(tag,text,cls){const node=document.createElement(tag);node.textContent=text;if(cls)node.className=cls;return node}
+function pick(task,row){
+ el("issue").value=task;el("agent").value=row.model;el("which").value=row.block;setArms(row.arm);inspect();
+ el("example").scrollIntoView();el("issue").focus({preventScroll:true});
+}
+function render(){
+ const block=+el("block").value,model=el("model").value,metric=el("metric").value;
+ const rows=data.rows.filter(r=>(!block||r.block===block)&&(!model||r.model===model));
+ const values=arms(block).map(k=>[k,rows.filter(r=>r.arm===k)]),tbl=Object.fromEntries(values);
+ el("tokens").textContent=pct(sum(tbl.whole,"tokens"),sum(tbl.body,"tokens"));
+ el("full").textContent=passes(tbl.whole);el("short").textContent=passes(tbl.body);
+ const scale=gwD3.scaleLinear().domain([0,gwD3.max(values,([k,v])=>sum(v,metric))]).range([0,100]);
+ el("bars").replaceChildren();
+ for(const [key,list] of values){
+  const row=element("div","","bar"+(key==="body"?" selected":"")),track=element("div",""),bar=element("i","");
+  bar.style.width=scale(sum(list,metric))+"%";track.append(bar);
+  row.append(element("span",labels[key]),track,element("strong",format(sum(list,metric),metric)));
+  el("bars").append(row)
+ }
+ el("caption").textContent="The figures above compare full and prose-removed inputs across "+tbl.whole.length+" matched pairs. "+(block===1?"The other two formats combine repeated example outcomes.":"Only these two formats ran in both orders.");
+ el("timing").textContent=(!block&&!model?"95% interval for total token savings across ten bugs  "+data.intervals.tokens.map(x=>x.toFixed(1)+"%").join(" to ")+". ":"")+"Generation took "+format(sum(tbl.whole,"generation"),"seconds")+" with the full function and "+format(sum(tbl.body,"generation"),"seconds")+" with prose removed.";
+ const grid=el("grid");grid.replaceChildren();
+ const head=element("div","","heat");for(const h of ["Project / function","Full passes","Short passes"])head.append(element("span",h));grid.append(head);
+ let lost=0,won=0,matched=0;
+ for(const [k,v] of Object.entries(data.tasks)){
+  const f=tbl.whole.filter(r=>r.task===k),s=tbl.body.filter(r=>r.task===k);
+  const row=element("div","","heat"),button=element("button",v.name);
+  button.append(element("small",v.repo));row.append(button);
+  const failed=[...s,...f].find(r=>!r.passed);
+  button.onclick=()=>pick(k,failed||s[0]);
+  for(const group of [f,s])row.append(element("span",passes(group),group.some(r=>!r.passed)?"loss":s.every(r=>!r.changed)?"flat":"win"));
+  for(const a of f){const b=s.find(r=>r.block===a.block&&r.model===a.model);if(a.passed&&!b.passed)lost++;if(!a.passed&&b.passed)won++;if(a.passed&&b.passed)matched++}
+  grid.append(row)
+ }
+ el("matched").textContent="Both passed "+matched+" pairs. Removing prose lost "+lost+" and recovered "+won+". Grey cells mark functions where both prompts were identical.";
+}
+function setArms(wanted){
+ const keys=arms(+el("which").value);
+ el("arm").replaceChildren(...keys.map(k=>new Option(labels[k],k)));
+ el("arm").value=keys.includes(wanted)?wanted:"body";
+}
+function inspect(){
+ const r=data.rows.find(r=>r.task===el("issue").value&&r.model===el("agent").value&&r.block===+el("which").value&&r.arm===el("arm").value);
+ const loc=data.tasks[r.task],n=r.differences.length;
+ el("symbol").textContent=loc.repo+" / "+loc.name;el("commit").href=loc.url;
+ el("flags").replaceChildren(element("span",r.tokens+" tokens"),element("span",(r.assertions-r.failed.length)+"/"+r.assertions+" upstream",r.passed?"":"bad"),element("span",(r.additional-n)+"/"+r.additional+" extra",n?"bad":""));
+ el("verdict").textContent=r.failed.length?"Failed   "+r.failed.join(", "):n?"A separate check found a difference after the upstream tests passed.":"Passed both sets of checks. Other inputs remain untested.";
+ el("diff").replaceChildren(...r.diff.split("\n").map(s=>element("span",s+"\n",s.startsWith("+")?"add":s.startsWith("-")?"del":"")));
+ el("detail").textContent=n?"First mismatch (input, expected, actual)   "+JSON.stringify(r.differences[0]):"Diff line numbers start at the function. The prompt uses the original file’s line numbers.";
+ el("prompt").textContent=r.prompt;el("reply").textContent=r.reply;
+}
+for(const [k,t] of Object.entries(data.tasks))el("issue").add(new Option(t.name,k));
+el("issue").value="padding";setArms("both");
+for(const key of ["block","model","metric"])el(key).onchange=render;
+for(const key of ["issue","agent","arm"])el(key).onchange=inspect;
+el("which").onchange=()=>{setArms(el("arm").value);inspect()};
+el("audit").textContent="All 39 distinct patches passed the examples supplied to the models. The projects’ tests rejected "+data.rows.filter(r=>!r.passed).length+" of 120 responses. Extra cases caught one more. Replaying only the prompt examples would have accepted them all.";
+function replay(){
+ const mode=el("policy").value, arm=mode.replace("+",""), retry=mode.endsWith("+");
+ const rows=data.rows.filter(r=>r.arm===arm), chosen=[], charged=[], switches=[];
+ for(const r of rows){
+  charged.push(r);
+  if(retry&&!r.passed){
+   const s=data.rows.find(s=>s.block===r.block&&s.task===r.task&&s.model===r.model&&s.arm===(arm==="body"?"whole":"body"));
+   chosen.push(s);charged.push(s);switches.push(names[r.model]+" on "+data.tasks[r.task].name+" (+"+s.tokens+" tokens)");
+  }else chosen.push(r);
+ }
+ el("cost").textContent=sum(charged,"tokens").toLocaleString("en-US");
+ el("calls").textContent=charged.length;
+ el("success").textContent=passes(chosen);
+ el("route").textContent=retry?"One additional request for "+switches.join(", ")+".":"A single patch per attempt. No retries.";
+}
+el("policy").onchange=replay;
+render();inspect();replay();
+</script></html>

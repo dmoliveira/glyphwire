@@ -34,10 +34,10 @@ def cases(root, key):
     return load(text.decode())
 
 
-def differential(raw):
+def differential(raw, repeat=False):
     results = {}
-    approved = set(read("reviewed"))
-    for p, line in zip(schedule(), raw.splitlines(), strict=True):
+    approved = set(read("repeat-reviewed" if repeat else "reviewed"))
+    for p, line in zip(schedule(repeat), raw.splitlines(), strict=True):
         record = load(line)
         key = p["task"]
         if not p.items() <= record.items():
@@ -75,5 +75,5 @@ def differential(raw):
 
 
 if __name__ == "__main__":
-    result = differential(Path(sys.argv[1]).read_text())
+    result = differential(Path(sys.argv[1]).read_text(), "--repeat" in sys.argv)
     Path(sys.argv[2]).write_text(json.dumps(result, indent=2) + "\n")

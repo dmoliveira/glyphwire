@@ -57,7 +57,10 @@ def fetch(repo):
 def pin(task):
     repo, short, file, symbol, test, keyword = TASKS[task]
     slug, pkg, license_file = SITES[repo]
-    fix = git(repo, "rev-parse", short).decode().strip()
+    revision = read("pins")[task]["fix"] if (OUT / "pins.json").exists() else short
+    fix = git(repo, "rev-parse", revision).decode().strip()
+    if not fix.startswith(short):
+        raise ValueError("unexpected revision")
     parent = git(repo, "rev-parse", fix + "^").decode().strip()
     path = pkg + "/" + file
     before, after, tests, license_text = [

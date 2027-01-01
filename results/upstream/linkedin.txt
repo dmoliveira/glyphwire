@@ -1,0 +1,19 @@
+We cut token use by 35.9%. Both prompts passed 39 out of 40 coding attempts.
+
+The two prompts failed on different bugs.
+
+With the shorter prompt, GPT-6.1 Terra fixed an iterator bug it had missed. GPT-6 Luna lost a working number-formatting fix. The totals cancelled out.
+
+For Glyphwire Study 19, we ran 120 one-shot Codex calls on ten historical Python bugs across five open-source projects. Both models got the affected function and failing examples. One version hid docstrings, standalone comments and blank lines.
+
+Across two run orders, that took total tokens from 24,576 to 15,752. We saw no reliable speedup.
+
+The surprise was in the tests. Every patch passed the examples in the prompt. Project tests rejected seven responses. Extra checks caught one more. A patch that fixed empty input also silently deleted legitimate None values.
+
+The next idea worth testing is to start short and retry with the full function only if an independent check fails. Reusing the other recorded answer would have passed all 40 attempts in 41 calls. We still need a live test on new bugs.
+
+The interactive report includes all 120 proposed changes, the failures and the cost of each retry order.
+
+https://github.com/dmoliveira/glyphwire/tree/research/upstream-repairs/results/upstream
+
+#CodingAgents #LLMEvaluation #OpenSource

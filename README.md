@@ -13,7 +13,17 @@ Glyphwire helps coding agents use fewer tokens on **checked, read-only tasks**. 
 
 **[Explore the new study](https://dmoliveira.github.io/glyphwire/accuracy/)** · [Install for your agent](https://dmoliveira.github.io/glyphwire/install/) · [12 slides](docs/accuracy/glyphwire-accuracy.pdf) · [Share chart](docs/accuracy/job-ids.png) · [LinkedIn draft](docs/accuracy/linkedin.txt) · [Reproduce](docs/accuracy/reproduce.md) · [Release notes](CHANGELOG.md)
 
-## 🧪 Research branch · What if the patch was the last reply?
+## 🧪 Research branch · Same score, different bugs
+
+[**Study 19**](results/upstream/) · [Download Study 19 (.zip)](https://github.com/dmoliveira/glyphwire/raw/refs/heads/research/upstream-repairs/results/upstream/glyphwire-19.zip) · [19-study PDF](results/upstream/glyphwire-studies.pdf) · [Share card](results/upstream/card.png) · [LinkedIn draft](results/upstream/linkedin.txt) · [Replay](results/upstream/REPRODUCE.md)
+
+**35.9% fewer total tokens. Each prompt passed 39 of 40 repairs.** When we hid docstrings, blank lines and standalone comments, one repair improved and another broke. We found no reliable speedup. The original proposal to group examples as well lost three repairs in the first comparison.
+
+We ran 120 one-shot Codex calls on ten historical Python bugs from five projects. The prompts’ own examples would have accepted every response. Independent project tests caught seven failures and additional cases caught one more. A separate replay prices a single retry with the other prompt.
+
+Run `python3 -m bench.upstream` to inspect the missed error and `python3 -m bench.upstream.verify --quick` to verify the archived records offline. The production package is unchanged.
+
+### Earlier study · What if the patch was the last reply?
 
 [**Study 18**](results/finish-line/) · [Offline dashboard](results/finish-line/index.html) · [18-study PDF](results/finish-line/glyphwire-studies.pdf) · [Share card](results/finish-line/card.png) · [LinkedIn draft](results/finish-line/linkedin.txt)
 
