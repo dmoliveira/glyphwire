@@ -175,3 +175,111 @@ class LiveFallback(unittest.TestCase):
         self.assertTrue(escaped["escapes"])
         self.assertFalse(escaped["passed"])
         self.assertTrue(report.aggregate([one, one], [two, two])["exhausted"])
+
+    def test_no_fuzzy_json_repair(self):
+        from bench.fallback.normalize import correction
+
+        text = dump([[73, "        output.append(c)"]])
+        self.assertEqual(correction("sigma", text + "]"), ("bracket", text))
+        for bad in (
+            text + "]]",
+            text + " msg",
+            text + "]#",
+            text[:-1],
+            text,
+            dump([["73", "        output.append(c)"]]) + "]",
+        ):
+            self.assertEqual(correction("sigma", bad), (None, None))
+
+    @staticmethod
+    def failed_pair():
+        first = next(schedule())
+        task = first["task"]
+        data = read("preflight")[task]
+        invalid = dict(
+            reply="[]",
+            steps=[[55, 0]],
+            output=1,
+            calls=0,
+            seconds=0.01,
+            generation=0.02,
+            gate=0.01,
+            elapsed=0.03,
+            status="shape",
+            check="invalid",
+            observed=None,
+            patch=None,
+            failed=score_cases(task, None),
+        )
+        return [
+            first | invalid | dict(job=1, view=v, attempt=i + 1, prompt=binding(task, v, data))
+            for i, v in enumerate(VIEWS)
+        ]
+
+    def test_schedule_rejects_missing_extra_or_modified_attempt(self):
+        def observed(rows):
+            with patch.object(ledger, "schedule", return_value=[next(schedule())]):
+                return list(ledger.jobs("\n".join(map(dump, rows))))
+
+        a, b = self.failed_pair()
+        self.assertEqual(observed([a, b]), [[a, b]])
+        for rows in (
+            [a],
+            [a, b, b],
+            [a, b | {"view": "full"}],
+            [b, a],
+            [a, b | {"failed": []}],
+            [a, b | {"elapsed": 0.2}],
+            [a, b | {"steps": [[0, 2]]}],
+            [a | {"prompt": "unknown"}, b],
+            [a | {"model": "other"}, b],
+        ):
+            with self.assertRaises(ValueError):
+                observed(rows)
+
+    def test_diagnostic_has_the_same_content_and_no_reserved_inputs(self):
+        from bench.fallback.feedback import facts, prompt
+
+        one, two = self.failed_pair()
+        for mode in ("rows", "plain"):
+            text = prompt(one, two, mode)
+            self.assertIn(facts(one), text)
+            self.assertIn(dump(one["reply"]), text)
+        key = one["task"]
+        outcomes = read("preflight")[key]["base"]
+        n = len(TASKS[key]["controls"]) + 1
+        broken = one | dict(status="valid", check="evaluated", failed=[0], observed=outcomes[:n])
+        for mode in ("rows", "plain"):
+            text = prompt(broken, two, mode)
+            self.assertIn(TASKS[key]["example"], text)
+            self.assertNotIn(TASKS[key]["hidden"][0], text)
+
+    def test_grade_order_and_resume(self):
+        from bench.fallback import grade
+
+        trials = self.failed_pair()
+
+        def fake(engine, key, reply, hidden=False):
+            return parse(key, reply) | dict(
+                check="invalid", observed=None, failed=score_cases(key, None, hidden)
+            )
+
+        with TemporaryDirectory() as folder:
+            live_path = Path(folder) / "trace"
+            live_path.write_text("")
+            log = Path(folder) / "grades"
+            with (
+                patch.object(grade, "jobs", return_value=[trials]),
+                patch.object(grade, "Engine"),
+                patch.object(grade, "check", side_effect=fake) as invoke,
+                redirect_stdout(StringIO()),
+            ):
+                grade.grade(live_path, log, True, 2)
+                self.assertEqual(invoke.call_count, 4)
+                data = list(map(json.loads, log.read_text().splitlines()))
+                self.assertEqual([r["attempt"] for r in data], [1, 2])
+                grade.grade(live_path, log, True, 2)
+                self.assertEqual(invoke.call_count, 4)
+                log.write_text(dump(data[1]) + "\n")
+                with self.assertRaisesRegex(ValueError, "resume"):
+                    grade.grade(live_path, log)

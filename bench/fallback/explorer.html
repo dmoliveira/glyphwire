@@ -1,0 +1,163 @@
+.controls{gap:10px}#filters label{min-width:154px}
+.bar .components{display:flex}.bar .components i:nth-child(2){background:#c6754a;border-radius:0}.bar .components i:first-child{border-radius:4px 0 0 4px}
+.small b{color:var(--ink)}.heroMetrics{color:#cde0da;margin-top:24px;display:flex;flex-wrap:wrap;gap:12px 40px}.heroMetrics b{color:var(--lime);display:block;font-size:29px;line-height:1.2}
+#attempts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:14px;margin-top:16px}.step{min-width:0;padding:16px;border:1px solid var(--line);border-radius:13px}
+.step header{display:flex;justify-content:space-between;gap:8px;background:none;color:var(--ink);flex-wrap:wrap}
+.step .code{max-height:268px;font-size:13px}.step .detail{overflow-wrap:anywhere}.step .detail.bad{color:#913513}
+.readout{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap}.readout b{font-size:27px}.readout p{font-size:15px}
+#compare{display:grid;gap:4px}.measure{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:10px;padding-block:11px;border-top:1px solid var(--line);font-size:16px;font-variant-numeric:tabular-nums}
+.measure span:not(:first-child){text-align:right}.measure span{overflow-wrap:anywhere}.measure:first-child{border:0;font-weight:600}.risk{border-left:3px solid #dd906b;padding-left:14px;margin-top:20px}
+#job{min-width:0}.jump{color:var(--green);background:white;font:inherit;font-size:15px;border:1px solid var(--line);padding:7px 10px;border-radius:8px;cursor:pointer;margin-top:10px}
+#costs{margin-top:16px}.heat button{line-height:1.22}.heat button small{margin-top:5px}
+@media(min-width:701px) and (max-width:970px){#filters label{flex-basis:45%}}
+@media(max-width:700px){.measure{font-size:13px;gap:4px}.heroMetrics b{font-size:23px}.heroMetrics{gap:19px;font-size:13px}.bar{font-size:15px}#filters label{min-width:100%}.bar{grid-template-columns:minmax(0,1fr) auto}.heat button{font-size:13px}.step{padding:11px}.step .code{font-size:12px;padding:10px}}
+</style>
+<header><div><div class="brand"><b><i>gw</i>Glyphwire</b><span>Research notes / 20</span></div>
+<h1>One retry.<br><em>Which prompt first?</em></h1>
+<p class="lead">Start with the full function or hide the prose? We ran both policies on the same bugs. A failed check triggered one fresh call with the other view. Independent tests had the last word.</p>
+<div class="heroMetrics"><div><b>12</b>real bugs</div><div><b>48</b>matched pairs</div><div><b id="requests"></b>model calls</div><div><b>65</b>held-out cases</div></div>
+</div></header>
+<main>
+<section><span class="kicker">01 / The live comparison</span><h2>Do the savings survive a second call?</h2>
+<p>The short view keeps the signature and every executable line. It hides the docstring, blank lines and standalone comments. Both policies use GPT-6 Luna and GPT-6.1 Terra, twice per historical bug.</p>
+<div class="controls" id="filters">
+<label>Run order<select id="block"><option value="0">Both blocks</option><option value="1">First block</option><option value="2">Reversed block</option></select></label>
+<label>Model<select id="model"><option value="">Both models</option><option value="gpt-6-luna">GPT-6 Luna</option><option value="gpt-6.1-terra">GPT-6.1 Terra</option></select></label>
+<label>Inputs<select id="subset"><option value="all">All pairs</option><option value="changed">Changed only</option><option value="same">Identical controls</option></select></label>
+<label>Chart<select id="metric"><option value="tokens">Total tokens</option><option value="input">Input tokens</option><option value="output">Output tokens</option><option value="elapsed">Time, including checks</option><option value="generation">Generation time</option><option value="gate">Local check time</option><option value="turns">Requests</option><option value="passed">Passed both checks</option></select></label>
+</div>
+<div class="box" aria-live="polite">
+<dl class="stats"><div><dt>Tokens saved</dt><dd id="tokens"></dd></div><div><dt>Full first</dt><dd id="full"></dd></div><div><dt>Short first</dt><dd id="short"></dd></div></dl>
+<div id="bars"></div>
+<p class="meta" id="legend"></p><p class="meta" id="paired"></p>
+<div class="two">
+<div class="story"><h3>First attempt → final pass</h3><p id="retries"></p></div>
+<div class="box"><h3>What the host missed</h3><p id="escaped"></p></div>
+</div>
+<p id="intervals" class="meta"></p>
+</div></section>
+<section class="box">
+<span class="kicker">02 / Individual bugs</span><h2>Which repairs changed?</h2>
+<p>Each cell shows final passes out of attempts under that policy. Select a function to open a retry or failure when available.</p>
+<div id="grid"></div>
+<p class="meta">Grey cells mark identical prompts. A difference there reflects variation between independent calls. Green means all attempts under the current filter passed. Orange marks at least one failure.</p>
+</section>
+<section id="example" class="box">
+<span class="kicker">03 / Inspect the trace</span>
+<h2>Follow one repair</h2>
+<p>Each host decision used the visible example and checks of existing behavior. A failed check stopped the first answer and triggered a new thread with the original issue. The model received no prior patch or test feedback.</p>
+<div class="controls"><label>Job and first prompt<select id="job"></select></label></div>
+<div class="title"><h3 id="symbol"></h3><a id="commit">Maintainer change ↗</a></div>
+<div class="flags" id="flags"></div>
+<button type="button" class="jump" id="other">Show the matched policy</button>
+<div id="attempts"></div>
+<p class="meta">Diff positions are relative to the start of the function. Prompts use original file line numbers. Held-out checks ran after the live experiment and could never trigger a retry.</p>
+</section>
+<section>
+<span class="kicker">04 / Exploratory checks</span><h2>How should the host report a failed edit?</h2>
+<p>We revisited the first failure per issue and model, up to eight. Two fresh calls saw the same prior reply and diagnostics in different forms. The original retry is included for context. These extra calls are separate from the main results.</p>
+<div class="box" id="costs"><div id="compare"></div><p class="meta" id="advice"></p></div>
+<div class="two">
+<div class="box"><h3>Could the host fix the format?</h3><p id="parser"></p></div>
+<div class="story"><h3>Keep the checks separate</h3><p>Only the final attempt counts. A repair must pass both the host checks and the held-out cases. A retry with no feedback can repeat the same mistake. The full view remains the default.</p></div>
+</div>
+</section>
+<section><span class="kicker">05 / Scope</span><h2>How far does this result travel?</h2>
+<p>We supplied the affected function and one reproducer. The 12 issues came from six Python projects absent from Study 19. We adapted upstream regression cases to direct API calls. The same historical bugs appear twice, and public code may have appeared in training.</p>
+<p class="note">Cost includes prompt preparation, inference, the local read-only WebAssembly guest and actual retries. Setup, log writes between attempts and held-out grading are excluded. The host was under varying load. Intervals resample bugs, keeping models and blocks together.</p></section>
+</main>
+<footer><div><b>Glyphwire / Study 20</b><p><a href="__PUBLIC__">Evidence and results</a> · <a href="__PUBLIC__/PROTOCOL.md">Protocol</a> · <a href="__PUBLIC__/FOLLOWUP.md">Exploration</a> · <a href="__PUBLIC__/REPRODUCE.md">Reproduce</a></p></div></footer>
+<script>__D3__</script>
+<script>
+const data=__DATA__;
+const models={"gpt-6-luna":"Luna","gpt-6.1-terra":"Terra"},policy={full:"Full first",short:"Short first"};
+const el=id=>document.getElementById(id),sum=(rows,key)=>rows.reduce((a,r)=>a+Number(r[key]),0),fmt=n=>n.toLocaleString("en-US"),pct=(a,b)=>(100*(1-b/a)).toFixed(1)+"%";
+function node(tag,text,cls){const x=document.createElement(tag);x.textContent=text;if(cls)x.className=cls;return x}
+const passes=rows=>sum(rows,"passed")+"/"+rows.length;
+function filtered(){
+ const b=+el("block").value,m=el("model").value,f=el("subset").value;
+ return data.rows.filter(r=>(!b||r.block===b)&&(!m||r.model===m)&&(f==="all"||r.changed===(f==="changed")));
+}
+function draw(){
+ const metric=el("metric").value,rows=filtered(),bar=el("bars"),isTime=["elapsed","generation","gate"].includes(metric);
+ const group=Object.fromEntries(Object.keys(policy).map(key=>[key,rows.filter(r=>r.first===key)]));
+ const {full,short}=group,maximum=gwD3.max([full,short],s=>sum(s,metric));
+ const scale=gwD3.scaleLinear().domain([0,maximum||1]).range([0,100]);
+ el("tokens").textContent=pct(sum(full,"tokens"),sum(short,"tokens"));
+ bar.replaceChildren();
+ for(const [key,list] of Object.entries(group)){
+  el(key).textContent=passes(list);
+  const row=node("div","","bar"+(key==="short"?" selected":"")),track=node("div","","components"),v=sum(list,metric);
+  const series=metric==="elapsed"?["generation","gate"]:metric==="tokens"?["input","output"]:[metric];
+  for(const k of series){const rect=node("i","");rect.style.width=scale(sum(list,k))+"%";track.append(rect)}
+  row.append(node("span",policy[key]),track,node("strong",isTime?v.toFixed(1)+" s":fmt(v)));
+  bar.append(row)
+ }
+ el("legend").textContent=metric==="tokens"?"Orange shows output tokens. The rest of each bar is input, including cache reads.":metric==="elapsed"?"Orange shows time spent in the host check. The rest is generation, including prompt preparation.":"Totals include actual retries. Both policies have the same number of jobs.";
+ const paired=full.map(r=>[r,short.find(s=>s.id===r.id)]);
+ const lost=paired.filter(([x,y])=>x.passed&&!y.passed).length,gain=paired.filter(([x,y])=>!x.passed&&y.passed).length;
+ el("paired").textContent=paired.length+" pairs. Starting short lost "+lost+" passing repairs and gained "+gain+". "+paired.filter(([x,y])=>y.elapsed<x.elapsed).length+" pairs took less time with the shorter view first.";
+ el("retries").textContent=Object.entries(group).map(([k,v])=>policy[k]+" went from "+(sum(v,"passed")-sum(v,"rescued"))+" to "+sum(v,"passed")+" passes after "+sum(v,"retries")+" retries.").join(" ");
+ el("escaped").textContent="Among accepted patches, hidden checks rejected "+sum(full,"escapes")+" with full first and "+sum(short,"escapes")+" with short first. Both live attempts failed in "+sum(rows,"exhausted")+" jobs.";
+ const bounds=k=>data.intervals[k].map(v=>v.toFixed(1)+"%").join(" to ");
+ el("intervals").textContent=rows.length===data.rows.length?"Across all bugs, the 95% interval for tokens saved is "+bounds("tokens")+". For time saved it is "+bounds("elapsed")+".":"The intervals in the full study cover all 12 bugs. Filters show observed totals only.";
+ const grid=el("grid"),head=node("div","","heat");
+ for(const h of ["Function","Full first","Short first"])head.append(node("span",h));
+ grid.replaceChildren(head);
+ for(const [key,t] of Object.entries(data.tasks)){
+  const subset=rows.filter(r=>r.task===key);
+  if(!subset.length)continue;
+  const r=node("div","","heat"),button=node("button",t.name);
+  button.append(node("small",t.repo));
+  const choice=subset.find(z=>z.escapes)||subset.find(z=>z.retries)||subset[0];
+  button.onclick=()=>{el("job").value=choice.job;inspect();el("example").scrollIntoView();el("job").focus({preventScroll:true})};
+  r.append(button);
+  for(const k of ["full","short"]){
+   const v=subset.filter(x=>x.first===k);
+   r.append(node("span",passes(v),!v[0].changed?"flat":v.every(x=>x.passed)?"win":"loss"))
+  }
+  grid.append(r)
+ }
+}
+function inspect(){
+ const job=Number(el("job").value),r=data.rows.find(v=>v.job===job),t=data.tasks[r.task],list=el("attempts");
+ el("symbol").textContent=t.repo+" / "+t.name;el("commit").href=t.url;
+ const status=r.passed?"Passed both checks":r.escapes?"Accepted, then failed hidden cases":"Failed local checks";
+ el("flags").replaceChildren(node("span",status,r.passed?"":"bad"),node("span",fmt(r.tokens)+" total tokens"),node("span",r.elapsed.toFixed(2)+" s"));
+ el("other").onclick=()=>{el("job").value=data.rows.find(v=>v.id===r.id&&v.first!==r.first).job;inspect()};
+ list.replaceChildren();
+ for(const a of data.details[job]){
+  const box=node("div","","step"),head=node("header","");
+  head.append(node("b",a.attempt+". "+(a.view==="full"?"Full function":"Prose removed")),node("span",a.input+" in + "+a.output+" out","small"));
+  box.append(head);
+  const title=a.check==="evaluated"?"Host  "+(a.local_n-a.local.length)+"/"+a.local_n:"Host rejected the edit ("+(a.status==="valid"?a.check:a.status)+")";
+  box.append(node("p",title+(a.hidden_check==="evaluated"?"  ·  Held out  "+(a.hidden_n-a.held.length)+"/"+a.hidden_n:"  ·  No executable patch"),a.local_pass&&a.hidden_pass?"detail":"detail bad"));
+  const pre=node("pre","","code");pre.tabIndex=0;
+  if(a.diff){for(const l of a.diff.split("\n"))pre.append(node("span",l+"\n",l.startsWith("+")?"add":l.startsWith("-")?"del":""))}
+  else pre.textContent=a.reply;
+  box.append(pre);
+  for(const [lab,items] of [["Live",a.local],["Held out",a.held]]){
+   if(!items.length)continue;
+   const e=items[0];box.append(node("p",lab+" · "+e.case+" expected "+e.expected.join(" ")+" and observed "+e.observed.join(" ")+".","detail bad"));
+  }
+  const expand=node("details","");expand.append(node("summary","Original input and reply"),node("pre",t.prompts[a.view],"code"),node("pre",a.reply,"code"));box.append(expand);list.append(box)
+ }
+}
+function side(){
+ const compare=el("compare"),x=data.feedback;
+ for(const fields of [["Retry","Input","Total","Passed"],...[["original","No feedback"],["plain","English"],["rows","Rows"]].map(([key,title])=>[title,fmt(x[key].input),fmt(x[key].tokens),x[key].passed+"/"+x[key].n])]){
+  const tr=node("div","","measure");for(const field of fields)tr.append(node("span",field));compare.append(tr)
+ }
+ el("advice").textContent="Input includes the feedback and instructions. The score requires both checks. The two new messages were compared on "+x.rows.n+" selected failures.";
+ const n=data.normalized;
+ el("parser").textContent="We replayed "+n.length+" malformed edits after correcting a quoted line number or a single surplus bracket. "+n.filter(r=>r.passed).length+" passed all checks. "+n.filter(r=>r.avoid_call).length+" recorded retries could have been avoided. This did not change the live scores.";
+}
+for(const r of data.rows){
+ const title="#"+r.job+" · "+data.tasks[r.task].name+" · "+models[r.model]+" · "+policy[r.first]+" · Run "+r.block;
+ el("job").add(new Option(title,r.job))
+}
+el("requests").textContent=data.requests;
+el("job").value="18";el("job").onchange=inspect;
+for(const name of ["block","model","subset","metric"])el(name).onchange=draw;
+draw();inspect();side();
+</script></html>
