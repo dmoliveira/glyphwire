@@ -1,0 +1,9 @@
+# 16 · Does matching names transfer?
+
+Freeze before scanning or inference. Take the first 28 ambiguous calls in Study 13 scanner order from each of Black 25.1.0, Django 5.2.2, markdown-it-py 3.0.0, NetworkX 3.5 and Rich 14.0.0. Include tests when packaged. Keep all available if fewer qualify and report empty packages. Split within package into batches of at most 14. Preserve Study 14 flat evidence, hints and IDs. These packages are new to this series of live keyword trials. Model training exposure is unknown.
+
+Compare full Luna and Terra agreement with Study 15 name matching followed by agreement on unresolved sites. Also score each model separately on both paths. Alternate path order by batch and model order within path. Reuse identical requests when nothing routes locally. Make no request for an empty remainder. Missing, invalid and conflicting model answers go to review. No retries based on correctness. Record sequential request time and routing, excluding shared discovery, server setup and human review. Charge each workflow the calls it needs.
+
+Success on the natural sample requires at least 20% total token savings against full agreement, zero accepted mistakes, no lost correct sites and no extra requests. Require a positive lower 95% paired batch bootstrap bound to claim a speed gain. Report additional turns at equal or better batch accuracy. Compare against Terra alone for opportunity cost.
+
+Separately, construct eight pairs of valid synthetic calls. Each pair has identical masked evidence and different legal ground truths. Send each unique packet once to both models and evaluate both possible originals with the same prediction. Report this stress test separately. Any wrong acceptance on the stress test rules out trusting name matches as proof. The balanced alternatives are a logical counterexample, not a frequency estimate.
