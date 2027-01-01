@@ -15,7 +15,7 @@ Glyphwire helps coding agents use fewer tokens on **checked, read-only tasks**. 
 
 ## 🧪 Research branch · Can one retry protect a shorter prompt?
 
-[**Study 20**](results/fallback/) · [Download Study 20 (.zip)](https://github.com/dmoliveira/glyphwire/raw/refs/heads/research/live-fallback/results/fallback/glyphwire-20.zip) · [All 20 studies](results/fallback/glyphwire-studies.pdf) · [Detailed tables](results/fallback/TABLES.md) · [Share graphic](results/fallback/card.png) · [LinkedIn draft](results/fallback/linkedin.txt)
+[**Study 20**](results/fallback/) · [Download Study 20 (.zip)](https://github.com/dmoliveira/glyphwire/raw/635bb02957f31f62a94ed778e03a744b52d16733/results/fallback/glyphwire-20.zip) · [All 20 studies](results/fallback/glyphwire-studies.pdf) · [Detailed tables](results/fallback/TABLES.md) · [Share graphic](results/fallback/card.png) · [LinkedIn draft](results/fallback/linkedin.txt)
 
 **24.8% fewer tokens, 2.2% more measured time.** Starting with the shorter function passed 44/48 repairs. Starting with the complete function passed 46/48. We ran both orders on 12 historical bugs across six new projects. This time the host actually requested a second patch after a failed check. Two of seven retries recovered a working fix.
 

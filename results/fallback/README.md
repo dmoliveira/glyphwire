@@ -2,7 +2,7 @@
 
 **24.8% fewer tokens, 2.2% more measured time.** Starting with the shorter function passed **44 of 48** repairs. Starting with the full function passed **46**. One extra attempt rescued only two of seven failures. Keep the full function as the default. The strongest candidate for a larger test is GPT-6.1 Terra, which kept all 24 passes while using 29.2% fewer tokens.
 
-[Download the offline dashboard and share kit](https://github.com/dmoliveira/glyphwire/raw/refs/heads/research/live-fallback/results/fallback/glyphwire-20.zip) · [Detailed tables](TABLES.md) · [Twenty studies](glyphwire-studies.pdf) · [Share graphic](card.png) · [LinkedIn draft](linkedin.txt) · [Reproduce](REPRODUCE.md)
+[Download the offline dashboard and share kit](https://github.com/dmoliveira/glyphwire/raw/635bb02957f31f62a94ed778e03a744b52d16733/results/fallback/glyphwire-20.zip) · [Detailed tables](TABLES.md) · [Twenty studies](glyphwire-studies.pdf) · [Share graphic](card.png) · [LinkedIn draft](linkedin.txt) · [Reproduce](REPRODUCE.md)
 
 [![Two prompt orders on 12 real bugs, including actual second attempts](card.png)](card.pdf)
 
