@@ -1,0 +1,70 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Glyphwire 24 · A smaller edit language</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6ee;color:#103c39;font:17px/1.5 system-ui,sans-serif}
+main,header div{max-width:1080px;margin:auto;padding:32px 5%}header{background:#0c3535;color:#fff}
+h1{font-size:clamp(36px,6vw,67px);line-height:1.04;letter-spacing:-.055em;margin:28px 0 18px}
+header b,em{color:#c6f893;font-style:normal}header p{max-width:730px;color:#deece3}
+small,b,label,summary{font-weight:650}nav,.grid{display:flex;gap:16px;flex-wrap:wrap}label{flex:1;min-width:164px}
+select{display:block;width:100%;padding:12px;border:1px solid #8caf9c;border-radius:8px;color:inherit;background:white;font:inherit;margin-top:4px}
+section{background:white;border:1px solid #d3e1d7;border-radius:16px;margin:20px 0;padding:clamp(14px,3vw,26px)}
+h2,h3{letter-spacing:-.035em;line-height:1.17;margin:0 0 16px}h3{margin-top:20px}p{margin:10px 0}
+article{flex:1 1 40%;min-width:0;max-width:100%}pre{font:13px/1.5 ui-monospace,monospace;background:#f1f5ef;border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere;padding:12px}
+summary{cursor:pointer}details{margin:12px 0}a{color:#006655}#chart div{padding:8px 0}#chart i{display:block;border-radius:5px;height:19px;margin:5px 0}
+#chart span{display:block;font-size:15px}#chart strong{font-size:21px}footer{padding-bottom:40px;font-size:15px}
+@media(max-width:650px){.grid{display:block}article{border-top:1px solid #bcd3c6}body{font-size:16px}}
+</style>
+<header><div><b>GLYPHWIRE &nbsp; / &nbsp; FIELD NOTES &nbsp; 24</b>
+<h1>A smaller <em>edit language</em></h1>
+<p>Two repairs, one reply. Compare a nested array, ordinary JSON records, the same records with a response schema, and a short address inside a string.</p></div></header>
+<main><nav>
+<label>Repair set<select id="mode"><option value="batch">Independent functions</option><option value="joint">One project · pydash</option></select></label>
+<label>Model<select id="model"><option value="">Both models</option><option>gpt-6-luna</option><option>gpt-6.1-terra</option></select></label>
+<label>Measure<select id="measure"><option value="tokens">Total tokens</option><option value="input">Input tokens</option><option value="output">Output tokens</option><option value="seconds">Session seconds</option><option value="passed">Passing batches</option></select></label></nav>
+<section><h2 id="title"></h2><div id="chart"></div>
+<p>Only Object and Schema share identical instructions. Compact ran in a separate follow-up. Time excludes setup and grading. Any failed check rejects the entire batch.</p></section>
+<section><h2>Where did the answer fail?</h2>
+<p>Choose a pair to compare all four replies. Expand the details to inspect line numbers, the schema and failed checks.</p>
+<label>Task and model<select id="pair"></select></label>
+<details><summary>Shared source and examples</summary><pre id="prompt"></pre></details>
+<div class="grid" id="grid"></div></section>
+<footer>All edits were checked against frozen reference behavior. Original source licenses are in the download. <a href="https://github.com/dmoliveira/glyphwire/tree/research/structured-edits/results/shape24">Study notes and code</a></footer></main>
+<script>__D3__</script>
+<script>
+const records=__DATA__,el=id=>document.getElementById(id),arms=['array','object','schema','compact'];
+const {select,scaleLinear,max}=gwD3;
+function render(){
+ const rows=records.filter(r=>r.group===el('mode').value&&(!el('model').value||r.model===el('model').value));
+ const key=el('measure').value,base=rows.filter(r=>r.arm==='array');
+ const bars=arms.map(arm=>{
+   const subset=rows.filter(r=>r.arm===arm),sum=field=>subset.reduce((n,r)=>n+r[field],0);
+   const n=subset.length,pass=sum('passed'),format=subset.filter(r=>['json','shape'].includes(r.status)).length,behavior=subset.filter(r=>r.status==='behavior').length;
+   return {arm,n,pass,format,behavior,other:n-pass-format-behavior,value:sum(key)};
+ });
+ el('title').textContent=el('measure').selectedOptions[0].text+' · '+base.length+' matched batches';
+ const width=scaleLinear().domain([0,max(bars,b=>b.value)||1]).range([0,100]);
+ select('#chart').selectAll('*').remove();
+ const blocks=select('#chart').selectAll('div').data(bars).enter().append('div');
+ blocks.append('strong').text(b=>b.arm.toUpperCase()+' · '+b.value.toLocaleString('en-US',{maximumFractionDigits:1}));
+ blocks.append('i').style('width',b=>width(b.value)+'%').style('background',(_,i)=>['#526a76','#5671ad','#935f35','#06765a'][i]);
+ blocks.append('span').text(b=>b.pass+'/'+b.n+' passed · '+b.format+' format · '+b.other+' edit or guest · '+b.behavior+' behavior failures');
+ const selected=el('pair').value;
+ el('pair').replaceChildren(...base.map(r=>new Option(r.task.replace(',',' + ')+' · '+r.model,r.id)));
+ if(base.some(r=>r.id===selected))el('pair').value=selected;
+ inspect();
+}
+function inspect(){
+ const grid=el('grid');grid.replaceChildren();
+ for(const arm of arms){
+   const r=records.find(x=>x.id===el('pair').value&&x.arm===arm);
+   el('prompt').textContent=r.prompt;
+   const article=document.createElement('article');grid.append(article);
+   function add(tag,text,parent=article){const node=document.createElement(tag);node.textContent=text;parent.append(node);return node}
+   add('h3',arm.toUpperCase()+' · '+(r.passed?'Pass':r.status));
+   add('p',r.input+' in + '+r.output+' out · '+r.seconds.toFixed(1)+' s');
+   add('pre',r.reply);
+   for(const [name,value] of Object.entries(r.details)){const box=add('details','');add('summary',name,box);add('pre',value,box)}
+ }}
+for(const id of ['mode','model','measure'])el(id).onchange=render;
+el('pair').onchange=inspect;render()
+</script></html>

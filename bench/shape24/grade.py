@@ -35,7 +35,19 @@ def verify(r, meta):
 def grade(root, watch=False, plan_fn=jobs):
     refs = references()
     joint.fixture()
-    guest.install()
+    # Both graders can share a read-only runtime prepared by Study 20.
+    from zipfile import ZipFile
+
+    from ..fallback.prepare import CHECKSUM, WORK, sha
+
+    archive = WORK / "wasi.zip"
+    require(sha(archive.read_bytes()) == CHECKSUM, "interpreter archive")
+    with ZipFile(archive) as z:
+        for item in z.infolist():
+            if not item.is_dir():
+                require(
+                    (WORK / "wasm" / item.filename).read_bytes() == z.read(item), "runtime drift"
+                )
     engine = joint.Engine()
     cache = {}
     schedule = [list(plan_fn(m)) for m in range(len(MODELS))]
