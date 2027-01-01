@@ -1,0 +1,565 @@
+{
+  "eligible": false,
+  "speed": false,
+  "totals": {
+    "single": {
+      "correct": 178,
+      "wrong": 4,
+      "review": 12,
+      "passed": 6,
+      "turns": 16,
+      "seconds": 105.498905,
+      "cached": 0,
+      "uncached": 10578,
+      "output": 1877,
+      "tokens": 12455,
+      "precision": 97.8
+    },
+    "name_first": {
+      "correct": 181,
+      "wrong": 2,
+      "review": 11,
+      "passed": 8,
+      "turns": 16,
+      "seconds": 92.75549,
+      "cached": 0,
+      "uncached": 7014,
+      "output": 1273,
+      "tokens": 8287,
+      "precision": 98.91
+    }
+  },
+  "models": {
+    "gpt-6-luna": {
+      "single": {
+        "correct": 88,
+        "wrong": 4,
+        "review": 5,
+        "passed": 3,
+        "turns": 8,
+        "seconds": 61.758361,
+        "cached": 0,
+        "uncached": 5289,
+        "output": 1306,
+        "tokens": 6595,
+        "precision": 95.65
+      },
+      "name_first": {
+        "correct": 89,
+        "wrong": 2,
+        "review": 6,
+        "passed": 3,
+        "turns": 8,
+        "seconds": 55.660486,
+        "cached": 0,
+        "uncached": 3507,
+        "output": 927,
+        "tokens": 4434,
+        "precision": 97.8
+      }
+    },
+    "gpt-6.1-terra": {
+      "single": {
+        "correct": 90,
+        "wrong": 0,
+        "review": 7,
+        "passed": 3,
+        "turns": 8,
+        "seconds": 43.740544,
+        "cached": 0,
+        "uncached": 5289,
+        "output": 571,
+        "tokens": 5860,
+        "precision": 100.0
+      },
+      "name_first": {
+        "correct": 92,
+        "wrong": 0,
+        "review": 5,
+        "passed": 5,
+        "turns": 8,
+        "seconds": 37.095004,
+        "cached": 0,
+        "uncached": 3507,
+        "output": 346,
+        "tokens": 3853,
+        "precision": 100.0
+      }
+    }
+  },
+  "groups": {
+    "Repeated": {
+      "single": {
+        "correct": 152,
+        "wrong": 4,
+        "review": 6,
+        "passed": 5,
+        "turns": 12,
+        "seconds": 81.020894,
+        "cached": 0,
+        "uncached": 8846,
+        "output": 1517,
+        "tokens": 10363,
+        "precision": 97.44
+      },
+      "name_first": {
+        "correct": 155,
+        "wrong": 2,
+        "review": 5,
+        "passed": 8,
+        "turns": 12,
+        "seconds": 68.993293,
+        "cached": 0,
+        "uncached": 5692,
+        "output": 1056,
+        "tokens": 6748,
+        "precision": 98.73
+      }
+    },
+    "New": {
+      "single": {
+        "correct": 26,
+        "wrong": 0,
+        "review": 6,
+        "passed": 1,
+        "turns": 4,
+        "seconds": 24.478011,
+        "cached": 0,
+        "uncached": 1732,
+        "output": 360,
+        "tokens": 2092,
+        "precision": 100.0
+      },
+      "name_first": {
+        "correct": 26,
+        "wrong": 0,
+        "review": 6,
+        "passed": 0,
+        "turns": 4,
+        "seconds": 23.762197,
+        "cached": 0,
+        "uncached": 1322,
+        "output": 217,
+        "tokens": 1539,
+        "precision": 100.0
+      }
+    }
+  },
+  "batches": {
+    "repeat-1": {
+      "single": {
+        "correct": 26,
+        "wrong": 2,
+        "review": 0,
+        "passed": 1,
+        "turns": 2,
+        "seconds": 13.444007,
+        "cached": 0,
+        "uncached": 1316,
+        "output": 271,
+        "tokens": 1587,
+        "precision": 92.86
+      },
+      "name_first": {
+        "correct": 26,
+        "wrong": 0,
+        "review": 2,
+        "passed": 1,
+        "turns": 2,
+        "seconds": 11.374154,
+        "cached": 0,
+        "uncached": 728,
+        "output": 252,
+        "tokens": 980,
+        "precision": 100.0
+      }
+    },
+    "repeat-2": {
+      "single": {
+        "correct": 24,
+        "wrong": 1,
+        "review": 3,
+        "passed": 0,
+        "turns": 2,
+        "seconds": 10.185994,
+        "cached": 0,
+        "uncached": 1940,
+        "output": 238,
+        "tokens": 2178,
+        "precision": 96.0
+      },
+      "name_first": {
+        "correct": 24,
+        "wrong": 1,
+        "review": 3,
+        "passed": 0,
+        "turns": 2,
+        "seconds": 10.787262,
+        "cached": 0,
+        "uncached": 1804,
+        "output": 198,
+        "tokens": 2002,
+        "precision": 96.0
+      }
+    },
+    "repeat-3": {
+      "single": {
+        "correct": 27,
+        "wrong": 1,
+        "review": 0,
+        "passed": 1,
+        "turns": 2,
+        "seconds": 11.087841,
+        "cached": 0,
+        "uncached": 1378,
+        "output": 229,
+        "tokens": 1607,
+        "precision": 96.43
+      },
+      "name_first": {
+        "correct": 28,
+        "wrong": 0,
+        "review": 0,
+        "passed": 2,
+        "turns": 2,
+        "seconds": 14.597495,
+        "cached": 0,
+        "uncached": 946,
+        "output": 123,
+        "tokens": 1069,
+        "precision": 100.0
+      }
+    },
+    "repeat-4": {
+      "single": {
+        "correct": 28,
+        "wrong": 0,
+        "review": 0,
+        "passed": 2,
+        "turns": 2,
+        "seconds": 11.749611,
+        "cached": 0,
+        "uncached": 1598,
+        "output": 219,
+        "tokens": 1817,
+        "precision": 100.0
+      },
+      "name_first": {
+        "correct": 28,
+        "wrong": 0,
+        "review": 0,
+        "passed": 2,
+        "turns": 2,
+        "seconds": 10.380325,
+        "cached": 0,
+        "uncached": 844,
+        "output": 161,
+        "tokens": 1005,
+        "precision": 100.0
+      }
+    },
+    "repeat-5": {
+      "single": {
+        "correct": 26,
+        "wrong": 0,
+        "review": 2,
+        "passed": 0,
+        "turns": 2,
+        "seconds": 13.491412,
+        "cached": 0,
+        "uncached": 1238,
+        "output": 242,
+        "tokens": 1480,
+        "precision": 100.0
+      },
+      "name_first": {
+        "correct": 28,
+        "wrong": 0,
+        "review": 0,
+        "passed": 2,
+        "turns": 2,
+        "seconds": 8.786918,
+        "cached": 0,
+        "uncached": 598,
+        "output": 105,
+        "tokens": 703,
+        "precision": 100.0
+      }
+    },
+    "repeat-6": {
+      "single": {
+        "correct": 21,
+        "wrong": 0,
+        "review": 1,
+        "passed": 1,
+        "turns": 2,
+        "seconds": 21.062029,
+        "cached": 0,
+        "uncached": 1376,
+        "output": 318,
+        "tokens": 1694,
+        "precision": 100.0
+      },
+      "name_first": {
+        "correct": 21,
+        "wrong": 1,
+        "review": 0,
+        "passed": 1,
+        "turns": 2,
+        "seconds": 13.067138,
+        "cached": 0,
+        "uncached": 772,
+        "output": 217,
+        "tokens": 989,
+        "precision": 95.45
+      }
+    },
+    "sphinx": {
+      "single": {
+        "correct": 21,
+        "wrong": 0,
+        "review": 1,
+        "passed": 1,
+        "turns": 2,
+        "seconds": 13.920003,
+        "cached": 0,
+        "uncached": 1082,
+        "output": 233,
+        "tokens": 1315,
+        "precision": 100.0
+      },
+      "name_first": {
+        "correct": 20,
+        "wrong": 0,
+        "review": 2,
+        "passed": 0,
+        "turns": 2,
+        "seconds": 14.322006,
+        "cached": 0,
+        "uncached": 754,
+        "output": 153,
+        "tokens": 907,
+        "precision": 100.0
+      }
+    },
+    "textual": {
+      "single": {
+        "correct": 5,
+        "wrong": 0,
+        "review": 5,
+        "passed": 0,
+        "turns": 2,
+        "seconds": 10.558008,
+        "cached": 0,
+        "uncached": 650,
+        "output": 127,
+        "tokens": 777,
+        "precision": 100.0
+      },
+      "name_first": {
+        "correct": 6,
+        "wrong": 0,
+        "review": 4,
+        "passed": 0,
+        "turns": 2,
+        "seconds": 9.440191,
+        "cached": 0,
+        "uncached": 568,
+        "output": 64,
+        "tokens": 632,
+        "precision": 100.0
+      }
+    }
+  },
+  "comparison": {
+    "saved": {
+      "tokens": 33.464,
+      "uncached": 33.693,
+      "turns": 0.0,
+      "seconds": 12.079
+    },
+    "extra_requests": [],
+    "losses": [
+      "gpt-6-luna/repeat-6/1",
+      "gpt-6-luna/sphinx/1"
+    ],
+    "time_ci": [
+      -5.266,
+      26.571
+    ],
+    "changed": 16,
+    "faster": 10,
+    "efficiency": {
+      "baseline": {
+        "task_count": 16,
+        "passed_tasks": 6,
+        "accuracy": 0.375,
+        "total_turns": 16,
+        "mean_turns": 1.0,
+        "prompt_tokens": 10578,
+        "completion_tokens": 1877,
+        "total_tokens": 12455,
+        "priced_tasks": 0,
+        "total_cost_usd": null,
+        "cached_prompt_tokens": 0,
+        "uncached_prompt_tokens": 10578,
+        "prompt_cache_hit_rate": 0.0,
+        "initial_prompt_tokens": 10578,
+        "initial_cached_prompt_tokens": 0,
+        "total_elapsed_seconds": 105.498905414,
+        "total_tool_calls": 0
+      },
+      "candidate": {
+        "task_count": 16,
+        "passed_tasks": 8,
+        "accuracy": 0.5,
+        "total_turns": 16,
+        "mean_turns": 1.0,
+        "prompt_tokens": 7014,
+        "completion_tokens": 1273,
+        "total_tokens": 8287,
+        "priced_tasks": 0,
+        "total_cost_usd": null,
+        "cached_prompt_tokens": 0,
+        "uncached_prompt_tokens": 7014,
+        "prompt_cache_hit_rate": 0.0,
+        "initial_prompt_tokens": 7014,
+        "initial_cached_prompt_tokens": 0,
+        "total_elapsed_seconds": 92.755489709,
+        "total_tool_calls": 0
+      },
+      "comparison": {
+        "accuracy_maintained": false,
+        "turns_increased": false,
+        "tokens_increased": false,
+        "uncached_prompt_token_delta": -3564,
+        "prompt_delta_by_phase": {
+          "initial": {
+            "prompt_tokens": -3564,
+            "cached_prompt_tokens": 0,
+            "uncached_prompt_tokens": -3564
+          },
+          "followup": {
+            "prompt_tokens": 0,
+            "cached_prompt_tokens": 0,
+            "uncached_prompt_tokens": 0
+          }
+        },
+        "elapsed_seconds_increased": false,
+        "tool_calls_increased": false
+      },
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 2
+        }
+      ],
+      "passed": false
+    }
+  },
+  "lost": 2,
+  "introduced": 2,
+  "changes": [
+    {
+      "task": "repeat-1",
+      "model": "gpt-6-luna",
+      "id": "12",
+      "file": "attr/_make.py",
+      "line": 2799,
+      "expected": "attrs",
+      "before": "ns",
+      "after": null
+    },
+    {
+      "task": "repeat-1",
+      "model": "gpt-6-luna",
+      "id": "13",
+      "file": "attr/_make.py",
+      "line": 2919,
+      "expected": "attrs",
+      "before": "ns",
+      "after": null
+    },
+    {
+      "task": "repeat-2",
+      "model": "gpt-6-luna",
+      "id": "11",
+      "file": "attr/validators.py",
+      "line": 598,
+      "expected": "converter",
+      "before": "validator",
+      "after": "factory"
+    },
+    {
+      "task": "repeat-3",
+      "model": "gpt-6-luna",
+      "id": "1",
+      "file": "click/core.py",
+      "line": 1223,
+      "expected": "err",
+      "before": "color",
+      "after": "err"
+    },
+    {
+      "task": "repeat-5",
+      "model": "gpt-6-luna",
+      "id": "12",
+      "file": "typer/completion.py",
+      "line": 39,
+      "expected": "shell",
+      "before": null,
+      "after": "shell"
+    },
+    {
+      "task": "repeat-5",
+      "model": "gpt-6.1-terra",
+      "id": "12",
+      "file": "typer/completion.py",
+      "line": 39,
+      "expected": "shell",
+      "before": null,
+      "after": "shell"
+    },
+    {
+      "task": "repeat-6",
+      "model": "gpt-6.1-terra",
+      "id": "3",
+      "file": "pydantic/_internal/_decorators.py",
+      "line": 259,
+      "expected": "unwrap_partial",
+      "before": null,
+      "after": "unwrap_partial"
+    },
+    {
+      "task": "repeat-6",
+      "model": "gpt-6-luna",
+      "id": "3",
+      "file": "pydantic/_internal/_decorators.py",
+      "line": 259,
+      "expected": "unwrap_partial",
+      "before": "unwrap_partial",
+      "after": "unwrap_class_static_method"
+    },
+    {
+      "task": "sphinx",
+      "model": "gpt-6-luna",
+      "id": "1",
+      "file": "sphinx/cmd/quickstart.py",
+      "line": 811,
+      "expected": "overwrite",
+      "before": "overwrite",
+      "after": null
+    },
+    {
+      "task": "textual",
+      "model": "gpt-6-luna",
+      "id": "1",
+      "file": "textual/_doc.py",
+      "line": 44,
+      "expected": "hover",
+      "before": null,
+      "after": "hover"
+    }
+  ]
+}

@@ -13,7 +13,13 @@ Glyphwire helps coding agents use fewer tokens on **checked, read-only tasks**. 
 
 **[Explore the new study](https://dmoliveira.github.io/glyphwire/accuracy/)** · [Install for your agent](https://dmoliveira.github.io/glyphwire/install/) · [12 slides](docs/accuracy/glyphwire-accuracy.pdf) · [Share chart](docs/accuracy/job-ids.png) · [LinkedIn draft](docs/accuracy/linkedin.txt) · [Reproduce](docs/accuracy/reproduce.md) · [Release notes](CHANGELOG.md)
 
-## 🧪 Research branch · Shared evidence
+## 🧪 Research branch · Selective verification
+
+[**Study 15**](results/verification/) · [Offline dashboard](results/verification/index.html) · [Fifteen-study PDF](results/verification/glyphwire-studies.pdf) · [Share card](results/verification/card.png) · [LinkedIn draft](results/verification/linkedin.txt)
+
+**Four errors caught, four correct predictions sent to review.** Across 97 Python calls per model, checking selected predictions saved 18.6% of tokens versus checking every prediction. It cost 62.9% more than one pass. We found no reliable speedup from selective verification.
+
+### Earlier study · Shared evidence
 
 [**Study 14**](results/shared-evidence/) · [Offline explorer](results/shared-evidence/index.html) · [Fourteen-study PDF](results/shared-evidence/glyphwire-studies.pdf) · [Share card](results/shared-evidence/card.png) · [LinkedIn draft](results/shared-evidence/linkedin.txt)
 

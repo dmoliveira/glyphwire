@@ -1,0 +1,117 @@
+{
+  "totals": {
+    "full": {
+      "correct": 85,
+      "wrong": 0,
+      "review": 12,
+      "passed": 1,
+      "turns": 16,
+      "seconds": 105.498905,
+      "cached": 0,
+      "uncached": 10578,
+      "output": 1877,
+      "tokens": 12455,
+      "precision": 100.0
+    },
+    "residual": {
+      "correct": 88,
+      "wrong": 0,
+      "review": 9,
+      "passed": 3,
+      "turns": 16,
+      "seconds": 92.754543,
+      "cached": 0,
+      "uncached": 7014,
+      "output": 1273,
+      "tokens": 8287,
+      "precision": 100.0
+    }
+  },
+  "groups": {
+    "Repeated": {
+      "full": {
+        "correct": 73,
+        "wrong": 0,
+        "review": 8,
+        "passed": 1,
+        "turns": 12,
+        "seconds": 81.020894,
+        "cached": 0,
+        "uncached": 8846,
+        "output": 1517,
+        "tokens": 10363,
+        "precision": 100.0
+      },
+      "residual": {
+        "correct": 75,
+        "wrong": 0,
+        "review": 6,
+        "passed": 3,
+        "turns": 12,
+        "seconds": 68.992518,
+        "cached": 0,
+        "uncached": 5692,
+        "output": 1056,
+        "tokens": 6748,
+        "precision": 100.0
+      }
+    },
+    "New": {
+      "full": {
+        "correct": 12,
+        "wrong": 0,
+        "review": 4,
+        "passed": 0,
+        "turns": 4,
+        "seconds": 24.478011,
+        "cached": 0,
+        "uncached": 1732,
+        "output": 360,
+        "tokens": 2092,
+        "precision": 100.0
+      },
+      "residual": {
+        "correct": 13,
+        "wrong": 0,
+        "review": 3,
+        "passed": 0,
+        "turns": 4,
+        "seconds": 23.762024,
+        "cached": 0,
+        "uncached": 1322,
+        "output": 217,
+        "tokens": 1539,
+        "precision": 100.0
+      }
+    }
+  },
+  "changes": [
+    {
+      "task": "repeat-3",
+      "id": "1",
+      "file": "click/core.py",
+      "line": 1223,
+      "expected": "err",
+      "full": null,
+      "residual": "err"
+    },
+    {
+      "task": "repeat-5",
+      "id": "12",
+      "file": "typer/completion.py",
+      "line": 39,
+      "expected": "shell",
+      "full": null,
+      "residual": "shell"
+    },
+    {
+      "task": "textual",
+      "id": "1",
+      "file": "textual/_doc.py",
+      "line": 44,
+      "expected": "hover",
+      "full": null,
+      "residual": "hover"
+    }
+  ]
+}

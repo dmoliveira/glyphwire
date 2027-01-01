@@ -1,0 +1,21 @@
+Does a coding agent need a second opinion on every answer?
+
+We hid one keyword at 97 Python call sites and asked GPT-6 Luna and GPT-6.1 Terra to recover it. We tried a simple rule. Trust a prediction that matches a variable or attribute name. Ask the other model to check the rest, without showing it the first answer.
+
+Across 194 decisions, here’s what survived review.
+
+• Single pass — 178 correct, 4 wrong, 12 unresolved
+• Selective check — 174 correct, 0 wrong, 20 unresolved
+• Full check — 170 correct, 0 wrong, 24 unresolved
+
+Selective checking used 18.6% fewer tokens than checking everything. It still cost 62.9% more than one pass. Every batch needed a second request, so we couldn’t establish a speedup.
+
+All four errors came from one model on previously studied examples. On new examples the extra check sent one correct answer to review and caught no errors. That’s why we kept the rule experimental.
+
+Our most promising follow-up filled 44 name matches locally and asked both models about the remaining 53 sites. Counting each site once, we kept all 85 correct answers from full agreement and recovered three more. We used 33.5% fewer tokens, with nine sites left for review.
+
+We picked that combination after seeing the runs. It needs a fresh test. The report includes the raw observations and replay scripts.
+
+https://github.com/dmoliveira/glyphwire/tree/research/selective-verification/results/verification
+
+#AIEngineering #CodingAgents #OpenSource

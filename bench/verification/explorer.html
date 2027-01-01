@@ -1,0 +1,94 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Glyphwire 15 · Selective verification</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#f7f8ee;color:#103b39;font:17px/1.5 system-ui}main,section{max-width:940px;padding:28px;margin:auto}header{background:#0b3333;color:white}b,em{color:#c2ff86;font-style:normal}h1{font-size:clamp(36px,6vw,65px);letter-spacing:-.045em;line-height:1.05;margin:30px 0 16px}p{max-width:710px}h2{margin:0}select{padding:8px;font:inherit;background:white;color:inherit;border-radius:6px}details{border-top:1px solid #b5c8bb;padding:15px 0;overflow-wrap:anywhere}summary{cursor:pointer;font-weight:650;margin-bottom:6px}.line{display:grid;grid-template-columns:54px 1fr 62px;align-items:center;font-size:15px;font-variant-numeric:tabular-nums;text-align:right;gap:10px}.line span:first-child{text-align:left}i{height:12px;background:#05826b;border-radius:3px}.line+.line i{background:#526a76}article{padding:14px;background:#e1f3ce;border-radius:8px;margin:18px 0}code{white-space:pre-wrap}small{letter-spacing:.12em}
+</style>
+<style>article,section,details{overflow-wrap:anywhere}select{max-width:100%}h2{margin-top:28px}summary{font-weight:700}.outcome{border-bottom:1px solid #ccd7c7;padding:13px 0}.outcome div{font-family:ui-monospace,monospace;font-size:14px}#cases{margin-bottom:30px}</style>
+<header><section><small><b>GLYPHWIRE</b> &nbsp; / &nbsp; STUDY 15</small>
+<h1>Which answers need<br><em>a second opinion?</em></h1>
+<p>We hid a keyword at 97 Python call sites. Luna and Terra each took the first pass. For the selective check, a matching variable or attribute name let an answer through. The other model checked the remaining predictions without seeing the first answer.</p></section></header>
+<main><h2>Cost and coverage</h2>
+<p>Choose a primary model, cohort or batch. The two models saw the same sites. Each bar shows the cost or outcome of one policy reconstructed from shared requests.</p>
+<p><select aria-label="Subset" id="model"></select> <select aria-label="Measure" id="metric"><option value="tokens">Total tokens</option><option value="uncached">Uncached input</option><option value="output">Output tokens</option><option value="turns">Requests</option><option value="seconds">Sequential seconds</option><option value="correct">Correct</option><option value="wrong">Wrong</option><option value="review">For review</option><option value="caught">Errors caught</option><option value="lost">Correct answers lost</option></select></p>
+<div id="chart"></div><article id="score"></article>
+<p>Single keeps each prediction. Defer keeps only name matches. Selective also keeps other predictions when a second model confirms them on a smaller batch. Full requires agreement on the complete batch. All four leave missing answers for review.</p>
+<h2>What if we match names first?</h2>
+<p>In a separate exploratory run, the host filled 44 matching names locally and sent 53 remaining sites to each model. Compare these fresh requests with the single pass for the selected group and metric.</p>
+<div id="follow"></div><article id="delta"></article><div id="transitions"></div>
+<h2>Where did the policies differ?</h2>
+<p>Inspect cases with any missing or wrong answer under single, selective or full verification. The list follows the selected group.</p>
+<select id="filter" aria-label="Outcome"><option value="all">All exceptions</option><option value="miss">Wrong after selective check</option><option value="caught">Error caught by selective check</option><option value="lost">Correct answer deferred by selective check</option></select>
+<div id="cases"></div>
+<h2>Could we skip the model?</h2><p id="control"></p>
+<p>Even a legal match can be wrong. In <code>copy(destination=source)</code>, a variable named <code>source</code> can supply the destination. A name match alone cannot establish intent.</p>
+<h2>Two models on the remaining sites</h2>
+<p>This exploratory replay counts each of the 97 sites once. Full asks both models about every site. The alternative fills legal name matches locally, then asks both models about the rest. A disagreement or missing answer means review.</p>
+<div id="paired"></div><article id="pairedDelta"></article>
+<h2>How to read the numbers</h2>
+<p>Six batches reuse earlier examples. Sphinx and Textual supply 16 sites new to live evaluation. Each workflow pays for all requests it would use. Time adds measured request durations sequentially and includes routing where needed. It excludes source discovery, server startup and human review. These measurements cover keyword recovery only.</p>
+<p><a href="summary.json">Summary</a> · <a href="trials.jsonl">Observations</a> · <a href="glyphwire-studies.pdf">15 studies</a></p></main>
+<script>__D3__</script>
+<script>
+const data=__DATA__,d=gwD3,el=id=>document.getElementById(id);
+const groups={'Both models':data.totals,...data.models,...data.groups,...data.batches};
+for(const key of Object.keys(groups))d.select('#model').append('option').text(key);
+const controls=Object.values(data.control.groups);
+const sum=k=>controls.reduce((n,g)=>n+g[k],0);
+el('control').textContent='Across 97 distinct sites, matching the visible name directly to a legal keyword gave '+sum('correct')+' correct, '+sum('wrong')+' wrong and '+sum('review')+' for review. This exploratory control uses zero inference tokens. On 118 additional ambiguous calls in top-level Python standard library modules it answered 18 correctly, missed none and deferred 100.';
+const pair=Object.values(data.agreement.totals);
+pair.forEach((r,i)=>{
+ const chart=d.select('#paired');
+ chart.append('div').text((i?'Names first, then agreement':'Full agreement')+' · '+r.tokens.toLocaleString('en-US')+' tokens · '+r.correct+' correct · '+r.wrong+' wrong · '+r.review+' for review');
+ chart.append('i').style('display','block').style('margin','8px 0 18px').style('width',100*r.tokens/pair[0].tokens+'%').style('background',i?'#008568':'#526a76');
+});
+el('pairedDelta').textContent=(100*(1-pair[1].tokens/pair[0].tokens)).toFixed(1)+'% fewer tokens at the same request count. '+data.agreement.changes.filter(x=>x.full===x.expected).length+' previously correct answers went to review. This comparison was chosen after the model runs.';
+function draw(){
+ const k=el('metric').value,g=el('model').value,rows=Object.values(groups[g]);
+ const scale=d.scaleLinear().domain([0,Math.max(1,d.max(rows,r=>r[k]))]).range([0,100]);
+ const chart=d.select('#chart');chart.selectAll('*').remove();
+ rows.forEach((r,i)=>{
+ const panel=chart.append('details').attr('open','');
+ const value=k==='seconds'?r[k].toFixed(2)+' s':r[k].toLocaleString('en-US');
+ panel.append('summary').text(['Single','Defer','Selective','Full'][i]+' · '+value);
+ panel.append('i').style('display','block').style('width',scale(r[k])+'%').style('background',i===2?'#008568':'#526a76');
+ panel.append('div').text(r.correct+' correct · '+r.wrong+' wrong · '+r.review+' for review');
+ panel.append('div').text(r.turns+' requests · '+(r.precision??'—')+'% correct among answers');
+ });
+ const [single,,sel,full]=rows;
+ el('score').textContent='Selective token change vs full '+((sel.tokens/full.tokens-1)*100).toFixed(1)+'% · vs single +'+((sel.tokens/single.tokens-1)*100).toFixed(1)+'%. Of '+single.wrong+' initial errors, '+sel.caught+' went to review. '+sel.lost+' correct predictions also went to review.';
+ const f=data.followup;
+ const subset=g==='Both models'?f.totals:(f.models[g]||f.groups[g]||f.batches[g]);
+ const panel=d.select('#follow');panel.selectAll('*').remove();
+ if(['lost','caught'].includes(k)){
+ panel.append('p').text('This measure applies to verification only. Choose another metric to see the follow-up.');
+ }else{
+ const values=Object.values(subset);
+ const width=d.scaleLinear().domain([0,Math.max(1,d.max(values,r=>r[k]))]).range([0,100]);
+ values.forEach((r,i)=>{
+ panel.append('div').text((i?'Name first':'Single')+' · '+r[k].toLocaleString('en-US')+' · '+r.correct+' correct · '+r.wrong+' wrong · '+r.review+' for review');
+ panel.append('i').style('display','block').style('margin','8px 0 18px').style('width',width(r[k])+'%').style('background',i?'#008568':'#526a76');
+ });
+ }
+ const matches=x=>g==='Both models'||x.task===g||x.model===g||g===(x.task.startsWith('repeat-')?'Repeated':'New');
+ const changes=f.changes.filter(matches);
+ el('delta').textContent='Token change vs single '+(100*(subset.name_first.tokens/subset.single.tokens-1)).toFixed(1)+'%. '+changes.length+' predictions changed, including '+changes.filter(x=>x.before===x.expected).length+' previously correct answers and '+changes.filter(x=>x.after!==null&&x.after!==x.expected).length+' new wrong labels.';
+ const transitions=d.select('#transitions');transitions.selectAll('*').remove();
+ for(const x of changes){
+ const row=transitions.append('div').attr('class','outcome');
+ row.append('strong').text(x.file+' · line '+x.line+' · '+x.model);
+ row.append('div').text((x.before??'review')+' → '+(x.after??'review')+' · expected '+x.expected);
+ }
+ const filter=el('filter').value;
+ const cases=d.select('#cases');cases.selectAll('*').remove();
+ const list=data.exceptions.filter(x=>matches(x)&&({all:true,miss:x.selective!==null&&x.selective!==x.expected,caught:x.selective===null&&x.single!==null&&x.single!==x.expected,lost:x.selective===null&&x.single===x.expected})[filter]);
+ if(!list.length)cases.append('p').text('No cases in this selection.');
+ for(const x of list){
+ const row=cases.append('div').attr('class','outcome');
+ row.append('strong').text(x.file+' · line '+x.line+' · '+x.model+' · '+x.task+' #'+x.id);
+ row.append('div').text('Value '+x.value+' · expected '+x.expected);
+ row.append('div').text('Single '+(x.single??'review')+' · selective '+(x.selective??'review')+' · full '+(x.full??'review'));
+ row.append('div').text(x.flagged?'Sent for a second opinion':x.single===null?'Primary declined':'Name matched');
+ }
+}
+document.querySelectorAll('select').forEach(e=>e.onchange=draw);draw();
+</script></html>
