@@ -90,6 +90,7 @@ def assets():
     template = Path(__file__).with_name("explorer.html").read_text()
     chrome = Path("bench/upstream/explorer.html").read_text().split("</style>")[0]
     page = chrome.replace("19 · Same score, different bugs", "20 · One retry, two views") + template
+    page = page.replace("__FILES__", PUBLIC.replace("/tree/", "/blob/"))
     page = page.replace("__PUBLIC__", PUBLIC).replace(
         "__D3__", Path("bench/vendor/d3.min.js").read_text()
     )

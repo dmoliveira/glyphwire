@@ -50,9 +50,9 @@ header .brand a{color:#d4eadc}.bar:last-child{color:inherit;font-weight:inherit}
 </div></section>
 <section class="box">
 <span class="kicker">02 / Individual bugs</span><h2>Which repairs changed?</h2>
-<p>Each cell shows final passes out of attempts under that policy. Select a function to open a retry or failure when available.</p>
+<p>Each cell shows how many jobs passed after any retries. Select a function to open a retry or failure when available.</p>
 <div id="grid"></div>
-<p class="meta">Grey cells mark identical prompts. A difference there reflects variation between independent calls. Green means all attempts under the current filter passed. Orange marks at least one failure.</p>
+<p class="meta">Grey cells mark identical prompts. A difference there reflects variation between independent calls. Green means every job in the cell passed. Orange marks at least one failure.</p>
 </section>
 <section id="example" class="box">
 <span class="kicker">03 / Inspect the trace</span>
@@ -78,7 +78,7 @@ header .brand a{color:#d4eadc}.bar:last-child{color:inherit;font-weight:inherit}
 <p>We supplied the affected function and one reproducer. The 12 issues came from six Python projects absent from Study 19. We adapted upstream regression cases to direct API calls. The same historical bugs appear twice, and public code may have appeared in training.</p>
 <p class="note">Cost includes prompt preparation, inference, the local read-only WebAssembly guest and actual retries. Setup, log writes between attempts and held-out grading are excluded. The host was under varying load. Intervals resample bugs, keeping models and blocks together.</p></section>
 </main>
-<footer><div><b>Glyphwire / Study 20</b><p><a href="https://github.com/dmoliveira/glyphwire/tree/research/live-fallback/results/fallback">Evidence and results</a> · <a href="https://github.com/dmoliveira/glyphwire/tree/research/live-fallback/results/fallback/PROTOCOL.md">Protocol</a> · <a href="https://github.com/dmoliveira/glyphwire/tree/research/live-fallback/results/fallback/FOLLOWUP.md">Exploration</a> · <a href="https://github.com/dmoliveira/glyphwire/tree/research/live-fallback/results/fallback/REPRODUCE.md">Reproduce</a></p></div></footer>
+<footer><div><b>Glyphwire / Study 20</b><p><a href="https://github.com/dmoliveira/glyphwire/tree/research/live-fallback/results/fallback">Evidence and results</a> · <a href="https://github.com/dmoliveira/glyphwire/blob/research/live-fallback/results/fallback/PROTOCOL.md">Protocol</a> · <a href="https://github.com/dmoliveira/glyphwire/blob/research/live-fallback/results/fallback/FOLLOWUP.md">Exploration</a> · <a href="https://github.com/dmoliveira/glyphwire/blob/research/live-fallback/results/fallback/REPRODUCE.md">Reproduce</a></p></div></footer>
 <script>/*! Glyphwire chart dependencies. D3 7.9.0 subset, https://d3js.org/
 
 d3
@@ -149,6 +149,7 @@ const models={"gpt-6-luna":"Luna","gpt-6.1-terra":"Terra"},policy={full:"Full fi
 const el=id=>document.getElementById(id),sum=(rows,key)=>rows.reduce((a,r)=>a+Number(r[key]),0),fmt=n=>n.toLocaleString("en-US"),pct=(a,b)=>(100*(1-b/a)).toFixed(1)+"%";
 function node(tag,text,cls){const x=document.createElement(tag);x.textContent=text;if(cls)x.className=cls;return x}
 const passes=rows=>sum(rows,"passed")+"/"+rows.length;
+const count=(n,s,p=s+"s")=>n+" "+(n===1?s:p);
 function filtered(){
  const b=+el("block").value,m=el("model").value,f=el("subset").value;
  return data.rows.filter(r=>(!b||r.block===b)&&(!m||r.model===m)&&(f==="all"||r.changed===(f==="changed")));
@@ -171,9 +172,11 @@ function draw(){
  el("legend").textContent=metric==="tokens"?"Orange shows output tokens. The rest of each bar is input, including cache reads.":metric==="elapsed"?"Orange shows time spent in the host check. The rest is generation, including prompt preparation.":"Totals include actual retries. Both policies have the same number of jobs.";
  const paired=full.map(r=>[r,short.find(s=>s.id===r.id)]);
  const lost=paired.filter(([x,y])=>x.passed&&!y.passed).length,gain=paired.filter(([x,y])=>!x.passed&&y.passed).length;
- el("paired").textContent=paired.length+" pairs. Starting short lost "+lost+" passing repairs and gained "+gain+". "+paired.filter(([x,y])=>y.elapsed<x.elapsed).length+" pairs took less time with the shorter view first.";
- el("retries").textContent=Object.entries(group).map(([k,v])=>policy[k]+" went from "+(sum(v,"passed")-sum(v,"rescued"))+" to "+sum(v,"passed")+" passes after "+sum(v,"retries")+" retries.").join(" ");
- el("escaped").textContent="Among accepted patches, hidden checks rejected "+sum(full,"escapes")+" with full first and "+sum(short,"escapes")+" with short first. Both live attempts failed in "+sum(rows,"exhausted")+" jobs.";
+ const extra=paired.filter(([x,y])=>y.turns>x.turns&&y.passed>=x.passed).length;
+ const faster=paired.filter(([x,y])=>y.elapsed<x.elapsed).length;
+ el("paired").textContent="Starting short was faster in "+faster+" of "+paired.length+" pairs. It lost "+count(lost,"passing repair")+" and gained "+gain+". It needed an extra call for an equal or better result in "+count(extra,"pair")+".";
+ el("retries").textContent=Object.entries(group).map(([k,v])=>policy[k]+" went from "+(sum(v,"passed")-sum(v,"rescued"))+" to "+count(sum(v,"passed"),"pass","passes")+" after "+count(sum(v,"retries"),"retry","retries")+".").join(" ");
+ el("escaped").textContent="Among accepted patches, hidden checks rejected "+sum(full,"escapes")+" with full first and "+sum(short,"escapes")+" with short first. Both live attempts failed in "+count(sum(rows,"exhausted"),"job")+".";
  const bounds=k=>data.intervals[k].map(v=>v.toFixed(1)+"%").join(" to ");
  el("intervals").textContent=rows.length===data.rows.length?"Across all bugs, the 95% interval for tokens saved is "+bounds("tokens")+". For time saved it is "+bounds("elapsed")+".":"The intervals in the full study cover all 12 bugs. Filters show observed totals only.";
  const grid=el("grid"),head=node("div","","heat");
@@ -203,7 +206,7 @@ function inspect(){
  list.replaceChildren();
  for(const a of data.details[job]){
   const box=node("div","","step"),head=node("header","");
-  head.append(node("b",a.attempt+". "+(a.view==="full"?"Full function":"Prose removed")),node("span",a.input+" in + "+a.output+" out","small"));
+  head.append(node("b",a.attempt+". "+(!r.changed?"Identical views":a.view==="full"?"Full function":"Prose removed")),node("span",a.input+" in + "+a.output+" out","small"));
   box.append(head);
   const title=a.check==="evaluated"?"Host  "+(a.local_n-a.local.length)+"/"+a.local_n:"Host rejected the edit ("+(a.status==="valid"?a.check:a.status)+")";
   box.append(node("p",title+(a.hidden_check==="evaluated"?"  ·  Held out  "+(a.hidden_n-a.held.length)+"/"+a.hidden_n:"  ·  No executable patch"),a.local_pass&&a.hidden_pass?"detail":"detail bad"));
@@ -224,8 +227,8 @@ function side(){
   const tr=node("div","","measure");for(const field of fields)tr.append(node("span",field));compare.append(tr)
  }
  el("advice").textContent="Input includes the feedback and instructions. The score requires both checks. The two new messages were compared on "+x.rows.n+" selected failures. On the three cases both passed, compact rows saved five tokens in total.";
- const n=data.normalized;
- el("parser").textContent="We replayed "+n.length+" malformed edits after correcting a quoted line number or a single surplus bracket. "+n.filter(r=>r.passed).length+" passed all checks. "+n.filter(r=>r.avoid_call).length+" recorded retries could have been avoided. This did not change the live scores.";
+ const fixed=data.normalized.find(r=>r.kind==="decimal"&&r.avoid_call&&r.passed);
+ el("parser").textContent="In job "+fixed.job+", converting quoted line numbers to integers produced a patch that passed every check. That could have saved an "+fmt(fixed.tokens_avoided)+"-token retry. Removing a surplus bracket in the other reply fixed the JSON, but the rounding test still failed. We counted both original outcomes and all live costs.";
 }
 for(const r of data.rows){
  const title="#"+r.job+" · "+data.tasks[r.task].name+" · "+models[r.model]+" · "+policy[r.first]+" · Run "+r.block;

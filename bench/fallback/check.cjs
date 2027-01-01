@@ -23,11 +23,15 @@ async function main(){
           // The original source includes “Version part undefined”. Verify raw code against its archive below.
           const numbers=[...document.querySelectorAll(".stats,.bar,.flags,.measure,.heat,.heroMetrics")].map(e=>e.textContent).join(" ");
           verify(!/undefined|NaN%|Infinity/.test(numbers),"broken value");
+          const story=["paired","retries","escaped"].map(id=>by(id).textContent).join(" ");
+          verify(!/\b1 (pairs|passing repairs|retries|jobs|passes)\b/.test(story),"singular count");
           n++;
         }
         function set(id,i){by(id).selectedIndex=i;by(id).dispatchEvent(new Event("change"))}
         verify(by("requests").textContent===String(requests),"call count");
         verify(by("job").value==="82"&&by("attempts").textContent.includes("count=-1"),"negative count");
+        verify(by("parser").textContent.includes("864-token retry"),"parser replay");
+        verify(by("paired").textContent.endsWith("in 1 pair."),"extra turn");
         by("syntax").click();
         verify(by("job").value==="18"&&by("attempts").children.length===2,"format retry");
         for(const arm of ["full","short"]){
