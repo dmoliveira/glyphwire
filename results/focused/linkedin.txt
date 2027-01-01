@@ -1,0 +1,15 @@
+One change saved 43% of tokens on one coding model and used 3.9% more on another.
+
+We removed keyword labels from Python calls in Glyphwire and Rich. GPT-6 Luna and GPT-6.1 Terra each tried six tasks with three formats. We compared a line-based signature hint, the exact failing call, and that call plus valid keyword names.
+
+All 36 sessions restored every file on the first pass.
+
+Compared with the line hint, calls plus names reduced uncached input by 33% for Terra. Luna used 1% more. A clue was in the tool traces. When we supplied calls and names, Terra asked for surrounding code in two of ten files. Luna asked for it in all ten.
+
+We kept this experimental. Both models made extra requests on at least one task. The next question is whether these patterns hold across unfamiliar code and repeated runs.
+
+The tasks use real source with deliberately seeded errors and tightly limited edits. Code, observations and the interactive report are available here.
+
+https://github.com/dmoliveira/glyphwire/tree/research/focused-context/results/focused
+
+#CodingAgents #AIEngineering #OpenSource

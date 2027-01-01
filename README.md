@@ -13,7 +13,13 @@ Glyphwire helps coding agents use fewer tokens on **checked, read-only tasks**. 
 
 **[Explore the new study](https://dmoliveira.github.io/glyphwire/accuracy/)** · [Install for your agent](https://dmoliveira.github.io/glyphwire/install/) · [12 slides](docs/accuracy/glyphwire-accuracy.pdf) · [Share chart](docs/accuracy/job-ids.png) · [LinkedIn draft](docs/accuracy/linkedin.txt) · [Reproduce](docs/accuracy/reproduce.md) · [Release notes](CHANGELOG.md)
 
-## 🧪 Research branch · Two-file repairs
+## 🧪 Research branch · Exact calls and keyword names
+
+[**36 new sessions**](results/focused/) · [Six-study PDF](results/focused/glyphwire-studies.pdf) · [Share card](results/focused/card.png) · [LinkedIn draft](results/focused/linkedin.txt)
+
+**The same hint cut total tokens by 43.0% for Terra and increased them by 3.9% for Luna.** Both models restored every file on the first pass. Across 36 sessions on six seeded repairs, showing exact calls and keyword names saved 19.1% of total tokens, 16.0% of uncached input and 15.4% of elapsed time versus the line-based hint. Neither model met all rollout criteria.
+
+### Earlier study · Two-file repairs
 
 [**24 new Codex sessions**](results/imports/) · [Five-study PDF](results/imports/glyphwire-studies.pdf) · [Share card](results/imports/card.png) · [LinkedIn draft](results/imports/linkedin.txt)
 

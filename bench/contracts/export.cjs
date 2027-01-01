@@ -6,7 +6,8 @@ const { pathToFileURL } = require("node:url");
 
 async function exportCards() {
   const studies = ["agents", "paths", "columns", "contracts"];
-  if (process.argv[2] === "imports") studies.push("imports");
+  if (["imports", "focused"].includes(process.argv[2])) studies.push("imports");
+  if (process.argv[2] === "focused") studies.push("focused");
   const folder = "results/" + studies.at(-1);
   const cards = studies.map(
     name => fs.readFileSync("results/" + name + "/card.html", "utf8")
