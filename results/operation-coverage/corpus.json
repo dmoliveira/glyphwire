@@ -1,0 +1,2581 @@
+{
+  "huggingface_hub/__init__.py": {
+    "changed": false,
+    "eligible": false,
+    "errors": [],
+    "formatted": "927f856be9b817332737c94db05f92c0571fcee8380ae71ec726c62b2bd9f12d",
+    "imports": [
+      {
+        "candidates": [
+          [
+            "huggingface_hub/_base.py",
+            39
+          ]
+        ],
+        "line": 17,
+        "module": "_base",
+        "name": "StateDictSplit"
+      },
+      {
+        "candidates": [
+          [
+            "huggingface_hub/_base.py",
+            49
+          ]
+        ],
+        "line": 17,
+        "module": "_base",
+        "name": "split_state_dict_into_shards_factory"
+      },
+      {
+        "candidates": [
+          [
+            "huggingface_hub/_tensorflow.py",
+            70
+          ]
+        ],
+        "line": 18,
+        "module": "_tensorflow",
+        "name": "get_tf_storage_size"
+      },
+      {
+        "candidates": [
+          [
+            "huggingface_hub/_tensorflow.py",
+            28
+          ]
+        ],
+        "line": 18,
+        "module": "_tensorflow",
+        "name": "split_tf_state_dict_into_shards"
+      },
+      {
+        "candidates": [
+          [
+            "huggingface_hub/_torch.py",
+            744
+          ]
+        ],
+        "line": 19,
+        "module": "_torch",
+        "name": "get_torch_storage_id"
+      },
+      {
+        "candidates": [
+          [
+            "huggingface_hub/_torch.py",
+            761
+          ]
+        ],
+        "line": 19,
+        "module": "_torch",
+        "name": "get_torch_storage_size"
+      },
+      {
+        "candidates": [
+          [
+            "huggingface_hub/_torch.py",
+            558
+          ]
+        ],
+        "line": 19,
+        "module": "_torch",
+        "name": "load_state_dict_from_file"
+      },
+      {
+        "candidates": [
+          [
+            "huggingface_hub/_torch.py",
+            381
+          ]
+        ],
+        "line": 19,
+        "module": "_torch",
+        "name": "load_torch_model"
+      },
+      {
+        "candidates": [
+          [
+            "huggingface_hub/_torch.py",
+            39
+          ]
+        ],
+        "line": 19,
+        "module": "_torch",
+        "name": "save_torch_model"
+      },
+      {
+        "candidates": [
+          [
+            "huggingface_hub/_torch.py",
+            139
+          ]
+        ],
+        "line": 19,
+        "module": "_torch",
+        "name": "save_torch_state_dict"
+      },
+      {
+        "candidates": [
+          [
+            "huggingface_hub/_torch.py",
+            302
+          ]
+        ],
+        "line": 19,
+        "module": "_torch",
+        "name": "split_torch_state_dict_into_shards"
+      }
+    ],
+    "original": "927f856be9b817332737c94db05f92c0571fcee8380ae71ec726c62b2bd9f12d"
+  },
+  "huggingface_hub/_base.py": {
+    "changed": true,
+    "eligible": false,
+    "errors": [],
+    "formatted": "161e8d546c2f2561da01b5f45487c347520ad391331a5c884d7fb22e6926369c",
+    "imports": [],
+    "original": "0dfdc6c0647d37378afd20fbe69ad72ee7090333e234f8076e05d2c3efcb4e4f"
+  },
+  "huggingface_hub/_dduf.py": {
+    "changed": true,
+    "eligible": false,
+    "errors": [],
+    "formatted": "9350fa01109ca3f6fe631d499c3d690aa152fbec8dec02c072738f3a1cafe88a",
+    "imports": [],
+    "original": "b38db6dfdacb887c1a244dfa4031264b9187ec34a643ffc17df88724ee518c88"
+  },
+  "huggingface_hub/_tensorflow.py": {
+    "changed": false,
+    "eligible": false,
+    "errors": [],
+    "formatted": "cc73af10c83e2470b9e459b8ae80d3dcb5020cee7307daad5d97df1b4eb94403",
+    "imports": [
+      {
+        "candidates": [],
+        "line": 21,
+        "module": "_base",
+        "name": "MAX_SHARD_SIZE"
+      },
+      {
+        "candidates": [
+          [
+            "huggingface_hub/_base.py",
+            39
+          ]
+        ],
+        "line": 21,
+        "module": "_base",
+        "name": "StateDictSplit"
+      },
+      {
+        "candidates": [
+          [
+            "huggingface_hub/_base.py",
+            49
+          ]
+        ],
+        "line": 21,
+        "module": "_base",
+        "name": "split_state_dict_into_shards_factory"
+      }
+    ],
+    "original": "cc73af10c83e2470b9e459b8ae80d3dcb5020cee7307daad5d97df1b4eb94403"
+  },
+  "huggingface_hub/_torch.py": {
+    "changed": true,
+    "eligible": false,
+    "errors": [],
+    "formatted": "23502183842facf40482ac3b95a68bd5e02aa38b33616ded4878543a37d4e77c",
+    "imports": [
+      {
+        "candidates": [],
+        "line": 28,
+        "module": "_base",
+        "name": "MAX_SHARD_SIZE"
+      },
+      {
+        "candidates": [
+          [
+            "huggingface_hub/_base.py",
+            39
+          ]
+        ],
+        "line": 28,
+        "module": "_base",
+        "name": "StateDictSplit"
+      },
+      {
+        "candidates": [
+          [
+            "huggingface_hub/_base.py",
+            49
+          ]
+        ],
+        "line": 28,
+        "module": "_base",
+        "name": "split_state_dict_into_shards_factory"
+      }
+    ],
+    "original": "8e9066b92649ca6329bcb70370c68dc43bbf7c4e55918fe90151fc7bcb2d608a"
+  },
+  "pydantic/__init__.py": {
+    "changed": false,
+    "eligible": false,
+    "errors": [],
+    "formatted": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "imports": [],
+    "original": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "pydantic/_config.py": {
+    "changed": true,
+    "eligible": false,
+    "errors": [],
+    "formatted": "08d31f97cc5ab798cfca351c4bf72cac5c60cd787611f7ddd602101593746d58",
+    "imports": [],
+    "original": "595d3b869f317f4434c8ff48c0cbee18b426bb7e00665e6c06cd8968e80293d2"
+  },
+  "pydantic/_core_metadata.py": {
+    "changed": true,
+    "eligible": false,
+    "errors": [],
+    "formatted": "b93c7f1ca57f7a7ea9550faec9d0395b18ce4b9f24f43378ae8b4624d05624b4",
+    "imports": [],
+    "original": "63f836b778bbba5b8afb05c266fcc97d114c3d4336dda0582df69ee05cc13f2d"
+  },
+  "pydantic/_core_utils.py": {
+    "changed": true,
+    "eligible": false,
+    "errors": [
+      {
+        "code": "assignment",
+        "line": 133
+      }
+    ],
+    "formatted": "876c90a24ed82b02dd1b4c07d901e5f41d21beafcb7c6e5aa0b269d8fff1a093",
+    "imports": [
+      {
+        "candidates": [
+          [
+            "pydantic/_typing_extra.py",
+            191
+          ]
+        ],
+        "line": 14,
+        "module": "_typing_extra",
+        "name": "is_generic_alias"
+      }
+    ],
+    "original": "ffe66e5e1a62ff4243a59cf3f23bc6afcda4812dcf12b8ad591db67e35a9c38f"
+  },
+  "pydantic/_dataclasses.py": {
+    "changed": true,
+    "eligible": false,
+    "errors": [],
+    "formatted": "0800d3a6224b8f347f42d6368bc2aacf3d107f983d41dd162ac01750b9cf1838",
+    "imports": [
+      {
+        "candidates": [
+          [
+            "pydantic/_fields.py",
+            344
+          ]
+        ],
+        "line": 23,
+        "module": "_fields",
+        "name": "collect_dataclass_fields"
+      },
+      {
+        "candidates": [
+          [
+            "pydantic/_generate_schema.py",
+            323
+          ]
+        ],
+        "line": 24,
+        "module": "_generate_schema",
+        "name": "GenerateSchema"
+      },
+      {
+        "candidates": [
+          [
+            "pydantic/_generate_schema.py",
+            319
+          ]
+        ],
+        "line": 24,
+        "module": "_generate_schema",
+        "name": "InvalidSchemaError"
+      },
+      {
+        "candidates": [
+          [
+            "pydantic/_generics.py",
+            211
+          ]
+        ],
+        "line": 25,
+        "module": "_generics",
+        "name": "get_standard_typevars_map"
+      },
+      {
+        "candidates": [
+          [
+            "pydantic/_mock_val_ser.py",
+            190
+          ]
+        ],
+        "line": 26,
+        "module": "_mock_val_ser",
+        "name": "set_dataclass_mocks"
+      },
+      {
+        "candidates": [
+          [
+            "pydantic/_namespace_utils.py",
+            143
+          ]
+        ],
+        "line": 27,
+        "module": "_namespace_utils",
+        "name": "NsResolver"
+      },
+      {
+        "candidates": [
+          [
+            "pydantic/_signature.py",
+            164
+          ]
+        ],
+        "line": 28,
+        "module": "_signature",
+        "name": "generate_pydantic_signature"
+      },
+      {
+        "candidates": [],
+        "line": 29,
+        "module": "_utils",
+        "name": "LazyClassAttribute"
+      }
+    ],
+    "original": "180f8d3b572061b71ed14c193feb1f3dee40ba31e386f81329b3c2ca0f4618ff"
+  },
+  "pydantic/_decorators.py": {
+    "changed": true,
+    "eligible": false,
+    "errors": [
+      {
+        "code": "return-value",
+        "line": 199
+      }
+    ],
+    "formatted": "301e2dd9f00e80245169ef44751acd7516314fa228a9d44f556761a8edab5799",
+    "imports": [
+      {
+        "candidates": [
+          [
+            "pydantic/_core_utils.py",
+            67
+          ]
+        ],
+        "line": 18,
+        "module": "_core_utils",
+        "name": "get_type_ref"
+      },
+      {
+        "candidates": [],
+        "line": 19,
+        "module": "_internal_dataclass",
+        "name": "slots_true"
+      },
+      {
+        "candidates": [],
+        "line": 20,
+        "module": "_namespace_utils",
+        "name": "GlobalsNamespace"
+      },
+      {
+        "candidates": [],
+        "line": 20,
+        "module": "_namespace_utils",
+        "name": "MappingNamespace"
+      },
+      {
+        "candidates": [
+          [
+            "pydantic/_typing_extra.py",
+            511
+          ]
+        ],
+        "line": 21,
+        "module": "_typing_extra",
+        "name": "get_function_type_hints"
+      },
+      {
+        "candidates": [
+          [
+            "pydantic/_utils.py",
+            72
+          ]
+        ],
+        "line": 22,
+        "module": "_utils",
+        "name": "can_be_positional"
+      }
+    ],
+    "original": "352ed2290bed0e09ec01ddfb9a3aadc0f875f6d779ec527af4bb1c78ee52cb02"
+  },
+  "pydantic/_decorators_v1.py": {
+    "changed": true,
+    "eligible": false,
+    "errors": [],
+    "formatted": "b8941bf7257082dbc56cc14313370750c3f269f0e0ed3b855e5f62018b949f59",
+    "imports": [
+      {
+        "candidates": [
+          [
+            "pydantic/_utils.py",
+            72
+          ]
+        ],
+        "line": 12,
+        "module": "_utils",
+        "name": "can_be_positional"
+      }
+    ],
+    "original": "b5f75f76940a6384765c23b0a876d97a840cbabe95362811adf86e757047c77f"
+  },
+  "pydantic/_discriminated_union.py": {
+    "changed": true,
+    "eligible": false,
+    "errors": [],
+    "formatted": "0246c79566170f9ad22528be988e0b5f34bde9585e457f58650f6eede1a1fcd3",
+    "imports": [
+      {
+        "candidates": [],
+        "line": 10,
+        "module": "_core_utils",
+        "name": "CoreSchemaField"
+      }
+    ],
+    "original": "68c9744914b24321df5b8fa49673131cdbf0491a2a1371f73d157fd39bd1b138"
+  },
+  "pydantic/_docs_extraction.py": {
+    "changed": true,
+    "eligible": true,
+    "errors": [
+      {
+        "code": "return",
+        "line": 51
+      },
+      {
+        "code": "assignment",
+        "line": 99
+      }
+    ],
+    "formatted": "8995662a8caa0e2b6de9ef7748d91355376a18887b90ff74a4c348afe15f861b",
+    "imports": [],
+    "original": "a7e49316f2c7533c6b8fa6db9696800185a6ab820dc55080748ba90e0418488c"
+  },
+  "pydantic/_fields.py": {
+    "changed": true,
+    "eligible": false,
+    "errors": [
+      {
+        "code": "assignment",
+        "line": 153
+      },
+      {
+        "code": "assignment",
+        "line": 156
+      }
+    ],
+    "formatted": "afb8566df7d86ff63d9b289b18b7ce4e7870790bd941ec7bc129d5bee77e5007",
+    "imports": [
+      {
+        "candidates": [
+          [
+            "pydantic/_config.py",
+            34
+          ]
+        ],
+        "line": 23,
+        "module": "_config",
+        "name": "ConfigWrapper"
+      },
+      {
+        "candidates": [
+          [
+            "pydantic/_docs_extraction.py",
+            81
+          ]
+        ],
+        "line": 24,
+        "module": "_docs_extraction",
+        "name": "extract_docstrings_from_cls"
+      },
+      {
+        "candidates": [
+          [
+            "pydantic/_import_utils.py",
+            10
+          ]
+        ],
+        "line": 25,
+        "module": "_import_utils",
+        "name": "import_cached_base_model"
+      },
+      {
+        "candidates": [
+          [
+            "pydantic/_import_utils.py",
+            17
+          ]
+        ],
+        "line": 25,
+        "module": "_import_utils",
+        "name": "import_cached_field_info"
+      },
+      {
+        "candidates": [
+          [
+            "pydantic/_namespace_utils.py",
+            143
+          ]
+        ],
+        "line": 26,
+        "module": "_namespace_utils",
+        "name": "NsResolver"
+      },
+      {
+        "candidates": [
+          [
+            "pydantic/_repr.py",
+            31
+          ]
+        ],
+        "line": 27,
+        "module": "_repr",
+        "name": "Representation"
+      },
+      {
+        "candidates": [
+          [
+            "pydantic/_utils.py",
+            72
+          ]
+        ],
+        "line": 28,
+        "module": "_utils",
+        "name": "can_be_positional"
+      }
+    ],
+    "original": "b4599a5f8ed0db3f100823c9e0af0cacf7e0283cedc7d7259edccfc41bf438aa"
+  },
+  "pydantic/_forward_ref.py": {
+    "changed": true,
+    "eligible": true,
+    "errors": [],
+    "formatted": "47253c86ae03a93dbce1f2f6786c3e28e5fe05d2a9a0f9c0a11e1d672c948b17",
+    "imports": [],
+    "original": "e67dd8efedc028b9fcfc54b761cecabad2e23d48725e602d90464e6859e89f03"
+  },
+  "pydantic/_generate_schema.py": {
+    "changed": true,
+    "eligible": false,
+    "errors": [
+      {
+        "code": "list-item",
+        "line": 126
+      },
+      {
+        "code": "list-item",
+        "line": 134
+      },
+      {
+        "code": "attr-defined",
+        "line": 419
+      },
+      {
+        "code": "return",
+        "line": 870
+      },
+      {
+        "code": "arg-type",
+        "line": 901
+      },
+      {
+        "code": "assignment",
+        "line": 962
+      },
+      {
+        "code": "arg-type",
+        "line": 1119
+      },
+      {
+        "code": "arg-type",
+        "line": 1135
+      },
+      {
+        "code": "arg-type",
+        "line": 1262
+      },
+      {
+        "code": "arg-type",
+        "line": 1313
+      },
+      {
+        "code": "no-redef",
+        "line": 1611
+      },
+      {
+        "code": "attr-defined",
+        "line": 1920
+      },
+      {
+        "code": "attr-defined",
+        "line": 1926
+      },
+      {
+        "code": "arg-type",
+        "line": 1934
+      },
+      {
+        "code": "assignment",
+        "line": 2154
+      },
+      {
+        "code": "assignment",
+        "line": 2157
+      },
+      {
+        "code": "arg-type",
+        "line": 2161
+      },
+      {
+        "code": "attr-defined",
+        "line": 2172
+      },
+      {
+        "code": "attr-defined",
+        "line": 2178
+      },
+      {
+        "code": "index",
+        "line": 2534
+      }
+    ],
+    "formatted": "e43b9f1321e3baae1669730ac90ba7c9ae8596f6519b04633567687663f57cb2",
+    "imports": [
+      {
+        "candidates": [
+          [
+            "pydantic/_config.py",
+            34
+          ]
+        ],
+        "line": 67,
+        "module": "_config",
+        "name": "ConfigWrapper"
+      },
+      {
+        "candidates": [
+          [
+            "pydantic/_config.py",
+            235
+          ]
+        ],
+        "line": 67,
+        "module": "_config",
+        "name": "ConfigWrapperStack"
+      },
+      {
+        "candidates": [
+          [
+            "pydantic/_core_metadata.py",
+            13
+          ]
+        ],
+        "line": 68,
+        "module": "_core_metadata",
+        "name": "CoreMetadata"
+      },
+      {
+        "candidates": [
+          [
+            "pydantic/_core_metadata.py",
+            47
+          ]
+        ],
+        "line": 68,
+        "module": "_core_metadata",
+        "name": "update_core_metadata"
+      },
+      {
+        "candidates": [
+          [
+            "pydantic/_core_utils.py",
+            105
+          ]
+        ],
+        "line": 69,
+        "module": "_core_utils",
+        "name": "get_ref"
+      },
+      {
+        "candidates": [
+          [
+            "pydantic/_core_utils.py",
+            67
+          ]
+        ],
+        "line": 69,
+        "module": "_core_utils",
+        "name": "get_type_ref"
+      },
+      {
+        "candidates": [
+          [
+            "pydantic/_core_utils.py",
+            61
+          ]
+        ],
+        "line": 69,
+        "module": "_core_utils",
+        "name": "is_list_like_schema_with_items_schema"
+      },
+      {
+        "candidates": [
+          [
+            "pydantic/_core_utils.py",
+            112
+          ]
+        ],
+        "line": 69,
+        "module": "_core_utils",
+        "name": "validate_core_schema"
+      },
+      {
+        "candidates": [
+          [
+            "pydantic/_decorators.py",
+            217
+          ]
+        ],
+        "line": 75,
+        "module": "_decorators",
+        "name": "Decorator"
+      },
+      {
+        "candidates": [
+          [
+            "pydantic/_decorators.py",
+            413
+          ]
+        ],
+        "line": 75,
+        "module": "_decorators",
+        "name": "DecoratorInfos"
+      },
+      {
+        "candidates": [
+          [
+            "pydantic/_decorators.py",
+            91
+          ]
+        ],
+        "line": 75,
+        "module": "_decorators",
+        "name": "FieldSerializerDecoratorInfo"
+      },
+      {
+        "candidates": [
+          [
+            "pydantic/_decorators.py",
+            54
+          ]
+        ],
+        "line": 75,
+        "module": "_decorators",
+        "name": "FieldValidatorDecoratorInfo"
+      },
+      {
+        "candidates": [
+          [
+            "pydantic/_decorators.py",
+            114
+          ]
+        ],
+        "line": 75,
+        "module": "_decorators",
+        "name": "ModelSerializerDecoratorInfo"
+      },
+      {
+        "candidates": [
+          [
+            "pydantic/_decorators.py",
+            133
+          ]
+        ],
+        "line": 75,
+        "module": "_decorators",
+        "name": "ModelValidatorDecoratorInfo"
+      },
+      {
+        "candidates": [
+          [
+            "pydantic/_decorators.py",
+            77
+          ]
+        ],
+        "line": 75,
+        "module": "_decorators",
+        "name": "RootValidatorDecoratorInfo"
+      },
+      {
+        "candidates": [
+          [
+            "pydantic/_decorators.py",
+            30
+          ]
+        ],
+        "line": 75,
+        "module": "_decorators",
+        "name": "ValidatorDecoratorInfo"
+      },
+      {
+        "candidates": [
+          [
+            "pydantic/_decorators.py",
+            356
+          ]
+        ],
+        "line": 75,
+        "module": "_decorators",
+        "name": "get_attribute_from_bases"
+      },
+      {
+        "candidates": [
+          [
+            "pydantic/_decorators.py",
+            555
+          ]
+        ],
+        "line": 75,
+        "module": "_decorators",
+        "name": "inspect_field_serializer"
+      },
+      {
+        "candidates": [
+          [
+            "pydantic/_decorators.py",
+            622
+          ]
+        ],
+        "line": 75,
+        "module": "_decorators",
+        "name": "inspect_model_serializer"
+      },
+      {
+        "candidates": [
+          [
+            "pydantic/_decorators.py",
+            518
+          ]
+        ],
+        "line": 75,
+        "module": "_decorators",
+        "name": "inspect_validator"
+      },
+      {
+        "candidates": [
+          [
+            "pydantic/_docs_extraction.py",
+            81
+          ]
+        ],
+        "line": 89,
+        "module": "_docs_extraction",
+        "name": "extract_docstrings_from_cls"
+      },
+      {
+        "candidates": [
+          [
+            "pydantic/_fields.py",
+            344
+          ]
+        ],
+        "line": 90,
+        "module": "_fields",
+        "name": "collect_dataclass_fields"
+      },
+      {
+        "candidates": [
+          [
+            "pydantic/_fields.py",
+            449
+          ]
+        ],
+        "line": 90,
+        "module": "_fields",
+        "name": "rebuild_dataclass_fields"
+      },
+      {
+        "candidates": [
+          [
+            "pydantic/_fields.py",
+            301
+          ]
+        ],
+        "line": 90,
+        "module": "_fields",
+        "name": "rebuild_model_fields"
+      },
+      {
+        "candidates": [
+          [
+            "pydantic/_fields.py",
+            502
+          ]
+        ],
+        "line": 90,
+        "module": "_fields",
+        "name": "takes_validated_data_argument"
+      },
+      {
+        "candidates": [
+          [
+            "pydantic/_forward_ref.py",
+            8
+          ]
+        ],
+        "line": 96,
+        "module": "_forward_ref",
+        "name": "PydanticRecursiveRef"
+      },
+      {
+        "candidates": [
+          [
+            "pydantic/_generics.py",
+            211
+          ]
+        ],
+        "line": 97,
+        "module": "_generics",
+        "name": "get_standard_typevars_map"
+      },
+      {
+        "candidates": [
+          [
+            "pydantic/_generics.py",
+            246
+          ]
+        ],
+        "line": 97,
+        "module": "_generics",
+        "name": "replace_types"
+      },
+      {
+        "candidates": [
+          [
+            "pydantic/_import_utils.py",
+            10
+          ]
+        ],
+        "line": 98,
+        "module": "_import_utils",
+        "name": "import_cached_base_model"
+      },
+      {
+        "candidates": [
+          [
+            "pydantic/_import_utils.py",
+            17
+          ]
+        ],
+        "line": 98,
+        "module": "_import_utils",
+        "name": "import_cached_field_info"
+      },
+      {
+        "candidates": [
+          [
+            "pydantic/_mock_val_ser.py",
+            21
+          ]
+        ],
+        "line": 99,
+        "module": "_mock_val_ser",
+        "name": "MockCoreSchema"
+      },
+      {
+        "candidates": [
+          [
+            "pydantic/_namespace_utils.py",
+            30
+          ]
+        ],
+        "line": 100,
+        "module": "_namespace_utils",
+        "name": "NamespacesTuple"
+      },
+      {
+        "candidates": [
+          [
+            "pydantic/_namespace_utils.py",
+            143
+          ]
+        ],
+        "line": 100,
+        "module": "_namespace_utils",
+        "name": "NsResolver"
+      },
+      {
+        "candidates": [
+          [
+            "pydantic/_schema_gather.py",
+            28
+          ]
+        ],
+        "line": 101,
+        "module": "_schema_gather",
+        "name": "MissingDefinitionError"
+      },
+      {
+        "candidates": [
+          [
+            "pydantic/_schema_gather.py",
+            192
+          ]
+        ],
+        "line": 101,
+        "module": "_schema_gather",
+        "name": "gather_schemas_for_cleaning"
+      },
+      {
+        "candidates": [
+          [
+            "pydantic/_schema_generation_shared.py",
+            65
+          ]
+        ],
+        "line": 102,
+        "module": "_schema_generation_shared",
+        "name": "CallbackGetCoreSchemaHandler"
+      },
+      {
+        "candidates": [
+          [
+            "pydantic/_utils.py",
+            102
+          ]
+        ],
+        "line": 103,
+        "module": "_utils",
+        "name": "lenient_issubclass"
+      },
+      {
+        "candidates": [
+          [
+            "pydantic/_utils.py",
+            334
+          ]
+        ],
+        "line": 103,
+        "module": "_utils",
+        "name": "smart_deepcopy"
+      }
+    ],
+    "original": "2d626c9af35d58387543163859e96c152c35fe749c3f011f25da703191f95789"
+  },
+  "pydantic/_generics.py": {
+    "changed": true,
+    "eligible": false,
+    "errors": [
+      {
+        "code": "attr-defined",
+        "line": 378
+      },
+      {
+        "code": "attr-defined",
+        "line": 385
+      },
+      {
+        "code": "misc",
+        "line": 424
+      }
+    ],
+    "formatted": "4a33e94ce382efd6e4e33b6a97ff4e238cbdb1d454ce0d30f0d1ada74042b3c9",
+    "imports": [
+      {
+        "candidates": [
+          [
+            "pydantic/_core_utils.py",
+            67
+          ]
+        ],
+        "line": 20,
+        "module": "_core_utils",
+        "name": "get_type_ref"
+      },
+      {
+        "candidates": [
+          [
+            "pydantic/_forward_ref.py",
+            8
+          ]
+        ],
+        "line": 21,
+        "module": "_forward_ref",
+        "name": "PydanticRecursiveRef"
+      },
+      {
+        "candidates": [
+          [
+            "pydantic/_utils.py",
+            356
+          ]
+        ],
+        "line": 22,
+        "module": "_utils",
+        "name": "all_identical"
+      },
+      {
+        "candidates": [
+          [
+            "pydantic/_utils.py",
+            111
+          ]
+        ],
+        "line": 22,
+        "module": "_utils",
+        "name": "is_model_class"
+      }
+    ],
+    "original": "0f5ff4c60aa72fa4c941efdf172692936520fc5fa44ff8d105f2e31c52c222a4"
+  },
+  "pydantic/_git.py": {
+    "changed": true,
+    "eligible": true,
+    "errors": [],
+    "formatted": "09f4c743f0c4535986a9e84cb5543c360d9db05f135e42f4621e57e7275a22c2",
+    "imports": [],
+    "original": "2303e1dc33df6b65eadeb06e07d371f25b91d80d62ebd41d7937d659722e0958"
+  },
+  "pydantic/_import_utils.py": {
+    "changed": true,
+    "eligible": true,
+    "errors": [],
+    "formatted": "1b92f74040eb6199838e9684a5309f8daf970226840e7ebcde0fdf6bcebd2ee2",
+    "imports": [],
+    "original": "4d18710f93ae63a094a2c8a805d05c254b34a26ec820e36265d60057bcd0f233"
+  },
+  "pydantic/_internal_dataclass.py": {
+    "changed": true,
+    "eligible": true,
+    "errors": [],
+    "formatted": "fa1728145a8c3719a85d09edc1cf5061dd375be74ecf7069702a5872599da7cb",
+    "imports": [],
+    "original": "fdb79d7355dbbaeca044688b66a914930c05a506a847584a2e5479d359f2c926"
+  },
+  "pydantic/_known_annotated_metadata.py": {
+    "changed": true,
+    "eligible": false,
+    "errors": [],
+    "formatted": "73e850ded26cee026fc5ef3f8850ec67a096672400c44b84e807ed02311dc676",
+    "imports": [
+      {
+        "candidates": [
+          [
+            "pydantic/_fields.py",
+            39
+          ]
+        ],
+        "line": 12,
+        "module": "_fields",
+        "name": "PydanticMetadata"
+      },
+      {
+        "candidates": [
+          [
+            "pydantic/_import_utils.py",
+            17
+          ]
+        ],
+        "line": 13,
+        "module": "_import_utils",
+        "name": "import_cached_field_info"
+      }
+    ],
+    "original": "95800f89485f4a07e963aa87f7124f25310ca28c2fdbb4267323a0433cacf745"
+  },
+  "pydantic/_mock_val_ser.py": {
+    "changed": true,
+    "eligible": false,
+    "errors": [],
+    "formatted": "7801059f306b61b5ba413ff1899dbab0b523f9ac39c894148832161480bf1c7f",
+    "imports": [],
+    "original": "c2645115206fa9f70b6c8e353ec165881e2ed80677989a597a21116c3df1293a"
+  },
+  "pydantic/_model_construction.py": {
+    "changed": true,
+    "eligible": false,
+    "errors": [
+      {
+        "code": "return",
+        "line": 354
+      }
+    ],
+    "formatted": "2f5e255b034fd92ce4200234382c02824acf0f64ea09febc6a88f598408a84a1",
+    "imports": [
+      {
+        "candidates": [
+          [
+            "pydantic/_config.py",
+            34
+          ]
+        ],
+        "line": 23,
+        "module": "_config",
+        "name": "ConfigWrapper"
+      },
+      {
+        "candidates": [
+          [
+            "pydantic/_decorators.py",
+            413
+          ]
+        ],
+        "line": 24,
+        "module": "_decorators",
+        "name": "DecoratorInfos"
+      },
+      {
+        "candidates": [
+          [
+            "pydantic/_decorators.py",
+            163
+          ]
+        ],
+        "line": 24,
+        "module": "_decorators",
+        "name": "PydanticDescriptorProxy"
+      },
+      {
+        "candidates": [
+          [
+            "pydantic/_decorators.py",
+            356
+          ]
+        ],
+        "line": 24,
+        "module": "_decorators",
+        "name": "get_attribute_from_bases"
+      },
+      {
+        "candidates": [
+          [
+            "pydantic/_decorators.py",
+            718
+          ]
+        ],
+        "line": 24,
+        "module": "_decorators",
+        "name": "unwrap_wrapped_function"
+      },
+      {
+        "candidates": [
+          [
+            "pydantic/_fields.py",
+            78
+          ]
+        ],
+        "line": 25,
+        "module": "_fields",
+        "name": "collect_model_fields"
+      },
+      {
+        "candidates": [
+          [
+            "pydantic/_fields.py",
+            494
+          ]
+        ],
+        "line": 25,
+        "module": "_fields",
+        "name": "is_valid_field_name"
+      },
+      {
+        "candidates": [
+          [
+            "pydantic/_fields.py",
+            498
+          ]
+        ],
+        "line": 25,
+        "module": "_fields",
+        "name": "is_valid_privateattr_name"
+      },
+      {
+        "candidates": [
+          [
+            "pydantic/_generate_schema.py",
+            323
+          ]
+        ],
+        "line": 26,
+        "module": "_generate_schema",
+        "name": "GenerateSchema"
+      },
+      {
+        "candidates": [
+          [
+            "pydantic/_generate_schema.py",
+            319
+          ]
+        ],
+        "line": 26,
+        "module": "_generate_schema",
+        "name": "InvalidSchemaError"
+      },
+      {
+        "candidates": [
+          [
+            "pydantic/_generics.py",
+            100
+          ]
+        ],
+        "line": 27,
+        "module": "_generics",
+        "name": "PydanticGenericMetadata"
+      },
+      {
+        "candidates": [
+          [
+            "pydantic/_generics.py",
+            228
+          ]
+        ],
+        "line": 27,
+        "module": "_generics",
+        "name": "get_model_typevars_map"
+      },
+      {
+        "candidates": [
+          [
+            "pydantic/_import_utils.py",
+            10
+          ]
+        ],
+        "line": 28,
+        "module": "_import_utils",
+        "name": "import_cached_base_model"
+      },
+      {
+        "candidates": [
+          [
+            "pydantic/_import_utils.py",
+            17
+          ]
+        ],
+        "line": 28,
+        "module": "_import_utils",
+        "name": "import_cached_field_info"
+      },
+      {
+        "candidates": [
+          [
+            "pydantic/_mock_val_ser.py",
+            151
+          ]
+        ],
+        "line": 29,
+        "module": "_mock_val_ser",
+        "name": "set_model_mocks"
+      },
+      {
+        "candidates": [
+          [
+            "pydantic/_namespace_utils.py",
+            143
+          ]
+        ],
+        "line": 30,
+        "module": "_namespace_utils",
+        "name": "NsResolver"
+      },
+      {
+        "candidates": [
+          [
+            "pydantic/_signature.py",
+            164
+          ]
+        ],
+        "line": 31,
+        "module": "_signature",
+        "name": "generate_pydantic_signature"
+      },
+      {
+        "candidates": [],
+        "line": 32,
+        "module": "_typing_extra",
+        "name": "_make_forward_ref"
+      },
+      {
+        "candidates": [
+          [
+            "pydantic/_typing_extra.py",
+            413
+          ]
+        ],
+        "line": 32,
+        "module": "_typing_extra",
+        "name": "eval_type_backport"
+      },
+      {
+        "candidates": [
+          [
+            "pydantic/_typing_extra.py",
+            97
+          ]
+        ],
+        "line": 32,
+        "module": "_typing_extra",
+        "name": "is_classvar_annotation"
+      },
+      {
+        "candidates": [
+          [
+            "pydantic/_typing_extra.py",
+            210
+          ]
+        ],
+        "line": 32,
+        "module": "_typing_extra",
+        "name": "parent_frame_namespace"
+      },
+      {
+        "candidates": [],
+        "line": 38,
+        "module": "_utils",
+        "name": "LazyClassAttribute"
+      },
+      {
+        "candidates": [
+          [
+            "pydantic/_utils.py",
+            372
+          ]
+        ],
+        "line": 38,
+        "module": "_utils",
+        "name": "SafeGetItemProxy"
+      }
+    ],
+    "original": "d906b96381200688e486c547bb43a3a69854225598b955cc835282da8a5cd34b"
+  },
+  "pydantic/_namespace_utils.py": {
+    "changed": true,
+    "eligible": false,
+    "errors": [],
+    "formatted": "e8446e4403c4413c8280d6b98788f7c3de3e464fbaa0808f1e9af7aaa71e2376",
+    "imports": [],
+    "original": "08c1bb9c401755bf8876ac9ddc281dba546b33ecc45ce3dede46040c1aa748ac"
+  },
+  "pydantic/_repr.py": {
+    "changed": true,
+    "eligible": false,
+    "errors": [],
+    "formatted": "c308976bec06138f7493a7c762cf52855c103a31a1aa8d4cabbe7dc5f7159648",
+    "imports": [],
+    "original": "b7b18dc9a514f31beac250c7c551362320de68d66b2bba74d688d03cfd1423fa"
+  },
+  "pydantic/_schema_gather.py": {
+    "changed": true,
+    "eligible": false,
+    "errors": [],
+    "formatted": "822462bb21544274f2ca40c7d2f309be3bb353504b05f433d15b299094757bc8",
+    "imports": [],
+    "original": "54b12fe754d811e78d0f6733b32ae626ad4c56726a4ce9a72da9fb546e3873c0"
+  },
+  "pydantic/_schema_generation_shared.py": {
+    "changed": true,
+    "eligible": false,
+    "errors": [],
+    "formatted": "84e2785d320cc7ac0ce723f63dff750ee96769c1bc1a45bebad9c547caf30e70",
+    "imports": [],
+    "original": "17fadb41bae4a289a0c6cb24747a4fd23509ed309f7b40400c0124aba089e273"
+  },
+  "pydantic/_serializers.py": {
+    "changed": false,
+    "eligible": false,
+    "errors": [],
+    "formatted": "a90dd16a4e09e9ba9b9e318246388063833ca682e8d2ce6a1f8eac5d949042e0",
+    "imports": [],
+    "original": "a90dd16a4e09e9ba9b9e318246388063833ca682e8d2ce6a1f8eac5d949042e0"
+  },
+  "pydantic/_signature.py": {
+    "changed": true,
+    "eligible": false,
+    "errors": [
+      {
+        "code": "assignment",
+        "line": 129
+      }
+    ],
+    "formatted": "4ea8c8f97b2596b085a0a856a5f389d1a3ffa7b45d60c551cf4e20b67737f377",
+    "imports": [
+      {
+        "candidates": [
+          [
+            "pydantic/_utils.py",
+            120
+          ]
+        ],
+        "line": 9,
+        "module": "_utils",
+        "name": "is_valid_identifier"
+      }
+    ],
+    "original": "f049633c97b8a529daa6e8ab1b90e4040803d618201f1100cb314f1fef47d331"
+  },
+  "pydantic/_typing_extra.py": {
+    "changed": true,
+    "eligible": false,
+    "errors": [
+      {
+        "code": "attr-defined",
+        "line": 192
+      },
+      {
+        "code": "attr-defined",
+        "line": 200
+      }
+    ],
+    "formatted": "3eebccb669c4ad5977d1c39d262bbf0c740d68646fc8cda924606eba08ca1285",
+    "imports": [
+      {
+        "candidates": [],
+        "line": 20,
+        "module": "_namespace_utils",
+        "name": "GlobalsNamespace"
+      },
+      {
+        "candidates": [],
+        "line": 20,
+        "module": "_namespace_utils",
+        "name": "MappingNamespace"
+      },
+      {
+        "candidates": [
+          [
+            "pydantic/_namespace_utils.py",
+            143
+          ]
+        ],
+        "line": 20,
+        "module": "_namespace_utils",
+        "name": "NsResolver"
+      },
+      {
+        "candidates": [
+          [
+            "pydantic/_namespace_utils.py",
+            48
+          ]
+        ],
+        "line": 20,
+        "module": "_namespace_utils",
+        "name": "get_module_ns_of"
+      }
+    ],
+    "original": "3cedeed89997dc92a54c5cb4130f798b28c08181e026caaab247afe33a280762"
+  },
+  "pydantic/_utils.py": {
+    "changed": true,
+    "eligible": false,
+    "errors": [
+      {
+        "code": "attr-defined",
+        "line": 345
+      },
+      {
+        "code": "attr-defined",
+        "line": 424
+      }
+    ],
+    "formatted": "b2d7aadf65f2f37b1729bc299b4ea725e6a32df26518629ac9a8aba8fadc0853",
+    "imports": [
+      {
+        "candidates": [
+          [
+            "pydantic/_import_utils.py",
+            10
+          ]
+        ],
+        "line": 28,
+        "module": "_import_utils",
+        "name": "import_cached_base_model"
+      }
+    ],
+    "original": "89198248ed2ea058402ff0a11da61208aaecc294ab4476283bf6104857c22715"
+  },
+  "pydantic/_validate_call.py": {
+    "changed": true,
+    "eligible": false,
+    "errors": [
+      {
+        "code": "assignment",
+        "line": 128
+      },
+      {
+        "code": "truthy-function",
+        "line": 137
+      }
+    ],
+    "formatted": "dab85252661905b342ab17a02e0065c6414484fe7ca94112134edd351f6a4fb1",
+    "imports": [
+      {
+        "candidates": [
+          [
+            "pydantic/_config.py",
+            34
+          ]
+        ],
+        "line": 13,
+        "module": "_config",
+        "name": "ConfigWrapper"
+      },
+      {
+        "candidates": [
+          [
+            "pydantic/_generate_schema.py",
+            323
+          ]
+        ],
+        "line": 14,
+        "module": "_generate_schema",
+        "name": "GenerateSchema"
+      },
+      {
+        "candidates": [],
+        "line": 14,
+        "module": "_generate_schema",
+        "name": "ValidateCallSupportedTypes"
+      },
+      {
+        "candidates": [],
+        "line": 15,
+        "module": "_namespace_utils",
+        "name": "MappingNamespace"
+      },
+      {
+        "candidates": [
+          [
+            "pydantic/_namespace_utils.py",
+            143
+          ]
+        ],
+        "line": 15,
+        "module": "_namespace_utils",
+        "name": "NsResolver"
+      },
+      {
+        "candidates": [
+          [
+            "pydantic/_namespace_utils.py",
+            106
+          ]
+        ],
+        "line": 15,
+        "module": "_namespace_utils",
+        "name": "ns_for_function"
+      }
+    ],
+    "original": "3df7559d2ce15ceac436d683a03c373c558f5580f95bf80d60f7bca77520e8b8"
+  },
+  "pydantic/_validators.py": {
+    "changed": true,
+    "eligible": false,
+    "errors": [],
+    "formatted": "01389ea9d5f340d5c3765397604d1d9662f5c2e03cfcb2c5ee386a7c69a0442c",
+    "imports": [],
+    "original": "4c9711f5bc5c3d78f39ed37a42089bf1cc8f4641594311d6df64a828611ca749"
+  },
+  "pytest/__init__.py": {
+    "changed": true,
+    "eligible": false,
+    "errors": [
+      {
+        "code": "union-attr",
+        "line": 496
+      }
+    ],
+    "formatted": "3940858dbd02c808fbed0d702ec142643456b19ec63abbe340221ea917de5146",
+    "imports": [
+      {
+        "candidates": [
+          [
+            "pytest/compat.py",
+            34
+          ]
+        ],
+        "line": 45,
+        "module": "compat",
+        "name": "PathAwareHookProxy"
+      },
+      {
+        "candidates": [
+          [
+            "pytest/exceptions.py",
+            11
+          ]
+        ],
+        "line": 46,
+        "module": "exceptions",
+        "name": "PrintHelp"
+      },
+      {
+        "candidates": [
+          [
+            "pytest/exceptions.py",
+            7
+          ]
+        ],
+        "line": 47,
+        "module": "exceptions",
+        "name": "UsageError"
+      },
+      {
+        "candidates": [
+          [
+            "pytest/findpaths.py",
+            169
+          ]
+        ],
+        "line": 48,
+        "module": "findpaths",
+        "name": "determine_setup"
+      }
+    ],
+    "original": "0a1e588b3691ac27ccca412e65d1c5d11688cafb56be84972f8bfa1350aef856"
+  },
+  "pytest/argparsing.py": {
+    "changed": true,
+    "eligible": false,
+    "errors": [],
+    "formatted": "47c303c8fe32bd692bae6b507268ef0f9479bdd2c8f506d28f9f07416068f11e",
+    "imports": [],
+    "original": "74d8c4bc58760b7e17328884fd1ee5889bf972bc97533d9647656cc5d9d0763a"
+  },
+  "pytest/compat.py": {
+    "changed": true,
+    "eligible": false,
+    "errors": [],
+    "formatted": "1f925977f2e92fffd7e2bcf6c1eefb5726ef717c2be7382e8b20d0a6c272ba24",
+    "imports": [],
+    "original": "fa6f06e3e2cb7b309de0a64ee8942e7c4cfb7110ea5123a32300ad88a5a926f6"
+  },
+  "pytest/exceptions.py": {
+    "changed": false,
+    "eligible": false,
+    "errors": [],
+    "formatted": "9542a73ada51a8afaa34be897ce3fef2d46aa661d4df8095c60b91e72d107dbc",
+    "imports": [],
+    "original": "9542a73ada51a8afaa34be897ce3fef2d46aa661d4df8095c60b91e72d107dbc"
+  },
+  "pytest/findpaths.py": {
+    "changed": true,
+    "eligible": true,
+    "errors": [],
+    "formatted": "c59415a593e0d4b2c6e8a2218609c1bf6edf1f389e79b1201ade603472db1042",
+    "imports": [
+      {
+        "candidates": [
+          [
+            "pytest/exceptions.py",
+            7
+          ]
+        ],
+        "line": 11,
+        "module": "exceptions",
+        "name": "UsageError"
+      }
+    ],
+    "original": "878ceae406cb6991a991e11c0f65e0fab2629a1f48e69134e36a90393653ecd3"
+  },
+  "typer/__init__.py": {
+    "changed": false,
+    "eligible": false,
+    "errors": [],
+    "formatted": "0f7bbe17696d2fe7e8e12f061a9d20f8e11aa2f7d34a9f96e9e02fd632aa054f",
+    "imports": [
+      {
+        "candidates": [
+          [
+            "typer/main.py",
+            129
+          ]
+        ],
+        "line": 29,
+        "module": "main",
+        "name": "Typer"
+      },
+      {
+        "candidates": [
+          [
+            "typer/main.py",
+            1094
+          ]
+        ],
+        "line": 30,
+        "module": "main",
+        "name": "launch"
+      },
+      {
+        "candidates": [
+          [
+            "typer/main.py",
+            1077
+          ]
+        ],
+        "line": 31,
+        "module": "main",
+        "name": "run"
+      },
+      {
+        "candidates": [
+          [
+            "typer/models.py",
+            51
+          ]
+        ],
+        "line": 32,
+        "module": "models",
+        "name": "CallbackParam"
+      },
+      {
+        "candidates": [
+          [
+            "typer/models.py",
+            31
+          ]
+        ],
+        "line": 33,
+        "module": "models",
+        "name": "Context"
+      },
+      {
+        "candidates": [
+          [
+            "typer/models.py",
+            43
+          ]
+        ],
+        "line": 34,
+        "module": "models",
+        "name": "FileBinaryRead"
+      },
+      {
+        "candidates": [
+          [
+            "typer/models.py",
+            47
+          ]
+        ],
+        "line": 35,
+        "module": "models",
+        "name": "FileBinaryWrite"
+      },
+      {
+        "candidates": [
+          [
+            "typer/models.py",
+            35
+          ]
+        ],
+        "line": 36,
+        "module": "models",
+        "name": "FileText"
+      },
+      {
+        "candidates": [
+          [
+            "typer/models.py",
+            39
+          ]
+        ],
+        "line": 37,
+        "module": "models",
+        "name": "FileTextWrite"
+      },
+      {
+        "candidates": [
+          [
+            "typer/params.py",
+            265
+          ],
+          [
+            "typer/params.py",
+            322
+          ],
+          [
+            "typer/params.py",
+            377
+          ]
+        ],
+        "line": 38,
+        "module": "params",
+        "name": "Argument"
+      },
+      {
+        "candidates": [
+          [
+            "typer/params.py",
+            13
+          ],
+          [
+            "typer/params.py",
+            79
+          ],
+          [
+            "typer/params.py",
+            143
+          ]
+        ],
+        "line": 39,
+        "module": "params",
+        "name": "Option"
+      }
+    ],
+    "original": "0f7bbe17696d2fe7e8e12f061a9d20f8e11aa2f7d34a9f96e9e02fd632aa054f"
+  },
+  "typer/__main__.py": {
+    "changed": false,
+    "eligible": false,
+    "errors": [],
+    "formatted": "6d8b7d7846a845059d7a3107143f11131f63c5511d669b44085b15ec5e3d2279",
+    "imports": [
+      {
+        "candidates": [
+          [
+            "typer/cli.py",
+            314
+          ]
+        ],
+        "line": 1,
+        "module": "cli",
+        "name": "main"
+      }
+    ],
+    "original": "6d8b7d7846a845059d7a3107143f11131f63c5511d669b44085b15ec5e3d2279"
+  },
+  "typer/_completion_classes.py": {
+    "changed": true,
+    "eligible": true,
+    "errors": [],
+    "formatted": "9702a1008a6b9a8c22c4da52f40b360d61ab2f17760ebb97a494ac5ac875d279",
+    "imports": [
+      {
+        "candidates": [],
+        "line": 11,
+        "module": "_completion_shared",
+        "name": "COMPLETION_SCRIPT_BASH"
+      },
+      {
+        "candidates": [],
+        "line": 11,
+        "module": "_completion_shared",
+        "name": "COMPLETION_SCRIPT_FISH"
+      },
+      {
+        "candidates": [],
+        "line": 11,
+        "module": "_completion_shared",
+        "name": "COMPLETION_SCRIPT_POWER_SHELL"
+      },
+      {
+        "candidates": [],
+        "line": 11,
+        "module": "_completion_shared",
+        "name": "COMPLETION_SCRIPT_ZSH"
+      },
+      {
+        "candidates": [
+          [
+            "typer/_completion_shared.py",
+            16
+          ]
+        ],
+        "line": 11,
+        "module": "_completion_shared",
+        "name": "Shells"
+      }
+    ],
+    "original": "3f1f5b579e98e09fc5f52fec508da23e9521fe2fbe0a1a1cc6b9381c0badd871"
+  },
+  "typer/_completion_shared.py": {
+    "changed": true,
+    "eligible": true,
+    "errors": [],
+    "formatted": "104c7d5418a9b2c922c2cb881e5622ee3c967db3759df7134a90234e014c1bb0",
+    "imports": [],
+    "original": "e2514e5215d2af2d9b21947d6a5ed4ab7de2b69812ce0e9e6a0aae032b0d98e1"
+  },
+  "typer/_types.py": {
+    "changed": true,
+    "eligible": false,
+    "errors": [],
+    "formatted": "9813435318cfaf8f1aeab1a50190d2e1615acd189e0dfd0fe31c8c3f19025757",
+    "imports": [],
+    "original": "9122f184a997dfb6338b3423a985005a6aff2457025b9be111ce18b210d30bd4"
+  },
+  "typer/_typing.py": {
+    "changed": false,
+    "eligible": false,
+    "errors": [],
+    "formatted": "9ec67e4ca70c94602daa259733ad2bf7baeab56319c5d8708ff6242e8f3f9de3",
+    "imports": [],
+    "original": "9ec67e4ca70c94602daa259733ad2bf7baeab56319c5d8708ff6242e8f3f9de3"
+  },
+  "typer/cli.py": {
+    "changed": true,
+    "eligible": false,
+    "errors": [],
+    "formatted": "c3299ef3fd9dd588c03b499c1aaf91b00dc97526e69afd9dfad8a8ebf2944ca6",
+    "imports": [],
+    "original": "61a5e90ee77bc11b430ac26c5a41352f404f5a1a481c068f6ef64d2d327ce78c"
+  },
+  "typer/colors.py": {
+    "changed": false,
+    "eligible": false,
+    "errors": [],
+    "formatted": "7b8da3f2e079db484ba57e42ff47e247738ea0814c6e13b700366fbfa865015f",
+    "imports": [],
+    "original": "7b8da3f2e079db484ba57e42ff47e247738ea0814c6e13b700366fbfa865015f"
+  },
+  "typer/completion.py": {
+    "changed": true,
+    "eligible": false,
+    "errors": [],
+    "formatted": "90faa52091aa9e626e21406193add106dce4288b106870db07eee29ab556610c",
+    "imports": [
+      {
+        "candidates": [
+          [
+            "typer/_completion_classes.py",
+            204
+          ]
+        ],
+        "line": 7,
+        "module": "_completion_classes",
+        "name": "completion_init"
+      },
+      {
+        "candidates": [
+          [
+            "typer/_completion_shared.py",
+            16
+          ]
+        ],
+        "line": 8,
+        "module": "_completion_shared",
+        "name": "Shells"
+      },
+      {
+        "candidates": [
+          [
+            "typer/_completion_shared.py",
+            82
+          ]
+        ],
+        "line": 8,
+        "module": "_completion_shared",
+        "name": "get_completion_script"
+      },
+      {
+        "candidates": [
+          [
+            "typer/_completion_shared.py",
+            206
+          ]
+        ],
+        "line": 8,
+        "module": "_completion_shared",
+        "name": "install"
+      },
+      {
+        "candidates": [
+          [
+            "typer/models.py",
+            508
+          ]
+        ],
+        "line": 9,
+        "module": "models",
+        "name": "ParamMeta"
+      },
+      {
+        "candidates": [
+          [
+            "typer/params.py",
+            13
+          ],
+          [
+            "typer/params.py",
+            79
+          ],
+          [
+            "typer/params.py",
+            143
+          ]
+        ],
+        "line": 10,
+        "module": "params",
+        "name": "Option"
+      },
+      {
+        "candidates": [
+          [
+            "typer/utils.py",
+            107
+          ]
+        ],
+        "line": 11,
+        "module": "utils",
+        "name": "get_params_from_function"
+      }
+    ],
+    "original": "775022a6daec13051e48f41a200e688afe13dd7cb7303ab9a375488cadfd41e8"
+  },
+  "typer/core.py": {
+    "changed": true,
+    "eligible": false,
+    "errors": [],
+    "formatted": "399409ec876016b2d877ea9a118822f0cc51727a19567ef8e45a3357d80f2976",
+    "imports": [
+      {
+        "candidates": [],
+        "line": 29,
+        "module": "_typing",
+        "name": "Literal"
+      }
+    ],
+    "original": "4ec76da0960e39ae3eb29a646326ec01b2c9ea0377109c8f497509bb989be6b0"
+  },
+  "typer/main.py": {
+    "changed": true,
+    "eligible": false,
+    "errors": [],
+    "formatted": "72eb135034422834fdf2f3077ae8e2911ad1ff0b2f54779307a4ff4bb1d3fbc4",
+    "imports": [
+      {
+        "candidates": [],
+        "line": 20,
+        "module": "_typing",
+        "name": "get_args"
+      },
+      {
+        "candidates": [],
+        "line": 20,
+        "module": "_typing",
+        "name": "get_origin"
+      },
+      {
+        "candidates": [],
+        "line": 20,
+        "module": "_typing",
+        "name": "is_union"
+      },
+      {
+        "candidates": [
+          [
+            "typer/completion.py",
+            22
+          ]
+        ],
+        "line": 21,
+        "module": "completion",
+        "name": "get_completion_inspect_parameters"
+      },
+      {
+        "candidates": [],
+        "line": 22,
+        "module": "core",
+        "name": "DEFAULT_MARKUP_MODE"
+      },
+      {
+        "candidates": [],
+        "line": 22,
+        "module": "core",
+        "name": "MarkupMode"
+      },
+      {
+        "candidates": [
+          [
+            "typer/core.py",
+            253
+          ]
+        ],
+        "line": 22,
+        "module": "core",
+        "name": "TyperArgument"
+      },
+      {
+        "candidates": [
+          [
+            "typer/core.py",
+            633
+          ]
+        ],
+        "line": 22,
+        "module": "core",
+        "name": "TyperCommand"
+      },
+      {
+        "candidates": [
+          [
+            "typer/core.py",
+            715
+          ]
+        ],
+        "line": 22,
+        "module": "core",
+        "name": "TyperGroup"
+      },
+      {
+        "candidates": [
+          [
+            "typer/core.py",
+            403
+          ]
+        ],
+        "line": 22,
+        "module": "core",
+        "name": "TyperOption"
+      },
+      {
+        "candidates": [],
+        "line": 30,
+        "module": "models",
+        "name": "AnyType"
+      },
+      {
+        "candidates": [
+          [
+            "typer/models.py",
+            403
+          ]
+        ],
+        "line": 30,
+        "module": "models",
+        "name": "ArgumentInfo"
+      },
+      {
+        "candidates": [],
+        "line": 30,
+        "module": "models",
+        "name": "CommandFunctionType"
+      },
+      {
+        "candidates": [
+          [
+            "typer/models.py",
+            85
+          ]
+        ],
+        "line": 30,
+        "module": "models",
+        "name": "CommandInfo"
+      },
+      {
+        "candidates": [
+          [
+            "typer/models.py",
+            75
+          ]
+        ],
+        "line": 30,
+        "module": "models",
+        "name": "Default"
+      },
+      {
+        "candidates": [
+          [
+            "typer/models.py",
+            55
+          ]
+        ],
+        "line": 30,
+        "module": "models",
+        "name": "DefaultPlaceholder"
+      },
+      {
+        "candidates": [
+          [
+            "typer/models.py",
+            523
+          ]
+        ],
+        "line": 30,
+        "module": "models",
+        "name": "DeveloperExceptionConfig"
+      },
+      {
+        "candidates": [
+          [
+            "typer/models.py",
+            43
+          ]
+        ],
+        "line": 30,
+        "module": "models",
+        "name": "FileBinaryRead"
+      },
+      {
+        "candidates": [
+          [
+            "typer/models.py",
+            47
+          ]
+        ],
+        "line": 30,
+        "module": "models",
+        "name": "FileBinaryWrite"
+      },
+      {
+        "candidates": [
+          [
+            "typer/models.py",
+            35
+          ]
+        ],
+        "line": 30,
+        "module": "models",
+        "name": "FileText"
+      },
+      {
+        "candidates": [
+          [
+            "typer/models.py",
+            39
+          ]
+        ],
+        "line": 30,
+        "module": "models",
+        "name": "FileTextWrite"
+      },
+      {
+        "candidates": [],
+        "line": 30,
+        "module": "models",
+        "name": "NoneType"
+      },
+      {
+        "candidates": [
+          [
+            "typer/models.py",
+            274
+          ]
+        ],
+        "line": 30,
+        "module": "models",
+        "name": "OptionInfo"
+      },
+      {
+        "candidates": [
+          [
+            "typer/models.py",
+            165
+          ]
+        ],
+        "line": 30,
+        "module": "models",
+        "name": "ParameterInfo"
+      },
+      {
+        "candidates": [
+          [
+            "typer/models.py",
+            508
+          ]
+        ],
+        "line": 30,
+        "module": "models",
+        "name": "ParamMeta"
+      },
+      {
+        "candidates": [],
+        "line": 30,
+        "module": "models",
+        "name": "Required"
+      },
+      {
+        "candidates": [
+          [
+            "typer/models.py",
+            120
+          ]
+        ],
+        "line": 30,
+        "module": "models",
+        "name": "TyperInfo"
+      },
+      {
+        "candidates": [
+          [
+            "typer/models.py",
+            536
+          ]
+        ],
+        "line": 30,
+        "module": "models",
+        "name": "TyperPath"
+      },
+      {
+        "candidates": [
+          [
+            "typer/utils.py",
+            107
+          ]
+        ],
+        "line": 50,
+        "module": "utils",
+        "name": "get_params_from_function"
+      }
+    ],
+    "original": "5296f686b5e2772cc2912650e417438a91b7738291539bfb2fe7d5fbd6f5f4cc"
+  },
+  "typer/models.py": {
+    "changed": false,
+    "eligible": false,
+    "errors": [],
+    "formatted": "43abfd05062eb4d947e388bb7e7d186d9f8e7915ec8226f5a3fb51e204e6aa8c",
+    "imports": [],
+    "original": "43abfd05062eb4d947e388bb7e7d186d9f8e7915ec8226f5a3fb51e204e6aa8c"
+  },
+  "typer/params.py": {
+    "changed": false,
+    "eligible": false,
+    "errors": [],
+    "formatted": "311542c113f334c90e75853a54d54691ac17fe00286336e209f2ffb58711eb1f",
+    "imports": [
+      {
+        "candidates": [
+          [
+            "typer/models.py",
+            403
+          ]
+        ],
+        "line": 5,
+        "module": "models",
+        "name": "ArgumentInfo"
+      },
+      {
+        "candidates": [
+          [
+            "typer/models.py",
+            274
+          ]
+        ],
+        "line": 5,
+        "module": "models",
+        "name": "OptionInfo"
+      }
+    ],
+    "original": "311542c113f334c90e75853a54d54691ac17fe00286336e209f2ffb58711eb1f"
+  },
+  "typer/rich_utils.py": {
+    "changed": true,
+    "eligible": false,
+    "errors": [],
+    "formatted": "331e7bec69579a191bb0cd1f295ebae2537b97d5b55322262ffaf8b6ead9a4ee",
+    "imports": [],
+    "original": "b2fca04d34943acf782b7aff54d9e63233b518e5c655ad06a97e7d93673beda5"
+  },
+  "typer/testing.py": {
+    "changed": false,
+    "eligible": false,
+    "errors": [],
+    "formatted": "31bfc7a939293f0db8aac558c4242b0c9a63abfa0e1e582a6696ae5a87f192ad",
+    "imports": [],
+    "original": "31bfc7a939293f0db8aac558c4242b0c9a63abfa0e1e582a6696ae5a87f192ad"
+  },
+  "typer/utils.py": {
+    "changed": true,
+    "eligible": false,
+    "errors": [],
+    "formatted": "8b7a8ccaa0a9019c9efc38734431c95bd73f688bdc7d2d2b13e8999fabf1c504",
+    "imports": [
+      {
+        "candidates": [],
+        "line": 6,
+        "module": "_typing",
+        "name": "Annotated"
+      },
+      {
+        "candidates": [],
+        "line": 6,
+        "module": "_typing",
+        "name": "get_args"
+      },
+      {
+        "candidates": [],
+        "line": 6,
+        "module": "_typing",
+        "name": "get_origin"
+      },
+      {
+        "candidates": [],
+        "line": 6,
+        "module": "_typing",
+        "name": "get_type_hints"
+      },
+      {
+        "candidates": [
+          [
+            "typer/models.py",
+            403
+          ]
+        ],
+        "line": 7,
+        "module": "models",
+        "name": "ArgumentInfo"
+      },
+      {
+        "candidates": [
+          [
+            "typer/models.py",
+            274
+          ]
+        ],
+        "line": 7,
+        "module": "models",
+        "name": "OptionInfo"
+      },
+      {
+        "candidates": [
+          [
+            "typer/models.py",
+            165
+          ]
+        ],
+        "line": 7,
+        "module": "models",
+        "name": "ParameterInfo"
+      },
+      {
+        "candidates": [
+          [
+            "typer/models.py",
+            508
+          ]
+        ],
+        "line": 7,
+        "module": "models",
+        "name": "ParamMeta"
+      }
+    ],
+    "original": "1b4a9d7435f4e98b47b8c24d0a68fe7eb2c96246317d46bb8b03ba28e4d7d852"
+  }
+}
