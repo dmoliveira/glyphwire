@@ -13,7 +13,15 @@ Glyphwire helps coding agents use fewer tokens on **checked, read-only tasks**. 
 
 **[Explore the new study](https://dmoliveira.github.io/glyphwire/accuracy/)** · [Install for your agent](https://dmoliveira.github.io/glyphwire/install/) · [12 slides](docs/accuracy/glyphwire-accuracy.pdf) · [Share chart](docs/accuracy/job-ids.png) · [LinkedIn draft](docs/accuracy/linkedin.txt) · [Reproduce](docs/accuracy/reproduce.md) · [Release notes](CHANGELOG.md)
 
-## 🧪 Research branch · Can a variable replace a line number?
+## 🧪 Research branch · Which check did the agent mean?
+
+[**Study 29**](results/typed29/) · [Offline explorer and evidence](https://github.com/dmoliveira/glyphwire/raw/a8f2cb3df9a75100ec45112117a027985bbaf7e3/results/typed29/glyphwire-29.zip) · [Share card](results/typed29/card.png) · [All 29 studies](results/typed29/glyphwire-studies.pdf)
+
+**Local IDs saved 15.7% of total tokens and selected all 36 intended calls in one step.** Numbering only the candidate lines saved 15.6%. The models located type checks in 18 Python functions from six projects.
+
+Sending a variable and type looked cheaper at first. Six clarifications brought the cost 7.5% above the baseline. [See the cost of each retry](results/typed29/#why-the-first-answer-can-be-misleading).
+
+### Earlier study · Can a variable replace a line number?
 
 [**Study 28**](results/guard28/) · [Offline explorer and evidence](https://github.com/dmoliveira/glyphwire/raw/a37f23c4c6c07d92e36601552aa189a5f55cb184/results/guard28/glyphwire-28.zip) · [Share card](results/guard28/card.png) · [All 28 studies](results/guard28/glyphwire-studies.pdf)
 
