@@ -56,3 +56,61 @@ class Workflow(unittest.TestCase):
     def test_no_silent_string_change(self):
         with self.assertRaises(ValueError):
             visible('x="""first\n# literal\nlast"""', "trim")
+
+
+class PairedTests(unittest.TestCase):
+    def test_matched_sample_and_extra_turn(self):
+        from bench.workflow22.prefetch import item
+        from bench.workflow22.report import compare
+
+        rows = []
+        for j, job in enumerate(schedule(), 1):
+            if job["arm"] == "combined":
+                continue
+            short = job["arm"] == "trim"
+            raw = job | dict(
+                job=j, steps=[[50 if short else 100, 0]], output=10, seconds=1.0, calls=0
+            )
+            rows.append(item(raw, job["arm"], True, True))
+        result = compare(rows, "full", "trim")
+        self.assertAlmostEqual(result["saved"]["tokens"], 100 * 50 / 110)
+        self.assertEqual(result["ci"]["tokens"], [result["saved"]["tokens"]] * 2)
+        candidate = next(r for r in rows if r["arm"] == "trim")
+        candidate["turns"] = 2
+        candidate["session_prompts"] = [[[25, 0], [25, 0]]]
+        result = compare(rows, "full", "trim")
+        self.assertEqual(result["extra"], [candidate["job"]])
+        self.assertFalse(result["expand"])
+
+    def test_retry_scope_and_inline_match(self):
+        from bench.workflow22.prefetch import plan
+
+        for meta, prompt in plan():
+            job = meta | dict(arm="combined")
+            self.assertEqual(prompt, "\n".join(request(job, None)))
+            retry, _ = request(job, dict(reply="[]", error="address"))
+            self.assertIn("editable=", retry)
+            self.assertIn("fixed=signature,docstring", retry)
+
+
+class ViewTest(unittest.TestCase):
+    def test_no_execution_and_preserved_positions(self):
+        from bench.workflow22.view import render
+
+        s = '"""About"""\nraise ValueError("never executed")\n\n# standalone\ndef f(v):\n    "Example"\n    return v # keep\n'
+        self.assertEqual(
+            render(s), '2|raise ValueError("never executed")\n5|def f(v):\n7|    return v # keep'
+        )
+        self.assertEqual(len(render(s, True).splitlines()), 7)
+        with self.assertRaises(ValueError):
+            render(s.replace("\n", "\r\n"))
+
+    def test_request_matches_cli(self):
+        from bench.workflow22.view import render
+
+        for k in CASES:
+            text = fixture(k)[1]
+            for arm in ARMS:
+                self.assertEqual(
+                    render(text, arm == "full"), request(dict(arm=arm, key=k), None)[1]
+                )
