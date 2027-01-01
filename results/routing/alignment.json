@@ -1,0 +1,108 @@
+{
+  "packages": {
+    "anyio": {
+      "live": {
+        "pairs": 1,
+        "proposed": 1,
+        "wrong": 0
+      },
+      "other": {
+        "pairs": 56,
+        "proposed": 36,
+        "wrong": 0,
+        "both": 27,
+        "both_wrong": 0
+      }
+    },
+    "attrs": {
+      "live": {
+        "pairs": 3,
+        "proposed": 1,
+        "wrong": 0
+      },
+      "other": {
+        "pairs": 46,
+        "proposed": 23,
+        "wrong": 0,
+        "both": 6,
+        "both_wrong": 0
+      }
+    },
+    "click": {
+      "live": {
+        "pairs": 5,
+        "proposed": 5,
+        "wrong": 0,
+        "both": 3,
+        "both_wrong": 0
+      },
+      "other": {
+        "pairs": 80,
+        "proposed": 54,
+        "wrong": 0,
+        "both": 31,
+        "both_wrong": 0
+      }
+    },
+    "fastapi": {
+      "live": {
+        "pairs": 7,
+        "proposed": 6,
+        "wrong": 0,
+        "both": 6,
+        "both_wrong": 0
+      },
+      "other": {
+        "pairs": 176,
+        "proposed": 107,
+        "wrong": 0,
+        "both": 79,
+        "both_wrong": 0
+      }
+    },
+    "flask": {
+      "live": {
+        "pairs": 3,
+        "proposed": 1,
+        "wrong": 0
+      },
+      "other": {
+        "pairs": 54,
+        "proposed": 26,
+        "wrong": 0,
+        "both": 16,
+        "both_wrong": 0
+      }
+    },
+    "httpcore": {
+      "live": {
+        "pairs": 3,
+        "proposed": 2,
+        "wrong": 0
+      },
+      "other": {
+        "pairs": 82,
+        "proposed": 59,
+        "wrong": 0,
+        "both": 42,
+        "both_wrong": 0
+      }
+    }
+  },
+  "totals": {
+    "live": {
+      "pairs": 22,
+      "proposed": 16,
+      "wrong": 0,
+      "both": 9,
+      "both_wrong": 0
+    },
+    "other": {
+      "pairs": 494,
+      "proposed": 305,
+      "wrong": 0,
+      "both": 201,
+      "both_wrong": 0
+    }
+  }
+}

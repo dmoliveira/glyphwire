@@ -9,3 +9,7 @@ Measure from construction of masked files through compilation and exact file com
 ### Scheduling correction
 
 After ten completed observations, a permutation test caught a bug in the planned second half. Alternating model order would have repeated three permutations per model. We stopped the runner, fixed positions 19–36 to cover the missing permutations, confirmed the prefix was unchanged and resumed with all ten records. A possible interrupted request outside completed trials has no recorded usage. All reported costs cover completed sessions only.
+
+### Exploratory spelling check
+
+After the live batch started, we checked an additional heuristic on the first two keyword arguments of calls without keyword spreads. If a bare name or final attribute agrees with one possible order and nothing supports the reverse order, suggest it. Record the subset where both spellings agree. This heuristic was never used in the live repairs. After observing results for the six primary packages we froze five separate wheels (HTTPX, Jinja2, packaging, Starlette and Werkzeug) for a second offline check. No exclusions for expression length or repeated values in this check. Count mismatches against original source. A negative control must demonstrate that a deliberate label swap can defeat spelling.
