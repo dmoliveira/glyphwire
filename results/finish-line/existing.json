@@ -1,0 +1,342 @@
+{
+  "_columns": {
+    "suite": "codec.Records",
+    "broken": {
+      "tests": 6,
+      "failures": [
+        "tests.test_codec.Records.test_random_typed_round_trip",
+        "tests.test_codec.Records.test_select_only_if_worthwhile",
+        "tests.test_codec.Records.test_structural_baseline",
+        "tests.test_codec.Records.test_trusted_tool_boundary"
+      ]
+    },
+    "variants": [
+      {
+        "edit": [
+          25,
+          "==",
+          "!="
+        ],
+        "exact": true,
+        "tests": 6,
+        "failures": []
+      },
+      {
+        "edit": [
+          25,
+          "==",
+          "<"
+        ],
+        "exact": false,
+        "tests": 6,
+        "failures": []
+      }
+    ]
+  },
+  "_factor": {
+    "suite": "factor.FactorTests",
+    "broken": {
+      "tests": 5,
+      "failures": [
+        "tests.test_factor.FactorTests.test_randomized_scalar_fidelity",
+        "tests.test_factor.FactorTests.test_sparse_by_id_and_all_types"
+      ]
+    },
+    "variants": [
+      {
+        "edit": [
+          37,
+          "==",
+          "!="
+        ],
+        "exact": true,
+        "tests": 5,
+        "failures": []
+      },
+      {
+        "edit": [
+          37,
+          "==",
+          ">"
+        ],
+        "exact": false,
+        "tests": 5,
+        "failures": [
+          "tests.test_factor.FactorTests.test_randomized_scalar_fidelity",
+          "tests.test_factor.FactorTests.test_sparse_by_id_and_all_types"
+        ]
+      }
+    ]
+  },
+  "_parts": {
+    "suite": "fields.FieldTable",
+    "broken": {
+      "tests": 6,
+      "failures": []
+    },
+    "variants": [
+      {
+        "edit": [
+          16,
+          "all",
+          "any"
+        ],
+        "exact": true,
+        "tests": 6,
+        "failures": []
+      }
+    ]
+  },
+  "lookup": {
+    "suite": "lookup.TypedLookup",
+    "broken": {
+      "tests": 4,
+      "failures": [
+        "tests.test_lookup.TypedLookup.test_exact",
+        "tests.test_lookup.TypedLookup.test_predicate_available_to_all_conditions",
+        "tests.test_lookup.TypedLookup.test_preserve_all_rows_and_skip_unsafe",
+        "tests.test_lookup.TypedLookup.test_two_pending_queries_reverse_delivery"
+      ]
+    },
+    "variants": [
+      {
+        "edit": [
+          43,
+          "!=",
+          "=="
+        ],
+        "exact": true,
+        "tests": 4,
+        "failures": []
+      },
+      {
+        "edit": [
+          43,
+          "!=",
+          ">="
+        ],
+        "exact": false,
+        "tests": 4,
+        "failures": [
+          "tests.test_lookup.TypedLookup.test_exact",
+          "tests.test_lookup.TypedLookup.test_predicate_available_to_all_conditions",
+          "tests.test_lookup.TypedLookup.test_preserve_all_rows_and_skip_unsafe",
+          "tests.test_lookup.TypedLookup.test_two_pending_queries_reverse_delivery"
+        ]
+      }
+    ]
+  },
+  "margins": {
+    "suite": "reads.CalibrationTests",
+    "broken": {
+      "tests": 3,
+      "failures": [
+        "tests.test_reads.CalibrationTests.test_exact_rank_ties_and_too_few_examples"
+      ]
+    },
+    "variants": [
+      {
+        "edit": [
+          23,
+          "min",
+          "max"
+        ],
+        "exact": true,
+        "tests": 3,
+        "failures": []
+      }
+    ]
+  },
+  "one_token_ids": {
+    "suite": "vocabulary.Vocabulary",
+    "broken": {
+      "tests": 2,
+      "failures": [
+        "tests.test_vocabulary.Vocabulary.test_intersection"
+      ]
+    },
+    "variants": [
+      {
+        "edit": [
+          28,
+          "any",
+          "all"
+        ],
+        "exact": true,
+        "tests": 2,
+        "failures": []
+      }
+    ]
+  },
+  "_number": {
+    "suite": "rowwise.Rowwise",
+    "broken": {
+      "tests": 5,
+      "failures": [
+        "tests.test_rowwise.Rowwise.test_log_table_with_and_without_repeats"
+      ]
+    },
+    "variants": [
+      {
+        "edit": [
+          35,
+          "<",
+          "<="
+        ],
+        "exact": true,
+        "tests": 5,
+        "failures": []
+      }
+    ]
+  },
+  "_valid_value": {
+    "suite": "finish.Finish",
+    "broken": {
+      "tests": 4,
+      "failures": [
+        "tests.test_finish.Finish.test_bad_shapes",
+        "tests.test_finish.Finish.test_does_not_keep_mutable_data",
+        "tests.test_finish.Finish.test_words_and_reuse"
+      ]
+    },
+    "variants": [
+      {
+        "edit": [
+          16,
+          "!=",
+          "<="
+        ],
+        "exact": false,
+        "tests": 4,
+        "failures": []
+      },
+      {
+        "edit": [
+          16,
+          "!=",
+          "=="
+        ],
+        "exact": true,
+        "tests": 4,
+        "failures": []
+      }
+    ]
+  },
+  "fields": {
+    "suite": "fields.FieldTable",
+    "broken": {
+      "tests": 6,
+      "failures": [
+        "tests.test_fields.FieldTable.test_json_identity_includes_type_and_float_spelling",
+        "tests.test_fields.FieldTable.test_seeded_multilingual_roundtrips"
+      ]
+    },
+    "variants": [
+      {
+        "edit": [
+          55,
+          "any",
+          "all"
+        ],
+        "exact": true,
+        "tests": 6,
+        "failures": []
+      }
+    ]
+  },
+  "bind": {
+    "suite": "vocabulary.Vocabulary",
+    "broken": {
+      "tests": 2,
+      "failures": [
+        "tests.test_vocabulary.Vocabulary.test_no_truncation_or_reassignment"
+      ]
+    },
+    "variants": [
+      {
+        "edit": [
+          45,
+          ">",
+          "=="
+        ],
+        "exact": false,
+        "tests": 2,
+        "failures": []
+      },
+      {
+        "edit": [
+          45,
+          ">",
+          ">="
+        ],
+        "exact": true,
+        "tests": 2,
+        "failures": []
+      }
+    ]
+  },
+  "pattern": {
+    "suite": "factor.FactorTests",
+    "broken": {
+      "tests": 5,
+      "failures": [
+        "tests.test_factor.FactorTests.test_structured_log_template"
+      ]
+    },
+    "variants": [
+      {
+        "edit": [
+          112,
+          "!=",
+          "<="
+        ],
+        "exact": false,
+        "tests": 5,
+        "failures": []
+      },
+      {
+        "edit": [
+          112,
+          "!=",
+          "=="
+        ],
+        "exact": true,
+        "tests": 5,
+        "failures": []
+      }
+    ]
+  },
+  "labelled": {
+    "suite": "labels.LabelTests",
+    "broken": {
+      "tests": 3,
+      "failures": [
+        "tests.test_labels.LabelTests.test_changing_labels_stay_local",
+        "tests.test_labels.LabelTests.test_distinct_lines_and_runs",
+        "tests.test_labels.LabelTests.test_edge_cases"
+      ]
+    },
+    "variants": [
+      {
+        "edit": [
+          33,
+          "==",
+          "!="
+        ],
+        "exact": true,
+        "tests": 3,
+        "failures": []
+      },
+      {
+        "edit": [
+          33,
+          "==",
+          "<"
+        ],
+        "exact": false,
+        "tests": 3,
+        "failures": []
+      }
+    ]
+  }
+}

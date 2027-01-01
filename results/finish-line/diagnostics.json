@@ -1,0 +1,78 @@
+{
+  "o200k_base": {
+    "tasks": {
+      "_columns": {
+        "rows": 255,
+        "groups": 165
+      },
+      "_parts": {
+        "rows": 277,
+        "groups": 301
+      },
+      "_number": {
+        "rows": 109,
+        "groups": 115
+      },
+      "margins": {
+        "rows": 220,
+        "groups": 170
+      },
+      "_factor+lookup": {
+        "rows": 493,
+        "groups": 434
+      },
+      "one_token_ids+_valid_value": {
+        "rows": 478,
+        "groups": 263
+      },
+      "fields+bind": {
+        "rows": 649,
+        "groups": 520
+      },
+      "pattern+labelled": {
+        "rows": 471,
+        "groups": 314
+      }
+    },
+    "rows": 2952,
+    "groups": 2282
+  },
+  "cl100k_base": {
+    "tasks": {
+      "_columns": {
+        "rows": 255,
+        "groups": 156
+      },
+      "_parts": {
+        "rows": 277,
+        "groups": 301
+      },
+      "_number": {
+        "rows": 110,
+        "groups": 115
+      },
+      "margins": {
+        "rows": 213,
+        "groups": 169
+      },
+      "_factor+lookup": {
+        "rows": 481,
+        "groups": 434
+      },
+      "one_token_ids+_valid_value": {
+        "rows": 473,
+        "groups": 263
+      },
+      "fields+bind": {
+        "rows": 643,
+        "groups": 519
+      },
+      "pattern+labelled": {
+        "rows": 448,
+        "groups": 314
+      }
+    },
+    "rows": 2900,
+    "groups": 2271
+  }
+}

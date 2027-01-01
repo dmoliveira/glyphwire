@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Glyphwire 18 · Who should finish the repair?</title>
+<style>
+:root{--ink:#102f31;--green:#056859;--line:#c9d6cb;--paper:#f5f6ef;--lime:#c6fe91;--muted:#4d6463}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.52 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}main,header>div,footer>div{max-width:1130px;margin:auto;padding:0 32px}header{color:white;background:#0a3030}header>div{padding-block:38px 44px}.brand,.cap,dt,label,.kicker{font:600 12px/1.5 ui-monospace,Menlo,monospace;letter-spacing:1.1px;text-transform:uppercase}.brand,.title,.two{display:flex;align-items:center;justify-content:space-between;gap:18px}.brand b{font:bold 21px/1.6 Arial;letter-spacing:-.6px;text-transform:none}.brand i{font-style:normal;color:#0a3030;background:var(--lime);border-radius:8px;padding:4px 8px;margin-right:9px}.brand span{color:#bcd6c9}h1,h2,h3,p{margin:0;text-wrap:pretty}h1{font-size:clamp(38px,6vw,77px);line-height:1.03;letter-spacing:-.059em;margin:34px 0 18px}h1 em{font-style:normal;color:var(--lime)}.lead{max-width:800px;font-size:clamp(17px,2vw,21px);color:#cde0da}h2{font-size:clamp(25px,3vw,35px);line-height:1.13;letter-spacing:-1.2px}h3{font-size:22px;letter-spacing:-.65px}.kicker{color:var(--green);display:block;margin-bottom:8px}section{margin-top:42px}.box{border:1px solid var(--line);border-radius:18px;background:#fff;padding:25px;min-width:0}p{color:var(--muted)}h2+p,h3+p{margin-top:10px}.controls{display:flex;flex-wrap:wrap;gap:14px;margin:20px 0}label{color:var(--muted);flex:1;min-width:min(100%,180px)}select{display:block;width:100%;margin-top:5px;background:white;border:1px solid #9fb5ae;border-radius:10px;font-weight:600;line-height:1.5;font-family:inherit;font-size:16px;letter-spacing:0;text-transform:none;padding:11px 9px;color:var(--ink)}select:focus-visible{outline:3px solid #00766d}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#bad3ab;border-radius:15px;overflow:hidden;margin:0 0 23px}.stats>div{padding:19px;background:#e2f5d3}dt{color:#365f50}dd{font-weight:700;margin:0;font-size:clamp(26px,4vw,49px);letter-spacing:-.06em;line-height:1.2;font-variant-numeric:tabular-nums}.bar{display:grid;grid-template-columns:180px minmax(0,1fr) 102px;align-items:center;gap:18px;padding:11px 0;border-bottom:1px solid #e2eae3;font-variant-numeric:tabular-nums}.bar>strong{text-align:right;white-space:nowrap}.bar>div{background:#edf1ea;border-radius:5px;overflow:hidden}.bar i{display:block;height:27px;background:#779190;border-radius:4px}.bar:last-child{color:var(--green);font-weight:700}.bar:last-child i{background:#008369}.small,.meta{font-size:14px;color:var(--muted)}.meta{margin-top:17px}.title{align-items:flex-start}.title>div{flex:1}.pill{background:#e7efe9;border-radius:7px;padding:6px 10px;font-size:14px;font-weight:600;white-space:nowrap}.two{align-items:stretch;margin-top:18px}.two>div{flex:1;min-width:0}.story{background:#113d3e;color:white;padding:24px;border-radius:16px}.story p,.story .small{color:#d4e5d9}.story strong{color:var(--lime)}.code{margin-top:12px;font:14px/1.6 ui-monospace,Menlo,monospace;overflow-wrap:anywhere;white-space:pre-wrap;padding:14px;background:#f1f5ef;border-radius:10px}.bad{color:#963819}.good{color:var(--green)}.flow{margin:14px 0 7px;display:flex;flex-wrap:wrap;gap:6px;font-size:14px}.flow b{padding:6px 10px;border-radius:7px;background:#e7eeea}.flow b:last-child{background:#dcf3c8}.detail{font-size:15px;color:var(--muted);margin-top:8px}#grid{display:grid;gap:6px;margin-top:18px}.heat{display:grid;grid-template-columns:minmax(190px,2fr) repeat(2,minmax(80px,1fr));gap:6px;align-items:center}.heat span{padding:8px 9px;border-radius:6px;font-size:15px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.heat span:not(:first-child){text-align:center}.heat .win{color:#074a3f;background:#d4eece}.heat .loss{color:#88371f;background:#fae2d3}.heat:first-child{font-weight:650}.heat:last-child{padding-bottom:4px}footer{margin-top:50px;padding:30px 0;background:#e3eadf}a{color:var(--green);text-underline-offset:3px}
+@media(max-width:700px){main,header>div,footer>div{padding-inline:16px}.box{padding:17px}.two,.title{display:grid;grid-template-columns:minmax(0,1fr)}.bar{grid-template-columns:1fr auto;gap:6px}.bar>div{grid-row:2;grid-column:1/-1}.bar i{height:16px}.stats>div{padding:12px 7px}dt{letter-spacing:0;font-size:10px}.heat{grid-template-columns:minmax(88px,1.5fr) repeat(2,minmax(63px,1fr))}.heat span{font-size:13px;padding:7px 3px}.brand span{font-size:11px;letter-spacing:0}section{margin-top:28px}h1{font-size:41px}label{min-width:100%}.code{font-size:12px}.pill{white-space:normal}}
+</style>
+<header><div><div class="brand"><b><i>gw</i>Glyphwire</b><span>Research notes / 18</span></div>
+<h1>Let the model write the fix.<br><em>Let the tests finish.</em></h1>
+<p class="lead">The usual loop sends a passing test result back to the model for one last reply. We tried ending the conversation with a patch and letting the host verify it. Every test still runs.</p></div></header>
+<main>
+<section><span class="kicker">01 / Measured model usage</span><h2>What did the last request cost?</h2>
+<p>Eight seeded Python issues, two models and four workflows. A second block repeated the two main workflows in reverse order. The totals include retries and cache reads.</p>
+<div class="controls">
+<label>Experiment<select id="block"><option value="pooled">Both blocks · matched paths</option><option value="primary">First block · four workflows</option><option value="repeat">Reversed order · two workflows</option></select></label>
+<label>Model<select id="model"><option value="all">Luna + Terra</option><option value="gpt-6-luna">GPT-6 Luna</option><option value="gpt-6.1-terra">GPT-6.1 Terra</option></select></label>
+<label>Measure<select id="metric"><option value="tokens">Total tokens</option><option value="uncached">Uncached input</option><option value="output">Output tokens</option><option value="turns">Model requests</option><option value="seconds">Elapsed seconds</option></select></label></div>
+<div class="box" aria-live="polite">
+<dl class="stats"><div><dt>Token savings</dt><dd id="tokens"></dd></div><div><dt>Time savings</dt><dd id="time"></dd></div><div><dt>Repairs passed</dt><dd id="pass"></dd></div></dl>
+<div class="title"><h3 id="unit"></h3><span class="pill" id="sample"></span></div><div id="bars"></div>
+<p class="meta" id="detail"></p><p class="meta" id="interval"></p></div>
+<div class="two">
+<div class="box"><span class="kicker">Baseline</span><h3>Ask the model to confirm</h3><div class="flow"><b>Read code</b><b>Submit patch</b><b>Tests</b><b>Model replies</b></div><p>Each failed check gets its own tuple. The model sends a patch through a tool and sees the test result before answering PASS or FAIL.</p></div>
+<div class="box"><span class="kicker">Combined</span><h3>The host checks the patch</h3><div class="flow"><b>Read code</b><b>Final patch</b><b>Tests</b></div><p>Group identical failures, preserving every case. Return the same edit array directly. The host checks it and can start one fresh attempt if needed.</p></div>
+</div></section>
+<section><span class="kicker">02 / Each matched pair</span><h2>Where did it get slower?</h2>
+<p>Each cell compares both changes together against the baseline. Positive values are savings. The two model columns use the block and measure selected above.</p>
+<div id="grid"></div></section>
+<section class="box"><span class="kicker">03 / Inspect the patch</span><h2>From a failing test to a checked edit</h2>
+<div class="controls"><label>Issue<select id="issue"></select></label><label>Agent<select id="agent"><option value="gpt-6-luna">Luna</option><option value="gpt-6.1-terra">Terra</option></select></label><label>Observation<select id="which"><option value="0">First block</option><option value="1">Reversed order</option></select></label></div>
+<p id="problem"></p><div class="two" id="edits"></div>
+<p class="meta">Line numbers refer to public revision 768c799. Matching the tests and exactly restoring the original bytes are tracked separately. No working file was edited.</p></section>
+<section><span class="kicker">04 / Independent checks</span><h2>A green result can hide an error.</h2>
+<div class="two"><div class="story"><h3>Try a duplicate</h3><p>One alternative patch changed <strong>==</strong> to <strong>&lt;=</strong> in the sorted ID check. It passed 24 public and 64 withheld checks. It still accepted <strong>[1, 1, 2]</strong>. A sweep of 120 short lists exposed 16 mistakes.</p></div>
+<div class="box"><h3>208 possible edits</h3><p>19 passed the public examples. Withheld cases caught one incorrect edit. Follow-up checks found two more. None of those three was used as a final live repair.</p></div></div>
+<p class="meta">The extra checks were designed after reviewing alternatives. These eight issues had known functions, bounded edits and deterministic tests. Results apply to this workflow. Unrestricted project work and production reliability remain open questions.</p>
+</section></main>
+<footer><div>Glyphwire · Study 18 &nbsp; / &nbsp; <a href="https://github.com/dmoliveira/glyphwire/tree/research/verified-finish/results/finish-line">Open report, protocols and data on GitHub</a></div></footer>
+<script>__D3__</script>
+<script>
+const data=__DATA__, el=id=>document.getElementById(id), keys=['rows','groups','final','both'], names=['Baseline','Group failures only','Final patch only','Both changes'], models=['gpt-6-luna','gpt-6.1-terra'], fmt=n=>n.toLocaleString('en-US',{maximumFractionDigits:2}), pct=(a,b)=>(100*(1-b/a)).toFixed(1)+'%', pretty=t=>t.replaceAll('+',' + ');
+function item(tag,txt,cls){const x=document.createElement(tag);x.textContent=txt;if(cls)x.className=cls;return x}
+function draw(){
+ const block=el('block').value,model=el('model').value,metric=el('metric').value;
+ const group=data[block],tbl=model==='all'?group.totals:group.models[model],a=tbl.rows,b=tbl.both;
+ el('tokens').textContent=pct(a.tokens,b.tokens);el('time').textContent=pct(a.seconds,b.seconds);el('pass').textContent=b.passed+'/'+b.n;
+ el('unit').textContent=el('metric').selectedOptions[0].text;el('sample').textContent=b.n+' runs per workflow';
+ const top=gwD3.max(Object.values(tbl),d=>d[metric]),scale=gwD3.scaleLinear().domain([0,top]).range([0,100]);
+ el('bars').replaceChildren();
+ keys.forEach((k,i)=>{if(!tbl[k])return;const rec=tbl[k],row=item('div','','bar'),rail=item('div',''),ink=item('i','');ink.style.width=scale(rec[metric])+'%';rail.append(ink);row.append(item('span',names[i]),rail,item('strong',fmt(rec[metric])));el('bars').append(row)});
+ el('detail').textContent='Both changes used '+fmt(b.turns)+' model requests versus '+fmt(a.turns)+'. Exact source restorations were '+b.exact+'/'+b.n+' versus '+a.exact+'/'+a.n+'. The host allowed one retry. There were '+b.retried+' retries with both changes and '+a.retried+' in the baseline.';
+ el('interval').textContent=model==='all'?'95% interval for time savings across the eight issues, with both models kept together, from '+group.ci.map(n=>n.toFixed(1)+'%').join(' to ')+'.':'Select both models to see the paired timing interval.';
+ const grid=el('grid');grid.replaceChildren();const labels=item('div','','heat');['Issue','Luna','Terra'].forEach(h=>labels.append(item('span',h)));grid.append(labels);
+ for(const task of Object.keys(data.cases)){
+   const row=item('div','','heat');row.append(item('span',pretty(task)));
+   for(const m of models){
+     const total=arm=>data.rows.filter(r=>r.task===task&&r.model===m&&r.arm===arm&&(block==='pooled'||r.rep===(block==='primary'?0:1))).reduce((acc,v)=>acc+v[metric],0);
+     const left=total('rows'),right=total('both'),cell=item('span',pct(left,right),left>=right?'win':'loss');cell.title=fmt(left)+' → '+fmt(right);row.append(cell);
+   }grid.append(row);
+ }
+}
+function inspect(){
+ const task=el('issue').value,model=el('agent').value,rep=+el('which').value,container=el('edits');
+ container.replaceChildren();el('problem').textContent=data.cases[task].join(' ');
+ for(const arm of ['rows','both']){
+   const r=data.rows.find(v=>v.task===task&&v.model===model&&v.rep===rep&&v.arm===arm);
+   const col=item('div','');col.append(item('h3',names[keys.indexOf(arm)]),item('p',fmt(r.tokens)+' tokens · '+fmt(r.seconds)+' s · '+r.turns+' requests','small'));
+   for(const [key,line,old,next] of r.edits){
+     const src=data.source[key],s=src.body.split('\n')[line-src.start].trim();
+     const pre=item('div','','code');pre.append(item('div',src.file+' · '+line),item('div','− '+s,'bad'),item('div','+ '+r.lines[key],'good'));col.append(pre)
+   }
+   col.append(item('div',(r.retried?'One retry. ':'')+(r.passed?'All checks passed. ':'Failed checks. ')+(r.exact?'Exact restoration.':'Source differs.'),'detail'));container.append(col);
+ }
+}
+Object.keys(data.cases).forEach(t=>el('issue').add(new Option(pretty(t),t)));el('issue').value='pattern+labelled';
+for(const id of ['block','model','metric'])el(id).onchange=draw;for(const id of ['issue','agent','which'])el(id).onchange=inspect;draw();inspect();
+</script></html>

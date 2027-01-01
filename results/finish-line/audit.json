@@ -1,0 +1,2204 @@
+{
+  "variants": 208,
+  "green": 19,
+  "also_hidden": 18,
+  "also_relations": 16,
+  "exact": 12,
+  "bundles": {
+    "_columns": {
+      "all": 9,
+      "public": 2,
+      "withheld": 2,
+      "relations": 2,
+      "exact": 1
+    },
+    "_parts": {
+      "all": 13,
+      "public": 1,
+      "withheld": 1,
+      "relations": 1,
+      "exact": 1
+    },
+    "_number": {
+      "all": 15,
+      "public": 1,
+      "withheld": 1,
+      "relations": 1,
+      "exact": 1
+    },
+    "margins": {
+      "all": 21,
+      "public": 1,
+      "withheld": 1,
+      "relations": 1,
+      "exact": 1
+    },
+    "_factor+lookup": {
+      "all": 546,
+      "public": 4,
+      "withheld": 2,
+      "relations": 1,
+      "exact": 1
+    },
+    "one_token_ids+_valid_value": {
+      "all": 91,
+      "public": 2,
+      "withheld": 2,
+      "relations": 1,
+      "exact": 1
+    },
+    "fields+bind": {
+      "all": 234,
+      "public": 2,
+      "withheld": 2,
+      "relations": 2,
+      "exact": 1
+    },
+    "pattern+labelled": {
+      "all": 660,
+      "public": 4,
+      "withheld": 4,
+      "relations": 4,
+      "exact": 1
+    }
+  },
+  "edits": {
+    "_columns": [
+      {
+        "edit": [
+          23,
+          "or",
+          "and"
+        ],
+        "exact": false,
+        "public_errors": 12,
+        "hidden_errors": 32
+      },
+      {
+        "edit": [
+          24,
+          "any",
+          "all"
+        ],
+        "exact": false,
+        "public_errors": 12,
+        "hidden_errors": 32
+      },
+      {
+        "edit": [
+          24,
+          "or",
+          "and"
+        ],
+        "exact": false,
+        "public_errors": 12,
+        "hidden_errors": 32
+      },
+      {
+        "edit": [
+          25,
+          "==",
+          "!="
+        ],
+        "exact": true,
+        "public_errors": 0,
+        "hidden_errors": 0
+      },
+      {
+        "edit": [
+          25,
+          "==",
+          "<"
+        ],
+        "exact": false,
+        "public_errors": 0,
+        "hidden_errors": 0
+      },
+      {
+        "edit": [
+          25,
+          "==",
+          "<="
+        ],
+        "exact": false,
+        "public_errors": 6,
+        "hidden_errors": 16
+      },
+      {
+        "edit": [
+          25,
+          "==",
+          ">"
+        ],
+        "exact": false,
+        "public_errors": 6,
+        "hidden_errors": 16
+      },
+      {
+        "edit": [
+          25,
+          "==",
+          ">="
+        ],
+        "exact": false,
+        "public_errors": 12,
+        "hidden_errors": 32
+      },
+      {
+        "edit": [
+          25,
+          "or",
+          "and"
+        ],
+        "exact": false,
+        "public_errors": 6,
+        "hidden_errors": 16
+      }
+    ],
+    "_factor": [
+      {
+        "edit": [
+          28,
+          "all",
+          "any"
+        ],
+        "exact": false,
+        "public_errors": 6,
+        "hidden_errors": 16
+      },
+      {
+        "edit": [
+          33,
+          "==",
+          "!="
+        ],
+        "exact": false,
+        "public_errors": 12,
+        "hidden_errors": 32
+      },
+      {
+        "edit": [
+          33,
+          "==",
+          "<"
+        ],
+        "exact": false,
+        "public_errors": 12,
+        "hidden_errors": 32
+      },
+      {
+        "edit": [
+          33,
+          "==",
+          "<="
+        ],
+        "exact": false,
+        "public_errors": 6,
+        "hidden_errors": 16
+      },
+      {
+        "edit": [
+          33,
+          "==",
+          ">"
+        ],
+        "exact": false,
+        "public_errors": 12,
+        "hidden_errors": 32
+      },
+      {
+        "edit": [
+          33,
+          "==",
+          ">="
+        ],
+        "exact": false,
+        "public_errors": 6,
+        "hidden_errors": 16
+      },
+      {
+        "edit": [
+          35,
+          "<",
+          "!="
+        ],
+        "exact": false,
+        "public_errors": 6,
+        "hidden_errors": 16
+      },
+      {
+        "edit": [
+          35,
+          "<",
+          "<="
+        ],
+        "exact": false,
+        "public_errors": 6,
+        "hidden_errors": 16
+      },
+      {
+        "edit": [
+          35,
+          "<",
+          "=="
+        ],
+        "exact": false,
+        "public_errors": 6,
+        "hidden_errors": 16
+      },
+      {
+        "edit": [
+          35,
+          "<",
+          ">"
+        ],
+        "exact": false,
+        "public_errors": 6,
+        "hidden_errors": 16
+      },
+      {
+        "edit": [
+          35,
+          "<",
+          ">="
+        ],
+        "exact": false,
+        "public_errors": 6,
+        "hidden_errors": 16
+      },
+      {
+        "edit": [
+          37,
+          "==",
+          "!="
+        ],
+        "exact": true,
+        "public_errors": 0,
+        "hidden_errors": 0,
+        "probes": 24,
+        "failed": 0,
+        "example": null
+      },
+      {
+        "edit": [
+          37,
+          "==",
+          "<"
+        ],
+        "exact": false,
+        "public_errors": 6,
+        "hidden_errors": 16
+      },
+      {
+        "edit": [
+          37,
+          "==",
+          "<="
+        ],
+        "exact": false,
+        "public_errors": 6,
+        "hidden_errors": 16
+      },
+      {
+        "edit": [
+          37,
+          "==",
+          ">"
+        ],
+        "exact": false,
+        "public_errors": 0,
+        "hidden_errors": 0,
+        "probes": 24,
+        "failed": 12,
+        "example": [
+          "B",
+          "A",
+          0
+        ]
+      },
+      {
+        "edit": [
+          37,
+          "==",
+          ">="
+        ],
+        "exact": false,
+        "public_errors": 6,
+        "hidden_errors": 16
+      },
+      {
+        "edit": [
+          39,
+          "<",
+          "!="
+        ],
+        "exact": false,
+        "public_errors": 6,
+        "hidden_errors": 16
+      },
+      {
+        "edit": [
+          39,
+          "<",
+          "<="
+        ],
+        "exact": false,
+        "public_errors": 6,
+        "hidden_errors": 16
+      },
+      {
+        "edit": [
+          39,
+          "<",
+          "=="
+        ],
+        "exact": false,
+        "public_errors": 6,
+        "hidden_errors": 16
+      },
+      {
+        "edit": [
+          39,
+          "<",
+          ">"
+        ],
+        "exact": false,
+        "public_errors": 6,
+        "hidden_errors": 16
+      },
+      {
+        "edit": [
+          39,
+          "<",
+          ">="
+        ],
+        "exact": false,
+        "public_errors": 6,
+        "hidden_errors": 16
+      }
+    ],
+    "_parts": [
+      {
+        "edit": [
+          13,
+          ">",
+          "!="
+        ],
+        "exact": false,
+        "public_errors": 6,
+        "hidden_errors": 16
+      },
+      {
+        "edit": [
+          13,
+          ">",
+          "<"
+        ],
+        "exact": false,
+        "public_errors": 6,
+        "hidden_errors": 16
+      },
+      {
+        "edit": [
+          13,
+          ">",
+          "<="
+        ],
+        "exact": false,
+        "public_errors": 6,
+        "hidden_errors": 16
+      },
+      {
+        "edit": [
+          13,
+          ">",
+          "=="
+        ],
+        "exact": false,
+        "public_errors": 12,
+        "hidden_errors": 32
+      },
+      {
+        "edit": [
+          13,
+          ">",
+          ">="
+        ],
+        "exact": false,
+        "public_errors": 12,
+        "hidden_errors": 32
+      },
+      {
+        "edit": [
+          13,
+          "or",
+          "and"
+        ],
+        "exact": false,
+        "public_errors": 12,
+        "hidden_errors": 32
+      },
+      {
+        "edit": [
+          16,
+          ">",
+          "!="
+        ],
+        "exact": false,
+        "public_errors": 6,
+        "hidden_errors": 16
+      },
+      {
+        "edit": [
+          16,
+          ">",
+          "<"
+        ],
+        "exact": false,
+        "public_errors": 6,
+        "hidden_errors": 16
+      },
+      {
+        "edit": [
+          16,
+          ">",
+          "<="
+        ],
+        "exact": false,
+        "public_errors": 6,
+        "hidden_errors": 16
+      },
+      {
+        "edit": [
+          16,
+          ">",
+          "=="
+        ],
+        "exact": false,
+        "public_errors": 12,
+        "hidden_errors": 32
+      },
+      {
+        "edit": [
+          16,
+          ">",
+          ">="
+        ],
+        "exact": false,
+        "public_errors": 12,
+        "hidden_errors": 32
+      },
+      {
+        "edit": [
+          16,
+          "all",
+          "any"
+        ],
+        "exact": true,
+        "public_errors": 0,
+        "hidden_errors": 0
+      },
+      {
+        "edit": [
+          16,
+          "or",
+          "and"
+        ],
+        "exact": false,
+        "public_errors": 12,
+        "hidden_errors": 32
+      }
+    ],
+    "lookup": [
+      {
+        "edit": [
+          26,
+          ">",
+          "!="
+        ],
+        "exact": false,
+        "public_errors": 12,
+        "hidden_errors": 48
+      },
+      {
+        "edit": [
+          26,
+          ">",
+          "<"
+        ],
+        "exact": false,
+        "public_errors": 12,
+        "hidden_errors": 48
+      },
+      {
+        "edit": [
+          26,
+          ">",
+          "<="
+        ],
+        "exact": false,
+        "public_errors": 12,
+        "hidden_errors": 48
+      },
+      {
+        "edit": [
+          26,
+          ">",
+          "=="
+        ],
+        "exact": false,
+        "public_errors": 12,
+        "hidden_errors": 48
+      },
+      {
+        "edit": [
+          26,
+          ">",
+          ">="
+        ],
+        "exact": false,
+        "public_errors": 12,
+        "hidden_errors": 48
+      },
+      {
+        "edit": [
+          26,
+          "or",
+          "and"
+        ],
+        "exact": false,
+        "public_errors": 12,
+        "hidden_errors": 48
+      },
+      {
+        "edit": [
+          31,
+          "<=",
+          "!="
+        ],
+        "exact": false,
+        "public_errors": 12,
+        "hidden_errors": 48
+      },
+      {
+        "edit": [
+          31,
+          "<=",
+          "<"
+        ],
+        "exact": false,
+        "public_errors": 12,
+        "hidden_errors": 48
+      },
+      {
+        "edit": [
+          31,
+          "<=",
+          "=="
+        ],
+        "exact": false,
+        "public_errors": 12,
+        "hidden_errors": 48
+      },
+      {
+        "edit": [
+          31,
+          "<=",
+          ">"
+        ],
+        "exact": false,
+        "public_errors": 12,
+        "hidden_errors": 48
+      },
+      {
+        "edit": [
+          31,
+          "<=",
+          ">="
+        ],
+        "exact": false,
+        "public_errors": 12,
+        "hidden_errors": 48
+      },
+      {
+        "edit": [
+          31,
+          ">",
+          "!="
+        ],
+        "exact": false,
+        "public_errors": 12,
+        "hidden_errors": 48
+      },
+      {
+        "edit": [
+          31,
+          ">",
+          "<"
+        ],
+        "exact": false,
+        "public_errors": 12,
+        "hidden_errors": 48
+      },
+      {
+        "edit": [
+          31,
+          ">",
+          "<="
+        ],
+        "exact": false,
+        "public_errors": 12,
+        "hidden_errors": 48
+      },
+      {
+        "edit": [
+          31,
+          ">",
+          "=="
+        ],
+        "exact": false,
+        "public_errors": 12,
+        "hidden_errors": 48
+      },
+      {
+        "edit": [
+          31,
+          ">",
+          ">="
+        ],
+        "exact": false,
+        "public_errors": 12,
+        "hidden_errors": 48
+      },
+      {
+        "edit": [
+          37,
+          "!=",
+          "<"
+        ],
+        "exact": false,
+        "public_errors": 12,
+        "hidden_errors": 48
+      },
+      {
+        "edit": [
+          37,
+          "!=",
+          "<="
+        ],
+        "exact": false,
+        "public_errors": 12,
+        "hidden_errors": 48
+      },
+      {
+        "edit": [
+          37,
+          "!=",
+          "=="
+        ],
+        "exact": false,
+        "public_errors": 12,
+        "hidden_errors": 48
+      },
+      {
+        "edit": [
+          37,
+          "!=",
+          ">"
+        ],
+        "exact": false,
+        "public_errors": 12,
+        "hidden_errors": 48
+      },
+      {
+        "edit": [
+          37,
+          "!=",
+          ">="
+        ],
+        "exact": false,
+        "public_errors": 12,
+        "hidden_errors": 48
+      },
+      {
+        "edit": [
+          43,
+          "!=",
+          "<"
+        ],
+        "exact": false,
+        "public_errors": 12,
+        "hidden_errors": 48
+      },
+      {
+        "edit": [
+          43,
+          "!=",
+          "<="
+        ],
+        "exact": false,
+        "public_errors": 12,
+        "hidden_errors": 48
+      },
+      {
+        "edit": [
+          43,
+          "!=",
+          "=="
+        ],
+        "exact": true,
+        "public_errors": 0,
+        "hidden_errors": 0,
+        "probes": 18,
+        "failed": 0,
+        "example": null
+      },
+      {
+        "edit": [
+          43,
+          "!=",
+          ">"
+        ],
+        "exact": false,
+        "public_errors": 6,
+        "hidden_errors": 32
+      },
+      {
+        "edit": [
+          43,
+          "!=",
+          ">="
+        ],
+        "exact": false,
+        "public_errors": 0,
+        "hidden_errors": 16,
+        "probes": 18,
+        "failed": 12,
+        "example": [
+          [
+            -1,
+            0,
+            1
+          ],
+          -1
+        ]
+      }
+    ],
+    "margins": [
+      {
+        "edit": [
+          10,
+          "or",
+          "and"
+        ],
+        "exact": false,
+        "public_errors": 6,
+        "hidden_errors": 16
+      },
+      {
+        "edit": [
+          15,
+          "or",
+          "and"
+        ],
+        "exact": false,
+        "public_errors": 6,
+        "hidden_errors": 16
+      },
+      {
+        "edit": [
+          16,
+          ">",
+          "!="
+        ],
+        "exact": false,
+        "public_errors": 12,
+        "hidden_errors": 32
+      },
+      {
+        "edit": [
+          16,
+          ">",
+          "<"
+        ],
+        "exact": false,
+        "public_errors": 12,
+        "hidden_errors": 32
+      },
+      {
+        "edit": [
+          16,
+          ">",
+          "<="
+        ],
+        "exact": false,
+        "public_errors": 12,
+        "hidden_errors": 32
+      },
+      {
+        "edit": [
+          16,
+          ">",
+          "=="
+        ],
+        "exact": false,
+        "public_errors": 6,
+        "hidden_errors": 16
+      },
+      {
+        "edit": [
+          16,
+          ">",
+          ">="
+        ],
+        "exact": false,
+        "public_errors": 6,
+        "hidden_errors": 16
+      },
+      {
+        "edit": [
+          16,
+          "or",
+          "and"
+        ],
+        "exact": false,
+        "public_errors": 6,
+        "hidden_errors": 16
+      },
+      {
+        "edit": [
+          17,
+          "or",
+          "and"
+        ],
+        "exact": false,
+        "public_errors": 6,
+        "hidden_errors": 16
+      },
+      {
+        "edit": [
+          18,
+          "or",
+          "and"
+        ],
+        "exact": false,
+        "public_errors": 6,
+        "hidden_errors": 16
+      },
+      {
+        "edit": [
+          21,
+          ">",
+          "!="
+        ],
+        "exact": false,
+        "public_errors": 12,
+        "hidden_errors": 32
+      },
+      {
+        "edit": [
+          21,
+          ">",
+          "<"
+        ],
+        "exact": false,
+        "public_errors": 12,
+        "hidden_errors": 32
+      },
+      {
+        "edit": [
+          21,
+          ">",
+          "<="
+        ],
+        "exact": false,
+        "public_errors": 12,
+        "hidden_errors": 32
+      },
+      {
+        "edit": [
+          21,
+          ">",
+          "=="
+        ],
+        "exact": false,
+        "public_errors": 6,
+        "hidden_errors": 16
+      },
+      {
+        "edit": [
+          21,
+          ">",
+          ">="
+        ],
+        "exact": false,
+        "public_errors": 6,
+        "hidden_errors": 16
+      },
+      {
+        "edit": [
+          23,
+          "!=",
+          "<"
+        ],
+        "exact": false,
+        "public_errors": 12,
+        "hidden_errors": 32
+      },
+      {
+        "edit": [
+          23,
+          "!=",
+          "<="
+        ],
+        "exact": false,
+        "public_errors": 12,
+        "hidden_errors": 32
+      },
+      {
+        "edit": [
+          23,
+          "!=",
+          "=="
+        ],
+        "exact": false,
+        "public_errors": 12,
+        "hidden_errors": 32
+      },
+      {
+        "edit": [
+          23,
+          "!=",
+          ">"
+        ],
+        "exact": false,
+        "public_errors": 12,
+        "hidden_errors": 32
+      },
+      {
+        "edit": [
+          23,
+          "!=",
+          ">="
+        ],
+        "exact": false,
+        "public_errors": 12,
+        "hidden_errors": 32
+      },
+      {
+        "edit": [
+          23,
+          "min",
+          "max"
+        ],
+        "exact": true,
+        "public_errors": 0,
+        "hidden_errors": 0
+      }
+    ],
+    "one_token_ids": [
+      {
+        "edit": [
+          14,
+          "or",
+          "and"
+        ],
+        "exact": false,
+        "public_errors": 6,
+        "hidden_errors": 16
+      },
+      {
+        "edit": [
+          28,
+          "==",
+          "!="
+        ],
+        "exact": false,
+        "public_errors": 12,
+        "hidden_errors": 32
+      },
+      {
+        "edit": [
+          28,
+          "==",
+          "<"
+        ],
+        "exact": false,
+        "public_errors": 12,
+        "hidden_errors": 32
+      },
+      {
+        "edit": [
+          28,
+          "==",
+          "<="
+        ],
+        "exact": false,
+        "public_errors": 6,
+        "hidden_errors": 16
+      },
+      {
+        "edit": [
+          28,
+          "==",
+          ">"
+        ],
+        "exact": false,
+        "public_errors": 12,
+        "hidden_errors": 32
+      },
+      {
+        "edit": [
+          28,
+          "==",
+          ">="
+        ],
+        "exact": false,
+        "public_errors": 12,
+        "hidden_errors": 32
+      },
+      {
+        "edit": [
+          28,
+          "any",
+          "all"
+        ],
+        "exact": true,
+        "public_errors": 0,
+        "hidden_errors": 0
+      }
+    ],
+    "_number": [
+      {
+        "edit": [
+          35,
+          "<",
+          "!="
+        ],
+        "exact": false,
+        "public_errors": 12,
+        "hidden_errors": 32
+      },
+      {
+        "edit": [
+          35,
+          "<",
+          "<="
+        ],
+        "exact": true,
+        "public_errors": 0,
+        "hidden_errors": 0
+      },
+      {
+        "edit": [
+          35,
+          "<",
+          "=="
+        ],
+        "exact": false,
+        "public_errors": 6,
+        "hidden_errors": 16
+      },
+      {
+        "edit": [
+          35,
+          "<",
+          ">"
+        ],
+        "exact": false,
+        "public_errors": 18,
+        "hidden_errors": 48
+      },
+      {
+        "edit": [
+          35,
+          "<",
+          ">="
+        ],
+        "exact": false,
+        "public_errors": 12,
+        "hidden_errors": 32
+      },
+      {
+        "edit": [
+          35,
+          "<=",
+          "!="
+        ],
+        "exact": false,
+        "public_errors": 6,
+        "hidden_errors": 16
+      },
+      {
+        "edit": [
+          35,
+          "<=",
+          "<"
+        ],
+        "exact": false,
+        "public_errors": 6,
+        "hidden_errors": 16
+      },
+      {
+        "edit": [
+          35,
+          "<=",
+          "=="
+        ],
+        "exact": false,
+        "public_errors": 12,
+        "hidden_errors": 32
+      },
+      {
+        "edit": [
+          35,
+          "<=",
+          ">"
+        ],
+        "exact": false,
+        "public_errors": 12,
+        "hidden_errors": 32
+      },
+      {
+        "edit": [
+          35,
+          "<=",
+          ">="
+        ],
+        "exact": false,
+        "public_errors": 12,
+        "hidden_errors": 32
+      },
+      {
+        "edit": [
+          35,
+          "==",
+          "!="
+        ],
+        "exact": false,
+        "public_errors": 12,
+        "hidden_errors": 32
+      },
+      {
+        "edit": [
+          35,
+          "==",
+          "<"
+        ],
+        "exact": false,
+        "public_errors": 12,
+        "hidden_errors": 32
+      },
+      {
+        "edit": [
+          35,
+          "==",
+          "<="
+        ],
+        "exact": false,
+        "public_errors": 6,
+        "hidden_errors": 16
+      },
+      {
+        "edit": [
+          35,
+          "==",
+          ">"
+        ],
+        "exact": false,
+        "public_errors": 12,
+        "hidden_errors": 32
+      },
+      {
+        "edit": [
+          35,
+          "==",
+          ">="
+        ],
+        "exact": false,
+        "public_errors": 6,
+        "hidden_errors": 16
+      }
+    ],
+    "_valid_value": [
+      {
+        "edit": [
+          14,
+          "<=",
+          "!="
+        ],
+        "exact": false,
+        "public_errors": 24,
+        "hidden_errors": 64
+      },
+      {
+        "edit": [
+          14,
+          "<=",
+          "<"
+        ],
+        "exact": false,
+        "public_errors": 24,
+        "hidden_errors": 64
+      },
+      {
+        "edit": [
+          14,
+          "<=",
+          "=="
+        ],
+        "exact": false,
+        "public_errors": 12,
+        "hidden_errors": 32
+      },
+      {
+        "edit": [
+          14,
+          "<=",
+          ">"
+        ],
+        "exact": false,
+        "public_errors": 12,
+        "hidden_errors": 32
+      },
+      {
+        "edit": [
+          14,
+          "<=",
+          ">="
+        ],
+        "exact": false,
+        "public_errors": 12,
+        "hidden_errors": 32
+      },
+      {
+        "edit": [
+          14,
+          "and",
+          "or"
+        ],
+        "exact": false,
+        "public_errors": 12,
+        "hidden_errors": 32
+      },
+      {
+        "edit": [
+          15,
+          "all",
+          "any"
+        ],
+        "exact": false,
+        "public_errors": 24,
+        "hidden_errors": 64
+      },
+      {
+        "edit": [
+          16,
+          "!=",
+          "<"
+        ],
+        "exact": false,
+        "public_errors": 12,
+        "hidden_errors": 32
+      },
+      {
+        "edit": [
+          16,
+          "!=",
+          "<="
+        ],
+        "exact": false,
+        "public_errors": 0,
+        "hidden_errors": 0,
+        "probes": 120,
+        "failed": 16,
+        "example": [
+          1,
+          1,
+          2
+        ]
+      },
+      {
+        "edit": [
+          16,
+          "!=",
+          "=="
+        ],
+        "exact": true,
+        "public_errors": 0,
+        "hidden_errors": 0,
+        "probes": 120,
+        "failed": 0,
+        "example": null
+      },
+      {
+        "edit": [
+          16,
+          "!=",
+          ">"
+        ],
+        "exact": false,
+        "public_errors": 24,
+        "hidden_errors": 64
+      },
+      {
+        "edit": [
+          16,
+          "!=",
+          ">="
+        ],
+        "exact": false,
+        "public_errors": 12,
+        "hidden_errors": 32
+      },
+      {
+        "edit": [
+          16,
+          "and",
+          "or"
+        ],
+        "exact": false,
+        "public_errors": 12,
+        "hidden_errors": 32
+      }
+    ],
+    "fields": [
+      {
+        "edit": [
+          38,
+          "or",
+          "and"
+        ],
+        "exact": false,
+        "public_errors": 12,
+        "hidden_errors": 32
+      },
+      {
+        "edit": [
+          46,
+          "!=",
+          "<"
+        ],
+        "exact": false,
+        "public_errors": 12,
+        "hidden_errors": 32
+      },
+      {
+        "edit": [
+          46,
+          "!=",
+          "<="
+        ],
+        "exact": false,
+        "public_errors": 12,
+        "hidden_errors": 32
+      },
+      {
+        "edit": [
+          46,
+          "!=",
+          "=="
+        ],
+        "exact": false,
+        "public_errors": 12,
+        "hidden_errors": 32
+      },
+      {
+        "edit": [
+          46,
+          "!=",
+          ">"
+        ],
+        "exact": false,
+        "public_errors": 12,
+        "hidden_errors": 32
+      },
+      {
+        "edit": [
+          46,
+          "!=",
+          ">="
+        ],
+        "exact": false,
+        "public_errors": 12,
+        "hidden_errors": 32
+      },
+      {
+        "edit": [
+          55,
+          "==",
+          "!="
+        ],
+        "exact": false,
+        "public_errors": 12,
+        "hidden_errors": 32
+      },
+      {
+        "edit": [
+          55,
+          "==",
+          "<"
+        ],
+        "exact": false,
+        "public_errors": 12,
+        "hidden_errors": 32
+      },
+      {
+        "edit": [
+          55,
+          "==",
+          "<="
+        ],
+        "exact": false,
+        "public_errors": 12,
+        "hidden_errors": 32
+      },
+      {
+        "edit": [
+          55,
+          "==",
+          ">"
+        ],
+        "exact": false,
+        "public_errors": 12,
+        "hidden_errors": 32
+      },
+      {
+        "edit": [
+          55,
+          "==",
+          ">="
+        ],
+        "exact": false,
+        "public_errors": 12,
+        "hidden_errors": 32
+      },
+      {
+        "edit": [
+          55,
+          "any",
+          "all"
+        ],
+        "exact": true,
+        "public_errors": 0,
+        "hidden_errors": 0
+      },
+      {
+        "edit": [
+          60,
+          "or",
+          "and"
+        ],
+        "exact": false,
+        "public_errors": 18,
+        "hidden_errors": 48
+      }
+    ],
+    "bind": [
+      {
+        "edit": [
+          36,
+          "or",
+          "and"
+        ],
+        "exact": false,
+        "public_errors": 6,
+        "hidden_errors": 16
+      },
+      {
+        "edit": [
+          37,
+          "!=",
+          "<"
+        ],
+        "exact": false,
+        "public_errors": 6,
+        "hidden_errors": 16
+      },
+      {
+        "edit": [
+          37,
+          "!=",
+          "<="
+        ],
+        "exact": false,
+        "public_errors": 6,
+        "hidden_errors": 16
+      },
+      {
+        "edit": [
+          37,
+          "!=",
+          "=="
+        ],
+        "exact": false,
+        "public_errors": 6,
+        "hidden_errors": 16
+      },
+      {
+        "edit": [
+          37,
+          "!=",
+          ">"
+        ],
+        "exact": false,
+        "public_errors": 6,
+        "hidden_errors": 16
+      },
+      {
+        "edit": [
+          37,
+          "!=",
+          ">="
+        ],
+        "exact": false,
+        "public_errors": 6,
+        "hidden_errors": 16
+      },
+      {
+        "edit": [
+          37,
+          "or",
+          "and"
+        ],
+        "exact": false,
+        "public_errors": 6,
+        "hidden_errors": 16
+      },
+      {
+        "edit": [
+          38,
+          "<=",
+          "!="
+        ],
+        "exact": false,
+        "public_errors": 6,
+        "hidden_errors": 16
+      },
+      {
+        "edit": [
+          38,
+          "<=",
+          "<"
+        ],
+        "exact": false,
+        "public_errors": 6,
+        "hidden_errors": 16
+      },
+      {
+        "edit": [
+          38,
+          "<=",
+          "=="
+        ],
+        "exact": false,
+        "public_errors": 6,
+        "hidden_errors": 16
+      },
+      {
+        "edit": [
+          38,
+          "<=",
+          ">"
+        ],
+        "exact": false,
+        "public_errors": 6,
+        "hidden_errors": 16
+      },
+      {
+        "edit": [
+          38,
+          "<=",
+          ">="
+        ],
+        "exact": false,
+        "public_errors": 6,
+        "hidden_errors": 16
+      },
+      {
+        "edit": [
+          38,
+          "or",
+          "and"
+        ],
+        "exact": false,
+        "public_errors": 6,
+        "hidden_errors": 16
+      },
+      {
+        "edit": [
+          45,
+          ">",
+          "!="
+        ],
+        "exact": false,
+        "public_errors": 6,
+        "hidden_errors": 16
+      },
+      {
+        "edit": [
+          45,
+          ">",
+          "<"
+        ],
+        "exact": false,
+        "public_errors": 6,
+        "hidden_errors": 16
+      },
+      {
+        "edit": [
+          45,
+          ">",
+          "<="
+        ],
+        "exact": false,
+        "public_errors": 6,
+        "hidden_errors": 16
+      },
+      {
+        "edit": [
+          45,
+          ">",
+          "=="
+        ],
+        "exact": false,
+        "public_errors": 0,
+        "hidden_errors": 0
+      },
+      {
+        "edit": [
+          45,
+          ">",
+          ">="
+        ],
+        "exact": true,
+        "public_errors": 0,
+        "hidden_errors": 0
+      }
+    ],
+    "pattern": [
+      {
+        "edit": [
+          107,
+          "!=",
+          "<"
+        ],
+        "exact": false,
+        "public_errors": 12,
+        "hidden_errors": 32
+      },
+      {
+        "edit": [
+          107,
+          "!=",
+          "<="
+        ],
+        "exact": false,
+        "public_errors": 6,
+        "hidden_errors": 16
+      },
+      {
+        "edit": [
+          107,
+          "!=",
+          "=="
+        ],
+        "exact": false,
+        "public_errors": 6,
+        "hidden_errors": 16
+      },
+      {
+        "edit": [
+          107,
+          "!=",
+          ">"
+        ],
+        "exact": false,
+        "public_errors": 12,
+        "hidden_errors": 32
+      },
+      {
+        "edit": [
+          107,
+          "!=",
+          ">="
+        ],
+        "exact": false,
+        "public_errors": 6,
+        "hidden_errors": 16
+      },
+      {
+        "edit": [
+          107,
+          ">",
+          "!="
+        ],
+        "exact": false,
+        "public_errors": 6,
+        "hidden_errors": 16
+      },
+      {
+        "edit": [
+          107,
+          ">",
+          "<"
+        ],
+        "exact": false,
+        "public_errors": 6,
+        "hidden_errors": 16
+      },
+      {
+        "edit": [
+          107,
+          ">",
+          "<="
+        ],
+        "exact": false,
+        "public_errors": 6,
+        "hidden_errors": 16
+      },
+      {
+        "edit": [
+          107,
+          ">",
+          "=="
+        ],
+        "exact": false,
+        "public_errors": 12,
+        "hidden_errors": 32
+      },
+      {
+        "edit": [
+          107,
+          ">",
+          ">="
+        ],
+        "exact": false,
+        "public_errors": 12,
+        "hidden_errors": 32
+      },
+      {
+        "edit": [
+          107,
+          "any",
+          "all"
+        ],
+        "exact": false,
+        "public_errors": 12,
+        "hidden_errors": 32
+      },
+      {
+        "edit": [
+          107,
+          "or",
+          "and"
+        ],
+        "exact": false,
+        "public_errors": 12,
+        "hidden_errors": 32
+      },
+      {
+        "edit": [
+          112,
+          "!=",
+          "<"
+        ],
+        "exact": false,
+        "public_errors": 12,
+        "hidden_errors": 32
+      },
+      {
+        "edit": [
+          112,
+          "!=",
+          "<="
+        ],
+        "exact": false,
+        "public_errors": 0,
+        "hidden_errors": 0
+      },
+      {
+        "edit": [
+          112,
+          "!=",
+          "=="
+        ],
+        "exact": true,
+        "public_errors": 0,
+        "hidden_errors": 0
+      },
+      {
+        "edit": [
+          112,
+          "!=",
+          ">"
+        ],
+        "exact": false,
+        "public_errors": 12,
+        "hidden_errors": 32
+      },
+      {
+        "edit": [
+          112,
+          "!=",
+          ">="
+        ],
+        "exact": false,
+        "public_errors": 6,
+        "hidden_errors": 16
+      },
+      {
+        "edit": [
+          120,
+          "!=",
+          "<"
+        ],
+        "exact": false,
+        "public_errors": 12,
+        "hidden_errors": 32
+      },
+      {
+        "edit": [
+          120,
+          "!=",
+          "<="
+        ],
+        "exact": false,
+        "public_errors": 6,
+        "hidden_errors": 16
+      },
+      {
+        "edit": [
+          120,
+          "!=",
+          "=="
+        ],
+        "exact": false,
+        "public_errors": 6,
+        "hidden_errors": 16
+      },
+      {
+        "edit": [
+          120,
+          "!=",
+          ">"
+        ],
+        "exact": false,
+        "public_errors": 12,
+        "hidden_errors": 32
+      },
+      {
+        "edit": [
+          120,
+          "!=",
+          ">="
+        ],
+        "exact": false,
+        "public_errors": 6,
+        "hidden_errors": 16
+      }
+    ],
+    "labelled": [
+      {
+        "edit": [
+          27,
+          "or",
+          "and"
+        ],
+        "exact": false,
+        "public_errors": 12,
+        "hidden_errors": 32
+      },
+      {
+        "edit": [
+          31,
+          "!=",
+          "<"
+        ],
+        "exact": false,
+        "public_errors": 12,
+        "hidden_errors": 32
+      },
+      {
+        "edit": [
+          31,
+          "!=",
+          "<="
+        ],
+        "exact": false,
+        "public_errors": 12,
+        "hidden_errors": 32
+      },
+      {
+        "edit": [
+          31,
+          "!=",
+          "=="
+        ],
+        "exact": false,
+        "public_errors": 12,
+        "hidden_errors": 32
+      },
+      {
+        "edit": [
+          31,
+          "!=",
+          ">"
+        ],
+        "exact": false,
+        "public_errors": 12,
+        "hidden_errors": 32
+      },
+      {
+        "edit": [
+          31,
+          "!=",
+          ">="
+        ],
+        "exact": false,
+        "public_errors": 12,
+        "hidden_errors": 32
+      },
+      {
+        "edit": [
+          31,
+          "<",
+          "!="
+        ],
+        "exact": false,
+        "public_errors": 12,
+        "hidden_errors": 32
+      },
+      {
+        "edit": [
+          31,
+          "<",
+          "<="
+        ],
+        "exact": false,
+        "public_errors": 12,
+        "hidden_errors": 32
+      },
+      {
+        "edit": [
+          31,
+          "<",
+          "=="
+        ],
+        "exact": false,
+        "public_errors": 12,
+        "hidden_errors": 32
+      },
+      {
+        "edit": [
+          31,
+          "<",
+          ">"
+        ],
+        "exact": false,
+        "public_errors": 12,
+        "hidden_errors": 32
+      },
+      {
+        "edit": [
+          31,
+          "<",
+          ">="
+        ],
+        "exact": false,
+        "public_errors": 12,
+        "hidden_errors": 32
+      },
+      {
+        "edit": [
+          31,
+          "any",
+          "all"
+        ],
+        "exact": false,
+        "public_errors": 12,
+        "hidden_errors": 32
+      },
+      {
+        "edit": [
+          31,
+          "or",
+          "and"
+        ],
+        "exact": false,
+        "public_errors": 12,
+        "hidden_errors": 32
+      },
+      {
+        "edit": [
+          33,
+          "==",
+          "!="
+        ],
+        "exact": true,
+        "public_errors": 0,
+        "hidden_errors": 0
+      },
+      {
+        "edit": [
+          33,
+          "==",
+          "<"
+        ],
+        "exact": false,
+        "public_errors": 0,
+        "hidden_errors": 0
+      },
+      {
+        "edit": [
+          33,
+          "==",
+          "<="
+        ],
+        "exact": false,
+        "public_errors": 6,
+        "hidden_errors": 16
+      },
+      {
+        "edit": [
+          33,
+          "==",
+          ">"
+        ],
+        "exact": false,
+        "public_errors": 6,
+        "hidden_errors": 16
+      },
+      {
+        "edit": [
+          33,
+          "==",
+          ">="
+        ],
+        "exact": false,
+        "public_errors": 12,
+        "hidden_errors": 32
+      },
+      {
+        "edit": [
+          37,
+          "==",
+          "!="
+        ],
+        "exact": false,
+        "public_errors": 12,
+        "hidden_errors": 32
+      },
+      {
+        "edit": [
+          37,
+          "==",
+          "<"
+        ],
+        "exact": false,
+        "public_errors": 12,
+        "hidden_errors": 32
+      },
+      {
+        "edit": [
+          37,
+          "==",
+          "<="
+        ],
+        "exact": false,
+        "public_errors": 12,
+        "hidden_errors": 32
+      },
+      {
+        "edit": [
+          37,
+          "==",
+          ">"
+        ],
+        "exact": false,
+        "public_errors": 12,
+        "hidden_errors": 32
+      },
+      {
+        "edit": [
+          37,
+          "==",
+          ">="
+        ],
+        "exact": false,
+        "public_errors": 12,
+        "hidden_errors": 32
+      },
+      {
+        "edit": [
+          43,
+          "and",
+          "or"
+        ],
+        "exact": false,
+        "public_errors": 12,
+        "hidden_errors": 32
+      },
+      {
+        "edit": [
+          44,
+          ">",
+          "!="
+        ],
+        "exact": false,
+        "public_errors": 12,
+        "hidden_errors": 32
+      },
+      {
+        "edit": [
+          44,
+          ">",
+          "<"
+        ],
+        "exact": false,
+        "public_errors": 12,
+        "hidden_errors": 32
+      },
+      {
+        "edit": [
+          44,
+          ">",
+          "<="
+        ],
+        "exact": false,
+        "public_errors": 12,
+        "hidden_errors": 32
+      },
+      {
+        "edit": [
+          44,
+          ">",
+          "=="
+        ],
+        "exact": false,
+        "public_errors": 12,
+        "hidden_errors": 32
+      },
+      {
+        "edit": [
+          44,
+          ">",
+          ">="
+        ],
+        "exact": false,
+        "public_errors": 12,
+        "hidden_errors": 32
+      },
+      {
+        "edit": [
+          44,
+          "all",
+          "any"
+        ],
+        "exact": false,
+        "public_errors": 12,
+        "hidden_errors": 32
+      }
+    ]
+  }
+}

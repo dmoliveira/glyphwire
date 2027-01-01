@@ -13,7 +13,15 @@ Glyphwire helps coding agents use fewer tokens on **checked, read-only tasks**. 
 
 **[Explore the new study](https://dmoliveira.github.io/glyphwire/accuracy/)** · [Install for your agent](https://dmoliveira.github.io/glyphwire/install/) · [12 slides](docs/accuracy/glyphwire-accuracy.pdf) · [Share chart](docs/accuracy/job-ids.png) · [LinkedIn draft](docs/accuracy/linkedin.txt) · [Reproduce](docs/accuracy/reproduce.md) · [Release notes](CHANGELOG.md)
 
-## 🧪 Research branch · What should two agents exchange?
+## 🧪 Research branch · What if the patch was the last reply?
+
+[**Study 18**](results/finish-line/) · [Offline dashboard](results/finish-line/index.html) · [18-study PDF](results/finish-line/glyphwire-studies.pdf) · [Share card](results/finish-line/card.png) · [LinkedIn draft](results/finish-line/linkedin.txt)
+
+**51.1% fewer total tokens and 28.4% less elapsed time** across 32 matched repair pairs on eight seeded Python issues. Both paths passed every final check. Most of the benefit came from letting the host verify the final patch without a model acknowledgment. The independent edit sweep also shows how incorrect patches can pass visible tests.
+
+Run `python3 -m bench.finish_line` for a recorded task with a known fix or `python3 -m bench.finish_line.verify` for offline replay. These are bounded research experiments. The production package is unchanged.
+
+### Earlier study · What should two agents exchange?
 
 [**Study 17**](results/relay/) · [Offline dashboard](results/relay/index.html) · [17-study PDF](results/relay/glyphwire-studies.pdf) · [Two-agent graphic](results/relay/handoff.png) · [Reply formats](results/relay/card.png) · [LinkedIn draft](results/relay/linkedin.txt)
 

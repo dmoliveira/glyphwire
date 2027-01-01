@@ -1,0 +1,45 @@
+{
+  "spellings": 9360,
+  "observations": 98,
+  "unchanged": 96,
+  "recovered": [
+    {
+      "file": "trials",
+      "task": "_factor+lookup",
+      "arm": "rows",
+      "model": "gpt-6.1-terra",
+      "raw": "[['_factor',37,'==','!='],['lookup',43,'!=','==']]",
+      "canonical": "[[\"_factor\",37,\"==\",\"!=\"],[\"lookup\",43,\"!=\",\"==\"]]",
+      "grade": {
+        "status": "green",
+        "public": 24,
+        "hidden": 80,
+        "failures": 0,
+        "exact": true,
+        "passed": true,
+        "ack": null
+      },
+      "later_requests": 3,
+      "later_tokens": 3546
+    },
+    {
+      "file": "repeat",
+      "task": "_factor+lookup",
+      "arm": "rows",
+      "model": "gpt-6.1-terra",
+      "raw": "[[_factor,37,\"==\",\"!=\"],[lookup,43,\"!=\",\"==\"]]",
+      "canonical": "[[\"_factor\",37,\"==\",\"!=\"],[\"lookup\",43,\"!=\",\"==\"]]",
+      "grade": {
+        "status": "green",
+        "public": 24,
+        "hidden": 80,
+        "failures": 0,
+        "exact": true,
+        "passed": true,
+        "ack": null
+      },
+      "later_requests": 3,
+      "later_tokens": 3546
+    }
+  ]
+}

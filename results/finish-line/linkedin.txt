@@ -1,0 +1,24 @@
+What if a coding agent’s last reply was the patch itself?
+
+I tested a small change in Glyphwire. The model still reads the code and proposes an edit. The host still runs the tests. When the checks pass, the work ends there.
+
+I also grouped repeated failures so the model could see every example without rereading the same explanation.
+
+On eight seeded Python issues, GPT-6 Luna and GPT-6.1 Terra ran both workflows in two different orders. Across 32 matched pairs, the results were
+
+• 95,785 → 46,827 total tokens, down 51.1%
+• 33.2% less uncached input
+• 208.6 → 149.3 seconds in aggregate, down 28.4%
+• 32/32 passing repairs on both paths
+
+The most useful result came from separating the changes. When both workflows already grouped failures, finishing with the patch saved another 41.9% of tokens in the first block. Neither side needed a retry in that comparison.
+
+I also tested how much I could trust a green check. One incorrect edit passed all 88 examples in its task and still accepted duplicate IDs. The counterexample was [1, 1, 2].
+
+These results cover specific functions and a small set of allowed edits. I’d like to see how much of the gain survives real issue discovery, larger patches and independent grading.
+
+The protocols, observations, offline dashboard and replay are public.
+
+https://github.com/dmoliveira/glyphwire/tree/research/verified-finish/results/finish-line
+
+#CodingAgents #AIEngineering #OpenSource

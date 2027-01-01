@@ -1,0 +1,2213 @@
+{
+  "totals": {
+    "rows": {
+      "n": 16,
+      "passed": 16,
+      "exact": 14,
+      "first_correct": 15,
+      "first_exact": 13,
+      "retried": 1,
+      "attempts": 17,
+      "invalid": 1,
+      "bad_ack": 0,
+      "turns": 51,
+      "calls": 34,
+      "tokens": 47905,
+      "uncached": 33275,
+      "cached": 13492,
+      "output": 1138,
+      "seconds": 110.481659,
+      "public": 348,
+      "hidden": 960,
+      "p50": 6.475642,
+      "p95": 14.349917,
+      "p99": 14.349917
+    },
+    "both": {
+      "n": 16,
+      "passed": 16,
+      "exact": 16,
+      "first_correct": 16,
+      "first_exact": 16,
+      "retried": 0,
+      "attempts": 16,
+      "invalid": 0,
+      "bad_ack": 0,
+      "turns": 32,
+      "calls": 16,
+      "tokens": 23422,
+      "uncached": 22684,
+      "cached": 0,
+      "output": 738,
+      "seconds": 83.687043,
+      "public": 348,
+      "hidden": 960,
+      "p50": 4.411137,
+      "p95": 8.915497,
+      "p99": 8.915497
+    }
+  },
+  "models": {
+    "gpt-6-luna": {
+      "rows": {
+        "n": 8,
+        "passed": 8,
+        "exact": 7,
+        "first_correct": 8,
+        "first_exact": 7,
+        "retried": 0,
+        "attempts": 8,
+        "invalid": 0,
+        "bad_ack": 0,
+        "turns": 24,
+        "calls": 16,
+        "tokens": 22307,
+        "uncached": 16309,
+        "cached": 5390,
+        "output": 608,
+        "seconds": 53.975367,
+        "public": 174,
+        "hidden": 480,
+        "p50": 6.543335,
+        "p95": 9.399029,
+        "p99": 9.399029
+      },
+      "both": {
+        "n": 8,
+        "passed": 8,
+        "exact": 8,
+        "first_correct": 8,
+        "first_exact": 8,
+        "retried": 0,
+        "attempts": 8,
+        "invalid": 0,
+        "bad_ack": 0,
+        "turns": 16,
+        "calls": 8,
+        "tokens": 11772,
+        "uncached": 11343,
+        "cached": 0,
+        "output": 429,
+        "seconds": 45.391778,
+        "public": 174,
+        "hidden": 480,
+        "p50": 5.173419,
+        "p95": 7.786341,
+        "p99": 7.786341
+      }
+    },
+    "gpt-6.1-terra": {
+      "rows": {
+        "n": 8,
+        "passed": 8,
+        "exact": 7,
+        "first_correct": 7,
+        "first_exact": 6,
+        "retried": 1,
+        "attempts": 9,
+        "invalid": 1,
+        "bad_ack": 0,
+        "turns": 27,
+        "calls": 18,
+        "tokens": 25598,
+        "uncached": 16966,
+        "cached": 8102,
+        "output": 530,
+        "seconds": 56.506292,
+        "public": 174,
+        "hidden": 480,
+        "p50": 6.0125,
+        "p95": 14.349917,
+        "p99": 14.349917
+      },
+      "both": {
+        "n": 8,
+        "passed": 8,
+        "exact": 8,
+        "first_correct": 8,
+        "first_exact": 8,
+        "retried": 0,
+        "attempts": 8,
+        "invalid": 0,
+        "bad_ack": 0,
+        "turns": 16,
+        "calls": 8,
+        "tokens": 11650,
+        "uncached": 11341,
+        "cached": 0,
+        "output": 309,
+        "seconds": 38.295265,
+        "public": 174,
+        "hidden": 480,
+        "p50": 4.141152,
+        "p95": 8.915497,
+        "p99": 8.915497
+      }
+    }
+  },
+  "comparisons": {
+    "rows-both": {
+      "saved": {
+        "tokens": 51.107,
+        "uncached": 31.829,
+        "turns": 37.255,
+        "seconds": 24.253
+      },
+      "extra_requests": [],
+      "losses": [],
+      "time_ci": [
+        16.345,
+        32.116
+      ],
+      "changed": 16,
+      "faster": 13,
+      "efficiency": {
+        "baseline": {
+          "task_count": 16,
+          "passed_tasks": 16,
+          "accuracy": 1.0,
+          "total_turns": 51,
+          "mean_turns": 3.188,
+          "prompt_tokens": 46767,
+          "completion_tokens": 1138,
+          "total_tokens": 47905,
+          "priced_tasks": 0,
+          "total_cost_usd": null,
+          "cached_prompt_tokens": 13492,
+          "uncached_prompt_tokens": 33275,
+          "prompt_cache_hit_rate": 0.288494,
+          "initial_prompt_tokens": 11338,
+          "initial_cached_prompt_tokens": 0,
+          "total_elapsed_seconds": 110.481659,
+          "total_tool_calls": 34
+        },
+        "candidate": {
+          "task_count": 16,
+          "passed_tasks": 16,
+          "accuracy": 1.0,
+          "total_turns": 32,
+          "mean_turns": 2.0,
+          "prompt_tokens": 22684,
+          "completion_tokens": 738,
+          "total_tokens": 23422,
+          "priced_tasks": 0,
+          "total_cost_usd": null,
+          "cached_prompt_tokens": 0,
+          "uncached_prompt_tokens": 22684,
+          "prompt_cache_hit_rate": 0.0,
+          "initial_prompt_tokens": 8644,
+          "initial_cached_prompt_tokens": 0,
+          "total_elapsed_seconds": 83.687043,
+          "total_tool_calls": 16
+        },
+        "comparison": {
+          "accuracy_maintained": true,
+          "turns_increased": false,
+          "tokens_increased": false,
+          "uncached_prompt_token_delta": -10591,
+          "prompt_delta_by_phase": {
+            "initial": {
+              "prompt_tokens": -2694,
+              "cached_prompt_tokens": 0,
+              "uncached_prompt_tokens": -2694
+            },
+            "followup": {
+              "prompt_tokens": -21389,
+              "cached_prompt_tokens": -13492,
+              "uncached_prompt_tokens": -7897
+            }
+          },
+          "elapsed_seconds_increased": false,
+          "tool_calls_increased": false,
+          "uncached_increases": {
+            "fewer_cache_reads": {
+              "task_count": 1,
+              "extra_tokens": 1026
+            }
+          },
+          "followups": {
+            "paired": {
+              "lost_read_positions": 1,
+              "gained_read_positions": 0,
+              "baseline_requests": 15,
+              "baseline_with_reads": 1,
+              "prompt_tokens": -1791,
+              "cached_prompt_tokens": -1408,
+              "uncached_prompt_tokens": -383,
+              "candidate_requests": 15,
+              "candidate_with_reads": 0
+            },
+            "extra": {
+              "baseline_requests": 15,
+              "baseline_with_reads": 7,
+              "prompt_tokens": -15493,
+              "cached_prompt_tokens": -9500,
+              "uncached_prompt_tokens": -5993,
+              "candidate_requests": 0,
+              "candidate_with_reads": 0
+            },
+            "multi_session": {
+              "baseline_requests": 4,
+              "baseline_with_reads": 2,
+              "prompt_tokens": -4105,
+              "cached_prompt_tokens": -2584,
+              "uncached_prompt_tokens": -1521,
+              "candidate_requests": 1,
+              "candidate_with_reads": 0
+            }
+          }
+        },
+        "flags": [],
+        "diagnostics": [
+          {
+            "code": "task_uncached_prompt_regression",
+            "task_count": 1,
+            "max_uncached_prompt_token_delta": 1026
+          },
+          {
+            "code": "task_latency_regression",
+            "task_count": 3,
+            "max_elapsed_seconds_delta": 2.439855
+          }
+        ],
+        "passed": true
+      },
+      "exact_losses": [],
+      "quality_and_tokens": true,
+      "timing_signal": true
+    }
+  },
+  "sensitivity": {
+    "time": {
+      "ci": [
+        16.721,
+        31.912
+      ],
+      "sign_flip": 0.0078125,
+      "leave_one_out": {
+        "pattern+labelled": 26.481,
+        "fields+bind": 24.177,
+        "one_token_ids+_valid_value": 23.436,
+        "_factor+lookup": 20.205,
+        "margins": 25.088,
+        "_number": 24.341,
+        "_parts": 24.711,
+        "_columns": 25.244
+      }
+    },
+    "tokens": {
+      "ci": [
+        45.085,
+        56.74
+      ],
+      "sign_flip": 0.0078125,
+      "leave_one_out": {
+        "pattern+labelled": 51.241,
+        "fields+bind": 51.97,
+        "one_token_ids+_valid_value": 50.652,
+        "_factor+lookup": 47.685,
+        "margins": 51.545,
+        "_number": 51.721,
+        "_parts": 52.354,
+        "_columns": 51.248
+      }
+    },
+    "draws": 100000,
+    "seed": 18127,
+    "pairs": {
+      "pattern+labelled/gpt-6.1-terra/2": -2.439855,
+      "pattern+labelled/gpt-6-luna/2": 3.883219,
+      "fields+bind/gpt-6.1-terra/2": 2.351356,
+      "fields+bind/gpt-6-luna/2": 1.612688,
+      "one_token_ids+_valid_value/gpt-6.1-terra/2": 3.180429,
+      "one_token_ids+_valid_value/gpt-6-luna/2": 0.918063,
+      "_factor+lookup/gpt-6.1-terra/2": 9.61177,
+      "_factor+lookup/gpt-6-luna/2": -0.884503,
+      "margins/gpt-6.1-terra/2": 2.22861,
+      "margins/gpt-6-luna/2": -0.460832,
+      "_number/gpt-6.1-terra/2": 1.237454,
+      "_number/gpt-6-luna/2": 1.284731,
+      "_parts/gpt-6.1-terra/2": 1.017808,
+      "_parts/gpt-6-luna/2": 1.193168,
+      "_columns/gpt-6.1-terra/2": 1.023455,
+      "_columns/gpt-6-luna/2": 1.037055
+    }
+  },
+  "outcomes": {
+    "exact": 30,
+    "other_green": 2
+  },
+  "sha256": "cb53bc911b15ea90ea181482ee89a6948c6c9b914a81cbda3e2bbfade70bd40c",
+  "rows": [
+    {
+      "model": "gpt-6.1-terra",
+      "task": "pattern+labelled",
+      "arm": "both",
+      "pos": 0,
+      "block": 2,
+      "task_id": "pattern+labelled",
+      "rep": 1,
+      "first_correct": true,
+      "first_exact": true,
+      "passed": true,
+      "exact": true,
+      "retried": false,
+      "attempts": 1,
+      "invalid": 0,
+      "bad_ack": 0,
+      "turns": 2,
+      "calls": 1,
+      "tool_calls": 1,
+      "dep_reads": 0,
+      "contexts": 1,
+      "prompt_tokens": 1883,
+      "cached_prompt_tokens": 0,
+      "completion_tokens": 43,
+      "session_prompts": [
+        [
+          [
+            569,
+            0
+          ],
+          [
+            1314,
+            0
+          ]
+        ]
+      ],
+      "tokens": 1926,
+      "cached": 0,
+      "uncached": 1883,
+      "output": 43,
+      "seconds": 8.915497,
+      "elapsed_seconds": 8.915497,
+      "public": 24,
+      "hidden": 64,
+      "edits": [
+        [
+          "pattern",
+          112,
+          "!=",
+          "=="
+        ],
+        [
+          "labelled",
+          33,
+          "==",
+          "!="
+        ]
+      ]
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "task": "pattern+labelled",
+      "arm": "rows",
+      "pos": 1,
+      "block": 2,
+      "task_id": "pattern+labelled",
+      "rep": 1,
+      "first_correct": true,
+      "first_exact": false,
+      "passed": true,
+      "exact": false,
+      "retried": false,
+      "attempts": 1,
+      "invalid": 0,
+      "bad_ack": 0,
+      "turns": 3,
+      "calls": 2,
+      "tool_calls": 2,
+      "dep_reads": 0,
+      "contexts": 1,
+      "prompt_tokens": 3824,
+      "cached_prompt_tokens": 1502,
+      "completion_tokens": 63,
+      "session_prompts": [
+        [
+          [
+            760,
+            0
+          ],
+          [
+            1505,
+            0
+          ],
+          [
+            1559,
+            1502
+          ]
+        ]
+      ],
+      "tokens": 3887,
+      "cached": 1502,
+      "uncached": 2322,
+      "output": 63,
+      "seconds": 6.475642,
+      "elapsed_seconds": 6.475642,
+      "public": 24,
+      "hidden": 64,
+      "edits": [
+        [
+          "pattern",
+          112,
+          "!=",
+          "=="
+        ],
+        [
+          "labelled",
+          33,
+          "==",
+          "<"
+        ]
+      ]
+    },
+    {
+      "model": "gpt-6-luna",
+      "task": "pattern+labelled",
+      "arm": "rows",
+      "pos": 0,
+      "block": 2,
+      "task_id": "pattern+labelled",
+      "rep": 1,
+      "first_correct": true,
+      "first_exact": false,
+      "passed": true,
+      "exact": false,
+      "retried": false,
+      "attempts": 1,
+      "invalid": 0,
+      "bad_ack": 0,
+      "turns": 3,
+      "calls": 2,
+      "tool_calls": 2,
+      "dep_reads": 0,
+      "contexts": 1,
+      "prompt_tokens": 3840,
+      "cached_prompt_tokens": 1503,
+      "completion_tokens": 81,
+      "session_prompts": [
+        [
+          [
+            760,
+            0
+          ],
+          [
+            1506,
+            0
+          ],
+          [
+            1574,
+            1503
+          ]
+        ]
+      ],
+      "tokens": 3921,
+      "cached": 1503,
+      "uncached": 2337,
+      "output": 81,
+      "seconds": 8.271448,
+      "elapsed_seconds": 8.271448,
+      "public": 24,
+      "hidden": 64,
+      "edits": [
+        [
+          "labelled",
+          33,
+          "==",
+          "<"
+        ],
+        [
+          "pattern",
+          112,
+          "!=",
+          "=="
+        ]
+      ]
+    },
+    {
+      "model": "gpt-6-luna",
+      "task": "pattern+labelled",
+      "arm": "both",
+      "pos": 1,
+      "block": 2,
+      "task_id": "pattern+labelled",
+      "rep": 1,
+      "first_correct": true,
+      "first_exact": true,
+      "passed": true,
+      "exact": true,
+      "retried": false,
+      "attempts": 1,
+      "invalid": 0,
+      "bad_ack": 0,
+      "turns": 2,
+      "calls": 1,
+      "tool_calls": 1,
+      "dep_reads": 0,
+      "contexts": 1,
+      "prompt_tokens": 1884,
+      "cached_prompt_tokens": 0,
+      "completion_tokens": 61,
+      "session_prompts": [
+        [
+          [
+            569,
+            0
+          ],
+          [
+            1315,
+            0
+          ]
+        ]
+      ],
+      "tokens": 1945,
+      "cached": 0,
+      "uncached": 1884,
+      "output": 61,
+      "seconds": 4.388229,
+      "elapsed_seconds": 4.388229,
+      "public": 24,
+      "hidden": 64,
+      "edits": [
+        [
+          "labelled",
+          33,
+          "==",
+          "!="
+        ],
+        [
+          "pattern",
+          112,
+          "!=",
+          "=="
+        ]
+      ]
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "task": "fields+bind",
+      "arm": "both",
+      "pos": 0,
+      "block": 2,
+      "task_id": "fields+bind",
+      "rep": 1,
+      "first_correct": true,
+      "first_exact": true,
+      "passed": true,
+      "exact": true,
+      "retried": false,
+      "attempts": 1,
+      "invalid": 0,
+      "bad_ack": 0,
+      "turns": 2,
+      "calls": 1,
+      "tool_calls": 1,
+      "dep_reads": 0,
+      "contexts": 1,
+      "prompt_tokens": 2153,
+      "cached_prompt_tokens": 0,
+      "completion_tokens": 43,
+      "session_prompts": [
+        [
+          [
+            775,
+            0
+          ],
+          [
+            1378,
+            0
+          ]
+        ]
+      ],
+      "tokens": 2196,
+      "cached": 0,
+      "uncached": 2153,
+      "output": 43,
+      "seconds": 4.298872,
+      "elapsed_seconds": 4.298872,
+      "public": 30,
+      "hidden": 80,
+      "edits": [
+        [
+          "fields",
+          55,
+          "any",
+          "all"
+        ],
+        [
+          "bind",
+          45,
+          ">",
+          ">="
+        ]
+      ]
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "task": "fields+bind",
+      "arm": "rows",
+      "pos": 1,
+      "block": 2,
+      "task_id": "fields+bind",
+      "rep": 1,
+      "first_correct": true,
+      "first_exact": true,
+      "passed": true,
+      "exact": true,
+      "retried": false,
+      "attempts": 1,
+      "invalid": 0,
+      "bad_ack": 0,
+      "turns": 3,
+      "calls": 2,
+      "tool_calls": 2,
+      "dep_reads": 0,
+      "contexts": 1,
+      "prompt_tokens": 4073,
+      "cached_prompt_tokens": 2946,
+      "completion_tokens": 62,
+      "session_prompts": [
+        [
+          [
+            938,
+            0
+          ],
+          [
+            1541,
+            1408
+          ],
+          [
+            1594,
+            1538
+          ]
+        ]
+      ],
+      "tokens": 4135,
+      "cached": 2946,
+      "uncached": 1127,
+      "output": 62,
+      "seconds": 6.650228,
+      "elapsed_seconds": 6.650228,
+      "public": 30,
+      "hidden": 80,
+      "edits": [
+        [
+          "fields",
+          55,
+          "any",
+          "all"
+        ],
+        [
+          "bind",
+          45,
+          ">",
+          ">="
+        ]
+      ]
+    },
+    {
+      "model": "gpt-6-luna",
+      "task": "fields+bind",
+      "arm": "rows",
+      "pos": 0,
+      "block": 2,
+      "task_id": "fields+bind",
+      "rep": 1,
+      "first_correct": true,
+      "first_exact": true,
+      "passed": true,
+      "exact": true,
+      "retried": false,
+      "attempts": 1,
+      "invalid": 0,
+      "bad_ack": 0,
+      "turns": 3,
+      "calls": 2,
+      "tool_calls": 2,
+      "dep_reads": 0,
+      "contexts": 1,
+      "prompt_tokens": 4093,
+      "cached_prompt_tokens": 1538,
+      "completion_tokens": 85,
+      "session_prompts": [
+        [
+          [
+            938,
+            0
+          ],
+          [
+            1541,
+            0
+          ],
+          [
+            1614,
+            1538
+          ]
+        ]
+      ],
+      "tokens": 4178,
+      "cached": 1538,
+      "uncached": 2555,
+      "output": 85,
+      "seconds": 9.399029,
+      "elapsed_seconds": 9.399029,
+      "public": 30,
+      "hidden": 80,
+      "edits": [
+        [
+          "fields",
+          55,
+          "any",
+          "all"
+        ],
+        [
+          "bind",
+          45,
+          ">",
+          ">="
+        ]
+      ]
+    },
+    {
+      "model": "gpt-6-luna",
+      "task": "fields+bind",
+      "arm": "both",
+      "pos": 1,
+      "block": 2,
+      "task_id": "fields+bind",
+      "rep": 1,
+      "first_correct": true,
+      "first_exact": true,
+      "passed": true,
+      "exact": true,
+      "retried": false,
+      "attempts": 1,
+      "invalid": 0,
+      "bad_ack": 0,
+      "turns": 2,
+      "calls": 1,
+      "tool_calls": 1,
+      "dep_reads": 0,
+      "contexts": 1,
+      "prompt_tokens": 2154,
+      "cached_prompt_tokens": 0,
+      "completion_tokens": 56,
+      "session_prompts": [
+        [
+          [
+            775,
+            0
+          ],
+          [
+            1379,
+            0
+          ]
+        ]
+      ],
+      "tokens": 2210,
+      "cached": 0,
+      "uncached": 2154,
+      "output": 56,
+      "seconds": 7.786341,
+      "elapsed_seconds": 7.786341,
+      "public": 30,
+      "hidden": 80,
+      "edits": [
+        [
+          "bind",
+          45,
+          ">",
+          ">="
+        ],
+        [
+          "fields",
+          55,
+          "any",
+          "all"
+        ]
+      ]
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "task": "one_token_ids+_valid_value",
+      "arm": "rows",
+      "pos": 0,
+      "block": 2,
+      "task_id": "one_token_ids+_valid_value",
+      "rep": 1,
+      "first_correct": true,
+      "first_exact": true,
+      "passed": true,
+      "exact": true,
+      "retried": false,
+      "attempts": 1,
+      "invalid": 0,
+      "bad_ack": 0,
+      "turns": 3,
+      "calls": 2,
+      "tool_calls": 2,
+      "dep_reads": 0,
+      "contexts": 1,
+      "prompt_tokens": 2970,
+      "cached_prompt_tokens": 1070,
+      "completion_tokens": 69,
+      "session_prompts": [
+        [
+          [
+            767,
+            0
+          ],
+          [
+            1073,
+            0
+          ],
+          [
+            1130,
+            1070
+          ]
+        ]
+      ],
+      "tokens": 3039,
+      "cached": 1070,
+      "uncached": 1900,
+      "output": 69,
+      "seconds": 7.09518,
+      "elapsed_seconds": 7.09518,
+      "public": 36,
+      "hidden": 96,
+      "edits": [
+        [
+          "one_token_ids",
+          28,
+          "any",
+          "all"
+        ],
+        [
+          "_valid_value",
+          16,
+          "!=",
+          "=="
+        ]
+      ]
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "task": "one_token_ids+_valid_value",
+      "arm": "both",
+      "pos": 1,
+      "block": 2,
+      "task_id": "one_token_ids+_valid_value",
+      "rep": 1,
+      "first_correct": true,
+      "first_exact": true,
+      "passed": true,
+      "exact": true,
+      "retried": false,
+      "attempts": 1,
+      "invalid": 0,
+      "bad_ack": 0,
+      "turns": 2,
+      "calls": 1,
+      "tool_calls": 1,
+      "dep_reads": 0,
+      "contexts": 1,
+      "prompt_tokens": 1342,
+      "cached_prompt_tokens": 0,
+      "completion_tokens": 48,
+      "session_prompts": [
+        [
+          [
+            518,
+            0
+          ],
+          [
+            824,
+            0
+          ]
+        ]
+      ],
+      "tokens": 1390,
+      "cached": 0,
+      "uncached": 1342,
+      "output": 48,
+      "seconds": 3.914751,
+      "elapsed_seconds": 3.914751,
+      "public": 36,
+      "hidden": 96,
+      "edits": [
+        [
+          "one_token_ids",
+          28,
+          "any",
+          "all"
+        ],
+        [
+          "_valid_value",
+          16,
+          "!=",
+          "=="
+        ]
+      ]
+    },
+    {
+      "model": "gpt-6-luna",
+      "task": "one_token_ids+_valid_value",
+      "arm": "both",
+      "pos": 0,
+      "block": 2,
+      "task_id": "one_token_ids+_valid_value",
+      "rep": 1,
+      "first_correct": true,
+      "first_exact": true,
+      "passed": true,
+      "exact": true,
+      "retried": false,
+      "attempts": 1,
+      "invalid": 0,
+      "bad_ack": 0,
+      "turns": 2,
+      "calls": 1,
+      "tool_calls": 1,
+      "dep_reads": 0,
+      "contexts": 1,
+      "prompt_tokens": 1342,
+      "cached_prompt_tokens": 0,
+      "completion_tokens": 64,
+      "session_prompts": [
+        [
+          [
+            518,
+            0
+          ],
+          [
+            824,
+            0
+          ]
+        ]
+      ],
+      "tokens": 1406,
+      "cached": 0,
+      "uncached": 1342,
+      "output": 64,
+      "seconds": 5.625272,
+      "elapsed_seconds": 5.625272,
+      "public": 36,
+      "hidden": 96,
+      "edits": [
+        [
+          "one_token_ids",
+          28,
+          "any",
+          "all"
+        ],
+        [
+          "_valid_value",
+          16,
+          "!=",
+          "=="
+        ]
+      ]
+    },
+    {
+      "model": "gpt-6-luna",
+      "task": "one_token_ids+_valid_value",
+      "arm": "rows",
+      "pos": 1,
+      "block": 2,
+      "task_id": "one_token_ids+_valid_value",
+      "rep": 1,
+      "first_correct": true,
+      "first_exact": true,
+      "passed": true,
+      "exact": true,
+      "retried": false,
+      "attempts": 1,
+      "invalid": 0,
+      "bad_ack": 0,
+      "turns": 3,
+      "calls": 2,
+      "tool_calls": 2,
+      "dep_reads": 0,
+      "contexts": 1,
+      "prompt_tokens": 2984,
+      "cached_prompt_tokens": 1071,
+      "completion_tokens": 85,
+      "session_prompts": [
+        [
+          [
+            767,
+            0
+          ],
+          [
+            1074,
+            0
+          ],
+          [
+            1143,
+            1071
+          ]
+        ]
+      ],
+      "tokens": 3069,
+      "cached": 1071,
+      "uncached": 1913,
+      "output": 85,
+      "seconds": 6.543335,
+      "elapsed_seconds": 6.543335,
+      "public": 36,
+      "hidden": 96,
+      "edits": [
+        [
+          "_valid_value",
+          16,
+          "!=",
+          "=="
+        ],
+        [
+          "one_token_ids",
+          28,
+          "any",
+          "all"
+        ]
+      ]
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "task": "_factor+lookup",
+      "arm": "rows",
+      "pos": 0,
+      "block": 2,
+      "task_id": "_factor+lookup",
+      "rep": 1,
+      "first_correct": false,
+      "first_exact": false,
+      "passed": true,
+      "exact": true,
+      "retried": true,
+      "attempts": 2,
+      "invalid": 1,
+      "bad_ack": 0,
+      "turns": 6,
+      "calls": 4,
+      "tool_calls": 4,
+      "dep_reads": 0,
+      "contexts": 2,
+      "prompt_tokens": 6885,
+      "cached_prompt_tokens": 2584,
+      "completion_tokens": 126,
+      "session_prompts": [
+        [
+          [
+            782,
+            0
+          ],
+          [
+            1281,
+            0
+          ],
+          [
+            1340,
+            1278
+          ]
+        ],
+        [
+          [
+            810,
+            0
+          ],
+          [
+            1309,
+            0
+          ],
+          [
+            1363,
+            1306
+          ]
+        ]
+      ],
+      "tokens": 7011,
+      "cached": 2584,
+      "uncached": 4301,
+      "output": 126,
+      "seconds": 14.349917,
+      "elapsed_seconds": 14.349917,
+      "public": 24,
+      "hidden": 80,
+      "edits": [
+        [
+          "_factor",
+          37,
+          "==",
+          "!="
+        ],
+        [
+          "lookup",
+          43,
+          "!=",
+          "=="
+        ]
+      ]
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "task": "_factor+lookup",
+      "arm": "both",
+      "pos": 1,
+      "block": 2,
+      "task_id": "_factor+lookup",
+      "rep": 1,
+      "first_correct": true,
+      "first_exact": true,
+      "passed": true,
+      "exact": true,
+      "retried": false,
+      "attempts": 1,
+      "invalid": 0,
+      "bad_ack": 0,
+      "turns": 2,
+      "calls": 1,
+      "tool_calls": 1,
+      "dep_reads": 0,
+      "contexts": 1,
+      "prompt_tokens": 1877,
+      "cached_prompt_tokens": 0,
+      "completion_tokens": 43,
+      "session_prompts": [
+        [
+          [
+            689,
+            0
+          ],
+          [
+            1188,
+            0
+          ]
+        ]
+      ],
+      "tokens": 1920,
+      "cached": 0,
+      "uncached": 1877,
+      "output": 43,
+      "seconds": 4.738147,
+      "elapsed_seconds": 4.738147,
+      "public": 24,
+      "hidden": 80,
+      "edits": [
+        [
+          "_factor",
+          37,
+          "==",
+          "!="
+        ],
+        [
+          "lookup",
+          43,
+          "!=",
+          "=="
+        ]
+      ]
+    },
+    {
+      "model": "gpt-6-luna",
+      "task": "_factor+lookup",
+      "arm": "both",
+      "pos": 0,
+      "block": 2,
+      "task_id": "_factor+lookup",
+      "rep": 1,
+      "first_correct": true,
+      "first_exact": true,
+      "passed": true,
+      "exact": true,
+      "retried": false,
+      "attempts": 1,
+      "invalid": 0,
+      "bad_ack": 0,
+      "turns": 2,
+      "calls": 1,
+      "tool_calls": 1,
+      "dep_reads": 0,
+      "contexts": 1,
+      "prompt_tokens": 1877,
+      "cached_prompt_tokens": 0,
+      "completion_tokens": 66,
+      "session_prompts": [
+        [
+          [
+            689,
+            0
+          ],
+          [
+            1188,
+            0
+          ]
+        ]
+      ],
+      "tokens": 1943,
+      "cached": 0,
+      "uncached": 1877,
+      "output": 66,
+      "seconds": 7.595256,
+      "elapsed_seconds": 7.595256,
+      "public": 24,
+      "hidden": 80,
+      "edits": [
+        [
+          "_factor",
+          37,
+          "==",
+          "!="
+        ],
+        [
+          "lookup",
+          43,
+          "!=",
+          "=="
+        ]
+      ]
+    },
+    {
+      "model": "gpt-6-luna",
+      "task": "_factor+lookup",
+      "arm": "rows",
+      "pos": 1,
+      "block": 2,
+      "task_id": "_factor+lookup",
+      "rep": 1,
+      "first_correct": true,
+      "first_exact": true,
+      "passed": true,
+      "exact": true,
+      "retried": false,
+      "attempts": 1,
+      "invalid": 0,
+      "bad_ack": 0,
+      "turns": 3,
+      "calls": 2,
+      "tool_calls": 2,
+      "dep_reads": 0,
+      "contexts": 1,
+      "prompt_tokens": 3419,
+      "cached_prompt_tokens": 1278,
+      "completion_tokens": 88,
+      "session_prompts": [
+        [
+          [
+            782,
+            0
+          ],
+          [
+            1281,
+            0
+          ],
+          [
+            1356,
+            1278
+          ]
+        ]
+      ],
+      "tokens": 3507,
+      "cached": 1278,
+      "uncached": 2141,
+      "output": 88,
+      "seconds": 6.710753,
+      "elapsed_seconds": 6.710753,
+      "public": 24,
+      "hidden": 80,
+      "edits": [
+        [
+          "_factor",
+          37,
+          "==",
+          "!="
+        ],
+        [
+          "lookup",
+          43,
+          "!=",
+          "=="
+        ]
+      ]
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "task": "margins",
+      "arm": "both",
+      "pos": 0,
+      "block": 2,
+      "task_id": "margins",
+      "rep": 1,
+      "first_correct": true,
+      "first_exact": true,
+      "passed": true,
+      "exact": true,
+      "retried": false,
+      "attempts": 1,
+      "invalid": 0,
+      "bad_ack": 0,
+      "turns": 2,
+      "calls": 1,
+      "tool_calls": 1,
+      "dep_reads": 0,
+      "contexts": 1,
+      "prompt_tokens": 1082,
+      "cached_prompt_tokens": 0,
+      "completion_tokens": 35,
+      "session_prompts": [
+        [
+          [
+            425,
+            0
+          ],
+          [
+            657,
+            0
+          ]
+        ]
+      ],
+      "tokens": 1117,
+      "cached": 0,
+      "uncached": 1082,
+      "output": 35,
+      "seconds": 3.78389,
+      "elapsed_seconds": 3.78389,
+      "public": 12,
+      "hidden": 32,
+      "edits": [
+        [
+          "margins",
+          23,
+          "min",
+          "max"
+        ]
+      ]
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "task": "margins",
+      "arm": "rows",
+      "pos": 1,
+      "block": 2,
+      "task_id": "margins",
+      "rep": 1,
+      "first_correct": true,
+      "first_exact": true,
+      "passed": true,
+      "exact": true,
+      "retried": false,
+      "attempts": 1,
+      "invalid": 0,
+      "bad_ack": 0,
+      "turns": 3,
+      "calls": 2,
+      "tool_calls": 2,
+      "dep_reads": 0,
+      "contexts": 1,
+      "prompt_tokens": 2036,
+      "cached_prompt_tokens": 0,
+      "completion_tokens": 54,
+      "session_prompts": [
+        [
+          [
+            509,
+            0
+          ],
+          [
+            741,
+            0
+          ],
+          [
+            786,
+            0
+          ]
+        ]
+      ],
+      "tokens": 2090,
+      "cached": 0,
+      "uncached": 2036,
+      "output": 54,
+      "seconds": 6.0125,
+      "elapsed_seconds": 6.0125,
+      "public": 12,
+      "hidden": 32,
+      "edits": [
+        [
+          "margins",
+          23,
+          "min",
+          "max"
+        ]
+      ]
+    },
+    {
+      "model": "gpt-6-luna",
+      "task": "margins",
+      "arm": "rows",
+      "pos": 0,
+      "block": 2,
+      "task_id": "margins",
+      "rep": 1,
+      "first_correct": true,
+      "first_exact": true,
+      "passed": true,
+      "exact": true,
+      "retried": false,
+      "attempts": 1,
+      "invalid": 0,
+      "bad_ack": 0,
+      "turns": 3,
+      "calls": 2,
+      "tool_calls": 2,
+      "dep_reads": 0,
+      "contexts": 1,
+      "prompt_tokens": 2047,
+      "cached_prompt_tokens": 0,
+      "completion_tokens": 68,
+      "session_prompts": [
+        [
+          [
+            509,
+            0
+          ],
+          [
+            741,
+            0
+          ],
+          [
+            797,
+            0
+          ]
+        ]
+      ],
+      "tokens": 2115,
+      "cached": 0,
+      "uncached": 2047,
+      "output": 68,
+      "seconds": 4.712587,
+      "elapsed_seconds": 4.712587,
+      "public": 12,
+      "hidden": 32,
+      "edits": [
+        [
+          "margins",
+          23,
+          "min",
+          "max"
+        ]
+      ]
+    },
+    {
+      "model": "gpt-6-luna",
+      "task": "margins",
+      "arm": "both",
+      "pos": 1,
+      "block": 2,
+      "task_id": "margins",
+      "rep": 1,
+      "first_correct": true,
+      "first_exact": true,
+      "passed": true,
+      "exact": true,
+      "retried": false,
+      "attempts": 1,
+      "invalid": 0,
+      "bad_ack": 0,
+      "turns": 2,
+      "calls": 1,
+      "tool_calls": 1,
+      "dep_reads": 0,
+      "contexts": 1,
+      "prompt_tokens": 1082,
+      "cached_prompt_tokens": 0,
+      "completion_tokens": 48,
+      "session_prompts": [
+        [
+          [
+            425,
+            0
+          ],
+          [
+            657,
+            0
+          ]
+        ]
+      ],
+      "tokens": 1130,
+      "cached": 0,
+      "uncached": 1082,
+      "output": 48,
+      "seconds": 5.173419,
+      "elapsed_seconds": 5.173419,
+      "public": 12,
+      "hidden": 32,
+      "edits": [
+        [
+          "margins",
+          23,
+          "min",
+          "max"
+        ]
+      ]
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "task": "_number",
+      "arm": "both",
+      "pos": 0,
+      "block": 2,
+      "task_id": "_number",
+      "rep": 1,
+      "first_correct": true,
+      "first_exact": true,
+      "passed": true,
+      "exact": true,
+      "retried": false,
+      "attempts": 1,
+      "invalid": 0,
+      "bad_ack": 0,
+      "turns": 2,
+      "calls": 1,
+      "tool_calls": 1,
+      "dep_reads": 0,
+      "contexts": 1,
+      "prompt_tokens": 833,
+      "cached_prompt_tokens": 0,
+      "completion_tokens": 33,
+      "session_prompts": [
+        [
+          [
+            370,
+            0
+          ],
+          [
+            463,
+            0
+          ]
+        ]
+      ],
+      "tokens": 866,
+      "cached": 0,
+      "uncached": 833,
+      "output": 33,
+      "seconds": 4.141152,
+      "elapsed_seconds": 4.141152,
+      "public": 18,
+      "hidden": 48,
+      "edits": [
+        [
+          "_number",
+          35,
+          "<",
+          "<="
+        ]
+      ]
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "task": "_number",
+      "arm": "rows",
+      "pos": 1,
+      "block": 2,
+      "task_id": "_number",
+      "rep": 1,
+      "first_correct": true,
+      "first_exact": true,
+      "passed": true,
+      "exact": true,
+      "retried": false,
+      "attempts": 1,
+      "invalid": 0,
+      "bad_ack": 0,
+      "turns": 3,
+      "calls": 2,
+      "tool_calls": 2,
+      "dep_reads": 0,
+      "contexts": 1,
+      "prompt_tokens": 1424,
+      "cached_prompt_tokens": 0,
+      "completion_tokens": 52,
+      "session_prompts": [
+        [
+          [
+            398,
+            0
+          ],
+          [
+            491,
+            0
+          ],
+          [
+            535,
+            0
+          ]
+        ]
+      ],
+      "tokens": 1476,
+      "cached": 0,
+      "uncached": 1424,
+      "output": 52,
+      "seconds": 5.378606,
+      "elapsed_seconds": 5.378606,
+      "public": 18,
+      "hidden": 48,
+      "edits": [
+        [
+          "_number",
+          35,
+          "<",
+          "<="
+        ]
+      ]
+    },
+    {
+      "model": "gpt-6-luna",
+      "task": "_number",
+      "arm": "rows",
+      "pos": 0,
+      "block": 2,
+      "task_id": "_number",
+      "rep": 1,
+      "first_correct": true,
+      "first_exact": true,
+      "passed": true,
+      "exact": true,
+      "retried": false,
+      "attempts": 1,
+      "invalid": 0,
+      "bad_ack": 0,
+      "turns": 3,
+      "calls": 2,
+      "tool_calls": 2,
+      "dep_reads": 0,
+      "contexts": 1,
+      "prompt_tokens": 1439,
+      "cached_prompt_tokens": 0,
+      "completion_tokens": 70,
+      "session_prompts": [
+        [
+          [
+            398,
+            0
+          ],
+          [
+            491,
+            0
+          ],
+          [
+            550,
+            0
+          ]
+        ]
+      ],
+      "tokens": 1509,
+      "cached": 0,
+      "uncached": 1439,
+      "output": 70,
+      "seconds": 5.385198,
+      "elapsed_seconds": 5.385198,
+      "public": 18,
+      "hidden": 48,
+      "edits": [
+        [
+          "_number",
+          35,
+          "<",
+          "<="
+        ]
+      ]
+    },
+    {
+      "model": "gpt-6-luna",
+      "task": "_number",
+      "arm": "both",
+      "pos": 1,
+      "block": 2,
+      "task_id": "_number",
+      "rep": 1,
+      "first_correct": true,
+      "first_exact": true,
+      "passed": true,
+      "exact": true,
+      "retried": false,
+      "attempts": 1,
+      "invalid": 0,
+      "bad_ack": 0,
+      "turns": 2,
+      "calls": 1,
+      "tool_calls": 1,
+      "dep_reads": 0,
+      "contexts": 1,
+      "prompt_tokens": 833,
+      "cached_prompt_tokens": 0,
+      "completion_tokens": 36,
+      "session_prompts": [
+        [
+          [
+            370,
+            0
+          ],
+          [
+            463,
+            0
+          ]
+        ]
+      ],
+      "tokens": 869,
+      "cached": 0,
+      "uncached": 833,
+      "output": 36,
+      "seconds": 4.100467,
+      "elapsed_seconds": 4.100467,
+      "public": 18,
+      "hidden": 48,
+      "edits": [
+        [
+          "_number",
+          35,
+          "<",
+          "<="
+        ]
+      ]
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "task": "_parts",
+      "arm": "rows",
+      "pos": 0,
+      "block": 2,
+      "task_id": "_parts",
+      "rep": 1,
+      "first_correct": true,
+      "first_exact": true,
+      "passed": true,
+      "exact": true,
+      "retried": false,
+      "attempts": 1,
+      "invalid": 0,
+      "bad_ack": 0,
+      "turns": 3,
+      "calls": 2,
+      "tool_calls": 2,
+      "dep_reads": 0,
+      "contexts": 1,
+      "prompt_tokens": 1970,
+      "cached_prompt_tokens": 0,
+      "completion_tokens": 52,
+      "session_prompts": [
+        [
+          [
+            566,
+            0
+          ],
+          [
+            680,
+            0
+          ],
+          [
+            724,
+            0
+          ]
+        ]
+      ],
+      "tokens": 2022,
+      "cached": 0,
+      "uncached": 1970,
+      "output": 52,
+      "seconds": 5.109627,
+      "elapsed_seconds": 5.109627,
+      "public": 18,
+      "hidden": 48,
+      "edits": [
+        [
+          "_parts",
+          16,
+          "all",
+          "any"
+        ]
+      ]
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "task": "_parts",
+      "arm": "both",
+      "pos": 1,
+      "block": 2,
+      "task_id": "_parts",
+      "rep": 1,
+      "first_correct": true,
+      "first_exact": true,
+      "passed": true,
+      "exact": true,
+      "retried": false,
+      "attempts": 1,
+      "invalid": 0,
+      "bad_ack": 0,
+      "turns": 2,
+      "calls": 1,
+      "tool_calls": 1,
+      "dep_reads": 0,
+      "contexts": 1,
+      "prompt_tokens": 1226,
+      "cached_prompt_tokens": 0,
+      "completion_tokens": 32,
+      "session_prompts": [
+        [
+          [
+            556,
+            0
+          ],
+          [
+            670,
+            0
+          ]
+        ]
+      ],
+      "tokens": 1258,
+      "cached": 0,
+      "uncached": 1226,
+      "output": 32,
+      "seconds": 4.091819,
+      "elapsed_seconds": 4.091819,
+      "public": 18,
+      "hidden": 48,
+      "edits": [
+        [
+          "_parts",
+          16,
+          "all",
+          "any"
+        ]
+      ]
+    },
+    {
+      "model": "gpt-6-luna",
+      "task": "_parts",
+      "arm": "both",
+      "pos": 0,
+      "block": 2,
+      "task_id": "_parts",
+      "rep": 1,
+      "first_correct": true,
+      "first_exact": true,
+      "passed": true,
+      "exact": true,
+      "retried": false,
+      "attempts": 1,
+      "invalid": 0,
+      "bad_ack": 0,
+      "turns": 2,
+      "calls": 1,
+      "tool_calls": 1,
+      "dep_reads": 0,
+      "contexts": 1,
+      "prompt_tokens": 1226,
+      "cached_prompt_tokens": 0,
+      "completion_tokens": 53,
+      "session_prompts": [
+        [
+          [
+            556,
+            0
+          ],
+          [
+            670,
+            0
+          ]
+        ]
+      ],
+      "tokens": 1279,
+      "cached": 0,
+      "uncached": 1226,
+      "output": 53,
+      "seconds": 4.694187,
+      "elapsed_seconds": 4.694187,
+      "public": 18,
+      "hidden": 48,
+      "edits": [
+        [
+          "_parts",
+          16,
+          "all",
+          "any"
+        ]
+      ]
+    },
+    {
+      "model": "gpt-6-luna",
+      "task": "_parts",
+      "arm": "rows",
+      "pos": 1,
+      "block": 2,
+      "task_id": "_parts",
+      "rep": 1,
+      "first_correct": true,
+      "first_exact": true,
+      "passed": true,
+      "exact": true,
+      "retried": false,
+      "attempts": 1,
+      "invalid": 0,
+      "bad_ack": 0,
+      "turns": 3,
+      "calls": 2,
+      "tool_calls": 2,
+      "dep_reads": 0,
+      "contexts": 1,
+      "prompt_tokens": 1982,
+      "cached_prompt_tokens": 0,
+      "completion_tokens": 67,
+      "session_prompts": [
+        [
+          [
+            566,
+            0
+          ],
+          [
+            680,
+            0
+          ],
+          [
+            736,
+            0
+          ]
+        ]
+      ],
+      "tokens": 2049,
+      "cached": 0,
+      "uncached": 1982,
+      "output": 67,
+      "seconds": 5.887355,
+      "elapsed_seconds": 5.887355,
+      "public": 18,
+      "hidden": 48,
+      "edits": [
+        [
+          "_parts",
+          16,
+          "all",
+          "any"
+        ]
+      ]
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "task": "_columns",
+      "arm": "rows",
+      "pos": 0,
+      "block": 2,
+      "task_id": "_columns",
+      "rep": 1,
+      "first_correct": true,
+      "first_exact": true,
+      "passed": true,
+      "exact": true,
+      "retried": false,
+      "attempts": 1,
+      "invalid": 0,
+      "bad_ack": 0,
+      "turns": 3,
+      "calls": 2,
+      "tool_calls": 2,
+      "dep_reads": 0,
+      "contexts": 1,
+      "prompt_tokens": 1886,
+      "cached_prompt_tokens": 0,
+      "completion_tokens": 52,
+      "session_prompts": [
+        [
+          [
+            544,
+            0
+          ],
+          [
+            649,
+            0
+          ],
+          [
+            693,
+            0
+          ]
+        ]
+      ],
+      "tokens": 1938,
+      "cached": 0,
+      "uncached": 1886,
+      "output": 52,
+      "seconds": 5.434592,
+      "elapsed_seconds": 5.434592,
+      "public": 12,
+      "hidden": 32,
+      "edits": [
+        [
+          "_columns",
+          25,
+          "==",
+          "!="
+        ]
+      ]
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "task": "_columns",
+      "arm": "both",
+      "pos": 1,
+      "block": 2,
+      "task_id": "_columns",
+      "rep": 1,
+      "first_correct": true,
+      "first_exact": true,
+      "passed": true,
+      "exact": true,
+      "retried": false,
+      "attempts": 1,
+      "invalid": 0,
+      "bad_ack": 0,
+      "turns": 2,
+      "calls": 1,
+      "tool_calls": 1,
+      "dep_reads": 0,
+      "contexts": 1,
+      "prompt_tokens": 945,
+      "cached_prompt_tokens": 0,
+      "completion_tokens": 32,
+      "session_prompts": [
+        [
+          [
+            420,
+            0
+          ],
+          [
+            525,
+            0
+          ]
+        ]
+      ],
+      "tokens": 977,
+      "cached": 0,
+      "uncached": 945,
+      "output": 32,
+      "seconds": 4.411137,
+      "elapsed_seconds": 4.411137,
+      "public": 12,
+      "hidden": 32,
+      "edits": [
+        [
+          "_columns",
+          25,
+          "==",
+          "!="
+        ]
+      ]
+    },
+    {
+      "model": "gpt-6-luna",
+      "task": "_columns",
+      "arm": "both",
+      "pos": 0,
+      "block": 2,
+      "task_id": "_columns",
+      "rep": 1,
+      "first_correct": true,
+      "first_exact": true,
+      "passed": true,
+      "exact": true,
+      "retried": false,
+      "attempts": 1,
+      "invalid": 0,
+      "bad_ack": 0,
+      "turns": 2,
+      "calls": 1,
+      "tool_calls": 1,
+      "dep_reads": 0,
+      "contexts": 1,
+      "prompt_tokens": 945,
+      "cached_prompt_tokens": 0,
+      "completion_tokens": 45,
+      "session_prompts": [
+        [
+          [
+            420,
+            0
+          ],
+          [
+            525,
+            0
+          ]
+        ]
+      ],
+      "tokens": 990,
+      "cached": 0,
+      "uncached": 945,
+      "output": 45,
+      "seconds": 6.028607,
+      "elapsed_seconds": 6.028607,
+      "public": 12,
+      "hidden": 32,
+      "edits": [
+        [
+          "_columns",
+          25,
+          "==",
+          "!="
+        ]
+      ]
+    },
+    {
+      "model": "gpt-6-luna",
+      "task": "_columns",
+      "arm": "rows",
+      "pos": 1,
+      "block": 2,
+      "task_id": "_columns",
+      "rep": 1,
+      "first_correct": true,
+      "first_exact": true,
+      "passed": true,
+      "exact": true,
+      "retried": false,
+      "attempts": 1,
+      "invalid": 0,
+      "bad_ack": 0,
+      "turns": 3,
+      "calls": 2,
+      "tool_calls": 2,
+      "dep_reads": 0,
+      "contexts": 1,
+      "prompt_tokens": 1895,
+      "cached_prompt_tokens": 0,
+      "completion_tokens": 64,
+      "session_prompts": [
+        [
+          [
+            544,
+            0
+          ],
+          [
+            649,
+            0
+          ],
+          [
+            702,
+            0
+          ]
+        ]
+      ],
+      "tokens": 1959,
+      "cached": 0,
+      "uncached": 1895,
+      "output": 64,
+      "seconds": 7.065662,
+      "elapsed_seconds": 7.065662,
+      "public": 12,
+      "hidden": 32,
+      "edits": [
+        [
+          "_columns",
+          25,
+          "==",
+          "!="
+        ]
+      ]
+    }
+  ]
+}
