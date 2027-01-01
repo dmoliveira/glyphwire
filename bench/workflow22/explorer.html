@@ -34,7 +34,15 @@ select{display:block;font:16px system-ui;width:100%;margin-top:6px}label{flex:1;
 <small>02 &nbsp; / &nbsp; Individual outcomes</small><h2>Which jobs changed?</h2>
 <p>Each cell shows passes and total tokens. Select a cell to inspect the actual calls and their test results. With both models selected, the inspector shows both answers.</p>
 <section><div class="grid" id="grid"></div><div id="detail"></div></section>
-<small>03 &nbsp; / &nbsp; Limits</small><h2>How to read this experiment</h2>
+<small>03 &nbsp; / &nbsp; Separate experiment</small>
+<h2>What if the host already knows the file?</h2>
+<p>We sent the same trimmed module with both examples in the first request. This removes the source tool call. The comparison below uses only the first attempt in each workflow. The inline calls ran later. Time covers the model session through its reply and excludes the checker.</p>
+<section><label>Compare first attempts<select id="pref"><option value="">All eight defects, both models</option></select></label>
+<div id="direct"></div><p id="directNote" class="chartnote"></p><div id="inlineDetail"></div></section>
+<small>04 &nbsp; / &nbsp; Independent audit</small><h2>Would the project tests catch it?</h2>
+<p>We ran one upstream test file per module, first on the original, then with each regression. Select a defect to see the names of the tests that failed. Some incorrect versions still passed every test in the selected file.</p>
+<section id="checks"></section>
+<small>05 &nbsp; / &nbsp; Limits</small><h2>How to read this experiment</h2>
 <p id="bounds"></p><p>These controlled, single-line regressions start with a known module. The checker uses ten inputs per bug, including six withheld from the model. It compares return representations and exception classes. The benchmark excludes full upstream suites, repository search, one-time setup and independent grading. A busy host adds timing noise.</p>
 <footer><a href="https://github.com/dmoliveira/glyphwire/tree/research/checked-workflow/results/workflow22">Report, sources and reproduction instructions</a></footer></main>
 <script>__D3__</script>
@@ -70,5 +78,24 @@ function draw(){
 const cmp=data.comparisons.full_combined;
 el("top").textContent="Combined used "+num(data.totals.combined.tokens)+" tokens and passed "+data.totals.combined.passed+"/16 jobs. Full source used "+num(data.totals.full.tokens)+" tokens and passed "+data.totals.full.passed+"/16.";
 el("bounds").textContent="Resampling four whole projects gave a 95% interval of "+cmp.ci.tokens.map(num).join("% to ")+"% for token savings and "+cmp.ci.elapsed_seconds.map(num).join("% to ")+"% for time savings with Combined versus Full. Four projects give limited precision.";
+const pref=el("pref");
+for(const r of data.prefetch.filter(r=>r.arm==="tool"))pref.add(new Option(r.key+" · "+r.model,r.job));
+function direct(){
+ const rs=data.prefetch.filter(r=>!pref.value||r.job===Number(pref.value));
+ const parts=["tool","inline"].map(k=>rs.filter(r=>r.arm===k)),[a,b]=parts;
+ const panel=el("direct");panel.replaceChildren();
+ const largest=Math.max(...parts.map(g=>sum(g,"tokens")));
+ parts.forEach((g,i)=>{
+ const row=node("div","","bar"),track=node("div","","track"),v=sum(g,"tokens"),fill=node("i","");
+ fill.style.background=i?"#008268":"#526a76";fill.style.width=v/largest*100+"%";track.append(fill);
+ row.append(node("b",i?"Inline":"Tool"),track,node("strong",num(v)),node("span",score(g)));panel.append(row)});
+ el("directNote").textContent="Inline token use was "+delta(sum(a,"tokens"),sum(b,"tokens"))+". Turns went from "+sum(a,"turns")+" to "+sum(b,"turns")+". Total session time went from "+num(sum(a,"elapsed_seconds"))+" to "+num(sum(b,"elapsed_seconds"))+" seconds.";
+ const reply=el("inlineDetail");reply.replaceChildren();
+ if(pref.value)reply.append(node("h3","Tool reply"),node("pre",data.trace[pref.value][0].reply,"reply"),node("h3","Inline reply"),node("pre",data.inline[pref.value],"reply"))
+}
+for(const k of Object.keys(data.tasks)){
+ const report=data.upstream["seed/"+k],d=node("details",""),title=node("summary",k+" · "+report.failed.length+" of "+report.n+" failed");
+ d.append(title,node("p",data.tasks[k]),node("pre",report.failed.join("\n")||"No failures in the selected file."));el("checks").append(d)}
+pref.onchange=direct;direct();
 el("metric").onchange=draw;el("model").onchange=draw;draw()
 </script></html>

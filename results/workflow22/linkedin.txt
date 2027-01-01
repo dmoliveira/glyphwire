@@ -1,0 +1,17 @@
+What should a coding agent see when it opens a file?
+
+I tested GPT-6 Luna and GPT-6.1 Terra on eight regressions planted in real modules from four Python projects. Each agent had to request the module through a tool, then send a patch. The host ran the edited code in isolation.
+
+Full kept every line. Trim hid comments, blank lines and docstrings while retaining line numbers. Combined also included a second example and more precise guidance on retry.
+
+Full   31,767 tokens · 16/16 passed
+Trim   20,978 tokens · 16/16 passed
+Combined   21,909 tokens · 16/16 passed
+
+Combined used 31.0% fewer tokens than full source. It finished faster on 9 of 16 matched jobs.
+
+The module was already known and the host was busy. The results cover a small, controlled task. You can inspect each reply, test result and token count in the dashboard.
+
+https://github.com/dmoliveira/glyphwire/tree/research/checked-workflow/results/workflow22
+
+#CodingAgents #LLMEvaluation #OpenSource

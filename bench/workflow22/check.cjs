@@ -50,6 +50,13 @@ async function run(){
         by("detail").querySelectorAll("details").forEach(d=>d.open=true);layout()
       }
     }
+    check(by("pref").options.length===17,"prefetch count");
+    for(let q=0;q<17;q++){
+      set("pref",q);layout();
+      if(q)check(by("inlineDetail").querySelectorAll(".reply").length===2,"inline replies")
+    }
+    check(by("checks").children.length===8,"upstream results");
+    by("checks").querySelectorAll("details").forEach(e=>e.open=true);layout();
     return n
    },{rows,original});
    if(errors.length)throw Error(errors.join(" "));

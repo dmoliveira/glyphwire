@@ -42,6 +42,9 @@ def explorer(d):
         )
         prev = r
     data = d | dict(trace=trace, tasks={k: c[4] for k, c in CASES.items()})
+    data["prefetch"] = read("inline")["rows"]
+    data["inline"] = {r["job"]: r["reply"] for r in records(OUT / "inline.jsonl")}
+    data["upstream"] = read("upstream-summary")
     html = Path(__file__).with_name("explorer.html").read_text()
     return html.replace("__D3__", Path("bench/vendor/d3.min.js").read_text()).replace(
         "__DATA__", json.dumps(data, separators=(",", ":")).replace("<", r"\u003c")
