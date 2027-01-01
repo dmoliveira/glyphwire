@@ -13,7 +13,15 @@ Glyphwire helps coding agents use fewer tokens on **checked, read-only tasks**. 
 
 **[Explore the new study](https://dmoliveira.github.io/glyphwire/accuracy/)** · [Install for your agent](https://dmoliveira.github.io/glyphwire/install/) · [12 slides](docs/accuracy/glyphwire-accuracy.pdf) · [Share chart](docs/accuracy/job-ids.png) · [LinkedIn draft](docs/accuracy/linkedin.txt) · [Reproduce](docs/accuracy/reproduce.md) · [Release notes](CHANGELOG.md)
 
-## 🧪 Research branch · What must a short prompt keep?
+## 🧪 Research branch · Should the agent repeat the patch?
+
+[**Study 26**](results/receipt26/) · [Offline explorer and evidence](https://github.com/dmoliveira/glyphwire/raw/c9471a44bea1fca1fa6922662c1a429236c3f43f/results/receipt26/glyphwire-26.zip) · [Share card](results/receipt26/card.png) · [All 26 studies](results/receipt26/glyphwire-studies.pdf)
+
+**Replying `OK` cut output by 13.2% but increased total tokens by 0.8%.** Across 12 historical Python bugs and two models, the short prompt that repeated the tested patch passed all 24 jobs.
+
+In a later run, testing after delivery saved 37.5% of total tokens against that short prompt, or 18.9% excluding cache reads. It lost one repair. Timing conditions differed, and the workflow remains experimental.
+
+### Earlier study · What must a short prompt keep?
 
 [**Study 25**](results/options25/) · [Interactive explorer and evidence](https://github.com/dmoliveira/glyphwire/raw/973a69b0c9e60243d0b1690c7e6d7488281a3516/results/options25/glyphwire-25.zip) · [Share card](results/options25/card.png) · [All 25 studies](results/options25/glyphwire-studies.pdf)
 
