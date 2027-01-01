@@ -1,5 +1,6 @@
 """Three matched output formats. No tool calls or repairs of malformed JSON."""
 
+import re
 import sys
 from itertools import permutations
 from pathlib import Path
@@ -63,10 +64,31 @@ def rows(root, m):
     )
 
 
-def live(root, m):
+COMPACT = r"""Return only JSON like {"e":["A12|    return a","B42|    return b"]}. Each string replaces one visible body line. File ID, original line number, |, exact replacement including indentation. Use \n for new lines. Empty text deletes. Keep signatures."""
+
+
+def compact_jobs(m):
+    spec = dict(
+        type="object",
+        properties=dict(e=dict(type="array", items=dict(type="string"))),
+        required=["e"],
+        additionalProperties=False,
+    )
+    for meta, prompt, system, _, _ in reversed(list(jobs(m))):
+        if meta["arm"] == "schema":
+            yield (
+                meta | dict(arm="compact", binding=identity(dump([system, COMPACT, prompt, spec]))),
+                prompt,
+                system,
+                COMPACT,
+                spec,
+            )
+
+
+def live(root, m, schedule=jobs):
     done = rows(root, m)
     with connected() as c:
-        for i, (meta, prompt, system, dev, spec) in enumerate(jobs(m)):
+        for i, (meta, prompt, system, dev, spec) in enumerate(schedule(m)):
             if i < len(done):
                 require(meta.items() <= done[i].items(), "prefix")
                 continue
@@ -83,7 +105,16 @@ def live(root, m):
 def edits(raw, arm, ids):
     data = load(raw)
     result = {}
-    if arm == "array":
+    if arm == "compact":
+        require(
+            isinstance(data, dict) and set(data) == {"e"} and isinstance(data["e"], list), "shape"
+        )
+        for line in data["e"]:
+            require(isinstance(line, str), "shape")
+            head, sep, text = line.partition("|")
+            require(sep and re.fullmatch(r"[ABC][1-9][0-9]{0,6}", head) and head[0] in ids, "shape")
+            result.setdefault(head[0], []).append([int(head[1:]), text])
+    elif arm == "array":
         require(isinstance(data, list) and len(data) == 2, "shape")
         for item in data:
             require(isinstance(item, list) and len(item) == 2, "shape")
@@ -140,4 +171,4 @@ def parse(r):
 
 
 if __name__ == "__main__":
-    live(Path(sys.argv[1]), int(sys.argv[2]))
+    live(Path(sys.argv[1]), int(sys.argv[2]), compact_jobs if "--compact" in sys.argv else jobs)
