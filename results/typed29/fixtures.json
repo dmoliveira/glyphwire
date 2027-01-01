@@ -1,0 +1,182 @@
+{
+  "nth": {
+    "repo": "dash",
+    "pin": "intersection",
+    "file": "pydash/arrays.py",
+    "function": "nth",
+    "start": 1225,
+    "source": "def nth(array: t.Iterable[T], pos: int = 0) -> t.Union[T, None]:\n    \"\"\"\n    Gets the element at index n of array.\n\n    Args:\n        array: List passed in by the user.\n        pos: Index of element to return.\n\n    Returns:\n        Returns the element at :attr:`pos`.\n\n    Example:\n\n        >>> nth([1, 2, 3], 0)\n        1\n        >>> nth([3, 4, 5, 6], 2)\n        5\n        >>> nth([11, 22, 33], -1)\n        33\n        >>> nth([11, 22, 33])\n        11\n        >>> nth(iter([11, 22, 33]), 1)\n        22\n\n    .. versionadded:: 4.0.0\n\n    .. versionchanged:: VERSION\n        Support iterables that are not sequences, such as generators and sets.\n        For a nonnegative index, iteration stops once the requested element is found.\n    \"\"\"\n    # pyd.get indexes by position, which needs a sequence. A mapping is left\n    # alone because it is indexed by key rather than position, and realizing\n    # one would look up its keys instead.\n    if not isinstance(array, (Sequence, Mapping)):\n        if isinstance(pos, int) and pos >= 0:\n            return next((value for index, value in enumerate(array) if index == pos), None)\n        array = list(array)\n    return pyd.get(array, pos)",
+    "target": 1259,
+    "hint": "the integer position test paired with a nonnegative comparison"
+  },
+  "iterator": {
+    "repo": "dash",
+    "pin": "intersection",
+    "file": "pydash/helpers.py",
+    "function": "iterator",
+    "start": 162,
+    "source": "def iterator(obj):\n    \"\"\"Return iterative based on object type.\"\"\"\n    if isinstance(obj, Mapping):\n        return obj.items()\n    elif callable(getattr(obj, \"iteritems\", None)):\n        return obj.iteritems()\n    elif callable(getattr(obj, \"items\", None)):\n        return iter(obj.items())\n    elif isinstance(obj, Iterable):\n        return enumerate(obj)\n    else:\n        return getattr(obj, \"__dict__\", {}).items()",
+    "target": 170,
+    "hint": "the iterable fallback after the mapping branch"
+  },
+  "last_index_of": {
+    "repo": "dash",
+    "pin": "intersection",
+    "file": "pydash/arrays.py",
+    "function": "last_index_of",
+    "start": 1114,
+    "source": "def last_index_of(\n    array: t.Sequence[t.Any], value: t.Any, from_index: t.Union[int, None] = None\n) -> int:\n    \"\"\"\n    Gets the index at which the last occurrence of value is found.\n\n    Args:\n        array: List to search.\n        value: Value to search for.\n        from_index: Index to search from.\n\n    Returns:\n        Index of found item or ``-1`` if not found.\n\n    Example:\n\n        >>> last_index_of([1, 2, 2, 4], 2)\n        2\n        >>> last_index_of([1, 2, 2, 4], 2, from_index=1)\n        1\n\n    .. versionadded:: 1.0.0\n    \"\"\"\n    if isinstance(array, range):\n        # Range indexing supports lengths larger than sys.maxsize.\n        array_len = array.index(array[-1]) + 1 if array else 0\n    else:\n        array_len = len(array)\n    index = array_len\n\n    try:\n        # safe as we are catching any type errors\n        from_index = int(from_index)  # type: ignore\n    except (TypeError, ValueError):\n        pass\n    else:\n        # Set starting index base on from_index offset.\n        index = max(0, index + from_index) if from_index < 0 else min(from_index, index - 1)\n\n    if isinstance(array, range) and type(value) in (int, bool):\n        # Other objects may compare equal to several integers, so retain\n        # reverse traversal for their equality semantics.\n        found = index_of(array, value)\n        return found if found <= index else -1\n\n    while index >= 0:\n        if index < array_len and array[index] == value:\n            return index\n        index -= 1\n    return -1",
+    "target": 1153,
+    "hint": "the range check paired with a restriction on the value type"
+  },
+  "compare": {
+    "repo": "semver",
+    "pin": "slice",
+    "file": "semver/version.py",
+    "function": "compare",
+    "start": 543,
+    "source": "def compare(self, other: Comparable) -> int:\n    \"\"\"\n    Compare self with other.\n\n    :param other: the second version\n    :return: The return value is negative if ver1 < ver2,\n         zero if ver1 == ver2 and strictly positive if ver1 > ver2\n\n    >>> Version.parse(\"1.0.0\").compare(\"2.0.0\")\n    -1\n    >>> Version.parse(\"2.0.0\").compare(\"1.0.0\")\n    1\n    >>> Version.parse(\"2.0.0\").compare(\"2.0.0\")\n    0\n    \"\"\"\n    cls = type(self)\n    if isinstance(other, String.__args__):  # type: ignore\n        other = cls.parse(other)\n    elif isinstance(other, dict):\n        other = cls(**other)\n    elif isinstance(other, (tuple, list)):\n        other = cls(*other)\n    elif not isinstance(other, cls):\n        raise TypeError(\n            f\"Expected str, bytes, dict, tuple, list, or {cls.__name__} instance, \"\n            f\"but got {type(other)}\"\n        )\n\n    v1 = self.to_tuple()[:3]\n    v2 = other.to_tuple()[:3]\n    x = _cmp(v1, v2)\n    if x:\n        return x\n\n    rc1, rc2 = self.prerelease, other.prerelease\n    if rc1 == rc2:\n        return 0\n    if not rc1:\n        return 1 if rc2 else 0\n    elif not rc2:\n        return -1\n\n    return self._nat_cmp(rc1, rc2)",
+    "target": 563,
+    "hint": "the check accepting a tuple or list"
+  },
+  "unwrap": {
+    "repo": "dash",
+    "pin": "intersection",
+    "file": "pydash/chaining/chaining.py",
+    "function": "unwrap",
+    "start": 129,
+    "source": "def unwrap(self, value=UNSET):\n    \"\"\"\n    Execute :meth:`method` with :attr:`_value`, :attr:`args`, and :attr:`kwargs`.\n\n    If :attr:`_value` is an instance of :class:`ChainWrapper`, then unwrap it before calling\n    :attr:`method`.\n    \"\"\"\n    wrappers = []\n    seen = set()\n    wrapper = self\n    while True:\n        if id(wrapper) in seen:\n            raise RecursionError(\"Cycle in chain wrappers\")\n        seen.add(id(wrapper))\n        # Keep evaluation independent of the saved wrappers and late-bound values.\n        wrapper = wrapper._generate()\n        parent = wrapper._value\n        nested = isinstance(parent, ChainWrapper)\n        wrappers.append((wrapper, nested))\n        if not nested:\n            result = parent\n            if not isinstance(value, ChainWrapper) and value is not UNSET:\n                wrapper._value = value\n            break\n        unwrap = parent.unwrap\n        if (\n            not isinstance(unwrap, MethodType)\n            or unwrap.__func__ is not ChainWrapper._unwrap\n            or unwrap.__self__ is not parent\n        ):\n            # Honor subclass, instance and descriptor overrides without rebinding them.\n            result = unwrap(value)\n            break\n        wrapper = parent\n\n    for wrapper, nested in reversed(wrappers):\n        if nested:\n            wrapper._value = result\n        argument = value if wrapper._value is UNSET else wrapper._value\n        result = wrapper.method(argument, *wrapper.args, **wrapper.kwargs)\n    return result",
+    "target": 146,
+    "hint": "the wrapper test used to assign nested"
+  },
+  "_factory": {
+    "repo": "seq",
+    "pin": "stride",
+    "file": "funcy/colls.py",
+    "function": "_factory",
+    "start": 32,
+    "source": "def _factory(coll, mapper=None):\n    coll_type = type(coll)\n    # Hack for defaultdicts overridden constructor\n    if isinstance(coll, defaultdict):\n        item_factory = compose(mapper, coll.default_factory) if mapper and coll.default_factory \\\n                       else coll.default_factory\n        return partial(defaultdict, item_factory)\n    elif isinstance(coll, Iterator):\n        return iter\n    elif isinstance(coll, (bytes, str)):\n        return coll_type().join\n    elif coll_type in FACTORY_REPLACE:\n        return FACTORY_REPLACE[coll_type]\n    else:\n        return coll_type",
+    "target": 39,
+    "hint": "the iterator branch, excluding the bytes and text branch"
+  },
+  "_equals": {
+    "repo": "case",
+    "pin": "sigma",
+    "file": "python_utils/containers.py",
+    "function": "_equals",
+    "start": 2787,
+    "source": "def _equals(self, other: object) -> typing.Any:\n    \"\"\"\n    Compares the items as a read returns them, see `__eq__`.\n\n    Args:\n        other (object): The mapping to compare with.\n\n    Returns:\n        typing.Any: True if both hold the same keys and values, False\n            if not, and NotImplemented when `other` is not a mapping.\n    \"\"\"\n    if not isinstance(other, collections.abc.Mapping):\n        return NotImplemented\n\n    mine: dict[KT, VT] = self._comparable()\n    theirs: object = typing.cast(object, other)\n    if other is self:\n        theirs = mine\n    elif isinstance(other, CastedDictBase):\n        casted: CastedDictBase[object, object] = typing.cast(\n            'CastedDictBase[object, object]', other\n        )\n        theirs = casted._comparable()\n\n    # Compared by `dict` itself, so the `__eq__` of a `dict` subclass on\n    # the right does not take over a comparison that came here. It\n    # returns NotImplemented for a mapping that is no `dict`.\n    compare: collections.abc.Callable[[object, object], typing.Any] = vars(\n        dict\n    )['__eq__']\n    equal: typing.Any = compare(mine, theirs)\n    if equal is NotImplemented and mine is not self:\n        # The cast items, compared by that mapping.\n        return mine == theirs\n\n    # For the stored entries that leaves the comparison to the mapping,\n    # as in 4.2.2.\n    return typing.cast(bool, equal)",
+    "target": 2798,
+    "hint": "the negated mapping type check"
+  },
+  "iteratee": {
+    "repo": "dash",
+    "pin": "intersection",
+    "file": "pydash/utilities.py",
+    "function": "iteratee",
+    "start": 431,
+    "source": "def iteratee(func):\n    \"\"\"\n    Return a pydash style iteratee. If `func` is a property name the created iteratee will return\n    the property value for a given element. If `func` is an object the created iteratee will return\n    ``True`` for elements that contain the equivalent object properties, otherwise it will return\n    ``False``.\n\n    Args:\n        func: Object to create iteratee function from.\n\n    Returns:\n        Iteratee function.\n\n    Example:\n\n        >>> get_data = iteratee(\"data\")\n        >>> get_data({\"data\": [1, 2, 3]})\n        [1, 2, 3]\n        >>> is_active = iteratee({\"active\": True})\n        >>> is_active({\"active\": True})\n        True\n        >>> is_active({\"active\": 0})\n        False\n        >>> iteratee([\"a\", 5])({\"a\": 5})\n        True\n        >>> iteratee([\"a.b\"])({\"a.b\": 5})\n        5\n        >>> iteratee(\"a.b\")({\"a\": {\"b\": 5}})\n        5\n        >>> iteratee((\"a\", [\"c\", \"d\", \"e\"]))({\"a\": 1, \"c\": {\"d\": {\"e\": 3}}})\n        [1, 3]\n        >>> iteratee(lambda a, b: a + b)(1, 2)\n        3\n        >>> ident = iteratee(None)\n        >>> ident(\"a\")\n        'a'\n        >>> ident(1, 2, 3)\n        1\n\n    .. versionadded:: 1.0.0\n\n    .. versionchanged:: 2.0.0\n        Renamed ``create_iteratee()`` to :func:`iteratee`.\n\n    .. versionchanged:: 3.0.0\n        Made pluck style iteratee support deep property access.\n\n    .. versionchanged:: 3.1.0\n        - Added support for shallow pluck style property access via single item list/tuple.\n        - Added support for matches property style iteratee via two item list/tuple.\n\n    .. versionchanged:: 4.0.0\n        Removed alias ``callback``.\n\n    .. versionchanged:: 4.1.0\n        Return :func:`properties` callback when `func` is a ``tuple``.\n    \"\"\"\n    if callable(func):\n        cbk = func\n    else:\n        if isinstance(func, int):\n            func = str(func)\n\n        if isinstance(func, str):\n            cbk = property_(func)\n        elif isinstance(func, list) and len(func) == 1:\n            cbk = property_(func)\n        elif isinstance(func, list) and len(func) > 1:\n            cbk = matches_property(*func[:2])\n        elif isinstance(func, tuple):\n            cbk = properties(*func)\n        elif isinstance(func, dict):\n            cbk = matches(func)\n        else:\n            cbk = identity\n\n        # Optimize iteratee by specifying the exact number of arguments the iteratee takes so that\n        # arg inspection (costly process) can be skipped in helpers.callit().\n        cbk._argcount = 1\n\n    return cbk",
+    "target": 498,
+    "hint": "the list branch for more than one element"
+  },
+  "_code_to_spec": {
+    "repo": "seq",
+    "pin": "stride",
+    "file": "funcy/_inspect.py",
+    "function": "_code_to_spec",
+    "start": 143,
+    "source": "def _code_to_spec(func):\n    code = func.__code__\n\n    # Weird function like objects\n    defaults = getattr(func, '__defaults__', None)\n    defaults_n = len(defaults) if isinstance(defaults, tuple) else 0\n\n    kwdefaults = getattr(func, '__kwdefaults__', None)\n    if not isinstance(kwdefaults, dict):\n        kwdefaults = {}\n\n    # Python 3.7 and earlier does not have this\n    posonly_n = getattr(code, 'co_posonlyargcount', 0)\n\n    varnames = code.co_varnames\n    pos_n = code.co_argcount\n    n = pos_n + code.co_kwonlyargcount\n    names = set(varnames[posonly_n:n])\n    req_n = n - defaults_n - len(kwdefaults)\n    req_names = set(varnames[posonly_n:pos_n - defaults_n] + varnames[pos_n:n]) - set(kwdefaults)\n    varkw = bool(code.co_flags & CO_VARKEYWORDS)\n    # If there are varargs they could be required\n    max_n = n + 1 if code.co_flags & CO_VARARGS else n\n    return Spec(max_n=max_n, names=names, req_n=req_n, req_names=req_names, varkw=varkw)",
+    "target": 148,
+    "hint": "the tuple test used in calculating the number of defaults"
+  },
+  "is_nan": {
+    "repo": "dash",
+    "pin": "intersection",
+    "file": "pydash/predicates.py",
+    "function": "is_nan",
+    "start": 1387,
+    "source": "def is_nan(value: t.Any) -> bool:\n    \"\"\"\n    Checks if `value` is not a number. This includes NaN values of ``float`` and ``Decimal``.\n\n    Args:\n        value: Value to check.\n\n    Returns:\n        Whether `value` is not a number.\n\n    Example:\n\n        >>> is_nan(\"a\")\n        True\n        >>> is_nan(float(\"nan\"))\n        True\n        >>> is_nan(1)\n        False\n        >>> is_nan(1.0)\n        False\n\n    .. versionadded:: 1.0.0\n    \"\"\"\n    return (\n        not is_number(value)\n        or (isinstance(value, float) and math.isnan(value))\n        or (isinstance(value, decimal.Decimal) and value.is_nan())\n    )",
+    "target": 1413,
+    "hint": "the check gating the decimal object's own NaN method"
+  },
+  "visit_flatten": {
+    "repo": "query",
+    "pin": "exponent",
+    "file": "jmespath/visitor.py",
+    "function": "visit_flatten",
+    "start": 186,
+    "source": "def visit_flatten(self, node, value):\n    base = self.visit(node['children'][0], value)\n    if not isinstance(base, list):\n        # Can't flatten the object if it's not a list.\n        return None\n    merged_list = []\n    for element in base:\n        if isinstance(element, list):\n            merged_list.extend(element)\n        else:\n            merged_list.append(element)\n    return merged_list",
+    "target": 193,
+    "hint": "the inner list check for each element"
+  },
+  "base_set": {
+    "repo": "dash",
+    "pin": "intersection",
+    "file": "pydash/helpers.py",
+    "function": "base_set",
+    "start": 259,
+    "source": "def base_set(obj, key, value, allow_override=True):\n    \"\"\"\n    Set an object's `key` to `value`. If `obj` is a ``list`` and the `key` is the next available\n    index position, append to list; otherwise, pad the list of ``None`` and then append to the list.\n\n    Args:\n        obj: Object to assign value to.\n        key: Key or index to assign to.\n        value: Value to assign.\n        allow_override: Whether to allow overriding a previously set key.\n    \"\"\"\n    if isinstance(obj, MutableMapping):\n        if allow_override or key not in obj:\n            obj[key] = value\n    elif isinstance(obj, list):\n        key = int(key)\n\n        if key < len(obj):\n            if allow_override:\n                obj[key] = value\n        else:\n            if key > len(obj):\n                # Pad list object with None values up to the index key, so we can append the value\n                # into the key index.\n                obj[:] = (obj + [None] * key)[:key]\n            obj.append(value)\n    elif (allow_override or not hasattr(obj, key)) and obj is not None:\n        _raise_if_restricted_key(key)\n        setattr(obj, key, value)\n\n    return obj",
+    "target": 273,
+    "hint": "the list branch following mutable mapping handling"
+  },
+  "__init__": {
+    "repo": "semver",
+    "pin": "slice",
+    "file": "semver/version.py",
+    "function": "__init__",
+    "start": 173,
+    "source": "def __init__(\n    self,\n    major: SupportsInt,\n    minor: SupportsInt = 0,\n    patch: SupportsInt = 0,\n    prerelease: Optional[Union[String, int]] = None,\n    build: Optional[Union[String, int]] = None,\n):\n    length_error = (\n        f\"Version string exceeds maximum length of {self.MAX_LENGTH} characters\"\n    )\n    # Reject integers with more than MAX_LENGTH decimal digits without\n    # converting them to strings; the combined length is checked below.\n    numeric_limit = 10 ** self.MAX_LENGTH\n    # Check built-in inputs before int()/str() can perform costly conversions.\n    for value in (major, minor, patch, prerelease, build):\n        if isinstance(value, (str, bytes)) and len(value) > self.MAX_LENGTH:\n            raise ValueError(length_error)\n        if isinstance(value, int) and (\n            value >= numeric_limit or value <= -numeric_limit\n        ):\n            raise ValueError(length_error)\n\n    # Build a dictionary of the arguments except prerelease and build\n    original_parts = {\"major\": major, \"minor\": minor, \"patch\": patch}\n    version_parts = {name: int(value) for name, value in original_parts.items()}\n\n    # Custom __int__ methods can return huge integers, so check the converted\n    # values too before rendering them for the combined-length calculation.\n    for name, value in version_parts.items():\n        original = original_parts[name]\n        is_negative = value < 0\n        # For built-in integers and integer strings, int() preserves the sign.\n        # Other inputs can lose it, e.g. int(-0.5) is zero.\n        if not is_negative and type(original) not in (int, str, bytes):\n            try:\n                is_negative = original < 0  # type: ignore[operator]\n            except TypeError:\n                is_negative = False  # SupportsInt does not require ordering.\n        if is_negative:\n            raise ValueError(\n                f\"{name!r} is negative. Version numbers must be non-negative.\"\n            )\n        if value >= numeric_limit:\n            raise ValueError(length_error)\n\n    # Decode bytes like parse() does; str() would keep the b'...' repr.\n    if isinstance(prerelease, bytes):\n        prerelease = prerelease.decode(\"UTF-8\")\n    if isinstance(build, bytes):\n        build = build.decode(\"UTF-8\")\n    prerelease = None if prerelease is None else str(prerelease)\n    build = None if build is None else str(build)\n    # Individually bounded parts can still exceed the total limit together.\n    # Count both dots and, for nonempty metadata, its '-' or '+' separator.\n    # Avoid str(self): subclasses may override it, and fields are not yet set.\n    length = sum(len(str(value)) for value in version_parts.values()) + 2\n    for identifier in (prerelease, build):\n        if identifier:\n            length += len(identifier) + 1\n    if length > self.MAX_LENGTH:\n        raise ValueError(length_error)\n\n    self._major = version_parts[\"major\"]\n    self._minor = version_parts[\"minor\"]\n    self._patch = version_parts[\"patch\"]\n    self._prerelease = prerelease\n    self._build = build",
+    "target": 220,
+    "hint": "the bytes check for the prerelease component"
+  },
+  "make_func": {
+    "repo": "seq",
+    "pin": "stride",
+    "file": "funcy/funcmakers.py",
+    "function": "make_func",
+    "start": 10,
+    "source": "def make_func(f, test=False):\n    if callable(f):\n        return f\n    elif f is None:\n        # pass None to builtin as predicate or mapping function for speed\n        return bool if test else lambda x: x\n    elif isinstance(f, (bytes, str, _re_type)):\n        return re_tester(f) if test else re_finder(f)\n    elif isinstance(f, (int, slice)):\n        return itemgetter(f)\n    elif isinstance(f, Mapping):\n        return f.__getitem__\n    elif isinstance(f, Set):\n        return f.__contains__\n    else:\n        raise TypeError(\"Can't make a func from %s\" % f.__class__.__name__)",
+    "target": 18,
+    "hint": "the branch that accepts either an integer or a slice"
+  },
+  "random": {
+    "repo": "dash",
+    "pin": "intersection",
+    "file": "pydash/utilities.py",
+    "function": "random",
+    "start": 970,
+    "source": "def random(\n    start: t.Union[float, int, Unset] = UNSET,\n    stop: t.Union[float, int, Unset] = UNSET,\n    floating: bool = False,\n):\n    \"\"\"\n    Produces a random number between `start` and `stop` (inclusive). If only one argument is\n    provided a number between 0 and the given number will be returned. If floating is truthy or\n    either `start` or `stop` are floats a floating-point number will be returned instead of an\n    integer.\n\n    Args:\n        start: Minimum value.\n        stop: Maximum value.\n        floating: Whether to force random value to ``float``. Defaults to\n            ``False``.\n\n    Returns:\n        Random value.\n\n    Example:\n\n        >>> 0 <= random() <= 1\n        True\n        >>> 5 <= random(5, 10) <= 10\n        True\n        >>> isinstance(random(floating=True), float)\n        True\n\n    .. versionadded:: 1.0.0\n    \"\"\"\n    if isinstance(start, Unset):\n        start = 0\n        if isinstance(stop, Unset):\n            stop = 1\n    elif isinstance(stop, Unset):\n        start, stop = 0, start\n\n    floating = isinstance(start, float) or isinstance(stop, float) or floating is True\n\n    if stop < start:\n        stop, start = start, stop\n\n    if floating:\n        if math.isinf(stop - start):\n            r = _random.random()\n            rnd = start * (1 - r) + stop * r\n        else:\n            rnd = _random.uniform(start, stop)\n    else:\n        rnd = _random.randint(start, stop)  # type: ignore\n\n    return rnd",
+    "target": 1005,
+    "hint": "the missing stop check whose branch reassigns both endpoints"
+  },
+  "_func_type": {
+    "repo": "query",
+    "pin": "exponent",
+    "file": "jmespath/functions.py",
+    "function": "_func_type",
+    "start": 294,
+    "source": "def _func_type(self, arg):\n    if isinstance(arg, STRING_TYPE):\n        return \"string\"\n    elif isinstance(arg, bool):\n        return \"boolean\"\n    elif isinstance(arg, list):\n        return \"array\"\n    elif isinstance(arg, dict):\n        return \"object\"\n    elif isinstance(arg, (float, int)):\n        return \"number\"\n    elif arg is None:\n        return \"null\"",
+    "target": 303,
+    "hint": "the number branch accepting either float or integer"
+  },
+  "_parse_extended_color": {
+    "repo": "cells",
+    "pin": "clip",
+    "file": "wcwidth/sgr_state.py",
+    "function": "_parse_extended_color",
+    "start": 198,
+    "source": "def _parse_extended_color(\n    params: Iterator[int | tuple[int, ...]], base: int\n) -> tuple[int, ...] | None:\n    \"\"\"\n    Parse extended color (256-color or RGB) from parameter iterator.\n\n    :param params: Iterator of remaining SGR parameters (semicolon-separated format).\n    :param base: Base code (38 for foreground, 48 for background).\n    :returns: Color tuple like (38, 5, N) or (38, 2, R, G, B), or None if malformed.\n    \"\"\"\n    try:\n        mode = next(params)\n        if isinstance(mode, tuple):\n            return None  # Unexpected tuple, colon format handled separately\n        if mode == 5:  # 256-color\n            n = next(params)\n            if isinstance(n, tuple):\n                return None\n            return (int(base), 5, n)\n        if mode == 2:  # RGB\n            r, g, b = next(params), next(params), next(params)\n            if isinstance(r, tuple) or isinstance(g, tuple) or isinstance(b, tuple):\n                return None\n            return (int(base), 2, r, g, b)\n    except StopIteration:\n        pass\n    return None",
+    "target": 214,
+    "hint": "the tuple test on the indexed color number, outside the RGB triple"
+  },
+  "to_integer": {
+    "repo": "dash",
+    "pin": "intersection",
+    "file": "pydash/objects.py",
+    "function": "to_integer",
+    "start": 2096,
+    "source": "def to_integer(obj: t.Any) -> int:\n    \"\"\"\n    Converts `obj` to an integer.\n\n    Args:\n        obj: Object to convert.\n\n    Returns:\n        Converted integer or ``0`` if it can't be converted.\n\n    Example:\n\n        >>> to_integer(3.2)\n        3\n        >>> to_integer(\"3.2\")\n        3\n        >>> to_integer(\"3.9\")\n        3\n        >>> to_integer(\"0.99999999999999999\")\n        0\n        >>> to_integer(\"invalid\")\n        0\n\n    .. versionadded:: 4.0.0\n    \"\"\"\n    # Keep subclasses exact unless they customize the float conversion protocol.\n    if isinstance(obj, int) and type(obj).__float__ is int.__float__:\n        return int.__int__(obj)\n\n    if isinstance(obj, str) and not hasattr(type(obj), \"__float__\"):\n        try:\n            return int(str.__str__(obj))\n        except ValueError:\n            try:\n                # Retain float's accepted syntax and non-finite fallback, but truncate\n                # fractional strings before binary rounding can change their integer part.\n                num = int(float(obj))\n            except (ValueError, OverflowError):\n                return 0\n            try:\n                return int(Decimal(str.__str__(obj)))\n            except (InvalidOperation, ValueError, OverflowError):\n                return num\n\n    try:\n        # Convert to float first to handle converting floats as string since int('1.1') would fail\n        # but this won't.\n        num = int(float(obj))\n    except (ValueError, TypeError, OverflowError):\n        num = 0\n\n    return num",
+    "target": 2125,
+    "hint": "the string test guarded by absence of a float conversion method"
+  }
+}
