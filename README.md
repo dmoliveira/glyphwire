@@ -13,7 +13,17 @@ Glyphwire helps coding agents use fewer tokens on **checked, read-only tasks**. 
 
 **[Explore the new study](https://dmoliveira.github.io/glyphwire/accuracy/)** · [Install for your agent](https://dmoliveira.github.io/glyphwire/install/) · [12 slides](docs/accuracy/glyphwire-accuracy.pdf) · [Share chart](docs/accuracy/job-ids.png) · [LinkedIn draft](docs/accuracy/linkedin.txt) · [Reproduce](docs/accuracy/reproduce.md) · [Release notes](CHANGELOG.md)
 
-## 🧪 Research branch · Can one retry protect a shorter prompt?
+## 🧪 Research branch · How much of a patch should an agent write?
+
+[**Study 21**](results/edits/) · [Interactive dashboard and share kit](https://github.com/dmoliveira/glyphwire/raw/c54e9fcabc2e2d73ad6359737dd322740313e3d3/results/edits/glyphwire-21.zip) · [All 21 studies](results/edits/glyphwire-studies.pdf) · [Detailed results](results/edits/TABLES.md) · [Share graphic](results/edits/card.png) · [LinkedIn draft](results/edits/linkedin.txt)
+
+**23.4% fewer total tokens and 45/48 passing repairs.** On 24 historical Python bugs, keeping line numbers while hiding prose preserved all 42 full-source passes and gained three. A shorter exact-text format lost its token advantage after three retries. The speed comparison was inconclusive.
+
+Independent tests caught three trimmed patches that passed all seven local checks. In a [selected follow-up](results/edits/CONTRAST-RESULTS.md), a second example raised the score from 8/12 to 10/12 on new inputs. The production defaults remain unchanged.
+
+Run `python3 -m bench.checked_edits --job 3 --matched` to compare the actual replies. [Try both edit formats on a local file](results/edits/REPRODUCE.md#try-a-local-edit-preview) without applying a patch or calling a model.
+
+### Earlier study · Can one retry protect a shorter prompt?
 
 [**Study 20**](results/fallback/) · [Download Study 20 (.zip)](https://github.com/dmoliveira/glyphwire/raw/635bb02957f31f62a94ed778e03a744b52d16733/results/fallback/glyphwire-20.zip) · [All 20 studies](results/fallback/glyphwire-studies.pdf) · [Detailed tables](results/fallback/TABLES.md) · [Share graphic](results/fallback/card.png) · [LinkedIn draft](results/fallback/linkedin.txt)
 
