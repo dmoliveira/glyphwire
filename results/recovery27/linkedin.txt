@@ -1,0 +1,21 @@
+One line separated a failed coding-agent repair from 17 passing checks.
+
+We tested a simple idea on 12 historical Python bugs with GPT-6 Luna and GPT-6.1 Terra. Let the host test a delivered edit. Only ask the model to continue if a local check fails.
+
+Across 24 matched jobs against a short prompt that repeats the tested patch, we saw
+
+• 98 → 76 model steps
+• 77,386 → 45,457 total tokens
+• 25.75% fewer tokens even after excluding cache reads
+
+Both workflows passed the same 23 of 24 jobs. The baseline fixed the visible rounding example but still failed four reserved checks.
+
+Only two Host attempts needed retries. On the rounding bug, the model proposed accepting integers but put the edit on line 1469. That replaced a check on precision and left the float-only check on line 1468 untouched.
+
+I moved that single edit up one line. Same replacement text. All 5 local and 12 reserved checks passed. This was a manual diagnostic, so the original failure stays in the results.
+
+My next experiment would ask the agent to include the name of the variable it expects to edit. Can a few extra tokens prevent a much more expensive retry?
+
+The tasks had known stack frames. These results are specific to that setting.
+
+https://github.com/dmoliveira/glyphwire/tree/research/session-recovery/results/recovery27

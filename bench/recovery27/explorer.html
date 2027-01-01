@@ -1,0 +1,55 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Glyphwire 27 · Recovery after a failed edit</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f6ef;color:#123632;font:17px/1.5 system-ui,sans-serif}
+header{background:#0b3333;color:white}header div,main{margin:auto;max-width:1020px;padding:36px 5%}
+header b{color:#c2ff86;letter-spacing:2px;font-size:14px}h1{font-size:clamp(36px,6vw,64px);line-height:1.05;letter-spacing:-.05em;margin:26px 0 12px}
+p{max-width:750px}nav,.grid{display:flex;gap:16px;flex-wrap:wrap}label,article{flex:1 1 210px;min-width:0}
+select{font:inherit;color:inherit;display:block;width:100%;padding:10px;border:1px solid #b4c8bd;background:white;border-radius:8px}
+section{background:white;border:1px solid #dce7dc;margin:24px 0;padding:20px;border-radius:16px}
+h2{font-size:25px;margin:0 0 12px;letter-spacing:-.035em}h3{margin:8px 0}#bars div{margin:18px 0}
+i{display:block;height:20px;border-radius:4px;background:#456479;margin:5px 0}small{display:block;color:#365b51}
+pre{font:13px/1.5 monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:#f4f7ef;padding:12px;border-radius:7px}
+a{color:#006652}article{overflow-wrap:anywhere}strong{font-size:21px}label{font-size:15px;font-weight:600}
+</style>
+<header><div><b>GLYPHWIRE / FIELD NOTES 27</b><h1>What happens when<br>the first edit fails?</h1>
+<p>Short checks the edit and repeats it. The two Host policies share one initial edit. On failure, Fresh starts over with feedback. Keep continues in the same thread. Rescue is a separate follow-up that runs Short from scratch on failure and allows one more attempt.</p></div></header>
+<main><nav>
+<label>Model<select id="model"><option value="">Both models</option><option>gpt-6-luna</option><option>gpt-6.1-terra</option></select></label>
+<label>Subset<select id="subset"><option value="all">All matched jobs</option><option value="retry">Host needed a retry</option><option value="pass">Host finished immediately</option><option value="short">Short ran first</option><option value="host">Host ran first</option></select></label>
+<label>Measure<select id="measure"><option value="tokens">Total tokens</option><option value="uncached">Fresh input + output</option><option value="turns">Model steps</option><option value="elapsed_seconds">Summed seconds</option><option value="passed">Passing jobs</option></select></label></nav>
+<section><h2 id="heading"></h2><div id="bars"></div><small>Total tokens include cache reads. Seconds include local tests and exclude reserved grading and thread setup. All three Host policies are identical when no retry is needed.</small></section>
+<section id="case"><h2>Inspect a matched job</h2><label>Task and model<select id="job"></select></label><p id="feedback"></p><details><summary>Numbered source</summary><pre id="source"></pre></details><details><summary>First Host edit</summary><pre id="initial"></pre></details><div class="grid" id="cards"></div></section>
+<a href="https://github.com/dmoliveira/glyphwire/tree/research/session-recovery/results/recovery27">Methods, limitations and reproduction</a></main>
+<script>__D3__</script><script>
+const rows=__DATA__,el=id=>document.getElementById(id),fmt=x=>x.toLocaleString('en-US',{maximumFractionDigits:2});
+function render(){
+ const filter=el('subset').value,key=el('measure').value;
+ const jobs=rows.filter(r=>(!el('model').value||r.model===el('model').value)&&({all:true,retry:r.keep.retry,pass:!r.keep.retry,short:r.first,host:!r.first})[filter]);
+ el('heading').textContent=el('measure').selectedOptions[0].text+' · '+jobs.length+' matched jobs';
+ const data=['short','fresh','keep','rescue'].map(name=>{
+ const sum=k=>jobs.reduce((a,r)=>a+Number(r[name][k]),0);
+ return {name,value:sum(key),passed:sum('passed'),steps:sum('turns'),cached:sum('cached_prompt_tokens')}});
+ const scale=gwD3.scaleLinear().domain([0,Math.max(1,...data.map(d=>d.value))]).range([0,100]);
+ el('bars').replaceChildren();
+ const bars=gwD3.select('#bars').selectAll('div').data(data).enter().append('div');
+ bars.append('strong').text(d=>d.name.toUpperCase()+' · '+fmt(d.value));
+ bars.append('i').style('width',d=>scale(d.value)+'%').style('background',d=>d.name==='keep'?'#008568':'#456479');
+ bars.append('small').text(d=>d.passed+'/'+jobs.length+' passed · '+d.steps+' steps · '+fmt(d.cached)+' cached tokens');
+ el('case').hidden=!jobs.length;
+ el('job').replaceChildren(...jobs.map(r=>new Option(r.id,r.id)));inspect()
+}
+function inspect(){
+ const r=rows.find(x=>x.id===el('job').value);el('cards').replaceChildren();if(!r)return;
+ el('initial').textContent=r.initial;el('source').textContent=r.source;
+ el('feedback').textContent='First Host check · '+r.feedback;
+ for(const name of ['short','fresh','keep','rescue']){
+ const a=document.createElement('article'),d=r[name];el('cards').append(a);
+ function add(tag,text){const x=document.createElement(tag);x.textContent=text;a.append(x)}
+ add('h3',name.toUpperCase()+' · '+d.status);add('small',fmt(d.tokens)+' tokens · '+d.turns+' steps · '+fmt(d.elapsed_seconds)+' s');
+ if(d.marginal)add('small',fmt(d.marginal)+' tokens for recovery alone');
+ add('pre',d.reply)
+ }}
+for(const id of ['model','subset','measure'])el(id).onchange=render;
+el('job').onchange=inspect;render();
+</script></html>

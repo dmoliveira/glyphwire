@@ -16,7 +16,7 @@ ROUTE = [t["name"] for t in TOOLS]
 SCHEMAS = {t["name"]: set(t["inputSchema"]["required"]) for t in TOOLS}
 
 
-def replay(r, meta, files, engine=None):
+def replay(r, meta, files, engine=None, *, state=None):
     require(meta.items() <= r.items(), "schedule drift")
     require(
         r["calls"] == len(r["trace"])
@@ -30,7 +30,7 @@ def replay(r, meta, files, engine=None):
         all(type(a) is type(b) is int and a > 0 and 0 <= b <= a for a, b in r["steps"]), "usage"
     )
     require(list(files.values()) == [view(r["task"], "full")], "source drift")
-    state = Session(r["task"], files)
+    state = state or Session(r["task"], files)
     responses = []
     for e in r["trace"]:
         name, args = e["name"], e["args"]

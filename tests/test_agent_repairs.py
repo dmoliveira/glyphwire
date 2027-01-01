@@ -159,6 +159,7 @@ class Recording(unittest.TestCase):
         for tool, args in (("other", {}), ("review", {"a": "b"})):
             c = Mock()
             c.session = Client.session.__get__(c)
+            c._turn = Client._turn.__get__(c)
             c.request.side_effect = [
                 dict(model="m", isolatedDynamicTools=True, thread=dict(id="t")),
                 dict(turn=dict(id="u")),
