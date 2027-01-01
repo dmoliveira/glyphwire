@@ -13,7 +13,15 @@ Glyphwire helps coding agents use fewer tokens on **checked, read-only tasks**. 
 
 **[Explore the new study](https://dmoliveira.github.io/glyphwire/accuracy/)** · [Install for your agent](https://dmoliveira.github.io/glyphwire/install/) · [12 slides](docs/accuracy/glyphwire-accuracy.pdf) · [Share chart](docs/accuracy/job-ids.png) · [LinkedIn draft](docs/accuracy/linkedin.txt) · [Reproduce](docs/accuracy/reproduce.md) · [Release notes](CHANGELOG.md)
 
-## 🧪 Research branch · Can we skip a turn and still fix the bug?
+## 🧪 Research branch · Can a variable replace a line number?
+
+[**Study 28**](results/guard28/) · [Offline explorer and evidence](https://github.com/dmoliveira/glyphwire/raw/b532cd12d28bfa3034ae3bf82b574d22175eb283/results/guard28/glyphwire-28.zip) · [Share card](results/guard28/card.png) · [All 28 studies](results/guard28/glyphwire-studies.pdf)
+
+**15.2% fewer total tokens across 24 matched jobs.** On 12 synthetic Python functions with unique type checks, Luna and Terra produced all 24 requested edits with either format. Naming the variable let us omit line numbers from the source. We saw no speedup.
+
+After a deliberate line shift, variable addresses still selected every target. A different valid name could still change the wrong check. [Explore the limits](results/guard28/#what-a-name-cannot-prove).
+
+### Earlier study · Can we skip a turn and still fix the bug?
 
 [**Study 27**](results/recovery27/) · [Offline explorer and evidence](https://github.com/dmoliveira/glyphwire/raw/d36c11cf56045b83bbc64c199ce7a23e306945b3/results/recovery27/glyphwire-27.zip) · [Share card](results/recovery27/card.png) · [All 27 studies](results/recovery27/glyphwire-studies.pdf)
 
