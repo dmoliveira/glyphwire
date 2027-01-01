@@ -78,7 +78,7 @@ def replace(files, edits, answers):
     buffers = {p: s.encode().splitlines(keepends=True) for p, s in files.items()}
     offsets = {}
     shifts = {}
-    for p, lno, col, name, i, j in sorted(edits):
+    for p, lno, _col, name, i, j in sorted(edits):
         key = (p, lno)
         shifts[i, j] = offsets.get(key, 0)
         offsets[key] = shifts[i, j] + len(f"gw_missing_{i}_{j}".encode()) - len(name.encode())

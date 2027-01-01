@@ -108,7 +108,7 @@ class Job:
 def schedule():
     for i, task in enumerate(TASKS):
         for j, model in enumerate(MODELS[:: 1 if i % 2 == 0 else -1]):
-            order = list(permutations(ARMS))[(i + 3 * j) % 6]
+            order = list(permutations(ARMS))[(i % 3) + 3 * j]
             for arm in order:
                 yield dict(task=task, model=model, arm=arm)
 
