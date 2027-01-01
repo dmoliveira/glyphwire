@@ -1,0 +1,154 @@
+{
+  "overhead": {
+    "initial": {
+      "attendance": {
+        "path": 49,
+        "auto": 72,
+        "extra": 23
+      },
+      "balance": {
+        "path": 49,
+        "auto": 49,
+        "extra": 0
+      },
+      "crate": {
+        "path": 55,
+        "auto": 80,
+        "extra": 25
+      },
+      "delivery": {
+        "path": 49,
+        "auto": 49,
+        "extra": 0
+      },
+      "distance": {
+        "path": 49,
+        "auto": 49,
+        "extra": 0
+      },
+      "inventory": {
+        "path": 49,
+        "auto": 49,
+        "extra": 0
+      },
+      "invoice": {
+        "path": 49,
+        "auto": 78,
+        "extra": 29
+      },
+      "payout": {
+        "path": 49,
+        "auto": 78,
+        "extra": 29
+      },
+      "rewards": {
+        "path": 49,
+        "auto": 76,
+        "extra": 27
+      },
+      "runtime": {
+        "path": 43,
+        "auto": 68,
+        "extra": 25
+      },
+      "seating": {
+        "path": 49,
+        "auto": 76,
+        "extra": 27
+      },
+      "transfer": {
+        "path": 49,
+        "auto": 74,
+        "extra": 25
+      }
+    },
+    "checked_test_responses": 106
+  },
+  "sensitivity": {
+    "external": {
+      "actions": {
+        "paths": {
+          "list_files": 11,
+          "read_file": 32,
+          "run_tests": 42,
+          "write_expression": 26
+        },
+        "auto": {
+          "list_files": 1,
+          "read_file": 17,
+          "run_tests": 32,
+          "write_expression": 16
+        }
+      },
+      "seconds_saved_median": 3.525755,
+      "faster": 15,
+      "fewer_tokens": 15,
+      "leave_one_issue_out_time_savings": {
+        "attendance": 27.776,
+        "crate": 27.429,
+        "invoice": 26.111,
+        "payout": 27.867,
+        "rewards": 29.969,
+        "runtime": 27.019,
+        "seating": 25.867,
+        "transfer": 31.749
+      }
+    },
+    "local": {
+      "actions": {
+        "paths": {
+          "read_file": 8,
+          "run_tests": 16,
+          "write_expression": 8
+        },
+        "auto": {
+          "read_file": 8,
+          "run_tests": 16,
+          "write_expression": 8
+        }
+      },
+      "seconds_saved_median": -0.257791,
+      "faster": 4,
+      "fewer_tokens": 4,
+      "leave_one_issue_out_time_savings": {
+        "balance": -5.011,
+        "delivery": -2.318,
+        "distance": -3.846,
+        "inventory": -3.998
+      }
+    },
+    "combined": {
+      "actions": {
+        "paths": {
+          "list_files": 11,
+          "read_file": 40,
+          "run_tests": 58,
+          "write_expression": 34
+        },
+        "auto": {
+          "list_files": 1,
+          "read_file": 25,
+          "run_tests": 48,
+          "write_expression": 24
+        }
+      },
+      "seconds_saved_median": 2.650233,
+      "faster": 19,
+      "fewer_tokens": 19,
+      "leave_one_issue_out_time_savings": {
+        "attendance": 19.148,
+        "balance": 21.349,
+        "crate": 18.787,
+        "delivery": 22.007,
+        "distance": 21.464,
+        "inventory": 21.683,
+        "invoice": 17.885,
+        "payout": 19.177,
+        "rewards": 20.575,
+        "runtime": 18.427,
+        "seating": 17.685,
+        "transfer": 22.023
+      }
+    }
+  }
+}

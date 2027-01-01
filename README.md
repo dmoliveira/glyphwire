@@ -13,9 +13,21 @@ Glyphwire helps coding agents use fewer tokens on **checked, read-only tasks**. 
 
 **[Explore the new study](https://dmoliveira.github.io/glyphwire/accuracy/)** · [Install for your agent](https://dmoliveira.github.io/glyphwire/install/) · [12 slides](docs/accuracy/glyphwire-accuracy.pdf) · [Share chart](docs/accuracy/job-ids.png) · [LinkedIn draft](docs/accuracy/linkedin.txt) · [Reproduce](docs/accuracy/reproduce.md) · [Release notes](CHANGELOG.md)
 
-## 🧪 Research branch · Do verified names help coding agents?
+## 🧪 Research branch · Verified declarations
 
-[**Read the latest experiment**](results/columns/) · [Three-study PDF](results/columns/glyphwire-studies.pdf) · [Share card](results/columns/card.png) · [LinkedIn draft](results/columns/linkedin.txt)
+[**48 new sessions**](results/contracts/) · [Four-study PDF](results/contracts/glyphwire-studies.pdf) · [Share card](results/contracts/card.png) · [LinkedIn draft](results/contracts/linkedin.txt)
+
+**Correct first edits rose from 6/16 to 16/16 on tasks with an imported declaration.** Including the signature or interface reduced total model tokens by 41.1% and elapsed time by 28.0% across those tasks. Across all 48 sessions, including the local controls, total token savings were 32.4% and elapsed time savings were 20.0%.
+
+Try the experimental filter in this checkout. No model access is required.
+
+```sh
+python3 -m bench.contracts.hint --example rewards | python3 -m bench.contracts.hint
+```
+
+### Earlier SQL work
+
+[**Verified column names**](results/columns/) · [Three-study PDF](results/columns/glyphwire-studies.pdf) · [Share card](results/columns/card.png) · [LinkedIn draft](results/columns/linkedin.txt)
 
 In 32 new Codex sessions, adding six verified column names to compact failure logs with file paths raised correct first edits from 11/16 to 16/16. Total tokens fell 41.0% and elapsed time fell 23.7%. The two control tasks used more tokens, and the timing intervals missed our rollout threshold. The feature remains experimental.
 

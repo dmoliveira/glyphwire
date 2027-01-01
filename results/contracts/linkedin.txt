@@ -1,0 +1,22 @@
+What if the most efficient test log is a little longer?
+
+In a Glyphwire experiment, GPT-6 Luna and GPT-6.1 Terra both tried credit(spend, factor, bonus). It looked reasonable. Python required the last two arguments by keyword.
+
+We added the imported function signature to the failure. Both agents got the next version right on the first try.
+
+We tested the idea on 12 small Python and TypeScript repairs, 48 isolated Codex sessions in total. For eight tasks, the definition lived in another file. On four controls, it was already visible and the tool stayed quiet.
+
+On the eight tasks with imports, we compared the usual failure and file path with the same feedback plus one declaration.
+
+• Correct first edits went from 6/16 to 16/16.
+• Model requests dropped from 127 to 82.
+• Total tokens fell 41.1%.
+• Elapsed time fell 28.0%.
+
+These are small, synthetic, one-expression repairs. The results don’t establish a speedup for an entire repository. My takeaway is to check whether a tool can supply a missing fact before asking an agent to discover it.
+
+The code, observations, replay instructions and an experimental local filter are here.
+
+https://github.com/dmoliveira/glyphwire/tree/research/verified-contracts/results/contracts
+
+#CodingAgents #AIEngineering #OpenSource

@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Glyphwire • Verified declarations</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f5ef;color:#112f33;font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--ink:#112f33;--deep:#1e46af;--green:#00725b;--line:#d3dcd6;--soft:#4a6468}
+main{max-width:1180px;margin:auto;padding:26px 38px 42px}header,nav,.top,.label,.keys{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{padding-bottom:17px;border-bottom:1px solid #b8c7bf}header strong{font-size:21px;letter-spacing:-.7px}header b{background:var(--ink);color:#9bf3ca;padding:4px 8px;border-radius:7px;margin-right:9px;font-family:monospace}
+small,.eyebrow,label,.keys{font:600 12px/1.5 ui-monospace,monospace;letter-spacing:.5px;color:var(--soft)}
+.eyebrow,label,small{text-transform:uppercase}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(36px,4.35vw,58px);letter-spacing:-.052em;line-height:1.07;margin:28px 0 10px}h2{font-size:24px;letter-spacing:-.7px}h3{font-size:17px}p{color:var(--soft)}.intro{max-width:870px;font-size:18px;line-height:1.45}
+.cards,.cols{display:grid;gap:14px;margin-top:23px;grid-template-columns:repeat(3,minmax(0,1fr))}
+article,section{background:#fff;border:1px solid var(--line);border-radius:15px;padding:20px 22px;min-width:0}
+article:first-child{background:var(--ink);color:#9ef6c7;border-color:var(--ink)}article:first-child p,article:first-child small{color:#ecf7f4}
+article strong{display:block;font-size:35px;letter-spacing:-1.4px;margin:4px 0;font-variant-numeric:tabular-nums}article p,.note,.sub{font-size:14px}
+section{margin-top:16px}select{border:1px solid #b1c3bf;border-radius:7px;background:#fcfdfb;color:var(--ink);font-weight:600;font-family:inherit;font-size:15px;padding:8px 10px;max-width:100%;cursor:pointer}
+nav{justify-content:flex-start;gap:8px}.cols{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;margin:16px 0 0}
+.keys{justify-content:start;gap:20px;margin-top:9px}.keys span:before{content:"";display:inline-block;width:10px;height:10px;background:var(--deep);margin-right:6px}.keys span+span:before{background:var(--green)}
+.track{display:grid;align-items:center;grid-template-columns:73px 1fr 76px;gap:10px;font-size:14px;margin:6px 0}.track strong{text-align:right;font-variant-numeric:tabular-nums}.rail{background:#f0f3f4;border-radius:4px}.bar{height:13px;background:var(--deep);border-radius:4px}.compact .bar{background:var(--green)}
+.note{margin-top:12px;border-top:1px solid var(--line);padding-top:12px}.sub{margin:8px 0 0}.detail{margin:14px 0 0}
+pre{font:13px/1.55 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:#edf2ef;border-radius:8px;padding:13px;margin:10px 0}
+.pill{border-radius:6px;background:#e0f3e8;color:#005c4a;font:600 12px ui-monospace,monospace;padding:5px 8px}
+.bad{background:#ffe4d2;color:#873b12}
+ol{padding:0;list-style:none;margin:10px 0}li{padding:4px 0;border-top:1px solid #e9efeb;font:13px/1.5 ui-monospace,monospace;overflow-wrap:anywhere}
+footer{font-size:14px;color:var(--soft);padding:18px 4px}.run h3{margin-right:4px}.muted{color:var(--soft)}.label{margin-bottom:6px}.sql{background:#113338;color:#c1f7d9}
+@media(max-width:760px){main{padding:16px}.cards,.cols{grid-template-columns:1fr;gap:10px}article,section{padding:15px}header{gap:12px}.intro{font-size:16px}article strong{font-size:30px}.cols{gap:17px}nav{width:100%}select{flex:1}.track{grid-template-columns:65px 1fr 66px}.run{border-top:1px solid var(--line);padding-top:12px}.keys{gap:10px}}
+.source .bar,.keys span:last-child:before{background:#af5919}
+.result{display:block;margin-top:5px;font-size:13px;color:#7d3d0e}
+.run{min-width:0}.order{font:600 12px ui-monospace,monospace;color:#496963}
+section .cards{gap:24px}.run li small{letter-spacing:0;text-transform:none}
+h3{margin:6px 0}.run pre{font-size:12px}
+.keys span:last-child:before{background:var(--green)}
+.track{grid-template-columns:100px 1fr 77px}
+.hint{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:14px}
+code{font:13px/1.45 ui-monospace,Menlo,monospace;padding:3px 6px;background:#edf2ef;border-radius:5px}
+.highlight{background:#caffb7;color:#16442c;font-weight:bold}
+.smallprint{margin-top:10px;font-size:13px}
+@media(max-width:760px){.track{grid-template-columns:82px 1fr 66px}.cols{grid-template-columns:minmax(0,1fr)}.top nav{width:100%}#task{min-width:165px}}
+#declaration{border-left:4px solid #00725b;background:#e6f8ec}
+#declaration.local{border-color:#788983;background:#f1f2f1}
+#facts .cols{gap:24px}#facts nav{margin-top:8px}
+#scope{font-weight:bold}.choices{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+#runs li{line-height:1.7}#runs li pre{white-space:pre-wrap;font-size:13px}
+.track{grid-template-columns:105px 1fr 72px}.track span{white-space:nowrap}
+.result{font-size:13px;overflow-wrap:anywhere}.order{white-space:normal}
+@media(max-width:760px){.choices{width:100%}#facts .cols{gap:15px}.track{grid-template-columns:93px 1fr 62px}}
+</style>
+<main>
+<header><strong><b>gw</b>Glyphwire</strong><span class="eyebrow">Field notes &nbsp; / &nbsp; Python &amp; TypeScript &nbsp; 04</span></header>
+<h1>What if the error showed the API?</h1>
+<p class="intro">Luna and Terra each tackled 12 one-expression repairs twice. One tool returned a failing test and its path. The other added the imported Python signature or TypeScript interface when it could resolve one. Four local controls received identical feedback.</p>
+<div class="top" style="margin-top:18px">
+<nav><label for="scope">Tasks</label><select id="scope"><option value="external">Imported declarations</option><option value="local">Local controls</option><option value="combined">All tasks</option></select></nav><small id="sample"></small>
+</div>
+<div class="cards" style="margin-top:14px">
+<article><small>Correct first edits</small><strong id="first"></strong><p id="total"></p></article>
+<article><small>Total model tokens</small><strong id="tokens"></strong><p id="tokenNote"></p></article>
+<article><small>Elapsed time</small><strong id="time"></strong><p id="timeNote"></p></article>
+</div>
+<section id="facts">
+<div class="top"><h2>Compare the two formats</h2><nav><label for="group">Group</label><select id="group"><option value="language">Language</option><option value="model">Model</option></select>
+<label for="metric">Measure</label><select id="metric"></select></nav></div>
+<div class="keys"><span>Path only</span><span>Automatic hint</span></div>
+<div class="cols" id="charts" aria-live="polite"></div>
+<p class="note" id="context"></p>
+</section>
+<section>
+<div class="top"><h2>Replay a repair</h2><nav><select id="model" aria-label="Model"></select><select id="task" aria-label="Issue"></select></nav></div>
+<p class="detail" id="issue"></p><pre id="before"></pre>
+<small id="hintTitle">Added on failure</small><pre id="declaration"></pre>
+<div class="cols" id="runs" aria-live="polite"></div>
+</section>
+<footer>48 isolated Codex sessions on synthetic fixtures. Order balanced per model, task group and language. Each edit had six public checks and twenty withheld checks. One input overlapped in two controls. All edits also received an independent check on fresh values. Per-model time intervals use 4,000 paired resamples by issue. Timings include tool work.</footer>
+</main>
+<script>__D3__</script>
+<script>
+const data=__DATA__;
+const el=id=>document.getElementById(id),fmt=gwD3.format(",d"),pct=x=>x.toFixed(1)+"%",models=Object.keys(data.groups.external.models)
+const title=m=>m.replace("gpt-","GPT-").replace("-luna"," Luna").replace("-terra"," Terra").replace("python","Python").replace("typescript","TypeScript")
+const val=(n,v)=>el(n).textContent=v
+const make=(parent,kind,text,cls="")=>{const node=document.createElement(kind);node.className=cls;node.textContent=text;parent.append(node);return node}
+const labels={paths:"Path only",auto:"Automatic hint"},arms=Object.keys(labels)
+const metrics={
+ first_correct:["Correct first edits","The first saved expression passed every public and withheld check. An agent can recover from an incorrect first edit."],
+ first_invalid:["Invalid first edits","The first expression failed Python argument binding or the constrained expression validator. Incorrect numeric answers are counted separately from invalid expressions."],
+ dep_reads:["Dependency reads","Explicit file reads of imported helpers and types. The inline declaration is excluded."],
+ extra_writes:["Extra edits","Every saved expression after the first attempt."],
+ tokens:["Total tokens","Input and output across all model requests, including cache reads. The amount billed depends on the provider."],
+ uncached_input:["Uncached input","Input tokens minus reported cache reads. Shorter requests can change cache reuse."],
+ cached_prompt_tokens:["Cached input","Input the provider reported as read from cache."],
+ output:["Output tokens","Provider-reported output across all requests including edits and retries."],
+ seconds:["Total seconds","Sum of turn wall time. Select Model to see per-model 95% intervals. A range spanning zero is consistent with either slower or faster work."],
+ turns:["Model requests","One request per reported usage step. A task needing extra requests at equal or better final accuracy counts against adoption."],
+ calls:["Tool calls","Every call to list files, read source, write an expression or check tests."],
+ passed:["Correct final repairs","Final repairs require reproduction, file inspection, public verification after the last edit, withheld checks and at most 12 calls."]
+}
+const delta=v=>v===0?"No change":pct(Math.abs(v))+(v>0?" less":" more")
+function chart(){
+ const key=el("metric").value,div=el("charts"),byModel=el("group").value==="model",scope=el("scope").value
+ const dataSet=data.groups[scope],groups=byModel?dataSet.models:dataSet.languages
+ const a=dataSet.totals.paths,b=dataSet.totals.auto
+ val("sample",a.sessions/2+" distinct issues · "+2*a.sessions+" sessions")
+ val("first",a.first_correct+" → "+b.first_correct)
+ val("total","Path → automatic, out of "+a.sessions)
+ val("tokens",delta(dataSet.saved.tokens).replace("less","fewer"))
+ val("tokenNote",fmt(a.tokens)+" → "+fmt(b.tokens)+" including cache reads")
+ val("time",delta(dataSet.saved.seconds))
+ val("timeNote",a.seconds.toFixed(2)+"s → "+b.seconds.toFixed(2)+"s in total")
+ const max=gwD3.max(Object.values(groups).flatMap(g=>arms.map(a=>g.totals[a][key])))
+ const scale=gwD3.scaleLinear().domain([0,max||1]).range([0,100])
+ div.replaceChildren()
+ for(const [k,g] of Object.entries(groups)){
+  const block=make(div,"div",""),t=g.totals,head=make(block,"div","","label")
+  make(head,"h3",title(k))
+  make(head,"span",t.paths.sessions+" per format","pill")
+  for(const a of arms){
+   const value=t[a][key],line=make(block,"div","","track "+(a==="paths"?"":"compact"))
+   make(line,"span",labels[a])
+   const bar=make(make(line,"div","","rail"),"div","","bar")
+   gwD3.select(bar).style("width",scale(value)+"%")
+   make(line,"strong",key==="seconds"?value.toFixed(2)+"s":fmt(value))
+  }
+  make(block,"p","Model requests "+t.paths.turns+" → "+t.auto.turns+" · Dependency reads "+t.paths.dep_reads+" → "+t.auto.dep_reads,"sub")
+  if(byModel)make(block,"p","Time saved, 95% interval "+g.ci.map(pct).join(" to ")+" · "+g.extra+" pairs with extra requests","sub")
+ }
+ val("context",metrics[key][1]+(scope==="local"?" Neither arm attached a declaration on these tasks. Any differences reflect run variability.":""))
+}
+function repair(){
+ const task=el("task").value,model=el("model").value,div=el("runs"),info=data.tasks[task]
+ val("issue",info.issue);val("before",info.path+"\n"+info.before.trim());div.replaceChildren()
+ val("declaration",info.declaration||"No attachment. Both arms see the declaration when they open the file.")
+ el("declaration").className=info.local?"local":""
+ val("hintTitle",info.local?"Local control":"Automatic hint on test failure")
+ for(const arm of arms){
+  const r=data.trials.find(r=>r.model===model&&r.task===task&&r.arm===arm)
+  const run=make(div,"div","","run"),head=make(run,"div","","label")
+  make(head,"h3",labels[arm])
+  make(head,"strong",r.passed?"Verified":"Failed","pill"+(r.passed?"":" bad"))
+  make(run,"span","Run "+(r.pos+1)+" of 2 · "+(r.first_correct?"First edit correct":"First edit failed"),"order")
+  make(run,"p",fmt(r.prompt_tokens+r.output)+" tokens · "+r.seconds.toFixed(2)+"s · "+r.turns+" requests","sub")
+  const list=make(run,"ol","")
+  r.log.forEach((a,i)=>{
+   const item=make(list,"li",(i+1)+"  "+a.tool+" "+a.path)
+   if(a.expression)make(item,"pre",a.expression,"sql")
+   if(a.test)make(item,"small",a.test.passed?"6 passed":a.test.error?"invalid expression":a.test.failures.length+" failed")
+   if(a.test?.error)make(item,"span",a.test.error,"result")
+  })
+  make(run,"p",fmt(r.prompt_tokens-r.cached_prompt_tokens)+" uncached input · "+fmt(r.cached_prompt_tokens)+" cached · "+fmt(r.output)+" output","sub")
+ }
+}
+function selectGroup(){
+ const scope=el("scope").value,menu=el("task")
+ menu.replaceChildren()
+ for(const [t,info] of Object.entries(data.tasks)){
+  if(scope==="combined"||info.local===(scope==="local"))menu.add(new Option(title(info.language)+" / "+t,t))
+ }
+ if(scope!=="local")menu.value="rewards"
+ chart();repair()
+}
+for(const [k,[name]] of Object.entries(metrics))el("metric").add(new Option(name,k))
+for(const m of models)el("model").add(new Option(title(m),m))
+el("scope").onchange=selectGroup;el("metric").onchange=el("group").onchange=chart
+el("task").onchange=el("model").onchange=repair;selectGroup()
+</script>
+</html>
