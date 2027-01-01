@@ -24,11 +24,27 @@ print(json.dumps([observe(expr) for expr in queries]))
 
 
 class Engine:
-    def __init__(self):
+    def __init__(self, *, prepared=False):
         import wasmtime as w
 
         RUNTIME.mkdir(parents=True, exist_ok=True)
-        install()
+        if prepared:
+            # Parallel grading jobs must not overwrite each other's mounted runtime.
+            from zipfile import ZipFile
+
+            from ..fallback.prepare import CHECKSUM, sha
+
+            archive = RUNTIME / "wasi.zip"
+            if sha(archive.read_bytes()) != CHECKSUM:
+                raise ValueError("unexpected interpreter archive")
+            with ZipFile(archive) as z:
+                for item in z.infolist():
+                    if not item.is_dir() and (
+                        RUNTIME / "wasm" / item.filename
+                    ).read_bytes() != z.read(item):
+                        raise ValueError("runtime drift")
+        else:
+            install()
         self.w = w
         config = w.Config()
         config.consume_fuel = True

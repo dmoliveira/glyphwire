@@ -1,0 +1,19 @@
+Where should we cut tokens in a coding agent?
+
+We ran 176 sessions on GPT-6 Luna and GPT-6.1 Terra. The biggest repeatable saving came from shortening the instructions for returning a patch.
+
+On 12 synthetic option tasks, keeping a full sentence about priority and shortening the edit instructions saved 15.5% of all model tokens. Every one of 24 repairs passed. Omitting the priority rule left only 8 passes. All 16 failures implemented another ordering consistent with the examples.
+
+Then we tested 14 historical Python bugs with fresh sessions.
+
+• 38 fewer input tokens per request
+• 9.5% fewer total tokens
+• 25/28 repairs passed, retaining all 24 baseline passes
+• Nearly identical elapsed time
+
+The instruction saving is fixed. Its percentage shrinks as context grows. The evidence doesn't establish a general speedup.
+
+Explore the prompts, model edits and individual checks
+https://github.com/dmoliveira/glyphwire/tree/research/option-contracts/results/options25
+
+#AIEngineering #CodingAgents #OpenSource

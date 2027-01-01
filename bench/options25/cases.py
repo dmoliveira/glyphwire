@@ -69,7 +69,27 @@ def source(k):
 
 
 def rule(k, mode):
-    kind, (a, b, c), _, _, _ = details(k)
+    kind, order, _, _, _ = details(k)
+    return render(kind, order, mode)
+
+
+def render(kind, order, mode):
+    import keyword
+    import re
+
+    require(kind in ("pick", "chain"), "unknown policy")
+    require(
+        len(order) == 3
+        and all(
+            isinstance(n, str)
+            and re.fullmatch(r"[A-Za-z_][a-zA-Z_0-9]{0,63}", n)
+            and not keyword.iskeyword(n)
+            for n in order
+        )
+        and len(set(order)) == 3,
+        "provide three distinct ASCII Python identifiers",
+    )
+    a, b, c = order
     if mode == "brief":
         return ""
     if mode == "prose":

@@ -8,12 +8,13 @@ from glyphwire._json import dump, load
 
 from ..checked_edits.guest import PREFIX, RUN, Engine
 from ..shape24.grade import verify
+from .ambiguity import consistent_orders
 from .cases import OUT, TASKS, require, source, tests
 from .study import MODELS, identity, jobs, proposal, rows, short_jobs
 
 
 def grade(root, watch=False, plan_fn=jobs):
-    engine = Engine()
+    engine = Engine(prepared=True)
     cache = {}
 
     def execute(k, body):
@@ -91,6 +92,11 @@ def scored(root=OUT, plan_fn=jobs):
                 if failed:
                     state = "behavior"
             yield r | dict(
+                matched_orders=[
+                    name
+                    for name, v in consistent_orders(r["task"]).items()
+                    if obs == [["return", text] for text in v["answers"]]
+                ],
                 passed=not failed,
                 status=state,
                 failed=failed,

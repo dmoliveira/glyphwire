@@ -148,7 +148,7 @@ def scored(root):
 
 
 def report(root):
-    from ..shape24.report import total
+    from .report import totals as total
 
     rs = list(scored(root))
     a, b = [[r for r in rs if r["arm"] == arm] for arm in ("standard", "short")]
