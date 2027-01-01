@@ -1,0 +1,16 @@
+How many tokens should a coding agent spend counting errors in a report it already has?
+
+We tested eight questions across formatting, imports, type errors and package requirements. One example was counting every “arg-type” diagnostic, including repeated lines.
+
+GPT Luna and Terra both scored 8/8. Together they used 32 model requests and 12,090 tokens. A local function answered the same eight questions correctly with zero model requests.
+
+95.6% of the tokens were input. Shorter replies alone would have missed most of the cost.
+
+The catch is knowing which question to ask. We supplied the operation and target and chose supported questions after inspecting the data. Preparing reports also takes time.
+
+My takeaway for agent builders is to start with a button or a typed tool request where the intent is already clear. Return the verified value directly. Save the model for decisions like what to change and why.
+
+The full study includes raw observations, preparation times and an offline interactive chart.
+https://github.com/dmoliveira/glyphwire/tree/research/operation-coverage/results/operation-coverage
+
+#CodingAgents #DeveloperTools #OpenSource

@@ -1,0 +1,213 @@
+{
+  "queries": [
+    [
+      "format",
+      "pydantic"
+    ],
+    [
+      "format",
+      "typer"
+    ],
+    [
+      "count",
+      "assignment"
+    ],
+    [
+      "count",
+      "arg-type"
+    ],
+    [
+      "module",
+      "huggingface_hub",
+      "get_tf_storage_size"
+    ],
+    [
+      "module",
+      "typer",
+      "get_completion_script"
+    ],
+    [
+      "requires",
+      "pytest"
+    ],
+    [
+      "requires",
+      "pydantic"
+    ]
+  ],
+  "answers": [
+    [
+      "pydantic/_docs_extraction.py",
+      "pydantic/_forward_ref.py",
+      "pydantic/_git.py",
+      "pydantic/_import_utils.py",
+      "pydantic/_internal_dataclass.py"
+    ],
+    [
+      "typer/_completion_classes.py",
+      "typer/_completion_shared.py"
+    ],
+    9,
+    7,
+    "_tensorflow",
+    "_completion_shared",
+    14,
+    6
+  ],
+  "trials": [
+    {
+      "index": 4,
+      "model": "gpt-6.1-terra",
+      "correct": true,
+      "seconds": 4.389763,
+      "requests": 2,
+      "tokens": 615
+    },
+    {
+      "index": 4,
+      "model": "gpt-6-luna",
+      "correct": true,
+      "seconds": 3.817585,
+      "requests": 2,
+      "tokens": 618
+    },
+    {
+      "index": 7,
+      "model": "gpt-6-luna",
+      "correct": true,
+      "seconds": 3.735345,
+      "requests": 2,
+      "tokens": 564
+    },
+    {
+      "index": 7,
+      "model": "gpt-6.1-terra",
+      "correct": true,
+      "seconds": 4.177091,
+      "requests": 2,
+      "tokens": 561
+    },
+    {
+      "index": 3,
+      "model": "gpt-6.1-terra",
+      "correct": true,
+      "seconds": 3.640888,
+      "requests": 2,
+      "tokens": 986
+    },
+    {
+      "index": 3,
+      "model": "gpt-6-luna",
+      "correct": true,
+      "seconds": 4.00979,
+      "requests": 2,
+      "tokens": 1019
+    },
+    {
+      "index": 1,
+      "model": "gpt-6-luna",
+      "correct": true,
+      "seconds": 3.047464,
+      "requests": 2,
+      "tokens": 621
+    },
+    {
+      "index": 1,
+      "model": "gpt-6.1-terra",
+      "correct": true,
+      "seconds": 2.903719,
+      "requests": 2,
+      "tokens": 618
+    },
+    {
+      "index": 0,
+      "model": "gpt-6.1-terra",
+      "correct": true,
+      "seconds": 3.695828,
+      "requests": 2,
+      "tokens": 829
+    },
+    {
+      "index": 0,
+      "model": "gpt-6-luna",
+      "correct": true,
+      "seconds": 4.798287,
+      "requests": 2,
+      "tokens": 832
+    },
+    {
+      "index": 2,
+      "model": "gpt-6-luna",
+      "correct": true,
+      "seconds": 3.645584,
+      "requests": 2,
+      "tokens": 1045
+    },
+    {
+      "index": 2,
+      "model": "gpt-6.1-terra",
+      "correct": true,
+      "seconds": 3.028534,
+      "requests": 2,
+      "tokens": 984
+    },
+    {
+      "index": 5,
+      "model": "gpt-6.1-terra",
+      "correct": true,
+      "seconds": 2.68458,
+      "requests": 2,
+      "tokens": 776
+    },
+    {
+      "index": 5,
+      "model": "gpt-6-luna",
+      "correct": true,
+      "seconds": 3.141647,
+      "requests": 2,
+      "tokens": 779
+    },
+    {
+      "index": 6,
+      "model": "gpt-6-luna",
+      "correct": true,
+      "seconds": 3.209074,
+      "requests": 2,
+      "tokens": 623
+    },
+    {
+      "index": 6,
+      "model": "gpt-6.1-terra",
+      "correct": true,
+      "seconds": 2.377236,
+      "requests": 2,
+      "tokens": 620
+    }
+  ],
+  "totals": {
+    "n": 16,
+    "correct": 16,
+    "extra_requests": 0,
+    "tokens": 12090,
+    "seconds": 56.302415,
+    "requests": 32
+  },
+  "models": {
+    "gpt-6-luna": {
+      "n": 8,
+      "correct": 8,
+      "extra_requests": 0,
+      "tokens": 6101,
+      "seconds": 29.404776,
+      "requests": 16
+    },
+    "gpt-6.1-terra": {
+      "n": 8,
+      "correct": 8,
+      "extra_requests": 0,
+      "tokens": 5989,
+      "seconds": 26.897639,
+      "requests": 16
+    }
+  }
+}

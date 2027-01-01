@@ -13,7 +13,13 @@ Glyphwire helps coding agents use fewer tokens on **checked, read-only tasks**. 
 
 **[Explore the new study](https://dmoliveira.github.io/glyphwire/accuracy/)** · [Install for your agent](https://dmoliveira.github.io/glyphwire/install/) · [12 slides](docs/accuracy/glyphwire-accuracy.pdf) · [Share chart](docs/accuracy/job-ids.png) · [LinkedIn draft](docs/accuracy/linkedin.txt) · [Reproduce](docs/accuracy/reproduce.md) · [Release notes](CHANGELOG.md)
 
-## 🧪 Research branch · Local keyword repair
+## 🧪 Research branch · Exact report queries
+
+[**Read study 09**](results/operation-coverage/) · [Offline explorer](results/operation-coverage/index.html) · [Nine-study PDF](results/operation-coverage/glyphwire-studies.pdf) · [Share card](results/operation-coverage/card.png) · [LinkedIn draft](results/operation-coverage/linkedin.txt)
+
+**Eight exact questions, zero model requests for local lookup.** Luna and Terra each answered all eight correctly from the same prepared rows, using 12,090 tokens combined. The host already knew the operation and target. The study measures report preparation separately and leaves the release unchanged.
+
+### Earlier study · Local keyword repair
 
 [**16 matched pairs**](results/unique-binding/) · [Eight-study PDF](results/unique-binding/glyphwire-studies.pdf) · [Share card](results/unique-binding/card.png) · [LinkedIn draft](results/unique-binding/linkedin.txt)
 

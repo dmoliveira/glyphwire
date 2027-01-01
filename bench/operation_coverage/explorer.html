@@ -1,0 +1,43 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Glyphwire 09 · Exact questions</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#f7f8ee;color:#103b39;font:17px/1.5 system-ui}main,section{max-width:940px;padding:28px;margin:auto}header{background:#0b3333;color:white}b,em{color:#c2ff86;font-style:normal}h1{font-size:clamp(36px,6vw,65px);letter-spacing:-.045em;line-height:1.05;margin:30px 0 16px}p{max-width:710px}h2{margin:0}select{padding:8px;font:inherit;background:white;color:inherit;border-radius:6px}details{border-top:1px solid #b5c8bb;padding:15px 0;overflow-wrap:anywhere}summary{cursor:pointer;font-weight:650;margin-bottom:6px}.line{display:grid;grid-template-columns:54px 1fr 62px;align-items:center;font-size:15px;font-variant-numeric:tabular-nums;text-align:right;gap:10px}.line span:first-child{text-align:left}i{height:12px;background:#05826b;border-radius:3px}.line+.line i{background:#526a76}article{padding:14px;background:#e1f3ce;border-radius:8px;margin:18px 0}code{white-space:pre-wrap}small{letter-spacing:.12em}
+</style>
+<header><section><small><b>GLYPHWIRE</b> &nbsp; / &nbsp; STUDY 09</small>
+<h1>Already in the report.<br><em>Why ask again?</em></h1>
+<p id="lead"></p></section></header>
+<main><h2>What each answer cost</h2>
+<p>Each model read the same report rows once per question. Open any question to see its verified JSON answer. All bars share a zero baseline.</p>
+<label>Compare <select id="metric"><option value="tokens">Model tokens</option><option value="seconds">Elapsed seconds</option></select></label>
+<article id="timing"></article><div id="chart"></div>
+<h2>Where this works</h2>
+<p>Use a local query when the application has a current report, a known operation and an exact target. These eight selected examples measure retrieval. Choosing the right operation from a conversation and deciding how to repair code remain open questions.</p>
+</main>
+<script>__D3__</script>
+<script>
+const data=__DATA__, d=gwD3;
+const totals=data.totals;
+d.select('#lead').text('The agents got '+totals.correct+'/16 answers right using '+totals.tokens.toLocaleString('en-US')+' tokens across '+totals.requests+' model requests. A local function answered all eight distinct questions with zero model requests.');
+d.select('#timing').text('Rebuilding all reports from local archives took '+data.prep.toFixed(2)+' s (median of five runs). With rows ready, eight local answers took '+data.warm.toFixed(1)+' µs including JSON encoding (median of 11 batch averages). Both agent timings exclude report preparation.');
+function draw(){
+ const key=document.querySelector('#metric').value;
+ const width=d.scaleLinear().domain([0,d.max(data.trials,r=>r[key])]).range([0,100]);
+ const chart=d.select('#chart');chart.selectAll('*').remove();
+ const labels={format:'Formatting previews',count:'Type errors',module:'Defining module',requires:'Declared requirements'};
+ data.queries.forEach(([op,...args],i)=>{
+ const box=chart.append('div'), row=box.append('details');
+ row.append('summary').text(labels[op]+' · '+args.join(' / '));
+ row.append('code').text(JSON.stringify(data.answers[i],null,2));
+ for(const model of Object.keys(data.models)){
+ const r=data.trials.find(x=>x.index===i&&x.model===model);
+ row.append('div').text(model+' · '+(r.correct?'exact':'miss')+' · '+r.requests+' requests');
+ const bar=box.append('div').attr('class','line');
+ bar.append('span').text(model.includes('luna')?'Luna':'Terra');
+ bar.append('i').style('width',width(r[key])+'%');
+ bar.append('span').text(key==='tokens'?r.tokens:r.seconds.toFixed(2));
+ }
+ box.style('padding-bottom','15px');
+ });
+}
+d.select('#metric').on('change',draw);draw();
+</script></html>
