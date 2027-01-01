@@ -13,7 +13,13 @@ Glyphwire helps coding agents use fewer tokens on **checked, read-only tasks**. 
 
 **[Explore the new study](https://dmoliveira.github.io/glyphwire/accuracy/)** · [Install for your agent](https://dmoliveira.github.io/glyphwire/install/) · [12 slides](docs/accuracy/glyphwire-accuracy.pdf) · [Share chart](docs/accuracy/job-ids.png) · [LinkedIn draft](docs/accuracy/linkedin.txt) · [Reproduce](docs/accuracy/reproduce.md) · [Release notes](CHANGELOG.md)
 
-## 🧪 Research branch · Exact calls and keyword names
+## 🧪 Research branch · Choosing context by model
+
+[**32 sessions across four packages**](results/dispatch/) · [Seven-study PDF](results/dispatch/glyphwire-studies.pdf) · [Share card](results/dispatch/card.png) · [LinkedIn draft](results/dispatch/linkedin.txt)
+
+**Choosing context by model saved 16.7% of total tokens versus always giving the signature, and 4.6% versus always giving the call and keyword names.** All 32 sessions restored the original code on the first pass. In round two the compact format alone used fewer tokens than routing, so the router stays experimental.
+
+### Earlier study · Exact calls and keyword names
 
 [**36 new sessions**](results/focused/) · [Six-study PDF](results/focused/glyphwire-studies.pdf) · [Share card](results/focused/card.png) · [LinkedIn draft](results/focused/linkedin.txt)
 

@@ -1,0 +1,17 @@
+Would you give two coding models the same context for the same Python bug?
+
+We picked a rule before testing four new packages. Give GPT-6 Luna a signature and let it read the caller. Give GPT-6.1 Terra the exact call and keyword names.
+
+Then we tested both formats twice on both models, reversing the order. The 32 sessions used seeded keyword errors in pytest, Typer, Pydantic and Hugging Face Hub.
+
+All 32 first edits restored the original code.
+
+Choosing by model saved 16.7% of total tokens against always giving the signature and 4.6% against always giving the call and names. No comparison added a request under the rule.
+
+The repeat changed our decision. In round two, always giving the compact format used fewer tokens. And the time advantage over the signature format was uncertain.
+
+The rule stays experimental. The report includes both rounds and the tool call sequences so you can check which tasks changed the result.
+
+https://github.com/dmoliveira/glyphwire/tree/research/adaptive-context/results/dispatch
+
+#CodingAgents #AIEngineering #OpenSource
