@@ -1,0 +1,411 @@
+{
+  "version": "0.14.0",
+  "cl100k_base": {
+    "rows": {
+      "plural": {
+        "full": 348,
+        "trim": 185,
+        "literal": 161,
+        "prose": 163,
+        "numbering": 8,
+        "instructions": 16
+      },
+      "tag": {
+        "full": 486,
+        "trim": 450,
+        "literal": 388,
+        "prose": 36,
+        "numbering": 46,
+        "instructions": 16
+      },
+      "hour": {
+        "full": 638,
+        "trim": 570,
+        "literal": 488,
+        "prose": 68,
+        "numbering": 66,
+        "instructions": 16
+      },
+      "integer": {
+        "full": 365,
+        "trim": 224,
+        "literal": 184,
+        "prose": 141,
+        "numbering": 24,
+        "instructions": 16
+      },
+      "argument": {
+        "full": 267,
+        "trim": 267,
+        "literal": 212,
+        "prose": 0,
+        "numbering": 39,
+        "instructions": 16
+      },
+      "digits": {
+        "full": 261,
+        "trim": 188,
+        "literal": 164,
+        "prose": 73,
+        "numbering": 8,
+        "instructions": 16
+      },
+      "stamp": {
+        "full": 210,
+        "trim": 208,
+        "literal": 180,
+        "prose": 2,
+        "numbering": 12,
+        "instructions": 16
+      },
+      "variant": {
+        "full": 978,
+        "trim": 474,
+        "literal": 383,
+        "prose": 504,
+        "numbering": 75,
+        "instructions": 16
+      },
+      "boolean": {
+        "full": 349,
+        "trim": 281,
+        "literal": 239,
+        "prose": 68,
+        "numbering": 26,
+        "instructions": 16
+      },
+      "url": {
+        "full": 435,
+        "trim": 372,
+        "literal": 320,
+        "prose": 63,
+        "numbering": 36,
+        "instructions": 16
+      },
+      "year": {
+        "full": 334,
+        "trim": 297,
+        "literal": 261,
+        "prose": 37,
+        "numbering": 20,
+        "instructions": 16
+      },
+      "length": {
+        "full": 180,
+        "trim": 163,
+        "literal": 137,
+        "prose": 17,
+        "numbering": 10,
+        "instructions": 16
+      },
+      "summary": {
+        "full": 318,
+        "trim": 302,
+        "literal": 246,
+        "prose": 16,
+        "numbering": 40,
+        "instructions": 16
+      },
+      "duration": {
+        "full": 415,
+        "trim": 415,
+        "literal": 349,
+        "prose": 0,
+        "numbering": 50,
+        "instructions": 16
+      },
+      "column": {
+        "full": 450,
+        "trim": 400,
+        "literal": 332,
+        "prose": 50,
+        "numbering": 52,
+        "instructions": 16
+      },
+      "level": {
+        "full": 345,
+        "trim": 192,
+        "literal": 162,
+        "prose": 153,
+        "numbering": 14,
+        "instructions": 16
+      },
+      "entity": {
+        "full": 186,
+        "trim": 178,
+        "literal": 152,
+        "prose": 8,
+        "numbering": 10,
+        "instructions": 16
+      },
+      "grouping": {
+        "full": 521,
+        "trim": 266,
+        "literal": 226,
+        "prose": 255,
+        "numbering": 24,
+        "instructions": 16
+      },
+      "timestamp": {
+        "full": 154,
+        "trim": 154,
+        "literal": 126,
+        "prose": 0,
+        "numbering": 12,
+        "instructions": 16
+      },
+      "config": {
+        "full": 361,
+        "trim": 330,
+        "literal": 278,
+        "prose": 31,
+        "numbering": 36,
+        "instructions": 16
+      },
+      "fraction": {
+        "full": 223,
+        "trim": 180,
+        "literal": 155,
+        "prose": 43,
+        "numbering": 9,
+        "instructions": 16
+      },
+      "name": {
+        "full": 307,
+        "trim": 235,
+        "literal": 199,
+        "prose": 72,
+        "numbering": 20,
+        "instructions": 16
+      },
+      "option": {
+        "full": 237,
+        "trim": 237,
+        "literal": 203,
+        "prose": 0,
+        "numbering": 18,
+        "instructions": 16
+      },
+      "logging": {
+        "full": 409,
+        "trim": 271,
+        "literal": 231,
+        "prose": 138,
+        "numbering": 24,
+        "instructions": 16
+      }
+    },
+    "totals": {
+      "full": 8777,
+      "trim": 6839,
+      "literal": 5776,
+      "prose": 1938,
+      "numbering": 679,
+      "instructions": 384
+    }
+  },
+  "o200k_base": {
+    "rows": {
+      "plural": {
+        "full": 349,
+        "trim": 185,
+        "literal": 161,
+        "prose": 164,
+        "numbering": 8,
+        "instructions": 16
+      },
+      "tag": {
+        "full": 493,
+        "trim": 457,
+        "literal": 395,
+        "prose": 36,
+        "numbering": 46,
+        "instructions": 16
+      },
+      "hour": {
+        "full": 639,
+        "trim": 571,
+        "literal": 489,
+        "prose": 68,
+        "numbering": 66,
+        "instructions": 16
+      },
+      "integer": {
+        "full": 368,
+        "trim": 228,
+        "literal": 188,
+        "prose": 140,
+        "numbering": 24,
+        "instructions": 16
+      },
+      "argument": {
+        "full": 267,
+        "trim": 267,
+        "literal": 212,
+        "prose": 0,
+        "numbering": 39,
+        "instructions": 16
+      },
+      "digits": {
+        "full": 262,
+        "trim": 189,
+        "literal": 165,
+        "prose": 73,
+        "numbering": 8,
+        "instructions": 16
+      },
+      "stamp": {
+        "full": 210,
+        "trim": 208,
+        "literal": 180,
+        "prose": 2,
+        "numbering": 12,
+        "instructions": 16
+      },
+      "variant": {
+        "full": 982,
+        "trim": 477,
+        "literal": 386,
+        "prose": 505,
+        "numbering": 75,
+        "instructions": 16
+      },
+      "boolean": {
+        "full": 351,
+        "trim": 283,
+        "literal": 241,
+        "prose": 68,
+        "numbering": 26,
+        "instructions": 16
+      },
+      "url": {
+        "full": 438,
+        "trim": 376,
+        "literal": 324,
+        "prose": 62,
+        "numbering": 36,
+        "instructions": 16
+      },
+      "year": {
+        "full": 335,
+        "trim": 298,
+        "literal": 262,
+        "prose": 37,
+        "numbering": 20,
+        "instructions": 16
+      },
+      "length": {
+        "full": 183,
+        "trim": 166,
+        "literal": 140,
+        "prose": 17,
+        "numbering": 10,
+        "instructions": 16
+      },
+      "summary": {
+        "full": 318,
+        "trim": 302,
+        "literal": 246,
+        "prose": 16,
+        "numbering": 40,
+        "instructions": 16
+      },
+      "duration": {
+        "full": 416,
+        "trim": 416,
+        "literal": 350,
+        "prose": 0,
+        "numbering": 50,
+        "instructions": 16
+      },
+      "column": {
+        "full": 453,
+        "trim": 403,
+        "literal": 335,
+        "prose": 50,
+        "numbering": 52,
+        "instructions": 16
+      },
+      "level": {
+        "full": 343,
+        "trim": 192,
+        "literal": 162,
+        "prose": 151,
+        "numbering": 14,
+        "instructions": 16
+      },
+      "entity": {
+        "full": 186,
+        "trim": 178,
+        "literal": 152,
+        "prose": 8,
+        "numbering": 10,
+        "instructions": 16
+      },
+      "grouping": {
+        "full": 521,
+        "trim": 267,
+        "literal": 227,
+        "prose": 254,
+        "numbering": 24,
+        "instructions": 16
+      },
+      "timestamp": {
+        "full": 154,
+        "trim": 154,
+        "literal": 126,
+        "prose": 0,
+        "numbering": 12,
+        "instructions": 16
+      },
+      "config": {
+        "full": 364,
+        "trim": 333,
+        "literal": 281,
+        "prose": 31,
+        "numbering": 36,
+        "instructions": 16
+      },
+      "fraction": {
+        "full": 225,
+        "trim": 180,
+        "literal": 155,
+        "prose": 45,
+        "numbering": 9,
+        "instructions": 16
+      },
+      "name": {
+        "full": 304,
+        "trim": 233,
+        "literal": 197,
+        "prose": 71,
+        "numbering": 20,
+        "instructions": 16
+      },
+      "option": {
+        "full": 238,
+        "trim": 238,
+        "literal": 204,
+        "prose": 0,
+        "numbering": 18,
+        "instructions": 16
+      },
+      "logging": {
+        "full": 411,
+        "trim": 271,
+        "literal": 231,
+        "prose": 140,
+        "numbering": 24,
+        "instructions": 16
+      }
+    },
+    "totals": {
+      "full": 8810,
+      "trim": 6872,
+      "literal": 5809,
+      "prose": 1938,
+      "numbering": 679,
+      "instructions": 384
+    }
+  }
+}
