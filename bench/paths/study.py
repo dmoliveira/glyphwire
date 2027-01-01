@@ -73,7 +73,11 @@ class Project(Workspace):
 
 
 def main(path):
-    plans = list(schedule())
+    run(path, schedule(), Project)
+
+
+def run(path, plans, project):
+    plans = list(plans)
     done = [load(line) for line in path.read_text().splitlines()] if path.exists() else []
     if len(done) > len(plans) or any(
         not p.items() <= r.items() for p, r in zip(plans, done, strict=False)
@@ -81,7 +85,7 @@ def main(path):
         raise ValueError("unexpected schedule")
     with connected() as client, path.open("a") as stream:
         for i, plan in enumerate(plans[len(done) :], len(done) + 1):
-            ws = Project(plan["task"], plan["arm"])
+            ws = project(plan["task"], plan["arm"])
             row = collect(client, plan, ws, ws.issue)
             print(dump(row), file=stream, flush=True)
             print(i, plan, row["seconds"], row["calls"], len(row["steps"]), flush=True)
