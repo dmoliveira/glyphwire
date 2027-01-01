@@ -1,12 +1,14 @@
-// Optional re-export from the four checked-in HTML cards using Playwright and Chromium.
+// Optional re-export from the checked-in HTML cards using Playwright and Chromium.
 const { chromium } = require("playwright");
 const fs = require("node:fs");
 const path = require("node:path");
 const { pathToFileURL } = require("node:url");
 
 async function exportCards() {
-  const folder = "results/contracts";
-  const cards = ["agents", "paths", "columns", "contracts"].map(
+  const studies = ["agents", "paths", "columns", "contracts"];
+  if (process.argv[2] === "imports") studies.push("imports");
+  const folder = "results/" + studies.at(-1);
+  const cards = studies.map(
     name => fs.readFileSync("results/" + name + "/card.html", "utf8")
   );
   const pdf = { printBackground: true, preferCSSPageSize: true, tagged: true };

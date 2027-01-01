@@ -13,7 +13,13 @@ Glyphwire helps coding agents use fewer tokens on **checked, read-only tasks**. 
 
 **[Explore the new study](https://dmoliveira.github.io/glyphwire/accuracy/)** · [Install for your agent](https://dmoliveira.github.io/glyphwire/install/) · [12 slides](docs/accuracy/glyphwire-accuracy.pdf) · [Share chart](docs/accuracy/job-ids.png) · [LinkedIn draft](docs/accuracy/linkedin.txt) · [Reproduce](docs/accuracy/reproduce.md) · [Release notes](CHANGELOG.md)
 
-## 🧪 Research branch · Verified declarations
+## 🧪 Research branch · Two-file repairs
+
+[**24 new Codex sessions**](results/imports/) · [Five-study PDF](results/imports/glyphwire-studies.pdf) · [Share card](results/imports/card.png) · [LinkedIn draft](results/imports/linkedin.txt)
+
+**Automatic signatures saved 20.6% of elapsed time and 18.4% of total tokens across eight matched two-file repairs.** Both formats restored every file on the first pass. Uncached input fell just 1.7% overall and rose 2.7% for Luna. The prototype remains experimental.
+
+### Earlier study · Verified declarations
 
 [**48 new sessions**](results/contracts/) · [Four-study PDF](results/contracts/glyphwire-studies.pdf) · [Share card](results/contracts/card.png) · [LinkedIn draft](results/contracts/linkedin.txt)
 

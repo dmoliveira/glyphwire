@@ -1,0 +1,15 @@
+We saved 18.4% of the tokens in a coding agent experiment. Then we checked the cache.
+
+We seeded keyword errors in real Python files from Rich and Glyphwire. GPT-6 Luna and GPT-6.1 Terra could both look up a function signature on demand. In one version, the test tool also supplied the signature when the failing line identified a single supported call.
+
+In eight matched two-file repairs, the automatic version finished faster every time. Lookups fell from 12 to 2. Elapsed time fell 20.6%. Both versions restored every file on the first pass.
+
+The catch? Cache reads accounted for 93.5% of the tokens saved. Uncached input dropped just 1.7% overall and increased for Luna.
+
+We kept the feature experimental. For our next test I’d like to see whether we can keep the time savings while sending less uncached input.
+
+24 isolated sessions including controls, four two-file tasks and one run per condition. The report includes the code, traces and replay instructions.
+
+https://github.com/dmoliveira/glyphwire/tree/research/import-repairs/results/imports
+
+#CodingAgents #AIEngineering #OpenSource

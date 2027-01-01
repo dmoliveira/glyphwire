@@ -1,15 +1,17 @@
 """Seed keyword regressions in pinned source. Only identifier edits are possible."""
 
 import ast
+import re
+import sys
 from functools import cache
 from hashlib import sha256
 from pathlib import Path
-from zipfile import ZipFile
-import sys
-import re
 from random import Random
+from zipfile import ZipFile
+
 from glyphwire._json import dump, load
-from ..agents.study import tool, digest
+
+from ..agents.study import digest, tool
 from ..evidence.client import MODELS, connected
 
 TASKS = {
@@ -96,8 +98,8 @@ class Project:
         self.target = next(iter(self.lines))
         self.files = source().copy()
         self.want = {}
-        for p, l in self.lines.items():
-            self.files[p], self.want[p] = patch(self.files[p], l)
+        for p, line in self.lines.items():
+            self.files[p], self.want[p] = patch(self.files[p], line)
         self.read = set()
         self.edits = []
         self.green = self.reproduced = False

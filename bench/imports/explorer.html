@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Glyphwire · When does a lookup pay off?</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f7f6ee;color:#112f30;font:17px/1.5 system-ui;--ink:#0c3434;--mint:#bfff87;--green:#007b63;--blue:#506a78}
+main{max-width:1040px;margin:auto;padding:28px 28px 60px}
+header,nav,.pair,.legend,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.row{justify-content:space-between}
+header{padding-bottom:14px;border-bottom:1px solid #b8c8c1;font-weight:750}
+b.logo{background:var(--mint);padding:6px;border-radius:9px;margin-right:5px}
+small,summary,select{font:600 14px/1.5 ui-monospace,monospace}
+h1{font-size:clamp(34px,6vw,61px);line-height:1.05;letter-spacing:-.055em;margin:38px 0 14px}
+h1 em{color:var(--green);font-style:normal}
+p{max-width:760px;margin:12px 0 20px}
+nav{margin:30px 0 16px}
+select{color:inherit;padding:10px 9px;border:1px solid #adbdb6;background:#fff;border-radius:9px;cursor:pointer;max-width:100%}
+#summary{display:grid;grid-template-columns:repeat(3,1fr);background:var(--ink);padding:22px;border-radius:15px;color:white;gap:18px}
+#summary strong{display:block;font-size:clamp(21px,4vw,38px);font-weight:650;letter-spacing:-.045em}
+#summary div:last-child{color:var(--mint)}
+.legend{font-size:14px;font-weight:600;margin:20px 0}
+.legend i{display:inline-block;width:20px;height:10px;border-radius:4px;background:var(--blue);margin-right:6px}
+.legend span+span i{background:var(--green)}
+details{border-top:1px solid #c7d1cc;padding:14px 0}
+summary{cursor:pointer}
+.row{display:grid;grid-template-columns:120px 1fr 84px;gap:8px;padding:2px 0;font:14px ui-monospace,monospace}
+.track{height:14px;background:#e5e9df;border-radius:3px}
+.track i{background:var(--blue);height:100%;display:block;border-radius:3px}
+.row.auto .track i{background:var(--green)}
+.row span:last-child{text-align:right}
+.pair{align-items:stretch}
+article{flex:1 1 300px;background:white;border-radius:10px;font-size:14px;padding:16px}
+article p{margin:6px 0}
+code{overflow-wrap:anywhere;font-size:13px}
+footer{margin-top:30px;border-top:1px solid;padding-top:20px;font-size:14px}
+@media(max-width:600px){main{padding:18px 15px}#summary{padding:12px;gap:8px;font-size:12px}header small{font-size:11px}.row{grid-template-columns:77px 1fr 63px;font-size:12px}.legend{font-size:13px}select{font-size:13px}}
+</style>
+<main>
+<header><span><b class="logo">gw</b> Glyphwire</span><small>FIELD NOTES / 05</small></header>
+<h1>Show the signature<br><em>or let the agent look it up?</em></h1>
+<p>Two coding models repaired seeded keyword errors in Glyphwire and Rich. Both could look up the function. One format also showed a signature when the failing line identified a single supported call.</p>
+<nav>
+<select aria-label="Tasks" id="group"><option value="2">Two-file repairs</option><option value="1">Nested controls</option><option value="0">All tasks</option></select>
+<select aria-label="Model" id="model"><option value="">Both models</option><option value="gpt-6-luna">GPT-6 Luna</option><option value="gpt-6.1-terra">GPT-6.1 Terra</option></select>
+<select aria-label="Measure" id="metric"><option value="tokens">Total tokens</option><option value="uncached">Uncached input</option><option value="cached">Cached input</option><option value="seconds">Elapsed seconds</option><option value="turns">Model requests</option><option value="dep_reads">Lookups</option></select>
+</nav>
+<section id="summary" aria-live="polite"></section>
+<p id="quality"></p>
+<div class="legend"><span><i></i>On demand</span><span><i></i>Automatic</span></div>
+<small>Open a task to inspect tool calls and edit outcomes.</small>
+<section id="chart"></section>
+<footer>24 isolated sessions · One run per task, model and format. Total tokens include cached input and output. All bars start at zero. The controls receive no automatic signature. A first pass requires the first saved labels in every file to match the source. Times include tool work. These are constrained repairs in real source snapshots.</footer>
+</main>
+<script>__D3__</script>
+<script>
+const data=__DATA__, d=gwD3, el=id=>document.getElementById(id);
+function draw(){
+ const size=+el('group').value,m=el('model').value,k=el('metric').value;
+ const rows=data.trials.filter(r=>(!size||data.tasks[r.task].length===size)&&(!m||m===r.model));
+ const fmt=d.format(k==='seconds'?',.2f':',d');
+ const scale=d.scaleLinear().domain([0,d.max(rows,r=>r[k])||1]).range([0,100]);
+ const arms=['paths','auto'],labels=['On demand','Automatic'];
+ const sums=field=>arms.map(a=>rows.filter(r=>r.arm===a).reduce((s,r)=>s+Number(r[field]),0));
+ const [a,b]=sums(k);
+ const summary=d.select('#summary').text('');
+ const delta=a?d.format('.1%')(Math.abs(a-b)/a):'—';
+ [fmt(a),fmt(b),delta].forEach((v,i)=>summary.append('div').text(labels[i]||(b>a?'Increase':b<a?'Reduction':'No change')).append('strong').text(v));
+ el('quality').textContent='Correct first passes '+sums('first_correct').join(' → ')+' out of '+rows.length/2+'. Final successes '+sums('passed').join(' → ')+' out of '+rows.length/2+'.';
+ const chart=d.select('#chart').text('');
+ for(const base of rows.filter(r=>r.arm==='paths')){
+   const pair=[base,rows.find(r=>r.arm==='auto'&&r.task===base.task&&r.model===base.model)];
+   const box=chart.append('details');
+   const title=box.append('summary').text(base.task+' · '+(base.model.endsWith('terra')?'Terra':'Luna'));
+   const body=box.append('div');
+   body.append('code').text(data.tasks[base.task].map(x=>x.join(':')).join(' · '));
+   const panels=body.append('div').attr('class','pair');
+   pair.forEach((r,i)=>{
+     const row=title.append('span').attr('class','row '+r.arm);
+     row.append('span').text(labels[i]);
+     row.append('span').attr('class','track').append('i').style('width',scale(r[k])+'%');
+     row.append('span').text(fmt(r[k]));
+     const panel=panels.append('article');
+     panel.append('strong').text(labels[i]+' · ran '+(r.pos?'second':'first'));
+     panel.append('p').text((r.passed?'Passed':'Failed')+' · '+(r.first_correct?'Correct first edits':'First pass incomplete')+' · '+r.hints+' hints');
+     panel.append('code').text(r.actions.join(' → '));
+   });
+ }
+}
+document.querySelectorAll('select').forEach(s=>s.onchange=draw);
+draw();
+</script>
+</html>
