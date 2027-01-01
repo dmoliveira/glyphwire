@@ -1,0 +1,22 @@
+One coding agent sent a list of 31 successes. The next agent counted 30.
+
+That was the one miss in a small experiment with GPT-6 Luna and GPT-6.1 Terra. We wanted to know how much language two agents need to exchange when the receiver only needs totals and priorities.
+
+We tested 12 CI snapshots in both directions. The host checked the first agent’s selection, then sent the other agent either one status per selected job or a count for each status.
+
+Across both stages, including the sender’s measured cost
+
+• Per-job lists — 16,013 tokens, 23/24 exact
+• Counts by status — 13,778 tokens, 24/24 exact
+
+That’s 14% fewer tokens with no extra model turns. We replayed the original senders and ran 48 fresh receivers. The apparent speed gain didn’t hold up to a sensitivity check.
+
+Another surprise came from the reply format. Every letter-key reply fit in one visible token. Ordinary group names still used fewer total model tokens once we included the input and all reported output.
+
+My takeaway is to keep the job IDs in the host and ask the model to select groups when the question allows it. If the host already knows the exact rule, it can answer directly.
+
+Small, read-only study. The report includes the raw observations, failure cases and an offline replay.
+
+https://github.com/dmoliveira/glyphwire/tree/research/shared-vocabulary/results/relay
+
+#AIEngineering #CodingAgents #OpenSource

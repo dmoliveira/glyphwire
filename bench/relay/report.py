@@ -100,6 +100,8 @@ def score(r, p, page, variant=None):
 
 def totals(rows):
     fields = "passed invalid tool_violation target_count omitted extra turns calls frames wire_bytes tool_ms seconds tokens prompt_tokens cached uncached output".split()
+    if all("target_count" not in r for r in rows):
+        fields = [k for k in fields if k not in ("extra", "omitted", "target_count")]
     counts = {k: round(sum(r[k] for r in rows), 6) for k in fields}
     return dict(
         n=len(rows),

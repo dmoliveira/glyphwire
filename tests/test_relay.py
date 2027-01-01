@@ -185,3 +185,50 @@ class RelayStudy(unittest.TestCase):
         self.assertEqual(
             transfer.validate(r | dict(jobs=[[7, 1, 1, "completed", None]])), "unknown"
         )
+
+
+class Handoff(unittest.TestCase):
+    def test_delivery(self):
+        from bench.relay.handoff import prepare, schedule
+
+        seen = set()
+        for p, page, r in schedule():
+            self.assertNotEqual(p["model"], p["recipient"])
+            seen.add((p["task"], p["model"], p["arm"]))
+            prompt = prepare(p, page, r)
+            self.assertNotIn(str(page.run), prompt)
+            self.assertTrue(all(str(jid) not in prompt for jid in page.ids))
+        self.assertEqual(len(seen), 48)
+
+    def test_wrong_producer(self):
+        from bench.relay.handoff import prepare, schedule
+
+        p, page, r = next(schedule())
+        for change in (
+            dict(model=p["recipient"]),
+            dict(reply="[]"),
+            dict(task="wrong"),
+            dict(calls=0),
+        ):
+            with self.assertRaises(ValueError):
+                prepare(p, page, r | change)
+
+    def test_receiver_output(self):
+        from bench.relay.chain import parse
+
+        self.assertEqual(parse('[0,0,"none"]'), [0, 0, "none"])
+        for s in (
+            "[3,1]",
+            '[3,4,"skipped"]',
+            '[false,0,"none"]',
+            '[0,0,"other"]',
+            '[4,null,"success"]',
+        ):
+            self.assertIsNone(parse(s))
+
+    def test_selection(self):
+        from bench.relay.handoff import expected
+
+        page = references.cases()[0][0]
+        self.assertEqual(expected(page, "largest"), [23, 23, "failure"])
+        self.assertEqual(expected(page, "two"), [0, 0, "none"])

@@ -13,7 +13,15 @@ Glyphwire helps coding agents use fewer tokens on **checked, read-only tasks**. 
 
 **[Explore the new study](https://dmoliveira.github.io/glyphwire/accuracy/)** · [Install for your agent](https://dmoliveira.github.io/glyphwire/install/) · [12 slides](docs/accuracy/glyphwire-accuracy.pdf) · [Share chart](docs/accuracy/job-ids.png) · [LinkedIn draft](docs/accuracy/linkedin.txt) · [Reproduce](docs/accuracy/reproduce.md) · [Release notes](CHANGELOG.md)
 
-## 🧪 Research branch · Does matching names transfer?
+## 🧪 Research branch · What should two agents exchange?
+
+[**Study 17**](results/relay/) · [Offline dashboard](results/relay/index.html) · [17-study PDF](results/relay/glyphwire-studies.pdf) · [Two-agent graphic](results/relay/handoff.png) · [Reply formats](results/relay/card.png) · [LinkedIn draft](results/relay/linkedin.txt)
+
+**14.0% fewer model tokens across two stages.** On 12 CI snapshots in both directions, group counts preserved 23 correct outcomes and recovered one missed count. We replayed the measured senders and ran fresh receivers. The timing evidence remains inconclusive. For the separate output test, whole group names cost fewer total tokens than one-letter keys.
+
+Try the recorded example with `python3 -m bench.relay` and verify all 212 sessions with `python3 -m bench.relay.verify`. These commands run from this research checkout without a model account. The published package is unchanged.
+
+### Earlier study · Does matching names transfer?
 
 [**Study 16**](results/name-transfer/) · [Offline dashboard](results/name-transfer/index.html) · [Sixteen-study PDF](results/name-transfer/glyphwire-studies.pdf) · [Share card](results/name-transfer/card.png) · [LinkedIn draft](results/name-transfer/linkedin.txt)
 

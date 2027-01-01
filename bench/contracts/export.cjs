@@ -5,7 +5,7 @@ const path = require("node:path");
 const { pathToFileURL } = require("node:url");
 
 async function exportCards() {
-  const sequence = ["agents", "paths", "columns", "contracts", "imports", "focused", "dispatch", "unique-binding", "operation-coverage", "mixed", "vocabulary", "routing", "discovery", "shared-evidence", "verification", "name-transfer"];
+  const sequence = ["agents", "paths", "columns", "contracts", "imports", "focused", "dispatch", "unique-binding", "operation-coverage", "mixed", "vocabulary", "routing", "discovery", "shared-evidence", "verification", "name-transfer", "relay"];
   const end = sequence.indexOf(process.argv[2] || "contracts");
   if (end < 3) throw Error("Unknown study");
   const studies = sequence.slice(0, end + 1);
@@ -17,16 +17,19 @@ async function exportCards() {
   const browser = await chromium.launch({ headless: true });
   try {
     const page = await browser.newPage({ viewport: { width: 1200, height: 1500 } });
-    await page.goto(pathToFileURL(path.resolve(folder, "card.html")).href);
-    const fits = await page.evaluate(() => {
-      const footer = document.querySelector("footer").getBoundingClientRect();
-      const note = document.querySelector(".note").getBoundingClientRect();
-      return document.documentElement.scrollWidth <= 1200 &&
-        document.documentElement.scrollHeight <= 1500 && footer.top - note.bottom >= 12;
-    });
-    if (!fits) throw Error("Review the card layout before export");
-    await page.screenshot({ path: folder + "/card.png" });
-    await page.pdf({ ...pdf, path: folder + "/card.pdf" });
+    const names = studies.at(-1) === "relay" ? ["card", "handoff"] : ["card"];
+    for (const name of names) {
+      await page.goto(pathToFileURL(path.resolve(folder, name + ".html")).href);
+      const fits = await page.evaluate(() => {
+        const footer = document.querySelector("footer").getBoundingClientRect();
+        const note = document.querySelector(".note").getBoundingClientRect();
+        return document.documentElement.scrollWidth <= 1200 &&
+          document.documentElement.scrollHeight <= 1500 && footer.top - note.bottom >= 12;
+      });
+      if (!fits) throw Error("Review the card layout before export");
+      await page.screenshot({ path: folder + "/" + name + ".png" });
+      await page.pdf({ ...pdf, path: folder + "/" + name + ".pdf" });
+    }
     const pages = cards.map(card => card.match(/<main>[\s\S]*?<\/main>/)[0]);
     const book = await browser.newPage({ viewport: { width: 1200, height: 1500 } });
     await book.setContent(cards[0].split("<main>")[0] +

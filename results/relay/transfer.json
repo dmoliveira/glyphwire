@@ -1,0 +1,4558 @@
+{
+  "totals": {
+    "count": 60,
+    "jobs": 346,
+    "empty": 14,
+    "selected": {
+      "groups": 54,
+      "default": 6
+    },
+    "views": {
+      "pairs": {
+        "o200k": 2250,
+        "cl100k": 2250,
+        "bytes": 6627,
+        "messages": 60
+      },
+      "groups": {
+        "o200k": 1178,
+        "cl100k": 1178,
+        "bytes": 3231,
+        "messages": 60
+      },
+      "default": {
+        "o200k": 1646,
+        "cl100k": 1536,
+        "bytes": 6585,
+        "messages": 60
+      },
+      "selected": {
+        "o200k": 926,
+        "cl100k": 920,
+        "bytes": 3151,
+        "messages": 60
+      }
+    },
+    "wire": {
+      "L": {
+        "o200k": 2025,
+        "cl100k": 2011,
+        "bytes": 5318,
+        "messages": 60
+      },
+      "G": {
+        "o200k": 2068,
+        "cl100k": 2022,
+        "bytes": 3456,
+        "messages": 60
+      },
+      "X": {
+        "o200k": 1752,
+        "cl100k": 1752,
+        "bytes": 3088,
+        "messages": 60
+      },
+      "P": {
+        "o200k": 1567,
+        "cl100k": 1521,
+        "bytes": 2847,
+        "messages": 60
+      },
+      "auto": {
+        "o200k": 1440,
+        "cl100k": 1415,
+        "bytes": 2616,
+        "messages": 60
+      },
+      "selected": {
+        "o200k": 1441,
+        "cl100k": 1412,
+        "bytes": 2621,
+        "messages": 60
+      }
+    }
+  },
+  "held": [],
+  "projects": {
+    "astral-sh/ruff": {
+      "count": 20,
+      "jobs": 248,
+      "empty": 6,
+      "selected": {
+        "groups": 15,
+        "default": 5
+      },
+      "views": {
+        "pairs": {
+          "o200k": 1457,
+          "cl100k": 1457,
+          "bytes": 4190,
+          "messages": 20
+        },
+        "groups": {
+          "o200k": 663,
+          "cl100k": 663,
+          "bytes": 1486,
+          "messages": 20
+        },
+        "default": {
+          "o200k": 639,
+          "cl100k": 604,
+          "bytes": 2353,
+          "messages": 20
+        },
+        "selected": {
+          "o200k": 415,
+          "cl100k": 410,
+          "bytes": 1364,
+          "messages": 20
+        }
+      },
+      "wire": {
+        "L": {
+          "o200k": 981,
+          "cl100k": 975,
+          "bytes": 3095,
+          "messages": 20
+        },
+        "G": {
+          "o200k": 960,
+          "cl100k": 946,
+          "bytes": 1555,
+          "messages": 20
+        },
+        "X": {
+          "o200k": 674,
+          "cl100k": 674,
+          "bytes": 1182,
+          "messages": 20
+        },
+        "P": {
+          "o200k": 535,
+          "cl100k": 521,
+          "bytes": 992,
+          "messages": 20
+        },
+        "auto": {
+          "o200k": 494,
+          "cl100k": 483,
+          "bytes": 922,
+          "messages": 20
+        },
+        "selected": {
+          "o200k": 494,
+          "cl100k": 483,
+          "bytes": 922,
+          "messages": 20
+        }
+      }
+    },
+    "django/django": {
+      "count": 20,
+      "jobs": 56,
+      "empty": 0,
+      "selected": {
+        "groups": 19,
+        "default": 1
+      },
+      "views": {
+        "pairs": {
+          "o200k": 421,
+          "cl100k": 421,
+          "bytes": 1311,
+          "messages": 20
+        },
+        "groups": {
+          "o200k": 279,
+          "cl100k": 279,
+          "bytes": 935,
+          "messages": 20
+        },
+        "default": {
+          "o200k": 503,
+          "cl100k": 466,
+          "bytes": 2134,
+          "messages": 20
+        },
+        "selected": {
+          "o200k": 275,
+          "cl100k": 274,
+          "bytes": 977,
+          "messages": 20
+        }
+      },
+      "wire": {
+        "L": {
+          "o200k": 530,
+          "cl100k": 530,
+          "bytes": 1177,
+          "messages": 20
+        },
+        "G": {
+          "o200k": 575,
+          "cl100k": 555,
+          "bytes": 1012,
+          "messages": 20
+        },
+        "X": {
+          "o200k": 538,
+          "cl100k": 538,
+          "bytes": 970,
+          "messages": 20
+        },
+        "P": {
+          "o200k": 522,
+          "cl100k": 502,
+          "bytes": 966,
+          "messages": 20
+        },
+        "auto": {
+          "o200k": 486,
+          "cl100k": 482,
+          "bytes": 904,
+          "messages": 20
+        },
+        "selected": {
+          "o200k": 486,
+          "cl100k": 480,
+          "bytes": 906,
+          "messages": 20
+        }
+      }
+    },
+    "numpy/numpy": {
+      "count": 20,
+      "jobs": 42,
+      "empty": 8,
+      "selected": {
+        "groups": 20
+      },
+      "views": {
+        "pairs": {
+          "o200k": 372,
+          "cl100k": 372,
+          "bytes": 1126,
+          "messages": 20
+        },
+        "groups": {
+          "o200k": 236,
+          "cl100k": 236,
+          "bytes": 810,
+          "messages": 20
+        },
+        "default": {
+          "o200k": 504,
+          "cl100k": 466,
+          "bytes": 2098,
+          "messages": 20
+        },
+        "selected": {
+          "o200k": 236,
+          "cl100k": 236,
+          "bytes": 810,
+          "messages": 20
+        }
+      },
+      "wire": {
+        "L": {
+          "o200k": 514,
+          "cl100k": 506,
+          "bytes": 1046,
+          "messages": 20
+        },
+        "G": {
+          "o200k": 533,
+          "cl100k": 521,
+          "bytes": 889,
+          "messages": 20
+        },
+        "X": {
+          "o200k": 540,
+          "cl100k": 540,
+          "bytes": 936,
+          "messages": 20
+        },
+        "P": {
+          "o200k": 510,
+          "cl100k": 498,
+          "bytes": 889,
+          "messages": 20
+        },
+        "auto": {
+          "o200k": 460,
+          "cl100k": 450,
+          "bytes": 790,
+          "messages": 20
+        },
+        "selected": {
+          "o200k": 461,
+          "cl100k": 449,
+          "bytes": 793,
+          "messages": 20
+        }
+      }
+    }
+  },
+  "records": [
+    {
+      "page": "4-0",
+      "repo": "astral-sh/ruff",
+      "group": "push",
+      "jobs": 2,
+      "layout": "groups",
+      "views": {
+        "pairs": {
+          "o200k": 17,
+          "cl100k": 17,
+          "bytes": 54,
+          "messages": 1
+        },
+        "groups": {
+          "o200k": 12,
+          "cl100k": 12,
+          "bytes": 43,
+          "messages": 1
+        },
+        "default": {
+          "o200k": 24,
+          "cl100k": 22,
+          "bytes": 104,
+          "messages": 1
+        },
+        "selected": {
+          "o200k": 12,
+          "cl100k": 12,
+          "bytes": 43,
+          "messages": 1
+        }
+      },
+      "wire": {
+        "L": {
+          "o200k": 25,
+          "cl100k": 25,
+          "bytes": 50,
+          "messages": 1
+        },
+        "G": {
+          "o200k": 27,
+          "cl100k": 26,
+          "bytes": 46,
+          "messages": 1
+        },
+        "X": {
+          "o200k": 25,
+          "cl100k": 25,
+          "bytes": 44,
+          "messages": 1
+        },
+        "P": {
+          "o200k": 25,
+          "cl100k": 24,
+          "bytes": 45,
+          "messages": 1
+        },
+        "auto": {
+          "o200k": 25,
+          "cl100k": 25,
+          "bytes": 50,
+          "messages": 1
+        },
+        "selected": {
+          "o200k": 25,
+          "cl100k": 25,
+          "bytes": 50,
+          "messages": 1
+        }
+      }
+    },
+    {
+      "page": "4-1",
+      "repo": "astral-sh/ruff",
+      "group": "push",
+      "jobs": 51,
+      "layout": "default",
+      "views": {
+        "pairs": {
+          "o200k": 273,
+          "cl100k": 273,
+          "bytes": 782,
+          "messages": 1
+        },
+        "groups": {
+          "o200k": 113,
+          "cl100k": 113,
+          "bytes": 195,
+          "messages": 1
+        },
+        "default": {
+          "o200k": 49,
+          "cl100k": 48,
+          "bytes": 149,
+          "messages": 1
+        },
+        "selected": {
+          "o200k": 49,
+          "cl100k": 48,
+          "bytes": 149,
+          "messages": 1
+        }
+      },
+      "wire": {
+        "L": {
+          "o200k": 134,
+          "cl100k": 134,
+          "bytes": 541,
+          "messages": 1
+        },
+        "G": {
+          "o200k": 128,
+          "cl100k": 127,
+          "bytes": 199,
+          "messages": 1
+        },
+        "X": {
+          "o200k": 51,
+          "cl100k": 51,
+          "bytes": 91,
+          "messages": 1
+        },
+        "P": {
+          "o200k": 31,
+          "cl100k": 30,
+          "bytes": 64,
+          "messages": 1
+        },
+        "auto": {
+          "o200k": 31,
+          "cl100k": 30,
+          "bytes": 64,
+          "messages": 1
+        },
+        "selected": {
+          "o200k": 31,
+          "cl100k": 30,
+          "bytes": 64,
+          "messages": 1
+        }
+      }
+    },
+    {
+      "page": "4-2",
+      "repo": "astral-sh/ruff",
+      "group": "push",
+      "jobs": 1,
+      "layout": "groups",
+      "views": {
+        "pairs": {
+          "o200k": 12,
+          "cl100k": 12,
+          "bytes": 40,
+          "messages": 1
+        },
+        "groups": {
+          "o200k": 10,
+          "cl100k": 10,
+          "bytes": 41,
+          "messages": 1
+        },
+        "default": {
+          "o200k": 24,
+          "cl100k": 22,
+          "bytes": 104,
+          "messages": 1
+        },
+        "selected": {
+          "o200k": 10,
+          "cl100k": 10,
+          "bytes": 41,
+          "messages": 1
+        }
+      },
+      "wire": {
+        "L": {
+          "o200k": 23,
+          "cl100k": 23,
+          "bytes": 40,
+          "messages": 1
+        },
+        "G": {
+          "o200k": 25,
+          "cl100k": 24,
+          "bytes": 44,
+          "messages": 1
+        },
+        "X": {
+          "o200k": 26,
+          "cl100k": 26,
+          "bytes": 45,
+          "messages": 1
+        },
+        "P": {
+          "o200k": 26,
+          "cl100k": 25,
+          "bytes": 46,
+          "messages": 1
+        },
+        "auto": {
+          "o200k": 23,
+          "cl100k": 23,
+          "bytes": 40,
+          "messages": 1
+        },
+        "selected": {
+          "o200k": 23,
+          "cl100k": 23,
+          "bytes": 40,
+          "messages": 1
+        }
+      }
+    },
+    {
+      "page": "4-3",
+      "repo": "astral-sh/ruff",
+      "group": "push",
+      "jobs": 1,
+      "layout": "groups",
+      "views": {
+        "pairs": {
+          "o200k": 12,
+          "cl100k": 12,
+          "bytes": 40,
+          "messages": 1
+        },
+        "groups": {
+          "o200k": 10,
+          "cl100k": 10,
+          "bytes": 41,
+          "messages": 1
+        },
+        "default": {
+          "o200k": 24,
+          "cl100k": 22,
+          "bytes": 104,
+          "messages": 1
+        },
+        "selected": {
+          "o200k": 10,
+          "cl100k": 10,
+          "bytes": 41,
+          "messages": 1
+        }
+      },
+      "wire": {
+        "L": {
+          "o200k": 23,
+          "cl100k": 23,
+          "bytes": 40,
+          "messages": 1
+        },
+        "G": {
+          "o200k": 25,
+          "cl100k": 24,
+          "bytes": 44,
+          "messages": 1
+        },
+        "X": {
+          "o200k": 26,
+          "cl100k": 26,
+          "bytes": 45,
+          "messages": 1
+        },
+        "P": {
+          "o200k": 26,
+          "cl100k": 25,
+          "bytes": 46,
+          "messages": 1
+        },
+        "auto": {
+          "o200k": 23,
+          "cl100k": 23,
+          "bytes": 40,
+          "messages": 1
+        },
+        "selected": {
+          "o200k": 23,
+          "cl100k": 23,
+          "bytes": 40,
+          "messages": 1
+        }
+      }
+    },
+    {
+      "page": "4-4",
+      "repo": "astral-sh/ruff",
+      "group": "push",
+      "jobs": 1,
+      "layout": "groups",
+      "views": {
+        "pairs": {
+          "o200k": 12,
+          "cl100k": 12,
+          "bytes": 40,
+          "messages": 1
+        },
+        "groups": {
+          "o200k": 10,
+          "cl100k": 10,
+          "bytes": 41,
+          "messages": 1
+        },
+        "default": {
+          "o200k": 24,
+          "cl100k": 22,
+          "bytes": 104,
+          "messages": 1
+        },
+        "selected": {
+          "o200k": 10,
+          "cl100k": 10,
+          "bytes": 41,
+          "messages": 1
+        }
+      },
+      "wire": {
+        "L": {
+          "o200k": 22,
+          "cl100k": 22,
+          "bytes": 39,
+          "messages": 1
+        },
+        "G": {
+          "o200k": 25,
+          "cl100k": 24,
+          "bytes": 44,
+          "messages": 1
+        },
+        "X": {
+          "o200k": 26,
+          "cl100k": 26,
+          "bytes": 45,
+          "messages": 1
+        },
+        "P": {
+          "o200k": 26,
+          "cl100k": 25,
+          "bytes": 46,
+          "messages": 1
+        },
+        "auto": {
+          "o200k": 22,
+          "cl100k": 22,
+          "bytes": 39,
+          "messages": 1
+        },
+        "selected": {
+          "o200k": 22,
+          "cl100k": 22,
+          "bytes": 39,
+          "messages": 1
+        }
+      }
+    },
+    {
+      "page": "4-5",
+      "repo": "astral-sh/ruff",
+      "group": "push",
+      "jobs": 1,
+      "layout": "groups",
+      "views": {
+        "pairs": {
+          "o200k": 12,
+          "cl100k": 12,
+          "bytes": 40,
+          "messages": 1
+        },
+        "groups": {
+          "o200k": 10,
+          "cl100k": 10,
+          "bytes": 41,
+          "messages": 1
+        },
+        "default": {
+          "o200k": 24,
+          "cl100k": 22,
+          "bytes": 104,
+          "messages": 1
+        },
+        "selected": {
+          "o200k": 10,
+          "cl100k": 10,
+          "bytes": 41,
+          "messages": 1
+        }
+      },
+      "wire": {
+        "L": {
+          "o200k": 22,
+          "cl100k": 22,
+          "bytes": 39,
+          "messages": 1
+        },
+        "G": {
+          "o200k": 24,
+          "cl100k": 23,
+          "bytes": 42,
+          "messages": 1
+        },
+        "X": {
+          "o200k": 25,
+          "cl100k": 25,
+          "bytes": 43,
+          "messages": 1
+        },
+        "P": {
+          "o200k": 26,
+          "cl100k": 25,
+          "bytes": 46,
+          "messages": 1
+        },
+        "auto": {
+          "o200k": 22,
+          "cl100k": 22,
+          "bytes": 39,
+          "messages": 1
+        },
+        "selected": {
+          "o200k": 22,
+          "cl100k": 22,
+          "bytes": 39,
+          "messages": 1
+        }
+      }
+    },
+    {
+      "page": "4-6",
+      "repo": "astral-sh/ruff",
+      "group": "push",
+      "jobs": 2,
+      "layout": "groups",
+      "views": {
+        "pairs": {
+          "o200k": 17,
+          "cl100k": 17,
+          "bytes": 54,
+          "messages": 1
+        },
+        "groups": {
+          "o200k": 12,
+          "cl100k": 12,
+          "bytes": 43,
+          "messages": 1
+        },
+        "default": {
+          "o200k": 24,
+          "cl100k": 22,
+          "bytes": 104,
+          "messages": 1
+        },
+        "selected": {
+          "o200k": 12,
+          "cl100k": 12,
+          "bytes": 43,
+          "messages": 1
+        }
+      },
+      "wire": {
+        "L": {
+          "o200k": 25,
+          "cl100k": 25,
+          "bytes": 50,
+          "messages": 1
+        },
+        "G": {
+          "o200k": 27,
+          "cl100k": 26,
+          "bytes": 46,
+          "messages": 1
+        },
+        "X": {
+          "o200k": 26,
+          "cl100k": 26,
+          "bytes": 45,
+          "messages": 1
+        },
+        "P": {
+          "o200k": 25,
+          "cl100k": 24,
+          "bytes": 45,
+          "messages": 1
+        },
+        "auto": {
+          "o200k": 25,
+          "cl100k": 25,
+          "bytes": 50,
+          "messages": 1
+        },
+        "selected": {
+          "o200k": 25,
+          "cl100k": 25,
+          "bytes": 50,
+          "messages": 1
+        }
+      }
+    },
+    {
+      "page": "4-7",
+      "repo": "astral-sh/ruff",
+      "group": "push",
+      "jobs": 51,
+      "layout": "default",
+      "views": {
+        "pairs": {
+          "o200k": 273,
+          "cl100k": 273,
+          "bytes": 782,
+          "messages": 1
+        },
+        "groups": {
+          "o200k": 113,
+          "cl100k": 113,
+          "bytes": 195,
+          "messages": 1
+        },
+        "default": {
+          "o200k": 49,
+          "cl100k": 48,
+          "bytes": 149,
+          "messages": 1
+        },
+        "selected": {
+          "o200k": 49,
+          "cl100k": 48,
+          "bytes": 149,
+          "messages": 1
+        }
+      },
+      "wire": {
+        "L": {
+          "o200k": 134,
+          "cl100k": 134,
+          "bytes": 541,
+          "messages": 1
+        },
+        "G": {
+          "o200k": 128,
+          "cl100k": 127,
+          "bytes": 199,
+          "messages": 1
+        },
+        "X": {
+          "o200k": 50,
+          "cl100k": 50,
+          "bytes": 90,
+          "messages": 1
+        },
+        "P": {
+          "o200k": 31,
+          "cl100k": 30,
+          "bytes": 64,
+          "messages": 1
+        },
+        "auto": {
+          "o200k": 31,
+          "cl100k": 30,
+          "bytes": 64,
+          "messages": 1
+        },
+        "selected": {
+          "o200k": 31,
+          "cl100k": 30,
+          "bytes": 64,
+          "messages": 1
+        }
+      }
+    },
+    {
+      "page": "4-8",
+      "repo": "astral-sh/ruff",
+      "group": "push",
+      "jobs": 1,
+      "layout": "groups",
+      "views": {
+        "pairs": {
+          "o200k": 12,
+          "cl100k": 12,
+          "bytes": 40,
+          "messages": 1
+        },
+        "groups": {
+          "o200k": 10,
+          "cl100k": 10,
+          "bytes": 41,
+          "messages": 1
+        },
+        "default": {
+          "o200k": 24,
+          "cl100k": 22,
+          "bytes": 104,
+          "messages": 1
+        },
+        "selected": {
+          "o200k": 10,
+          "cl100k": 10,
+          "bytes": 41,
+          "messages": 1
+        }
+      },
+      "wire": {
+        "L": {
+          "o200k": 23,
+          "cl100k": 23,
+          "bytes": 40,
+          "messages": 1
+        },
+        "G": {
+          "o200k": 25,
+          "cl100k": 24,
+          "bytes": 44,
+          "messages": 1
+        },
+        "X": {
+          "o200k": 26,
+          "cl100k": 26,
+          "bytes": 45,
+          "messages": 1
+        },
+        "P": {
+          "o200k": 26,
+          "cl100k": 25,
+          "bytes": 46,
+          "messages": 1
+        },
+        "auto": {
+          "o200k": 23,
+          "cl100k": 23,
+          "bytes": 40,
+          "messages": 1
+        },
+        "selected": {
+          "o200k": 23,
+          "cl100k": 23,
+          "bytes": 40,
+          "messages": 1
+        }
+      }
+    },
+    {
+      "page": "4-9",
+      "repo": "astral-sh/ruff",
+      "group": "push",
+      "jobs": 1,
+      "layout": "groups",
+      "views": {
+        "pairs": {
+          "o200k": 12,
+          "cl100k": 12,
+          "bytes": 40,
+          "messages": 1
+        },
+        "groups": {
+          "o200k": 10,
+          "cl100k": 10,
+          "bytes": 41,
+          "messages": 1
+        },
+        "default": {
+          "o200k": 24,
+          "cl100k": 22,
+          "bytes": 104,
+          "messages": 1
+        },
+        "selected": {
+          "o200k": 10,
+          "cl100k": 10,
+          "bytes": 41,
+          "messages": 1
+        }
+      },
+      "wire": {
+        "L": {
+          "o200k": 23,
+          "cl100k": 23,
+          "bytes": 40,
+          "messages": 1
+        },
+        "G": {
+          "o200k": 25,
+          "cl100k": 24,
+          "bytes": 44,
+          "messages": 1
+        },
+        "X": {
+          "o200k": 26,
+          "cl100k": 26,
+          "bytes": 45,
+          "messages": 1
+        },
+        "P": {
+          "o200k": 26,
+          "cl100k": 25,
+          "bytes": 46,
+          "messages": 1
+        },
+        "auto": {
+          "o200k": 23,
+          "cl100k": 23,
+          "bytes": 40,
+          "messages": 1
+        },
+        "selected": {
+          "o200k": 23,
+          "cl100k": 23,
+          "bytes": 40,
+          "messages": 1
+        }
+      }
+    },
+    {
+      "page": "4-10",
+      "repo": "astral-sh/ruff",
+      "group": "push",
+      "jobs": 51,
+      "layout": "default",
+      "views": {
+        "pairs": {
+          "o200k": 273,
+          "cl100k": 273,
+          "bytes": 782,
+          "messages": 1
+        },
+        "groups": {
+          "o200k": 113,
+          "cl100k": 113,
+          "bytes": 195,
+          "messages": 1
+        },
+        "default": {
+          "o200k": 49,
+          "cl100k": 48,
+          "bytes": 149,
+          "messages": 1
+        },
+        "selected": {
+          "o200k": 49,
+          "cl100k": 48,
+          "bytes": 149,
+          "messages": 1
+        }
+      },
+      "wire": {
+        "L": {
+          "o200k": 133,
+          "cl100k": 133,
+          "bytes": 541,
+          "messages": 1
+        },
+        "G": {
+          "o200k": 127,
+          "cl100k": 126,
+          "bytes": 198,
+          "messages": 1
+        },
+        "X": {
+          "o200k": 51,
+          "cl100k": 51,
+          "bytes": 92,
+          "messages": 1
+        },
+        "P": {
+          "o200k": 30,
+          "cl100k": 29,
+          "bytes": 64,
+          "messages": 1
+        },
+        "auto": {
+          "o200k": 30,
+          "cl100k": 29,
+          "bytes": 64,
+          "messages": 1
+        },
+        "selected": {
+          "o200k": 30,
+          "cl100k": 29,
+          "bytes": 64,
+          "messages": 1
+        }
+      }
+    },
+    {
+      "page": "4-11",
+      "repo": "astral-sh/ruff",
+      "group": "push",
+      "jobs": 1,
+      "layout": "groups",
+      "views": {
+        "pairs": {
+          "o200k": 12,
+          "cl100k": 12,
+          "bytes": 40,
+          "messages": 1
+        },
+        "groups": {
+          "o200k": 10,
+          "cl100k": 10,
+          "bytes": 41,
+          "messages": 1
+        },
+        "default": {
+          "o200k": 24,
+          "cl100k": 22,
+          "bytes": 104,
+          "messages": 1
+        },
+        "selected": {
+          "o200k": 10,
+          "cl100k": 10,
+          "bytes": 41,
+          "messages": 1
+        }
+      },
+      "wire": {
+        "L": {
+          "o200k": 22,
+          "cl100k": 22,
+          "bytes": 40,
+          "messages": 1
+        },
+        "G": {
+          "o200k": 25,
+          "cl100k": 24,
+          "bytes": 45,
+          "messages": 1
+        },
+        "X": {
+          "o200k": 25,
+          "cl100k": 25,
+          "bytes": 45,
+          "messages": 1
+        },
+        "P": {
+          "o200k": 26,
+          "cl100k": 25,
+          "bytes": 47,
+          "messages": 1
+        },
+        "auto": {
+          "o200k": 22,
+          "cl100k": 22,
+          "bytes": 40,
+          "messages": 1
+        },
+        "selected": {
+          "o200k": 22,
+          "cl100k": 22,
+          "bytes": 40,
+          "messages": 1
+        }
+      }
+    },
+    {
+      "page": "4-12",
+      "repo": "astral-sh/ruff",
+      "group": "failure",
+      "jobs": 42,
+      "layout": "default",
+      "views": {
+        "pairs": {
+          "o200k": 236,
+          "cl100k": 236,
+          "bytes": 647,
+          "messages": 1
+        },
+        "groups": {
+          "o200k": 97,
+          "cl100k": 97,
+          "bytes": 180,
+          "messages": 1
+        },
+        "default": {
+          "o200k": 69,
+          "cl100k": 68,
+          "bytes": 188,
+          "messages": 1
+        },
+        "selected": {
+          "o200k": 69,
+          "cl100k": 68,
+          "bytes": 188,
+          "messages": 1
+        }
+      },
+      "wire": {
+        "L": {
+          "o200k": 124,
+          "cl100k": 124,
+          "bytes": 452,
+          "messages": 1
+        },
+        "G": {
+          "o200k": 112,
+          "cl100k": 111,
+          "bytes": 185,
+          "messages": 1
+        },
+        "X": {
+          "o200k": 71,
+          "cl100k": 71,
+          "bytes": 131,
+          "messages": 1
+        },
+        "P": {
+          "o200k": 34,
+          "cl100k": 33,
+          "bytes": 79,
+          "messages": 1
+        },
+        "auto": {
+          "o200k": 34,
+          "cl100k": 33,
+          "bytes": 79,
+          "messages": 1
+        },
+        "selected": {
+          "o200k": 34,
+          "cl100k": 33,
+          "bytes": 79,
+          "messages": 1
+        }
+      }
+    },
+    {
+      "page": "4-13",
+      "repo": "astral-sh/ruff",
+      "group": "failure",
+      "jobs": 42,
+      "layout": "default",
+      "views": {
+        "pairs": {
+          "o200k": 236,
+          "cl100k": 236,
+          "bytes": 647,
+          "messages": 1
+        },
+        "groups": {
+          "o200k": 97,
+          "cl100k": 97,
+          "bytes": 180,
+          "messages": 1
+        },
+        "default": {
+          "o200k": 69,
+          "cl100k": 68,
+          "bytes": 188,
+          "messages": 1
+        },
+        "selected": {
+          "o200k": 69,
+          "cl100k": 68,
+          "bytes": 188,
+          "messages": 1
+        }
+      },
+      "wire": {
+        "L": {
+          "o200k": 123,
+          "cl100k": 123,
+          "bytes": 451,
+          "messages": 1
+        },
+        "G": {
+          "o200k": 112,
+          "cl100k": 111,
+          "bytes": 185,
+          "messages": 1
+        },
+        "X": {
+          "o200k": 70,
+          "cl100k": 70,
+          "bytes": 130,
+          "messages": 1
+        },
+        "P": {
+          "o200k": 35,
+          "cl100k": 34,
+          "bytes": 82,
+          "messages": 1
+        },
+        "auto": {
+          "o200k": 35,
+          "cl100k": 34,
+          "bytes": 82,
+          "messages": 1
+        },
+        "selected": {
+          "o200k": 35,
+          "cl100k": 34,
+          "bytes": 82,
+          "messages": 1
+        }
+      }
+    },
+    {
+      "page": "4-14",
+      "repo": "astral-sh/ruff",
+      "group": "failure",
+      "jobs": 0,
+      "layout": "groups",
+      "views": {
+        "pairs": {
+          "o200k": 8,
+          "cl100k": 8,
+          "bytes": 27,
+          "messages": 1
+        },
+        "groups": {
+          "o200k": 6,
+          "cl100k": 6,
+          "bytes": 28,
+          "messages": 1
+        },
+        "default": {
+          "o200k": 23,
+          "cl100k": 21,
+          "bytes": 99,
+          "messages": 1
+        },
+        "selected": {
+          "o200k": 6,
+          "cl100k": 6,
+          "bytes": 28,
+          "messages": 1
+        }
+      },
+      "wire": {
+        "L": {
+          "o200k": 21,
+          "cl100k": 20,
+          "bytes": 32,
+          "messages": 1
+        },
+        "G": {
+          "o200k": 20,
+          "cl100k": 20,
+          "bytes": 30,
+          "messages": 1
+        },
+        "X": {
+          "o200k": 25,
+          "cl100k": 25,
+          "bytes": 41,
+          "messages": 1
+        },
+        "P": {
+          "o200k": 24,
+          "cl100k": 24,
+          "bytes": 38,
+          "messages": 1
+        },
+        "auto": {
+          "o200k": 21,
+          "cl100k": 20,
+          "bytes": 32,
+          "messages": 1
+        },
+        "selected": {
+          "o200k": 21,
+          "cl100k": 20,
+          "bytes": 32,
+          "messages": 1
+        }
+      }
+    },
+    {
+      "page": "4-15",
+      "repo": "astral-sh/ruff",
+      "group": "failure",
+      "jobs": 0,
+      "layout": "groups",
+      "views": {
+        "pairs": {
+          "o200k": 8,
+          "cl100k": 8,
+          "bytes": 27,
+          "messages": 1
+        },
+        "groups": {
+          "o200k": 6,
+          "cl100k": 6,
+          "bytes": 28,
+          "messages": 1
+        },
+        "default": {
+          "o200k": 23,
+          "cl100k": 21,
+          "bytes": 99,
+          "messages": 1
+        },
+        "selected": {
+          "o200k": 6,
+          "cl100k": 6,
+          "bytes": 28,
+          "messages": 1
+        }
+      },
+      "wire": {
+        "L": {
+          "o200k": 20,
+          "cl100k": 19,
+          "bytes": 31,
+          "messages": 1
+        },
+        "G": {
+          "o200k": 21,
+          "cl100k": 21,
+          "bytes": 32,
+          "messages": 1
+        },
+        "X": {
+          "o200k": 25,
+          "cl100k": 25,
+          "bytes": 41,
+          "messages": 1
+        },
+        "P": {
+          "o200k": 23,
+          "cl100k": 23,
+          "bytes": 37,
+          "messages": 1
+        },
+        "auto": {
+          "o200k": 20,
+          "cl100k": 19,
+          "bytes": 31,
+          "messages": 1
+        },
+        "selected": {
+          "o200k": 20,
+          "cl100k": 19,
+          "bytes": 31,
+          "messages": 1
+        }
+      }
+    },
+    {
+      "page": "4-16",
+      "repo": "astral-sh/ruff",
+      "group": "failure",
+      "jobs": 0,
+      "layout": "groups",
+      "views": {
+        "pairs": {
+          "o200k": 8,
+          "cl100k": 8,
+          "bytes": 27,
+          "messages": 1
+        },
+        "groups": {
+          "o200k": 6,
+          "cl100k": 6,
+          "bytes": 28,
+          "messages": 1
+        },
+        "default": {
+          "o200k": 23,
+          "cl100k": 21,
+          "bytes": 99,
+          "messages": 1
+        },
+        "selected": {
+          "o200k": 6,
+          "cl100k": 6,
+          "bytes": 28,
+          "messages": 1
+        }
+      },
+      "wire": {
+        "L": {
+          "o200k": 21,
+          "cl100k": 20,
+          "bytes": 32,
+          "messages": 1
+        },
+        "G": {
+          "o200k": 21,
+          "cl100k": 21,
+          "bytes": 32,
+          "messages": 1
+        },
+        "X": {
+          "o200k": 25,
+          "cl100k": 25,
+          "bytes": 41,
+          "messages": 1
+        },
+        "P": {
+          "o200k": 24,
+          "cl100k": 24,
+          "bytes": 38,
+          "messages": 1
+        },
+        "auto": {
+          "o200k": 21,
+          "cl100k": 20,
+          "bytes": 32,
+          "messages": 1
+        },
+        "selected": {
+          "o200k": 21,
+          "cl100k": 20,
+          "bytes": 32,
+          "messages": 1
+        }
+      }
+    },
+    {
+      "page": "4-17",
+      "repo": "astral-sh/ruff",
+      "group": "failure",
+      "jobs": 0,
+      "layout": "groups",
+      "views": {
+        "pairs": {
+          "o200k": 8,
+          "cl100k": 8,
+          "bytes": 27,
+          "messages": 1
+        },
+        "groups": {
+          "o200k": 6,
+          "cl100k": 6,
+          "bytes": 28,
+          "messages": 1
+        },
+        "default": {
+          "o200k": 23,
+          "cl100k": 21,
+          "bytes": 99,
+          "messages": 1
+        },
+        "selected": {
+          "o200k": 6,
+          "cl100k": 6,
+          "bytes": 28,
+          "messages": 1
+        }
+      },
+      "wire": {
+        "L": {
+          "o200k": 21,
+          "cl100k": 20,
+          "bytes": 32,
+          "messages": 1
+        },
+        "G": {
+          "o200k": 21,
+          "cl100k": 21,
+          "bytes": 32,
+          "messages": 1
+        },
+        "X": {
+          "o200k": 25,
+          "cl100k": 25,
+          "bytes": 41,
+          "messages": 1
+        },
+        "P": {
+          "o200k": 24,
+          "cl100k": 24,
+          "bytes": 38,
+          "messages": 1
+        },
+        "auto": {
+          "o200k": 21,
+          "cl100k": 20,
+          "bytes": 32,
+          "messages": 1
+        },
+        "selected": {
+          "o200k": 21,
+          "cl100k": 20,
+          "bytes": 32,
+          "messages": 1
+        }
+      }
+    },
+    {
+      "page": "4-18",
+      "repo": "astral-sh/ruff",
+      "group": "failure",
+      "jobs": 0,
+      "layout": "groups",
+      "views": {
+        "pairs": {
+          "o200k": 8,
+          "cl100k": 8,
+          "bytes": 27,
+          "messages": 1
+        },
+        "groups": {
+          "o200k": 6,
+          "cl100k": 6,
+          "bytes": 28,
+          "messages": 1
+        },
+        "default": {
+          "o200k": 23,
+          "cl100k": 21,
+          "bytes": 99,
+          "messages": 1
+        },
+        "selected": {
+          "o200k": 6,
+          "cl100k": 6,
+          "bytes": 28,
+          "messages": 1
+        }
+      },
+      "wire": {
+        "L": {
+          "o200k": 21,
+          "cl100k": 20,
+          "bytes": 32,
+          "messages": 1
+        },
+        "G": {
+          "o200k": 21,
+          "cl100k": 21,
+          "bytes": 32,
+          "messages": 1
+        },
+        "X": {
+          "o200k": 25,
+          "cl100k": 25,
+          "bytes": 41,
+          "messages": 1
+        },
+        "P": {
+          "o200k": 23,
+          "cl100k": 23,
+          "bytes": 37,
+          "messages": 1
+        },
+        "auto": {
+          "o200k": 21,
+          "cl100k": 20,
+          "bytes": 32,
+          "messages": 1
+        },
+        "selected": {
+          "o200k": 21,
+          "cl100k": 20,
+          "bytes": 32,
+          "messages": 1
+        }
+      }
+    },
+    {
+      "page": "4-19",
+      "repo": "astral-sh/ruff",
+      "group": "failure",
+      "jobs": 0,
+      "layout": "groups",
+      "views": {
+        "pairs": {
+          "o200k": 8,
+          "cl100k": 8,
+          "bytes": 27,
+          "messages": 1
+        },
+        "groups": {
+          "o200k": 6,
+          "cl100k": 6,
+          "bytes": 28,
+          "messages": 1
+        },
+        "default": {
+          "o200k": 23,
+          "cl100k": 21,
+          "bytes": 99,
+          "messages": 1
+        },
+        "selected": {
+          "o200k": 6,
+          "cl100k": 6,
+          "bytes": 28,
+          "messages": 1
+        }
+      },
+      "wire": {
+        "L": {
+          "o200k": 21,
+          "cl100k": 20,
+          "bytes": 32,
+          "messages": 1
+        },
+        "G": {
+          "o200k": 21,
+          "cl100k": 21,
+          "bytes": 32,
+          "messages": 1
+        },
+        "X": {
+          "o200k": 25,
+          "cl100k": 25,
+          "bytes": 41,
+          "messages": 1
+        },
+        "P": {
+          "o200k": 24,
+          "cl100k": 24,
+          "bytes": 38,
+          "messages": 1
+        },
+        "auto": {
+          "o200k": 21,
+          "cl100k": 20,
+          "bytes": 32,
+          "messages": 1
+        },
+        "selected": {
+          "o200k": 21,
+          "cl100k": 20,
+          "bytes": 32,
+          "messages": 1
+        }
+      }
+    },
+    {
+      "page": "4-20",
+      "repo": "django/django",
+      "group": "push",
+      "jobs": 4,
+      "layout": "groups",
+      "views": {
+        "pairs": {
+          "o200k": 27,
+          "cl100k": 27,
+          "bytes": 82,
+          "messages": 1
+        },
+        "groups": {
+          "o200k": 16,
+          "cl100k": 16,
+          "bytes": 47,
+          "messages": 1
+        },
+        "default": {
+          "o200k": 24,
+          "cl100k": 22,
+          "bytes": 104,
+          "messages": 1
+        },
+        "selected": {
+          "o200k": 16,
+          "cl100k": 16,
+          "bytes": 47,
+          "messages": 1
+        }
+      },
+      "wire": {
+        "L": {
+          "o200k": 29,
+          "cl100k": 29,
+          "bytes": 71,
+          "messages": 1
+        },
+        "G": {
+          "o200k": 31,
+          "cl100k": 30,
+          "bytes": 51,
+          "messages": 1
+        },
+        "X": {
+          "o200k": 26,
+          "cl100k": 26,
+          "bytes": 46,
+          "messages": 1
+        },
+        "P": {
+          "o200k": 26,
+          "cl100k": 25,
+          "bytes": 47,
+          "messages": 1
+        },
+        "auto": {
+          "o200k": 26,
+          "cl100k": 26,
+          "bytes": 46,
+          "messages": 1
+        },
+        "selected": {
+          "o200k": 26,
+          "cl100k": 25,
+          "bytes": 47,
+          "messages": 1
+        }
+      }
+    },
+    {
+      "page": "4-21",
+      "repo": "django/django",
+      "group": "push",
+      "jobs": 1,
+      "layout": "groups",
+      "views": {
+        "pairs": {
+          "o200k": 12,
+          "cl100k": 12,
+          "bytes": 40,
+          "messages": 1
+        },
+        "groups": {
+          "o200k": 10,
+          "cl100k": 10,
+          "bytes": 41,
+          "messages": 1
+        },
+        "default": {
+          "o200k": 24,
+          "cl100k": 22,
+          "bytes": 104,
+          "messages": 1
+        },
+        "selected": {
+          "o200k": 10,
+          "cl100k": 10,
+          "bytes": 41,
+          "messages": 1
+        }
+      },
+      "wire": {
+        "L": {
+          "o200k": 23,
+          "cl100k": 23,
+          "bytes": 41,
+          "messages": 1
+        },
+        "G": {
+          "o200k": 24,
+          "cl100k": 23,
+          "bytes": 44,
+          "messages": 1
+        },
+        "X": {
+          "o200k": 25,
+          "cl100k": 25,
+          "bytes": 45,
+          "messages": 1
+        },
+        "P": {
+          "o200k": 25,
+          "cl100k": 24,
+          "bytes": 45,
+          "messages": 1
+        },
+        "auto": {
+          "o200k": 23,
+          "cl100k": 23,
+          "bytes": 41,
+          "messages": 1
+        },
+        "selected": {
+          "o200k": 23,
+          "cl100k": 23,
+          "bytes": 41,
+          "messages": 1
+        }
+      }
+    },
+    {
+      "page": "4-22",
+      "repo": "django/django",
+      "group": "push",
+      "jobs": 5,
+      "layout": "groups",
+      "views": {
+        "pairs": {
+          "o200k": 32,
+          "cl100k": 32,
+          "bytes": 96,
+          "messages": 1
+        },
+        "groups": {
+          "o200k": 18,
+          "cl100k": 18,
+          "bytes": 49,
+          "messages": 1
+        },
+        "default": {
+          "o200k": 24,
+          "cl100k": 22,
+          "bytes": 104,
+          "messages": 1
+        },
+        "selected": {
+          "o200k": 18,
+          "cl100k": 18,
+          "bytes": 49,
+          "messages": 1
+        }
+      },
+      "wire": {
+        "L": {
+          "o200k": 31,
+          "cl100k": 31,
+          "bytes": 81,
+          "messages": 1
+        },
+        "G": {
+          "o200k": 33,
+          "cl100k": 32,
+          "bytes": 53,
+          "messages": 1
+        },
+        "X": {
+          "o200k": 26,
+          "cl100k": 26,
+          "bytes": 46,
+          "messages": 1
+        },
+        "P": {
+          "o200k": 25,
+          "cl100k": 24,
+          "bytes": 46,
+          "messages": 1
+        },
+        "auto": {
+          "o200k": 25,
+          "cl100k": 24,
+          "bytes": 46,
+          "messages": 1
+        },
+        "selected": {
+          "o200k": 25,
+          "cl100k": 24,
+          "bytes": 46,
+          "messages": 1
+        }
+      }
+    },
+    {
+      "page": "4-23",
+      "repo": "django/django",
+      "group": "push",
+      "jobs": 1,
+      "layout": "groups",
+      "views": {
+        "pairs": {
+          "o200k": 12,
+          "cl100k": 12,
+          "bytes": 40,
+          "messages": 1
+        },
+        "groups": {
+          "o200k": 10,
+          "cl100k": 10,
+          "bytes": 41,
+          "messages": 1
+        },
+        "default": {
+          "o200k": 24,
+          "cl100k": 22,
+          "bytes": 104,
+          "messages": 1
+        },
+        "selected": {
+          "o200k": 10,
+          "cl100k": 10,
+          "bytes": 41,
+          "messages": 1
+        }
+      },
+      "wire": {
+        "L": {
+          "o200k": 23,
+          "cl100k": 23,
+          "bytes": 41,
+          "messages": 1
+        },
+        "G": {
+          "o200k": 24,
+          "cl100k": 23,
+          "bytes": 44,
+          "messages": 1
+        },
+        "X": {
+          "o200k": 26,
+          "cl100k": 26,
+          "bytes": 46,
+          "messages": 1
+        },
+        "P": {
+          "o200k": 25,
+          "cl100k": 24,
+          "bytes": 46,
+          "messages": 1
+        },
+        "auto": {
+          "o200k": 23,
+          "cl100k": 23,
+          "bytes": 41,
+          "messages": 1
+        },
+        "selected": {
+          "o200k": 23,
+          "cl100k": 23,
+          "bytes": 41,
+          "messages": 1
+        }
+      }
+    },
+    {
+      "page": "4-24",
+      "repo": "django/django",
+      "group": "push",
+      "jobs": 2,
+      "layout": "groups",
+      "views": {
+        "pairs": {
+          "o200k": 17,
+          "cl100k": 17,
+          "bytes": 54,
+          "messages": 1
+        },
+        "groups": {
+          "o200k": 12,
+          "cl100k": 12,
+          "bytes": 43,
+          "messages": 1
+        },
+        "default": {
+          "o200k": 24,
+          "cl100k": 22,
+          "bytes": 104,
+          "messages": 1
+        },
+        "selected": {
+          "o200k": 12,
+          "cl100k": 12,
+          "bytes": 43,
+          "messages": 1
+        }
+      },
+      "wire": {
+        "L": {
+          "o200k": 24,
+          "cl100k": 24,
+          "bytes": 50,
+          "messages": 1
+        },
+        "G": {
+          "o200k": 27,
+          "cl100k": 26,
+          "bytes": 47,
+          "messages": 1
+        },
+        "X": {
+          "o200k": 25,
+          "cl100k": 25,
+          "bytes": 45,
+          "messages": 1
+        },
+        "P": {
+          "o200k": 26,
+          "cl100k": 25,
+          "bytes": 47,
+          "messages": 1
+        },
+        "auto": {
+          "o200k": 24,
+          "cl100k": 24,
+          "bytes": 50,
+          "messages": 1
+        },
+        "selected": {
+          "o200k": 24,
+          "cl100k": 24,
+          "bytes": 50,
+          "messages": 1
+        }
+      }
+    },
+    {
+      "page": "4-25",
+      "repo": "django/django",
+      "group": "push",
+      "jobs": 5,
+      "layout": "groups",
+      "views": {
+        "pairs": {
+          "o200k": 32,
+          "cl100k": 32,
+          "bytes": 96,
+          "messages": 1
+        },
+        "groups": {
+          "o200k": 18,
+          "cl100k": 18,
+          "bytes": 49,
+          "messages": 1
+        },
+        "default": {
+          "o200k": 24,
+          "cl100k": 22,
+          "bytes": 104,
+          "messages": 1
+        },
+        "selected": {
+          "o200k": 18,
+          "cl100k": 18,
+          "bytes": 49,
+          "messages": 1
+        }
+      },
+      "wire": {
+        "L": {
+          "o200k": 31,
+          "cl100k": 31,
+          "bytes": 81,
+          "messages": 1
+        },
+        "G": {
+          "o200k": 33,
+          "cl100k": 32,
+          "bytes": 53,
+          "messages": 1
+        },
+        "X": {
+          "o200k": 26,
+          "cl100k": 26,
+          "bytes": 46,
+          "messages": 1
+        },
+        "P": {
+          "o200k": 25,
+          "cl100k": 24,
+          "bytes": 46,
+          "messages": 1
+        },
+        "auto": {
+          "o200k": 25,
+          "cl100k": 24,
+          "bytes": 46,
+          "messages": 1
+        },
+        "selected": {
+          "o200k": 25,
+          "cl100k": 24,
+          "bytes": 46,
+          "messages": 1
+        }
+      }
+    },
+    {
+      "page": "4-26",
+      "repo": "django/django",
+      "group": "push",
+      "jobs": 1,
+      "layout": "groups",
+      "views": {
+        "pairs": {
+          "o200k": 12,
+          "cl100k": 12,
+          "bytes": 40,
+          "messages": 1
+        },
+        "groups": {
+          "o200k": 10,
+          "cl100k": 10,
+          "bytes": 41,
+          "messages": 1
+        },
+        "default": {
+          "o200k": 24,
+          "cl100k": 22,
+          "bytes": 104,
+          "messages": 1
+        },
+        "selected": {
+          "o200k": 10,
+          "cl100k": 10,
+          "bytes": 41,
+          "messages": 1
+        }
+      },
+      "wire": {
+        "L": {
+          "o200k": 22,
+          "cl100k": 22,
+          "bytes": 39,
+          "messages": 1
+        },
+        "G": {
+          "o200k": 25,
+          "cl100k": 24,
+          "bytes": 45,
+          "messages": 1
+        },
+        "X": {
+          "o200k": 26,
+          "cl100k": 26,
+          "bytes": 46,
+          "messages": 1
+        },
+        "P": {
+          "o200k": 25,
+          "cl100k": 24,
+          "bytes": 44,
+          "messages": 1
+        },
+        "auto": {
+          "o200k": 22,
+          "cl100k": 22,
+          "bytes": 39,
+          "messages": 1
+        },
+        "selected": {
+          "o200k": 22,
+          "cl100k": 22,
+          "bytes": 39,
+          "messages": 1
+        }
+      }
+    },
+    {
+      "page": "4-27",
+      "repo": "django/django",
+      "group": "push",
+      "jobs": 4,
+      "layout": "groups",
+      "views": {
+        "pairs": {
+          "o200k": 27,
+          "cl100k": 27,
+          "bytes": 82,
+          "messages": 1
+        },
+        "groups": {
+          "o200k": 16,
+          "cl100k": 16,
+          "bytes": 47,
+          "messages": 1
+        },
+        "default": {
+          "o200k": 24,
+          "cl100k": 22,
+          "bytes": 104,
+          "messages": 1
+        },
+        "selected": {
+          "o200k": 16,
+          "cl100k": 16,
+          "bytes": 47,
+          "messages": 1
+        }
+      },
+      "wire": {
+        "L": {
+          "o200k": 28,
+          "cl100k": 28,
+          "bytes": 70,
+          "messages": 1
+        },
+        "G": {
+          "o200k": 30,
+          "cl100k": 29,
+          "bytes": 50,
+          "messages": 1
+        },
+        "X": {
+          "o200k": 26,
+          "cl100k": 26,
+          "bytes": 46,
+          "messages": 1
+        },
+        "P": {
+          "o200k": 26,
+          "cl100k": 25,
+          "bytes": 47,
+          "messages": 1
+        },
+        "auto": {
+          "o200k": 26,
+          "cl100k": 26,
+          "bytes": 46,
+          "messages": 1
+        },
+        "selected": {
+          "o200k": 26,
+          "cl100k": 25,
+          "bytes": 47,
+          "messages": 1
+        }
+      }
+    },
+    {
+      "page": "4-28",
+      "repo": "django/django",
+      "group": "push",
+      "jobs": 1,
+      "layout": "groups",
+      "views": {
+        "pairs": {
+          "o200k": 12,
+          "cl100k": 12,
+          "bytes": 40,
+          "messages": 1
+        },
+        "groups": {
+          "o200k": 10,
+          "cl100k": 10,
+          "bytes": 41,
+          "messages": 1
+        },
+        "default": {
+          "o200k": 24,
+          "cl100k": 22,
+          "bytes": 104,
+          "messages": 1
+        },
+        "selected": {
+          "o200k": 10,
+          "cl100k": 10,
+          "bytes": 41,
+          "messages": 1
+        }
+      },
+      "wire": {
+        "L": {
+          "o200k": 23,
+          "cl100k": 23,
+          "bytes": 41,
+          "messages": 1
+        },
+        "G": {
+          "o200k": 25,
+          "cl100k": 24,
+          "bytes": 45,
+          "messages": 1
+        },
+        "X": {
+          "o200k": 26,
+          "cl100k": 26,
+          "bytes": 46,
+          "messages": 1
+        },
+        "P": {
+          "o200k": 25,
+          "cl100k": 24,
+          "bytes": 46,
+          "messages": 1
+        },
+        "auto": {
+          "o200k": 23,
+          "cl100k": 23,
+          "bytes": 41,
+          "messages": 1
+        },
+        "selected": {
+          "o200k": 23,
+          "cl100k": 23,
+          "bytes": 41,
+          "messages": 1
+        }
+      }
+    },
+    {
+      "page": "4-29",
+      "repo": "django/django",
+      "group": "push",
+      "jobs": 2,
+      "layout": "groups",
+      "views": {
+        "pairs": {
+          "o200k": 17,
+          "cl100k": 17,
+          "bytes": 54,
+          "messages": 1
+        },
+        "groups": {
+          "o200k": 12,
+          "cl100k": 12,
+          "bytes": 43,
+          "messages": 1
+        },
+        "default": {
+          "o200k": 24,
+          "cl100k": 22,
+          "bytes": 104,
+          "messages": 1
+        },
+        "selected": {
+          "o200k": 12,
+          "cl100k": 12,
+          "bytes": 43,
+          "messages": 1
+        }
+      },
+      "wire": {
+        "L": {
+          "o200k": 25,
+          "cl100k": 25,
+          "bytes": 51,
+          "messages": 1
+        },
+        "G": {
+          "o200k": 27,
+          "cl100k": 26,
+          "bytes": 47,
+          "messages": 1
+        },
+        "X": {
+          "o200k": 26,
+          "cl100k": 26,
+          "bytes": 46,
+          "messages": 1
+        },
+        "P": {
+          "o200k": 26,
+          "cl100k": 25,
+          "bytes": 47,
+          "messages": 1
+        },
+        "auto": {
+          "o200k": 25,
+          "cl100k": 25,
+          "bytes": 51,
+          "messages": 1
+        },
+        "selected": {
+          "o200k": 25,
+          "cl100k": 25,
+          "bytes": 51,
+          "messages": 1
+        }
+      }
+    },
+    {
+      "page": "4-30",
+      "repo": "django/django",
+      "group": "push",
+      "jobs": 1,
+      "layout": "groups",
+      "views": {
+        "pairs": {
+          "o200k": 12,
+          "cl100k": 12,
+          "bytes": 40,
+          "messages": 1
+        },
+        "groups": {
+          "o200k": 10,
+          "cl100k": 10,
+          "bytes": 41,
+          "messages": 1
+        },
+        "default": {
+          "o200k": 24,
+          "cl100k": 22,
+          "bytes": 104,
+          "messages": 1
+        },
+        "selected": {
+          "o200k": 10,
+          "cl100k": 10,
+          "bytes": 41,
+          "messages": 1
+        }
+      },
+      "wire": {
+        "L": {
+          "o200k": 23,
+          "cl100k": 23,
+          "bytes": 41,
+          "messages": 1
+        },
+        "G": {
+          "o200k": 25,
+          "cl100k": 24,
+          "bytes": 45,
+          "messages": 1
+        },
+        "X": {
+          "o200k": 26,
+          "cl100k": 26,
+          "bytes": 46,
+          "messages": 1
+        },
+        "P": {
+          "o200k": 26,
+          "cl100k": 25,
+          "bytes": 47,
+          "messages": 1
+        },
+        "auto": {
+          "o200k": 23,
+          "cl100k": 23,
+          "bytes": 41,
+          "messages": 1
+        },
+        "selected": {
+          "o200k": 23,
+          "cl100k": 23,
+          "bytes": 41,
+          "messages": 1
+        }
+      }
+    },
+    {
+      "page": "4-31",
+      "repo": "django/django",
+      "group": "push",
+      "jobs": 5,
+      "layout": "groups",
+      "views": {
+        "pairs": {
+          "o200k": 32,
+          "cl100k": 32,
+          "bytes": 96,
+          "messages": 1
+        },
+        "groups": {
+          "o200k": 20,
+          "cl100k": 20,
+          "bytes": 61,
+          "messages": 1
+        },
+        "default": {
+          "o200k": 28,
+          "cl100k": 27,
+          "bytes": 117,
+          "messages": 1
+        },
+        "selected": {
+          "o200k": 20,
+          "cl100k": 20,
+          "bytes": 61,
+          "messages": 1
+        }
+      },
+      "wire": {
+        "L": {
+          "o200k": 31,
+          "cl100k": 31,
+          "bytes": 81,
+          "messages": 1
+        },
+        "G": {
+          "o200k": 35,
+          "cl100k": 34,
+          "bytes": 65,
+          "messages": 1
+        },
+        "X": {
+          "o200k": 29,
+          "cl100k": 29,
+          "bytes": 58,
+          "messages": 1
+        },
+        "P": {
+          "o200k": 28,
+          "cl100k": 27,
+          "bytes": 58,
+          "messages": 1
+        },
+        "auto": {
+          "o200k": 28,
+          "cl100k": 27,
+          "bytes": 58,
+          "messages": 1
+        },
+        "selected": {
+          "o200k": 28,
+          "cl100k": 27,
+          "bytes": 58,
+          "messages": 1
+        }
+      }
+    },
+    {
+      "page": "4-32",
+      "repo": "django/django",
+      "group": "failure",
+      "jobs": 16,
+      "layout": "default",
+      "views": {
+        "pairs": {
+          "o200k": 87,
+          "cl100k": 87,
+          "bytes": 257,
+          "messages": 1
+        },
+        "groups": {
+          "o200k": 42,
+          "cl100k": 42,
+          "bytes": 90,
+          "messages": 1
+        },
+        "default": {
+          "o200k": 38,
+          "cl100k": 37,
+          "bytes": 132,
+          "messages": 1
+        },
+        "selected": {
+          "o200k": 38,
+          "cl100k": 37,
+          "bytes": 132,
+          "messages": 1
+        }
+      },
+      "wire": {
+        "L": {
+          "o200k": 53,
+          "cl100k": 53,
+          "bytes": 192,
+          "messages": 1
+        },
+        "G": {
+          "o200k": 57,
+          "cl100k": 56,
+          "bytes": 95,
+          "messages": 1
+        },
+        "X": {
+          "o200k": 40,
+          "cl100k": 40,
+          "bytes": 75,
+          "messages": 1
+        },
+        "P": {
+          "o200k": 29,
+          "cl100k": 28,
+          "bytes": 61,
+          "messages": 1
+        },
+        "auto": {
+          "o200k": 29,
+          "cl100k": 28,
+          "bytes": 61,
+          "messages": 1
+        },
+        "selected": {
+          "o200k": 29,
+          "cl100k": 28,
+          "bytes": 61,
+          "messages": 1
+        }
+      }
+    },
+    {
+      "page": "4-33",
+      "repo": "django/django",
+      "group": "failure",
+      "jobs": 2,
+      "layout": "groups",
+      "views": {
+        "pairs": {
+          "o200k": 18,
+          "cl100k": 18,
+          "bytes": 54,
+          "messages": 1
+        },
+        "groups": {
+          "o200k": 15,
+          "cl100k": 15,
+          "bytes": 55,
+          "messages": 1
+        },
+        "default": {
+          "o200k": 29,
+          "cl100k": 28,
+          "bytes": 117,
+          "messages": 1
+        },
+        "selected": {
+          "o200k": 15,
+          "cl100k": 15,
+          "bytes": 55,
+          "messages": 1
+        }
+      },
+      "wire": {
+        "L": {
+          "o200k": 26,
+          "cl100k": 26,
+          "bytes": 51,
+          "messages": 1
+        },
+        "G": {
+          "o200k": 30,
+          "cl100k": 29,
+          "bytes": 59,
+          "messages": 1
+        },
+        "X": {
+          "o200k": 31,
+          "cl100k": 31,
+          "bytes": 59,
+          "messages": 1
+        },
+        "P": {
+          "o200k": 29,
+          "cl100k": 28,
+          "bytes": 57,
+          "messages": 1
+        },
+        "auto": {
+          "o200k": 26,
+          "cl100k": 26,
+          "bytes": 51,
+          "messages": 1
+        },
+        "selected": {
+          "o200k": 26,
+          "cl100k": 26,
+          "bytes": 51,
+          "messages": 1
+        }
+      }
+    },
+    {
+      "page": "4-34",
+      "repo": "django/django",
+      "group": "failure",
+      "jobs": 1,
+      "layout": "groups",
+      "views": {
+        "pairs": {
+          "o200k": 12,
+          "cl100k": 12,
+          "bytes": 40,
+          "messages": 1
+        },
+        "groups": {
+          "o200k": 10,
+          "cl100k": 10,
+          "bytes": 41,
+          "messages": 1
+        },
+        "default": {
+          "o200k": 24,
+          "cl100k": 22,
+          "bytes": 104,
+          "messages": 1
+        },
+        "selected": {
+          "o200k": 10,
+          "cl100k": 10,
+          "bytes": 41,
+          "messages": 1
+        }
+      },
+      "wire": {
+        "L": {
+          "o200k": 23,
+          "cl100k": 23,
+          "bytes": 41,
+          "messages": 1
+        },
+        "G": {
+          "o200k": 25,
+          "cl100k": 24,
+          "bytes": 45,
+          "messages": 1
+        },
+        "X": {
+          "o200k": 26,
+          "cl100k": 26,
+          "bytes": 46,
+          "messages": 1
+        },
+        "P": {
+          "o200k": 26,
+          "cl100k": 25,
+          "bytes": 47,
+          "messages": 1
+        },
+        "auto": {
+          "o200k": 23,
+          "cl100k": 23,
+          "bytes": 41,
+          "messages": 1
+        },
+        "selected": {
+          "o200k": 23,
+          "cl100k": 23,
+          "bytes": 41,
+          "messages": 1
+        }
+      }
+    },
+    {
+      "page": "4-35",
+      "repo": "django/django",
+      "group": "failure",
+      "jobs": 1,
+      "layout": "groups",
+      "views": {
+        "pairs": {
+          "o200k": 12,
+          "cl100k": 12,
+          "bytes": 40,
+          "messages": 1
+        },
+        "groups": {
+          "o200k": 10,
+          "cl100k": 10,
+          "bytes": 41,
+          "messages": 1
+        },
+        "default": {
+          "o200k": 24,
+          "cl100k": 22,
+          "bytes": 104,
+          "messages": 1
+        },
+        "selected": {
+          "o200k": 10,
+          "cl100k": 10,
+          "bytes": 41,
+          "messages": 1
+        }
+      },
+      "wire": {
+        "L": {
+          "o200k": 23,
+          "cl100k": 23,
+          "bytes": 41,
+          "messages": 1
+        },
+        "G": {
+          "o200k": 24,
+          "cl100k": 23,
+          "bytes": 44,
+          "messages": 1
+        },
+        "X": {
+          "o200k": 26,
+          "cl100k": 26,
+          "bytes": 46,
+          "messages": 1
+        },
+        "P": {
+          "o200k": 26,
+          "cl100k": 25,
+          "bytes": 47,
+          "messages": 1
+        },
+        "auto": {
+          "o200k": 23,
+          "cl100k": 23,
+          "bytes": 41,
+          "messages": 1
+        },
+        "selected": {
+          "o200k": 23,
+          "cl100k": 23,
+          "bytes": 41,
+          "messages": 1
+        }
+      }
+    },
+    {
+      "page": "4-36",
+      "repo": "django/django",
+      "group": "failure",
+      "jobs": 1,
+      "layout": "groups",
+      "views": {
+        "pairs": {
+          "o200k": 12,
+          "cl100k": 12,
+          "bytes": 40,
+          "messages": 1
+        },
+        "groups": {
+          "o200k": 10,
+          "cl100k": 10,
+          "bytes": 41,
+          "messages": 1
+        },
+        "default": {
+          "o200k": 24,
+          "cl100k": 22,
+          "bytes": 104,
+          "messages": 1
+        },
+        "selected": {
+          "o200k": 10,
+          "cl100k": 10,
+          "bytes": 41,
+          "messages": 1
+        }
+      },
+      "wire": {
+        "L": {
+          "o200k": 23,
+          "cl100k": 23,
+          "bytes": 41,
+          "messages": 1
+        },
+        "G": {
+          "o200k": 25,
+          "cl100k": 24,
+          "bytes": 45,
+          "messages": 1
+        },
+        "X": {
+          "o200k": 25,
+          "cl100k": 25,
+          "bytes": 45,
+          "messages": 1
+        },
+        "P": {
+          "o200k": 26,
+          "cl100k": 25,
+          "bytes": 47,
+          "messages": 1
+        },
+        "auto": {
+          "o200k": 23,
+          "cl100k": 23,
+          "bytes": 41,
+          "messages": 1
+        },
+        "selected": {
+          "o200k": 23,
+          "cl100k": 23,
+          "bytes": 41,
+          "messages": 1
+        }
+      }
+    },
+    {
+      "page": "4-37",
+      "repo": "django/django",
+      "group": "failure",
+      "jobs": 1,
+      "layout": "groups",
+      "views": {
+        "pairs": {
+          "o200k": 12,
+          "cl100k": 12,
+          "bytes": 40,
+          "messages": 1
+        },
+        "groups": {
+          "o200k": 10,
+          "cl100k": 10,
+          "bytes": 41,
+          "messages": 1
+        },
+        "default": {
+          "o200k": 24,
+          "cl100k": 22,
+          "bytes": 104,
+          "messages": 1
+        },
+        "selected": {
+          "o200k": 10,
+          "cl100k": 10,
+          "bytes": 41,
+          "messages": 1
+        }
+      },
+      "wire": {
+        "L": {
+          "o200k": 23,
+          "cl100k": 23,
+          "bytes": 41,
+          "messages": 1
+        },
+        "G": {
+          "o200k": 25,
+          "cl100k": 24,
+          "bytes": 45,
+          "messages": 1
+        },
+        "X": {
+          "o200k": 26,
+          "cl100k": 26,
+          "bytes": 46,
+          "messages": 1
+        },
+        "P": {
+          "o200k": 26,
+          "cl100k": 25,
+          "bytes": 47,
+          "messages": 1
+        },
+        "auto": {
+          "o200k": 23,
+          "cl100k": 23,
+          "bytes": 41,
+          "messages": 1
+        },
+        "selected": {
+          "o200k": 23,
+          "cl100k": 23,
+          "bytes": 41,
+          "messages": 1
+        }
+      }
+    },
+    {
+      "page": "4-38",
+      "repo": "django/django",
+      "group": "failure",
+      "jobs": 1,
+      "layout": "groups",
+      "views": {
+        "pairs": {
+          "o200k": 12,
+          "cl100k": 12,
+          "bytes": 40,
+          "messages": 1
+        },
+        "groups": {
+          "o200k": 10,
+          "cl100k": 10,
+          "bytes": 41,
+          "messages": 1
+        },
+        "default": {
+          "o200k": 24,
+          "cl100k": 22,
+          "bytes": 104,
+          "messages": 1
+        },
+        "selected": {
+          "o200k": 10,
+          "cl100k": 10,
+          "bytes": 41,
+          "messages": 1
+        }
+      },
+      "wire": {
+        "L": {
+          "o200k": 23,
+          "cl100k": 23,
+          "bytes": 41,
+          "messages": 1
+        },
+        "G": {
+          "o200k": 25,
+          "cl100k": 24,
+          "bytes": 45,
+          "messages": 1
+        },
+        "X": {
+          "o200k": 26,
+          "cl100k": 26,
+          "bytes": 46,
+          "messages": 1
+        },
+        "P": {
+          "o200k": 26,
+          "cl100k": 25,
+          "bytes": 47,
+          "messages": 1
+        },
+        "auto": {
+          "o200k": 23,
+          "cl100k": 23,
+          "bytes": 41,
+          "messages": 1
+        },
+        "selected": {
+          "o200k": 23,
+          "cl100k": 23,
+          "bytes": 41,
+          "messages": 1
+        }
+      }
+    },
+    {
+      "page": "4-39",
+      "repo": "django/django",
+      "group": "failure",
+      "jobs": 1,
+      "layout": "groups",
+      "views": {
+        "pairs": {
+          "o200k": 12,
+          "cl100k": 12,
+          "bytes": 40,
+          "messages": 1
+        },
+        "groups": {
+          "o200k": 10,
+          "cl100k": 10,
+          "bytes": 41,
+          "messages": 1
+        },
+        "default": {
+          "o200k": 24,
+          "cl100k": 22,
+          "bytes": 104,
+          "messages": 1
+        },
+        "selected": {
+          "o200k": 10,
+          "cl100k": 10,
+          "bytes": 41,
+          "messages": 1
+        }
+      },
+      "wire": {
+        "L": {
+          "o200k": 23,
+          "cl100k": 23,
+          "bytes": 41,
+          "messages": 1
+        },
+        "G": {
+          "o200k": 25,
+          "cl100k": 24,
+          "bytes": 45,
+          "messages": 1
+        },
+        "X": {
+          "o200k": 25,
+          "cl100k": 25,
+          "bytes": 45,
+          "messages": 1
+        },
+        "P": {
+          "o200k": 26,
+          "cl100k": 25,
+          "bytes": 47,
+          "messages": 1
+        },
+        "auto": {
+          "o200k": 23,
+          "cl100k": 23,
+          "bytes": 41,
+          "messages": 1
+        },
+        "selected": {
+          "o200k": 23,
+          "cl100k": 23,
+          "bytes": 41,
+          "messages": 1
+        }
+      }
+    },
+    {
+      "page": "4-40",
+      "repo": "numpy/numpy",
+      "group": "push",
+      "jobs": 1,
+      "layout": "groups",
+      "views": {
+        "pairs": {
+          "o200k": 12,
+          "cl100k": 12,
+          "bytes": 40,
+          "messages": 1
+        },
+        "groups": {
+          "o200k": 10,
+          "cl100k": 10,
+          "bytes": 41,
+          "messages": 1
+        },
+        "default": {
+          "o200k": 24,
+          "cl100k": 22,
+          "bytes": 104,
+          "messages": 1
+        },
+        "selected": {
+          "o200k": 10,
+          "cl100k": 10,
+          "bytes": 41,
+          "messages": 1
+        }
+      },
+      "wire": {
+        "L": {
+          "o200k": 23,
+          "cl100k": 23,
+          "bytes": 41,
+          "messages": 1
+        },
+        "G": {
+          "o200k": 25,
+          "cl100k": 24,
+          "bytes": 45,
+          "messages": 1
+        },
+        "X": {
+          "o200k": 26,
+          "cl100k": 26,
+          "bytes": 46,
+          "messages": 1
+        },
+        "P": {
+          "o200k": 26,
+          "cl100k": 25,
+          "bytes": 47,
+          "messages": 1
+        },
+        "auto": {
+          "o200k": 23,
+          "cl100k": 23,
+          "bytes": 41,
+          "messages": 1
+        },
+        "selected": {
+          "o200k": 23,
+          "cl100k": 23,
+          "bytes": 41,
+          "messages": 1
+        }
+      }
+    },
+    {
+      "page": "4-41",
+      "repo": "numpy/numpy",
+      "group": "push",
+      "jobs": 3,
+      "layout": "groups",
+      "views": {
+        "pairs": {
+          "o200k": 22,
+          "cl100k": 22,
+          "bytes": 68,
+          "messages": 1
+        },
+        "groups": {
+          "o200k": 14,
+          "cl100k": 14,
+          "bytes": 45,
+          "messages": 1
+        },
+        "default": {
+          "o200k": 24,
+          "cl100k": 22,
+          "bytes": 104,
+          "messages": 1
+        },
+        "selected": {
+          "o200k": 14,
+          "cl100k": 14,
+          "bytes": 45,
+          "messages": 1
+        }
+      },
+      "wire": {
+        "L": {
+          "o200k": 27,
+          "cl100k": 27,
+          "bytes": 61,
+          "messages": 1
+        },
+        "G": {
+          "o200k": 28,
+          "cl100k": 27,
+          "bytes": 48,
+          "messages": 1
+        },
+        "X": {
+          "o200k": 25,
+          "cl100k": 25,
+          "bytes": 45,
+          "messages": 1
+        },
+        "P": {
+          "o200k": 26,
+          "cl100k": 25,
+          "bytes": 47,
+          "messages": 1
+        },
+        "auto": {
+          "o200k": 25,
+          "cl100k": 25,
+          "bytes": 45,
+          "messages": 1
+        },
+        "selected": {
+          "o200k": 26,
+          "cl100k": 25,
+          "bytes": 47,
+          "messages": 1
+        }
+      }
+    },
+    {
+      "page": "4-42",
+      "repo": "numpy/numpy",
+      "group": "push",
+      "jobs": 1,
+      "layout": "groups",
+      "views": {
+        "pairs": {
+          "o200k": 12,
+          "cl100k": 12,
+          "bytes": 40,
+          "messages": 1
+        },
+        "groups": {
+          "o200k": 10,
+          "cl100k": 10,
+          "bytes": 41,
+          "messages": 1
+        },
+        "default": {
+          "o200k": 24,
+          "cl100k": 22,
+          "bytes": 104,
+          "messages": 1
+        },
+        "selected": {
+          "o200k": 10,
+          "cl100k": 10,
+          "bytes": 41,
+          "messages": 1
+        }
+      },
+      "wire": {
+        "L": {
+          "o200k": 23,
+          "cl100k": 23,
+          "bytes": 41,
+          "messages": 1
+        },
+        "G": {
+          "o200k": 25,
+          "cl100k": 24,
+          "bytes": 45,
+          "messages": 1
+        },
+        "X": {
+          "o200k": 26,
+          "cl100k": 26,
+          "bytes": 46,
+          "messages": 1
+        },
+        "P": {
+          "o200k": 26,
+          "cl100k": 25,
+          "bytes": 47,
+          "messages": 1
+        },
+        "auto": {
+          "o200k": 23,
+          "cl100k": 23,
+          "bytes": 41,
+          "messages": 1
+        },
+        "selected": {
+          "o200k": 23,
+          "cl100k": 23,
+          "bytes": 41,
+          "messages": 1
+        }
+      }
+    },
+    {
+      "page": "4-43",
+      "repo": "numpy/numpy",
+      "group": "push",
+      "jobs": 1,
+      "layout": "groups",
+      "views": {
+        "pairs": {
+          "o200k": 13,
+          "cl100k": 13,
+          "bytes": 40,
+          "messages": 1
+        },
+        "groups": {
+          "o200k": 11,
+          "cl100k": 11,
+          "bytes": 41,
+          "messages": 1
+        },
+        "default": {
+          "o200k": 25,
+          "cl100k": 23,
+          "bytes": 104,
+          "messages": 1
+        },
+        "selected": {
+          "o200k": 11,
+          "cl100k": 11,
+          "bytes": 41,
+          "messages": 1
+        }
+      },
+      "wire": {
+        "L": {
+          "o200k": 24,
+          "cl100k": 24,
+          "bytes": 41,
+          "messages": 1
+        },
+        "G": {
+          "o200k": 26,
+          "cl100k": 25,
+          "bytes": 45,
+          "messages": 1
+        },
+        "X": {
+          "o200k": 27,
+          "cl100k": 27,
+          "bytes": 46,
+          "messages": 1
+        },
+        "P": {
+          "o200k": 27,
+          "cl100k": 26,
+          "bytes": 47,
+          "messages": 1
+        },
+        "auto": {
+          "o200k": 24,
+          "cl100k": 24,
+          "bytes": 41,
+          "messages": 1
+        },
+        "selected": {
+          "o200k": 24,
+          "cl100k": 24,
+          "bytes": 41,
+          "messages": 1
+        }
+      }
+    },
+    {
+      "page": "4-44",
+      "repo": "numpy/numpy",
+      "group": "push",
+      "jobs": 1,
+      "layout": "groups",
+      "views": {
+        "pairs": {
+          "o200k": 12,
+          "cl100k": 12,
+          "bytes": 40,
+          "messages": 1
+        },
+        "groups": {
+          "o200k": 10,
+          "cl100k": 10,
+          "bytes": 41,
+          "messages": 1
+        },
+        "default": {
+          "o200k": 24,
+          "cl100k": 22,
+          "bytes": 104,
+          "messages": 1
+        },
+        "selected": {
+          "o200k": 10,
+          "cl100k": 10,
+          "bytes": 41,
+          "messages": 1
+        }
+      },
+      "wire": {
+        "L": {
+          "o200k": 23,
+          "cl100k": 23,
+          "bytes": 41,
+          "messages": 1
+        },
+        "G": {
+          "o200k": 25,
+          "cl100k": 24,
+          "bytes": 45,
+          "messages": 1
+        },
+        "X": {
+          "o200k": 25,
+          "cl100k": 25,
+          "bytes": 45,
+          "messages": 1
+        },
+        "P": {
+          "o200k": 26,
+          "cl100k": 25,
+          "bytes": 47,
+          "messages": 1
+        },
+        "auto": {
+          "o200k": 23,
+          "cl100k": 23,
+          "bytes": 41,
+          "messages": 1
+        },
+        "selected": {
+          "o200k": 23,
+          "cl100k": 23,
+          "bytes": 41,
+          "messages": 1
+        }
+      }
+    },
+    {
+      "page": "4-45",
+      "repo": "numpy/numpy",
+      "group": "push",
+      "jobs": 1,
+      "layout": "groups",
+      "views": {
+        "pairs": {
+          "o200k": 12,
+          "cl100k": 12,
+          "bytes": 40,
+          "messages": 1
+        },
+        "groups": {
+          "o200k": 10,
+          "cl100k": 10,
+          "bytes": 41,
+          "messages": 1
+        },
+        "default": {
+          "o200k": 24,
+          "cl100k": 22,
+          "bytes": 104,
+          "messages": 1
+        },
+        "selected": {
+          "o200k": 10,
+          "cl100k": 10,
+          "bytes": 41,
+          "messages": 1
+        }
+      },
+      "wire": {
+        "L": {
+          "o200k": 23,
+          "cl100k": 23,
+          "bytes": 41,
+          "messages": 1
+        },
+        "G": {
+          "o200k": 25,
+          "cl100k": 24,
+          "bytes": 45,
+          "messages": 1
+        },
+        "X": {
+          "o200k": 26,
+          "cl100k": 26,
+          "bytes": 46,
+          "messages": 1
+        },
+        "P": {
+          "o200k": 26,
+          "cl100k": 25,
+          "bytes": 47,
+          "messages": 1
+        },
+        "auto": {
+          "o200k": 23,
+          "cl100k": 23,
+          "bytes": 41,
+          "messages": 1
+        },
+        "selected": {
+          "o200k": 23,
+          "cl100k": 23,
+          "bytes": 41,
+          "messages": 1
+        }
+      }
+    },
+    {
+      "page": "4-46",
+      "repo": "numpy/numpy",
+      "group": "push",
+      "jobs": 14,
+      "layout": "groups",
+      "views": {
+        "pairs": {
+          "o200k": 83,
+          "cl100k": 83,
+          "bytes": 227,
+          "messages": 1
+        },
+        "groups": {
+          "o200k": 39,
+          "cl100k": 39,
+          "bytes": 84,
+          "messages": 1
+        },
+        "default": {
+          "o200k": 39,
+          "cl100k": 38,
+          "bytes": 133,
+          "messages": 1
+        },
+        "selected": {
+          "o200k": 39,
+          "cl100k": 39,
+          "bytes": 84,
+          "messages": 1
+        }
+      },
+      "wire": {
+        "L": {
+          "o200k": 55,
+          "cl100k": 55,
+          "bytes": 172,
+          "messages": 1
+        },
+        "G": {
+          "o200k": 53,
+          "cl100k": 52,
+          "bytes": 88,
+          "messages": 1
+        },
+        "X": {
+          "o200k": 40,
+          "cl100k": 40,
+          "bytes": 75,
+          "messages": 1
+        },
+        "P": {
+          "o200k": 29,
+          "cl100k": 28,
+          "bytes": 59,
+          "messages": 1
+        },
+        "auto": {
+          "o200k": 29,
+          "cl100k": 28,
+          "bytes": 59,
+          "messages": 1
+        },
+        "selected": {
+          "o200k": 29,
+          "cl100k": 28,
+          "bytes": 59,
+          "messages": 1
+        }
+      }
+    },
+    {
+      "page": "4-47",
+      "repo": "numpy/numpy",
+      "group": "push",
+      "jobs": 3,
+      "layout": "groups",
+      "views": {
+        "pairs": {
+          "o200k": 22,
+          "cl100k": 22,
+          "bytes": 68,
+          "messages": 1
+        },
+        "groups": {
+          "o200k": 14,
+          "cl100k": 14,
+          "bytes": 45,
+          "messages": 1
+        },
+        "default": {
+          "o200k": 24,
+          "cl100k": 22,
+          "bytes": 104,
+          "messages": 1
+        },
+        "selected": {
+          "o200k": 14,
+          "cl100k": 14,
+          "bytes": 45,
+          "messages": 1
+        }
+      },
+      "wire": {
+        "L": {
+          "o200k": 27,
+          "cl100k": 27,
+          "bytes": 61,
+          "messages": 1
+        },
+        "G": {
+          "o200k": 29,
+          "cl100k": 28,
+          "bytes": 49,
+          "messages": 1
+        },
+        "X": {
+          "o200k": 26,
+          "cl100k": 26,
+          "bytes": 46,
+          "messages": 1
+        },
+        "P": {
+          "o200k": 26,
+          "cl100k": 25,
+          "bytes": 47,
+          "messages": 1
+        },
+        "auto": {
+          "o200k": 26,
+          "cl100k": 26,
+          "bytes": 46,
+          "messages": 1
+        },
+        "selected": {
+          "o200k": 26,
+          "cl100k": 25,
+          "bytes": 47,
+          "messages": 1
+        }
+      }
+    },
+    {
+      "page": "4-48",
+      "repo": "numpy/numpy",
+      "group": "push",
+      "jobs": 14,
+      "layout": "groups",
+      "views": {
+        "pairs": {
+          "o200k": 83,
+          "cl100k": 83,
+          "bytes": 227,
+          "messages": 1
+        },
+        "groups": {
+          "o200k": 39,
+          "cl100k": 39,
+          "bytes": 84,
+          "messages": 1
+        },
+        "default": {
+          "o200k": 39,
+          "cl100k": 38,
+          "bytes": 133,
+          "messages": 1
+        },
+        "selected": {
+          "o200k": 39,
+          "cl100k": 39,
+          "bytes": 84,
+          "messages": 1
+        }
+      },
+      "wire": {
+        "L": {
+          "o200k": 54,
+          "cl100k": 54,
+          "bytes": 171,
+          "messages": 1
+        },
+        "G": {
+          "o200k": 54,
+          "cl100k": 53,
+          "bytes": 89,
+          "messages": 1
+        },
+        "X": {
+          "o200k": 41,
+          "cl100k": 41,
+          "bytes": 76,
+          "messages": 1
+        },
+        "P": {
+          "o200k": 29,
+          "cl100k": 28,
+          "bytes": 59,
+          "messages": 1
+        },
+        "auto": {
+          "o200k": 29,
+          "cl100k": 28,
+          "bytes": 59,
+          "messages": 1
+        },
+        "selected": {
+          "o200k": 29,
+          "cl100k": 28,
+          "bytes": 59,
+          "messages": 1
+        }
+      }
+    },
+    {
+      "page": "4-49",
+      "repo": "numpy/numpy",
+      "group": "push",
+      "jobs": 1,
+      "layout": "groups",
+      "views": {
+        "pairs": {
+          "o200k": 12,
+          "cl100k": 12,
+          "bytes": 40,
+          "messages": 1
+        },
+        "groups": {
+          "o200k": 10,
+          "cl100k": 10,
+          "bytes": 41,
+          "messages": 1
+        },
+        "default": {
+          "o200k": 24,
+          "cl100k": 22,
+          "bytes": 104,
+          "messages": 1
+        },
+        "selected": {
+          "o200k": 10,
+          "cl100k": 10,
+          "bytes": 41,
+          "messages": 1
+        }
+      },
+      "wire": {
+        "L": {
+          "o200k": 22,
+          "cl100k": 22,
+          "bytes": 40,
+          "messages": 1
+        },
+        "G": {
+          "o200k": 25,
+          "cl100k": 24,
+          "bytes": 45,
+          "messages": 1
+        },
+        "X": {
+          "o200k": 26,
+          "cl100k": 26,
+          "bytes": 46,
+          "messages": 1
+        },
+        "P": {
+          "o200k": 26,
+          "cl100k": 25,
+          "bytes": 47,
+          "messages": 1
+        },
+        "auto": {
+          "o200k": 22,
+          "cl100k": 22,
+          "bytes": 40,
+          "messages": 1
+        },
+        "selected": {
+          "o200k": 22,
+          "cl100k": 22,
+          "bytes": 40,
+          "messages": 1
+        }
+      }
+    },
+    {
+      "page": "4-50",
+      "repo": "numpy/numpy",
+      "group": "push",
+      "jobs": 1,
+      "layout": "groups",
+      "views": {
+        "pairs": {
+          "o200k": 13,
+          "cl100k": 13,
+          "bytes": 40,
+          "messages": 1
+        },
+        "groups": {
+          "o200k": 11,
+          "cl100k": 11,
+          "bytes": 41,
+          "messages": 1
+        },
+        "default": {
+          "o200k": 25,
+          "cl100k": 23,
+          "bytes": 104,
+          "messages": 1
+        },
+        "selected": {
+          "o200k": 11,
+          "cl100k": 11,
+          "bytes": 41,
+          "messages": 1
+        }
+      },
+      "wire": {
+        "L": {
+          "o200k": 24,
+          "cl100k": 24,
+          "bytes": 41,
+          "messages": 1
+        },
+        "G": {
+          "o200k": 26,
+          "cl100k": 25,
+          "bytes": 45,
+          "messages": 1
+        },
+        "X": {
+          "o200k": 27,
+          "cl100k": 27,
+          "bytes": 46,
+          "messages": 1
+        },
+        "P": {
+          "o200k": 26,
+          "cl100k": 25,
+          "bytes": 46,
+          "messages": 1
+        },
+        "auto": {
+          "o200k": 24,
+          "cl100k": 24,
+          "bytes": 41,
+          "messages": 1
+        },
+        "selected": {
+          "o200k": 24,
+          "cl100k": 24,
+          "bytes": 41,
+          "messages": 1
+        }
+      }
+    },
+    {
+      "page": "4-51",
+      "repo": "numpy/numpy",
+      "group": "push",
+      "jobs": 1,
+      "layout": "groups",
+      "views": {
+        "pairs": {
+          "o200k": 12,
+          "cl100k": 12,
+          "bytes": 40,
+          "messages": 1
+        },
+        "groups": {
+          "o200k": 10,
+          "cl100k": 10,
+          "bytes": 41,
+          "messages": 1
+        },
+        "default": {
+          "o200k": 24,
+          "cl100k": 22,
+          "bytes": 104,
+          "messages": 1
+        },
+        "selected": {
+          "o200k": 10,
+          "cl100k": 10,
+          "bytes": 41,
+          "messages": 1
+        }
+      },
+      "wire": {
+        "L": {
+          "o200k": 22,
+          "cl100k": 22,
+          "bytes": 40,
+          "messages": 1
+        },
+        "G": {
+          "o200k": 25,
+          "cl100k": 24,
+          "bytes": 45,
+          "messages": 1
+        },
+        "X": {
+          "o200k": 25,
+          "cl100k": 25,
+          "bytes": 45,
+          "messages": 1
+        },
+        "P": {
+          "o200k": 26,
+          "cl100k": 25,
+          "bytes": 47,
+          "messages": 1
+        },
+        "auto": {
+          "o200k": 22,
+          "cl100k": 22,
+          "bytes": 40,
+          "messages": 1
+        },
+        "selected": {
+          "o200k": 22,
+          "cl100k": 22,
+          "bytes": 40,
+          "messages": 1
+        }
+      }
+    },
+    {
+      "page": "4-52",
+      "repo": "numpy/numpy",
+      "group": "failure",
+      "jobs": 0,
+      "layout": "groups",
+      "views": {
+        "pairs": {
+          "o200k": 8,
+          "cl100k": 8,
+          "bytes": 27,
+          "messages": 1
+        },
+        "groups": {
+          "o200k": 6,
+          "cl100k": 6,
+          "bytes": 28,
+          "messages": 1
+        },
+        "default": {
+          "o200k": 23,
+          "cl100k": 21,
+          "bytes": 99,
+          "messages": 1
+        },
+        "selected": {
+          "o200k": 6,
+          "cl100k": 6,
+          "bytes": 28,
+          "messages": 1
+        }
+      },
+      "wire": {
+        "L": {
+          "o200k": 21,
+          "cl100k": 20,
+          "bytes": 32,
+          "messages": 1
+        },
+        "G": {
+          "o200k": 21,
+          "cl100k": 21,
+          "bytes": 32,
+          "messages": 1
+        },
+        "X": {
+          "o200k": 25,
+          "cl100k": 25,
+          "bytes": 41,
+          "messages": 1
+        },
+        "P": {
+          "o200k": 23,
+          "cl100k": 23,
+          "bytes": 36,
+          "messages": 1
+        },
+        "auto": {
+          "o200k": 21,
+          "cl100k": 20,
+          "bytes": 32,
+          "messages": 1
+        },
+        "selected": {
+          "o200k": 21,
+          "cl100k": 20,
+          "bytes": 32,
+          "messages": 1
+        }
+      }
+    },
+    {
+      "page": "4-53",
+      "repo": "numpy/numpy",
+      "group": "failure",
+      "jobs": 0,
+      "layout": "groups",
+      "views": {
+        "pairs": {
+          "o200k": 8,
+          "cl100k": 8,
+          "bytes": 27,
+          "messages": 1
+        },
+        "groups": {
+          "o200k": 6,
+          "cl100k": 6,
+          "bytes": 28,
+          "messages": 1
+        },
+        "default": {
+          "o200k": 23,
+          "cl100k": 21,
+          "bytes": 99,
+          "messages": 1
+        },
+        "selected": {
+          "o200k": 6,
+          "cl100k": 6,
+          "bytes": 28,
+          "messages": 1
+        }
+      },
+      "wire": {
+        "L": {
+          "o200k": 21,
+          "cl100k": 20,
+          "bytes": 32,
+          "messages": 1
+        },
+        "G": {
+          "o200k": 21,
+          "cl100k": 21,
+          "bytes": 32,
+          "messages": 1
+        },
+        "X": {
+          "o200k": 25,
+          "cl100k": 25,
+          "bytes": 41,
+          "messages": 1
+        },
+        "P": {
+          "o200k": 24,
+          "cl100k": 24,
+          "bytes": 38,
+          "messages": 1
+        },
+        "auto": {
+          "o200k": 21,
+          "cl100k": 20,
+          "bytes": 32,
+          "messages": 1
+        },
+        "selected": {
+          "o200k": 21,
+          "cl100k": 20,
+          "bytes": 32,
+          "messages": 1
+        }
+      }
+    },
+    {
+      "page": "4-54",
+      "repo": "numpy/numpy",
+      "group": "failure",
+      "jobs": 0,
+      "layout": "groups",
+      "views": {
+        "pairs": {
+          "o200k": 8,
+          "cl100k": 8,
+          "bytes": 27,
+          "messages": 1
+        },
+        "groups": {
+          "o200k": 6,
+          "cl100k": 6,
+          "bytes": 28,
+          "messages": 1
+        },
+        "default": {
+          "o200k": 23,
+          "cl100k": 21,
+          "bytes": 99,
+          "messages": 1
+        },
+        "selected": {
+          "o200k": 6,
+          "cl100k": 6,
+          "bytes": 28,
+          "messages": 1
+        }
+      },
+      "wire": {
+        "L": {
+          "o200k": 21,
+          "cl100k": 20,
+          "bytes": 32,
+          "messages": 1
+        },
+        "G": {
+          "o200k": 20,
+          "cl100k": 20,
+          "bytes": 31,
+          "messages": 1
+        },
+        "X": {
+          "o200k": 25,
+          "cl100k": 25,
+          "bytes": 41,
+          "messages": 1
+        },
+        "P": {
+          "o200k": 24,
+          "cl100k": 24,
+          "bytes": 38,
+          "messages": 1
+        },
+        "auto": {
+          "o200k": 21,
+          "cl100k": 20,
+          "bytes": 32,
+          "messages": 1
+        },
+        "selected": {
+          "o200k": 21,
+          "cl100k": 20,
+          "bytes": 32,
+          "messages": 1
+        }
+      }
+    },
+    {
+      "page": "4-55",
+      "repo": "numpy/numpy",
+      "group": "failure",
+      "jobs": 0,
+      "layout": "groups",
+      "views": {
+        "pairs": {
+          "o200k": 8,
+          "cl100k": 8,
+          "bytes": 27,
+          "messages": 1
+        },
+        "groups": {
+          "o200k": 6,
+          "cl100k": 6,
+          "bytes": 28,
+          "messages": 1
+        },
+        "default": {
+          "o200k": 23,
+          "cl100k": 21,
+          "bytes": 99,
+          "messages": 1
+        },
+        "selected": {
+          "o200k": 6,
+          "cl100k": 6,
+          "bytes": 28,
+          "messages": 1
+        }
+      },
+      "wire": {
+        "L": {
+          "o200k": 20,
+          "cl100k": 19,
+          "bytes": 31,
+          "messages": 1
+        },
+        "G": {
+          "o200k": 21,
+          "cl100k": 21,
+          "bytes": 32,
+          "messages": 1
+        },
+        "X": {
+          "o200k": 25,
+          "cl100k": 25,
+          "bytes": 41,
+          "messages": 1
+        },
+        "P": {
+          "o200k": 24,
+          "cl100k": 24,
+          "bytes": 38,
+          "messages": 1
+        },
+        "auto": {
+          "o200k": 20,
+          "cl100k": 19,
+          "bytes": 31,
+          "messages": 1
+        },
+        "selected": {
+          "o200k": 20,
+          "cl100k": 19,
+          "bytes": 31,
+          "messages": 1
+        }
+      }
+    },
+    {
+      "page": "4-56",
+      "repo": "numpy/numpy",
+      "group": "failure",
+      "jobs": 0,
+      "layout": "groups",
+      "views": {
+        "pairs": {
+          "o200k": 8,
+          "cl100k": 8,
+          "bytes": 27,
+          "messages": 1
+        },
+        "groups": {
+          "o200k": 6,
+          "cl100k": 6,
+          "bytes": 28,
+          "messages": 1
+        },
+        "default": {
+          "o200k": 23,
+          "cl100k": 21,
+          "bytes": 99,
+          "messages": 1
+        },
+        "selected": {
+          "o200k": 6,
+          "cl100k": 6,
+          "bytes": 28,
+          "messages": 1
+        }
+      },
+      "wire": {
+        "L": {
+          "o200k": 21,
+          "cl100k": 20,
+          "bytes": 32,
+          "messages": 1
+        },
+        "G": {
+          "o200k": 21,
+          "cl100k": 21,
+          "bytes": 32,
+          "messages": 1
+        },
+        "X": {
+          "o200k": 25,
+          "cl100k": 25,
+          "bytes": 41,
+          "messages": 1
+        },
+        "P": {
+          "o200k": 24,
+          "cl100k": 24,
+          "bytes": 38,
+          "messages": 1
+        },
+        "auto": {
+          "o200k": 21,
+          "cl100k": 20,
+          "bytes": 32,
+          "messages": 1
+        },
+        "selected": {
+          "o200k": 21,
+          "cl100k": 20,
+          "bytes": 32,
+          "messages": 1
+        }
+      }
+    },
+    {
+      "page": "4-57",
+      "repo": "numpy/numpy",
+      "group": "failure",
+      "jobs": 0,
+      "layout": "groups",
+      "views": {
+        "pairs": {
+          "o200k": 8,
+          "cl100k": 8,
+          "bytes": 27,
+          "messages": 1
+        },
+        "groups": {
+          "o200k": 6,
+          "cl100k": 6,
+          "bytes": 28,
+          "messages": 1
+        },
+        "default": {
+          "o200k": 23,
+          "cl100k": 21,
+          "bytes": 99,
+          "messages": 1
+        },
+        "selected": {
+          "o200k": 6,
+          "cl100k": 6,
+          "bytes": 28,
+          "messages": 1
+        }
+      },
+      "wire": {
+        "L": {
+          "o200k": 21,
+          "cl100k": 20,
+          "bytes": 32,
+          "messages": 1
+        },
+        "G": {
+          "o200k": 21,
+          "cl100k": 21,
+          "bytes": 32,
+          "messages": 1
+        },
+        "X": {
+          "o200k": 25,
+          "cl100k": 25,
+          "bytes": 41,
+          "messages": 1
+        },
+        "P": {
+          "o200k": 24,
+          "cl100k": 24,
+          "bytes": 38,
+          "messages": 1
+        },
+        "auto": {
+          "o200k": 21,
+          "cl100k": 20,
+          "bytes": 32,
+          "messages": 1
+        },
+        "selected": {
+          "o200k": 21,
+          "cl100k": 20,
+          "bytes": 32,
+          "messages": 1
+        }
+      }
+    },
+    {
+      "page": "4-58",
+      "repo": "numpy/numpy",
+      "group": "failure",
+      "jobs": 0,
+      "layout": "groups",
+      "views": {
+        "pairs": {
+          "o200k": 8,
+          "cl100k": 8,
+          "bytes": 27,
+          "messages": 1
+        },
+        "groups": {
+          "o200k": 6,
+          "cl100k": 6,
+          "bytes": 28,
+          "messages": 1
+        },
+        "default": {
+          "o200k": 23,
+          "cl100k": 21,
+          "bytes": 99,
+          "messages": 1
+        },
+        "selected": {
+          "o200k": 6,
+          "cl100k": 6,
+          "bytes": 28,
+          "messages": 1
+        }
+      },
+      "wire": {
+        "L": {
+          "o200k": 21,
+          "cl100k": 20,
+          "bytes": 32,
+          "messages": 1
+        },
+        "G": {
+          "o200k": 21,
+          "cl100k": 21,
+          "bytes": 32,
+          "messages": 1
+        },
+        "X": {
+          "o200k": 25,
+          "cl100k": 25,
+          "bytes": 41,
+          "messages": 1
+        },
+        "P": {
+          "o200k": 24,
+          "cl100k": 24,
+          "bytes": 38,
+          "messages": 1
+        },
+        "auto": {
+          "o200k": 21,
+          "cl100k": 20,
+          "bytes": 32,
+          "messages": 1
+        },
+        "selected": {
+          "o200k": 21,
+          "cl100k": 20,
+          "bytes": 32,
+          "messages": 1
+        }
+      }
+    },
+    {
+      "page": "4-59",
+      "repo": "numpy/numpy",
+      "group": "failure",
+      "jobs": 0,
+      "layout": "groups",
+      "views": {
+        "pairs": {
+          "o200k": 8,
+          "cl100k": 8,
+          "bytes": 27,
+          "messages": 1
+        },
+        "groups": {
+          "o200k": 6,
+          "cl100k": 6,
+          "bytes": 28,
+          "messages": 1
+        },
+        "default": {
+          "o200k": 23,
+          "cl100k": 21,
+          "bytes": 99,
+          "messages": 1
+        },
+        "selected": {
+          "o200k": 6,
+          "cl100k": 6,
+          "bytes": 28,
+          "messages": 1
+        }
+      },
+      "wire": {
+        "L": {
+          "o200k": 21,
+          "cl100k": 20,
+          "bytes": 32,
+          "messages": 1
+        },
+        "G": {
+          "o200k": 21,
+          "cl100k": 21,
+          "bytes": 32,
+          "messages": 1
+        },
+        "X": {
+          "o200k": 25,
+          "cl100k": 25,
+          "bytes": 41,
+          "messages": 1
+        },
+        "P": {
+          "o200k": 24,
+          "cl100k": 24,
+          "bytes": 38,
+          "messages": 1
+        },
+        "auto": {
+          "o200k": 21,
+          "cl100k": 20,
+          "bytes": 32,
+          "messages": 1
+        },
+        "selected": {
+          "o200k": 21,
+          "cl100k": 20,
+          "bytes": 32,
+          "messages": 1
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=1200">
+<title>Glyphwire · Are letters cheaper than words?</title>
+<style>
+@page{size:1200px 1500px;margin:0}
+*{box-sizing:border-box}
+body{margin:0;background:#e5eae3;color:#123632;font-family:-apple-system,BlinkMacSystemFont,Arial,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+main{width:1200px;height:1500px;margin:auto;background:#f8f8ef;display:flex;flex-direction:column}
+header,footer,.line,.row{display:flex;align-items:center;justify-content:space-between}
+header{font-size:34px;letter-spacing:-1.2px;font-weight:700}
+header b{background:#c2ff86;color:#0c3734;padding:6px 12px 9px;border-radius:13px;letter-spacing:-2px;margin-right:13px}
+small,.tag,footer,.labels{font:600 22px/1.4 ui-monospace,Menlo,monospace;letter-spacing:1px}
+.hero{background:#0b3333;color:white;padding:58px 68px 55px}
+.hero small{color:#c7ddd2}
+h1{font-size:80px;line-height:1.025;letter-spacing:-4px;margin:55px 0 24px}
+h1 em{color:#c2ff86;font-style:normal}
+p{margin:0;font-size:31px;line-height:1.34;letter-spacing:-.55px}
+.hero p{color:#daeae3;max-width:1040px}
+.method{margin:42px 68px 0}
+.tag{color:#00664f;text-transform:uppercase}
+.method p{margin-top:11px}
+.chart{margin:40px 68px 0;border-top:2px solid #b5c8bb;padding:23px 0 0}
+.row{display:grid;grid-template-columns:330px 1fr 142px 131px;gap:16px;font-size:30px;line-height:1.2;letter-spacing:-.6px;font-weight:570;min-height:70px;font-variant-numeric:tabular-nums}
+.labels{font-size:20px;text-transform:uppercase;letter-spacing:.75px;color:#486660;min-height:38px}
+.row span:last-child,.row span:nth-child(3){text-align:right}
+.rail{height:30px;border-radius:5px;background:#e2e8dd}.bar{background:#526a76;height:100%;border-radius:5px}
+.feature{color:#006550;font-weight:750}.feature .bar{background:#008568}
+.numbers{background:#e1f3ce;border-radius:20px;display:grid;grid-template-columns:1fr 1fr 1fr;margin:28px 68px 0;padding:25px 0 30px}
+.numbers div{padding-left:34px;border-left:2px solid #bfd9ae;font-size:25px;letter-spacing:-.4px}
+.numbers div:first-child{border-left:0}
+strong{display:block;font-size:62px;letter-spacing:-2.5px;line-height:1.2}
+.note{font-size:25px;line-height:1.38;color:#39574f;margin:23px 68px 0}
+footer{margin:auto 68px 0;border-top:2px solid #b5c8bb;font-size:20px;padding:22px 0 36px;letter-spacing:0}
+</style>
+<main>
+<div class="hero">
+<header><div><b>gw</b>Glyphwire</div><small>FIELD NOTES &nbsp; / &nbsp; CI TOOLS &nbsp; / &nbsp; 17</small></header>
+<h1>The shortest reply<br><em>cost more overall.</em></h1>
+<p>We asked Luna and Terra to select groups of CI jobs. What if the models could name a group instead of copying every job number?</p>
+</div>
+<div class="method">
+<div class="tag">12 snapshots × 2 models × 3 formats</div>
+<p>For group names and letters the tool kept job numbers locally. After each reply, the host expanded the selected groups to the original rows.</p>
+</div>
+<div class="chart">
+<div class="row labels"><span>Reply format</span><span>Input + output</span><span>Tokens</span><span>Exact</span></div>
+<div class="row"><span>Row numbers</span><div class="rail"><div class="bar" style="width:100.0%"></div></div><span>12,353</span><span>24/24</span></div><div class="row"><span>Letter keys</span><div class="rail"><div class="bar" style="width:87.27434631263661%"></div></div><span>10,781</span><span>24/24</span></div><div class="row feature"><span>Group names</span><div class="rail"><div class="bar" style="width:86.27054156884967%"></div></div><span>10,657</span><span>24/24</span></div>
+</div>
+<div class="numbers">
+<div><strong>13.7%</strong>saved vs row lists</div>
+<div><strong>72/72</strong>exact answers</div>
+<div><strong>0</strong>extra model turns</div>
+</div>
+<p class="note">Letter replies took one visible token each. Including the keys and all model usage, names cost 124 fewer tokens than letters. No reliable speedup on this sample.</p>
+<footer><span>github.com/dmoliveira/glyphwire</span><span>Study 17 &nbsp; / &nbsp; Shared vocabulary</span></footer>
+</main></html>

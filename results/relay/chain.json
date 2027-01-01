@@ -1,0 +1,1392 @@
+{
+  "recipient": {
+    "totals": {
+      "rows": {
+        "n": 24,
+        "passed": 23,
+        "invalid": 0,
+        "tool_violation": 0,
+        "turns": 24,
+        "calls": 0,
+        "frames": 24,
+        "wire_bytes": 1544,
+        "tool_ms": 35.717833,
+        "seconds": 95.968077,
+        "tokens": 3660,
+        "prompt_tokens": 3294,
+        "cached": 0,
+        "uncached": 3294,
+        "output": 366,
+        "p50": 3.7393,
+        "p95": 5.0364,
+        "p99": 7.1098
+      },
+      "words": {
+        "n": 24,
+        "passed": 24,
+        "invalid": 0,
+        "tool_violation": 0,
+        "turns": 24,
+        "calls": 0,
+        "frames": 24,
+        "wire_bytes": 1544,
+        "tool_ms": 28.555333,
+        "seconds": 88.620874,
+        "tokens": 3121,
+        "prompt_tokens": 2804,
+        "cached": 0,
+        "uncached": 2804,
+        "output": 317,
+        "p50": 3.6341,
+        "p95": 4.5928,
+        "p99": 5.0571
+      }
+    },
+    "directions": {
+      "gpt-6-luna": {
+        "rows": {
+          "n": 12,
+          "passed": 12,
+          "invalid": 0,
+          "tool_violation": 0,
+          "turns": 12,
+          "calls": 0,
+          "frames": 12,
+          "wire_bytes": 772,
+          "tool_ms": 9.627416,
+          "seconds": 48.656311,
+          "tokens": 1781,
+          "prompt_tokens": 1647,
+          "cached": 0,
+          "uncached": 1647,
+          "output": 134,
+          "p50": 3.7074,
+          "p95": 7.1098,
+          "p99": 7.1098
+        },
+        "words": {
+          "n": 12,
+          "passed": 12,
+          "invalid": 0,
+          "tool_violation": 0,
+          "turns": 12,
+          "calls": 0,
+          "frames": 12,
+          "wire_bytes": 772,
+          "tool_ms": 9.723582,
+          "seconds": 42.234701,
+          "tokens": 1538,
+          "prompt_tokens": 1402,
+          "cached": 0,
+          "uncached": 1402,
+          "output": 136,
+          "p50": 3.4816,
+          "p95": 4.5928,
+          "p99": 4.5928
+        }
+      },
+      "gpt-6.1-terra": {
+        "rows": {
+          "n": 12,
+          "passed": 11,
+          "invalid": 0,
+          "tool_violation": 0,
+          "turns": 12,
+          "calls": 0,
+          "frames": 12,
+          "wire_bytes": 772,
+          "tool_ms": 26.090417,
+          "seconds": 47.311765,
+          "tokens": 1879,
+          "prompt_tokens": 1647,
+          "cached": 0,
+          "uncached": 1647,
+          "output": 232,
+          "p50": 3.7753,
+          "p95": 5.0364,
+          "p99": 5.0364
+        },
+        "words": {
+          "n": 12,
+          "passed": 12,
+          "invalid": 0,
+          "tool_violation": 0,
+          "turns": 12,
+          "calls": 0,
+          "frames": 12,
+          "wire_bytes": 772,
+          "tool_ms": 18.831751,
+          "seconds": 46.386173,
+          "tokens": 1583,
+          "prompt_tokens": 1402,
+          "cached": 0,
+          "uncached": 1402,
+          "output": 181,
+          "p50": 3.6341,
+          "p95": 5.0571,
+          "p99": 5.0571
+        }
+      }
+    },
+    "comparison": {
+      "saved": {
+        "tokens": 14.727,
+        "uncached": 14.876,
+        "turns": 0.0,
+        "seconds": 7.656
+      },
+      "extra_requests": [],
+      "losses": [],
+      "time_ci": [
+        -2.67,
+        17.905
+      ],
+      "changed": 24,
+      "faster": 14,
+      "efficiency": {
+        "baseline": {
+          "task_count": 24,
+          "passed_tasks": 23,
+          "accuracy": 0.958333,
+          "total_turns": 24,
+          "mean_turns": 1.0,
+          "prompt_tokens": 3294,
+          "completion_tokens": 366,
+          "total_tokens": 3660,
+          "priced_tasks": 0,
+          "total_cost_usd": null,
+          "cached_prompt_tokens": 0,
+          "uncached_prompt_tokens": 3294,
+          "prompt_cache_hit_rate": 0.0,
+          "initial_prompt_tokens": 3294,
+          "initial_cached_prompt_tokens": 0,
+          "total_elapsed_seconds": 95.968076668,
+          "total_tool_calls": 0
+        },
+        "candidate": {
+          "task_count": 24,
+          "passed_tasks": 24,
+          "accuracy": 1.0,
+          "total_turns": 24,
+          "mean_turns": 1.0,
+          "prompt_tokens": 2804,
+          "completion_tokens": 317,
+          "total_tokens": 3121,
+          "priced_tasks": 0,
+          "total_cost_usd": null,
+          "cached_prompt_tokens": 0,
+          "uncached_prompt_tokens": 2804,
+          "prompt_cache_hit_rate": 0.0,
+          "initial_prompt_tokens": 2804,
+          "initial_cached_prompt_tokens": 0,
+          "total_elapsed_seconds": 88.620874206,
+          "total_tool_calls": 0
+        },
+        "comparison": {
+          "accuracy_maintained": true,
+          "turns_increased": false,
+          "tokens_increased": false,
+          "uncached_prompt_token_delta": -490,
+          "prompt_delta_by_phase": {
+            "initial": {
+              "prompt_tokens": -490,
+              "cached_prompt_tokens": 0,
+              "uncached_prompt_tokens": -490
+            },
+            "followup": {
+              "prompt_tokens": 0,
+              "cached_prompt_tokens": 0,
+              "uncached_prompt_tokens": 0
+            }
+          },
+          "elapsed_seconds_increased": false,
+          "tool_calls_increased": false,
+          "uncached_increases": {
+            "prompt_growth": {
+              "task_count": 10,
+              "extra_tokens": 26
+            }
+          }
+        },
+        "flags": [],
+        "diagnostics": [
+          {
+            "code": "task_token_regression",
+            "task_count": 10,
+            "max_token_delta": 12
+          },
+          {
+            "code": "task_uncached_prompt_regression",
+            "task_count": 10,
+            "max_uncached_prompt_token_delta": 5
+          },
+          {
+            "code": "task_latency_regression",
+            "task_count": 10,
+            "max_elapsed_seconds_delta": 1.504210125
+          }
+        ],
+        "passed": true
+      },
+      "passes": true,
+      "speed": false
+    }
+  },
+  "combined": {
+    "totals": {
+      "rows": {
+        "n": 24,
+        "passed": 23,
+        "invalid": 0,
+        "tool_violation": 0,
+        "turns": 72,
+        "calls": 24,
+        "frames": 48,
+        "wire_bytes": 3088,
+        "tool_ms": 42.025914,
+        "seconds": 204.530935,
+        "tokens": 16013,
+        "prompt_tokens": 14558,
+        "cached": 0,
+        "uncached": 14558,
+        "output": 1455,
+        "p50": 8.2697,
+        "p95": 10.0322,
+        "p99": 12.319
+      },
+      "words": {
+        "n": 24,
+        "passed": 24,
+        "invalid": 0,
+        "tool_violation": 0,
+        "turns": 72,
+        "calls": 24,
+        "frames": 48,
+        "wire_bytes": 3088,
+        "tool_ms": 33.114081,
+        "seconds": 189.994285,
+        "tokens": 13778,
+        "prompt_tokens": 12832,
+        "cached": 0,
+        "uncached": 12832,
+        "output": 946,
+        "p50": 7.7331,
+        "p95": 9.5595,
+        "p99": 10.0018
+      }
+    },
+    "directions": {
+      "gpt-6-luna": {
+        "rows": {
+          "n": 12,
+          "passed": 12,
+          "invalid": 0,
+          "tool_violation": 0,
+          "turns": 36,
+          "calls": 12,
+          "frames": 24,
+          "wire_bytes": 1544,
+          "tool_ms": 13.920039,
+          "seconds": 105.829239,
+          "tokens": 7996,
+          "prompt_tokens": 7279,
+          "cached": 0,
+          "uncached": 7279,
+          "output": 717,
+          "p50": 8.363,
+          "p95": 12.319,
+          "p99": 12.319
+        },
+        "words": {
+          "n": 12,
+          "passed": 12,
+          "invalid": 0,
+          "tool_violation": 0,
+          "turns": 36,
+          "calls": 12,
+          "frames": 24,
+          "wire_bytes": 1544,
+          "tool_ms": 12.056706,
+          "seconds": 94.585292,
+          "tokens": 6899,
+          "prompt_tokens": 6416,
+          "cached": 0,
+          "uncached": 6416,
+          "output": 483,
+          "p50": 7.8301,
+          "p95": 9.4433,
+          "p99": 9.4433
+        }
+      },
+      "gpt-6.1-terra": {
+        "rows": {
+          "n": 12,
+          "passed": 11,
+          "invalid": 0,
+          "tool_violation": 0,
+          "turns": 36,
+          "calls": 12,
+          "frames": 24,
+          "wire_bytes": 1544,
+          "tool_ms": 28.105875,
+          "seconds": 98.701697,
+          "tokens": 8017,
+          "prompt_tokens": 7279,
+          "cached": 0,
+          "uncached": 7279,
+          "output": 738,
+          "p50": 8.1358,
+          "p95": 9.9317,
+          "p99": 9.9317
+        },
+        "words": {
+          "n": 12,
+          "passed": 12,
+          "invalid": 0,
+          "tool_violation": 0,
+          "turns": 36,
+          "calls": 12,
+          "frames": 24,
+          "wire_bytes": 1544,
+          "tool_ms": 21.057375,
+          "seconds": 95.408993,
+          "tokens": 6879,
+          "prompt_tokens": 6416,
+          "cached": 0,
+          "uncached": 6416,
+          "output": 463,
+          "p50": 7.6994,
+          "p95": 10.0018,
+          "p99": 10.0018
+        }
+      }
+    },
+    "comparison": {
+      "saved": {
+        "tokens": 13.957,
+        "uncached": 11.856,
+        "turns": 0.0,
+        "seconds": 7.107
+      },
+      "extra_requests": [],
+      "losses": [],
+      "time_ci": [
+        0.106,
+        14.635
+      ],
+      "changed": 24,
+      "faster": 15,
+      "efficiency": {
+        "baseline": {
+          "task_count": 24,
+          "passed_tasks": 23,
+          "accuracy": 0.958333,
+          "total_turns": 72,
+          "mean_turns": 3.0,
+          "prompt_tokens": 14558,
+          "completion_tokens": 1455,
+          "total_tokens": 16013,
+          "priced_tasks": 0,
+          "total_cost_usd": null,
+          "cached_prompt_tokens": 0,
+          "uncached_prompt_tokens": 14558,
+          "prompt_cache_hit_rate": 0.0,
+          "initial_prompt_tokens": 7884,
+          "initial_cached_prompt_tokens": 0,
+          "total_elapsed_seconds": 204.530935459,
+          "total_tool_calls": 24
+        },
+        "candidate": {
+          "task_count": 24,
+          "passed_tasks": 24,
+          "accuracy": 1.0,
+          "total_turns": 72,
+          "mean_turns": 3.0,
+          "prompt_tokens": 12832,
+          "completion_tokens": 946,
+          "total_tokens": 13778,
+          "priced_tasks": 0,
+          "total_cost_usd": null,
+          "cached_prompt_tokens": 0,
+          "uncached_prompt_tokens": 12832,
+          "prompt_cache_hit_rate": 0.0,
+          "initial_prompt_tokens": 7322,
+          "initial_cached_prompt_tokens": 0,
+          "total_elapsed_seconds": 189.994284706,
+          "total_tool_calls": 24
+        },
+        "comparison": {
+          "accuracy_maintained": true,
+          "turns_increased": false,
+          "tokens_increased": false,
+          "uncached_prompt_token_delta": -1726,
+          "prompt_delta_by_phase": {
+            "initial": {
+              "prompt_tokens": -562,
+              "cached_prompt_tokens": 0,
+              "uncached_prompt_tokens": -562
+            },
+            "followup": {
+              "prompt_tokens": -1164,
+              "cached_prompt_tokens": 0,
+              "uncached_prompt_tokens": -1164
+            }
+          },
+          "elapsed_seconds_increased": false,
+          "tool_calls_increased": false,
+          "followups": {
+            "multi_session": {
+              "baseline_requests": 24,
+              "baseline_with_reads": 0,
+              "prompt_tokens": -1164,
+              "cached_prompt_tokens": 0,
+              "uncached_prompt_tokens": -1164,
+              "candidate_requests": 24,
+              "candidate_with_reads": 0
+            }
+          }
+        },
+        "flags": [],
+        "diagnostics": [
+          {
+            "code": "task_latency_regression",
+            "task_count": 9,
+            "max_elapsed_seconds_delta": 1.423712416
+          }
+        ],
+        "passed": true
+      },
+      "passes": true,
+      "speed": true
+    }
+  },
+  "errors": [
+    {
+      "task": "1-55",
+      "model": "gpt-6.1-terra",
+      "recipient": "gpt-6-luna",
+      "arm": "rows",
+      "target": "nonfailure",
+      "expected": [
+        31,
+        0,
+        "none"
+      ],
+      "reply": "[30,0,\"none\"]"
+    }
+  ],
+  "cases": [
+    {
+      "task": "1-54",
+      "model": "gpt-6-luna",
+      "recipient": "gpt-6.1-terra",
+      "arm": "rows",
+      "target": "largest",
+      "expected": [
+        23,
+        23,
+        "failure"
+      ],
+      "answer": [
+        23,
+        23,
+        "failure"
+      ],
+      "producer_tokens": 561,
+      "recipient_tokens": 167
+    },
+    {
+      "task": "1-54",
+      "model": "gpt-6-luna",
+      "recipient": "gpt-6.1-terra",
+      "arm": "words",
+      "target": "largest",
+      "expected": [
+        23,
+        23,
+        "failure"
+      ],
+      "answer": [
+        23,
+        23,
+        "failure"
+      ],
+      "producer_tokens": 443,
+      "recipient_tokens": 126
+    },
+    {
+      "task": "1-54",
+      "model": "gpt-6.1-terra",
+      "recipient": "gpt-6-luna",
+      "arm": "words",
+      "target": "largest",
+      "expected": [
+        23,
+        23,
+        "failure"
+      ],
+      "answer": [
+        23,
+        23,
+        "failure"
+      ],
+      "producer_tokens": 440,
+      "recipient_tokens": 129
+    },
+    {
+      "task": "1-54",
+      "model": "gpt-6.1-terra",
+      "recipient": "gpt-6-luna",
+      "arm": "rows",
+      "target": "largest",
+      "expected": [
+        23,
+        23,
+        "failure"
+      ],
+      "answer": [
+        23,
+        23,
+        "failure"
+      ],
+      "producer_tokens": 558,
+      "recipient_tokens": 170
+    },
+    {
+      "task": "3-13",
+      "model": "gpt-6.1-terra",
+      "recipient": "gpt-6-luna",
+      "arm": "rows",
+      "target": "minority",
+      "expected": [
+        13,
+        13,
+        "failure"
+      ],
+      "answer": [
+        13,
+        13,
+        "failure"
+      ],
+      "producer_tokens": 538,
+      "recipient_tokens": 161
+    },
+    {
+      "task": "3-13",
+      "model": "gpt-6.1-terra",
+      "recipient": "gpt-6-luna",
+      "arm": "words",
+      "target": "minority",
+      "expected": [
+        13,
+        13,
+        "failure"
+      ],
+      "answer": [
+        13,
+        13,
+        "failure"
+      ],
+      "producer_tokens": 466,
+      "recipient_tokens": 134
+    },
+    {
+      "task": "3-13",
+      "model": "gpt-6-luna",
+      "recipient": "gpt-6.1-terra",
+      "arm": "words",
+      "target": "minority",
+      "expected": [
+        13,
+        13,
+        "failure"
+      ],
+      "answer": [
+        13,
+        13,
+        "failure"
+      ],
+      "producer_tokens": 469,
+      "recipient_tokens": 133
+    },
+    {
+      "task": "3-13",
+      "model": "gpt-6-luna",
+      "recipient": "gpt-6.1-terra",
+      "arm": "rows",
+      "target": "minority",
+      "expected": [
+        13,
+        13,
+        "failure"
+      ],
+      "answer": [
+        13,
+        13,
+        "failure"
+      ],
+      "producer_tokens": 560,
+      "recipient_tokens": 158
+    },
+    {
+      "task": "2-25",
+      "model": "gpt-6-luna",
+      "recipient": "gpt-6.1-terra",
+      "arm": "rows",
+      "target": "single",
+      "expected": [
+        1,
+        1,
+        "skipped"
+      ],
+      "answer": [
+        1,
+        1,
+        "skipped"
+      ],
+      "producer_tokens": 454,
+      "recipient_tokens": 125
+    },
+    {
+      "task": "2-25",
+      "model": "gpt-6-luna",
+      "recipient": "gpt-6.1-terra",
+      "arm": "words",
+      "target": "single",
+      "expected": [
+        1,
+        1,
+        "skipped"
+      ],
+      "answer": [
+        1,
+        1,
+        "skipped"
+      ],
+      "producer_tokens": 435,
+      "recipient_tokens": 128
+    },
+    {
+      "task": "2-25",
+      "model": "gpt-6.1-terra",
+      "recipient": "gpt-6-luna",
+      "arm": "words",
+      "target": "single",
+      "expected": [
+        1,
+        1,
+        "skipped"
+      ],
+      "answer": [
+        1,
+        1,
+        "skipped"
+      ],
+      "producer_tokens": 432,
+      "recipient_tokens": 131
+    },
+    {
+      "task": "2-25",
+      "model": "gpt-6.1-terra",
+      "recipient": "gpt-6-luna",
+      "arm": "rows",
+      "target": "single",
+      "expected": [
+        1,
+        1,
+        "skipped"
+      ],
+      "answer": [
+        1,
+        1,
+        "skipped"
+      ],
+      "producer_tokens": 451,
+      "recipient_tokens": 128
+    },
+    {
+      "task": "3-33",
+      "model": "gpt-6.1-terra",
+      "recipient": "gpt-6-luna",
+      "arm": "rows",
+      "target": "smallest",
+      "expected": [
+        2,
+        2,
+        "failure"
+      ],
+      "answer": [
+        2,
+        2,
+        "failure"
+      ],
+      "producer_tokens": 476,
+      "recipient_tokens": 129
+    },
+    {
+      "task": "3-33",
+      "model": "gpt-6.1-terra",
+      "recipient": "gpt-6-luna",
+      "arm": "words",
+      "target": "smallest",
+      "expected": [
+        2,
+        2,
+        "failure"
+      ],
+      "answer": [
+        2,
+        2,
+        "failure"
+      ],
+      "producer_tokens": 451,
+      "recipient_tokens": 134
+    },
+    {
+      "task": "3-33",
+      "model": "gpt-6-luna",
+      "recipient": "gpt-6.1-terra",
+      "arm": "words",
+      "target": "smallest",
+      "expected": [
+        2,
+        2,
+        "failure"
+      ],
+      "answer": [
+        2,
+        2,
+        "failure"
+      ],
+      "producer_tokens": 466,
+      "recipient_tokens": 131
+    },
+    {
+      "task": "3-33",
+      "model": "gpt-6-luna",
+      "recipient": "gpt-6.1-terra",
+      "arm": "rows",
+      "target": "smallest",
+      "expected": [
+        2,
+        2,
+        "failure"
+      ],
+      "answer": [
+        2,
+        2,
+        "failure"
+      ],
+      "producer_tokens": 493,
+      "recipient_tokens": 126
+    },
+    {
+      "task": "1-55",
+      "model": "gpt-6-luna",
+      "recipient": "gpt-6.1-terra",
+      "arm": "rows",
+      "target": "nonfailure",
+      "expected": [
+        31,
+        0,
+        "none"
+      ],
+      "answer": [
+        31,
+        0,
+        "none"
+      ],
+      "producer_tokens": 563,
+      "recipient_tokens": 183
+    },
+    {
+      "task": "1-55",
+      "model": "gpt-6-luna",
+      "recipient": "gpt-6.1-terra",
+      "arm": "words",
+      "target": "nonfailure",
+      "expected": [
+        31,
+        0,
+        "none"
+      ],
+      "answer": [
+        31,
+        0,
+        "none"
+      ],
+      "producer_tokens": 429,
+      "recipient_tokens": 126
+    },
+    {
+      "task": "1-55",
+      "model": "gpt-6.1-terra",
+      "recipient": "gpt-6-luna",
+      "arm": "words",
+      "target": "nonfailure",
+      "expected": [
+        31,
+        0,
+        "none"
+      ],
+      "answer": [
+        31,
+        0,
+        "none"
+      ],
+      "producer_tokens": 426,
+      "recipient_tokens": 129
+    },
+    {
+      "task": "1-55",
+      "model": "gpt-6.1-terra",
+      "recipient": "gpt-6-luna",
+      "arm": "rows",
+      "target": "nonfailure",
+      "expected": [
+        31,
+        0,
+        "none"
+      ],
+      "answer": [
+        30,
+        0,
+        "none"
+      ],
+      "producer_tokens": 560,
+      "recipient_tokens": 198
+    },
+    {
+      "task": "3-18",
+      "model": "gpt-6.1-terra",
+      "recipient": "gpt-6-luna",
+      "arm": "rows",
+      "target": "other",
+      "expected": [
+        14,
+        14,
+        "failure"
+      ],
+      "answer": [
+        14,
+        14,
+        "failure"
+      ],
+      "producer_tokens": 530,
+      "recipient_tokens": 190
+    },
+    {
+      "task": "3-18",
+      "model": "gpt-6.1-terra",
+      "recipient": "gpt-6-luna",
+      "arm": "words",
+      "target": "other",
+      "expected": [
+        14,
+        14,
+        "failure"
+      ],
+      "answer": [
+        14,
+        14,
+        "failure"
+      ],
+      "producer_tokens": 454,
+      "recipient_tokens": 134
+    },
+    {
+      "task": "3-18",
+      "model": "gpt-6-luna",
+      "recipient": "gpt-6.1-terra",
+      "arm": "words",
+      "target": "other",
+      "expected": [
+        14,
+        14,
+        "failure"
+      ],
+      "answer": [
+        14,
+        14,
+        "failure"
+      ],
+      "producer_tokens": 453,
+      "recipient_tokens": 131
+    },
+    {
+      "task": "3-18",
+      "model": "gpt-6-luna",
+      "recipient": "gpt-6.1-terra",
+      "arm": "rows",
+      "target": "other",
+      "expected": [
+        14,
+        14,
+        "failure"
+      ],
+      "answer": [
+        14,
+        14,
+        "failure"
+      ],
+      "producer_tokens": 533,
+      "recipient_tokens": 160
+    },
+    {
+      "task": "1-1",
+      "model": "gpt-6-luna",
+      "recipient": "gpt-6.1-terra",
+      "arm": "rows",
+      "target": "two",
+      "expected": [
+        2,
+        0,
+        "none"
+      ],
+      "answer": [
+        2,
+        0,
+        "none"
+      ],
+      "producer_tokens": 446,
+      "recipient_tokens": 125
+    },
+    {
+      "task": "1-1",
+      "model": "gpt-6-luna",
+      "recipient": "gpt-6.1-terra",
+      "arm": "words",
+      "target": "two",
+      "expected": [
+        2,
+        0,
+        "none"
+      ],
+      "answer": [
+        2,
+        0,
+        "none"
+      ],
+      "producer_tokens": 432,
+      "recipient_tokens": 126
+    },
+    {
+      "task": "1-1",
+      "model": "gpt-6.1-terra",
+      "recipient": "gpt-6-luna",
+      "arm": "words",
+      "target": "two",
+      "expected": [
+        2,
+        0,
+        "none"
+      ],
+      "answer": [
+        2,
+        0,
+        "none"
+      ],
+      "producer_tokens": 429,
+      "recipient_tokens": 129
+    },
+    {
+      "task": "1-1",
+      "model": "gpt-6.1-terra",
+      "recipient": "gpt-6-luna",
+      "arm": "rows",
+      "target": "two",
+      "expected": [
+        2,
+        0,
+        "none"
+      ],
+      "answer": [
+        2,
+        0,
+        "none"
+      ],
+      "producer_tokens": 443,
+      "recipient_tokens": 128
+    },
+    {
+      "task": "2-27",
+      "model": "gpt-6.1-terra",
+      "recipient": "gpt-6-luna",
+      "arm": "rows",
+      "target": "repeat",
+      "expected": [
+        7,
+        2,
+        "skipped"
+      ],
+      "answer": [
+        7,
+        2,
+        "skipped"
+      ],
+      "producer_tokens": 469,
+      "recipient_tokens": 141
+    },
+    {
+      "task": "2-27",
+      "model": "gpt-6.1-terra",
+      "recipient": "gpt-6-luna",
+      "arm": "words",
+      "target": "repeat",
+      "expected": [
+        7,
+        2,
+        "skipped"
+      ],
+      "answer": [
+        7,
+        2,
+        "skipped"
+      ],
+      "producer_tokens": 438,
+      "recipient_tokens": 135
+    },
+    {
+      "task": "2-27",
+      "model": "gpt-6-luna",
+      "recipient": "gpt-6.1-terra",
+      "arm": "words",
+      "target": "repeat",
+      "expected": [
+        7,
+        2,
+        "skipped"
+      ],
+      "answer": [
+        7,
+        2,
+        "skipped"
+      ],
+      "producer_tokens": 441,
+      "recipient_tokens": 132
+    },
+    {
+      "task": "2-27",
+      "model": "gpt-6-luna",
+      "recipient": "gpt-6.1-terra",
+      "arm": "rows",
+      "target": "repeat",
+      "expected": [
+        7,
+        2,
+        "skipped"
+      ],
+      "answer": [
+        7,
+        2,
+        "skipped"
+      ],
+      "producer_tokens": 480,
+      "recipient_tokens": 138
+    },
+    {
+      "task": "1-59",
+      "model": "gpt-6-luna",
+      "recipient": "gpt-6.1-terra",
+      "arm": "rows",
+      "target": "two",
+      "expected": [
+        0,
+        0,
+        "none"
+      ],
+      "answer": [
+        0,
+        0,
+        "none"
+      ],
+      "producer_tokens": 509,
+      "recipient_tokens": 121
+    },
+    {
+      "task": "1-59",
+      "model": "gpt-6-luna",
+      "recipient": "gpt-6.1-terra",
+      "arm": "words",
+      "target": "two",
+      "expected": [
+        0,
+        0,
+        "none"
+      ],
+      "answer": [
+        0,
+        0,
+        "none"
+      ],
+      "producer_tokens": 444,
+      "recipient_tokens": 122
+    },
+    {
+      "task": "1-59",
+      "model": "gpt-6.1-terra",
+      "recipient": "gpt-6-luna",
+      "arm": "words",
+      "target": "two",
+      "expected": [
+        0,
+        0,
+        "none"
+      ],
+      "answer": [
+        0,
+        0,
+        "none"
+      ],
+      "producer_tokens": 432,
+      "recipient_tokens": 136
+    },
+    {
+      "task": "1-59",
+      "model": "gpt-6.1-terra",
+      "recipient": "gpt-6-luna",
+      "arm": "rows",
+      "target": "two",
+      "expected": [
+        0,
+        0,
+        "none"
+      ],
+      "answer": [
+        0,
+        0,
+        "none"
+      ],
+      "producer_tokens": 506,
+      "recipient_tokens": 124
+    },
+    {
+      "task": "3-16",
+      "model": "gpt-6.1-terra",
+      "recipient": "gpt-6-luna",
+      "arm": "rows",
+      "target": "nonmajor",
+      "expected": [
+        13,
+        13,
+        "failure"
+      ],
+      "answer": [
+        13,
+        13,
+        "failure"
+      ],
+      "producer_tokens": 538,
+      "recipient_tokens": 161
+    },
+    {
+      "task": "3-16",
+      "model": "gpt-6.1-terra",
+      "recipient": "gpt-6-luna",
+      "arm": "words",
+      "target": "nonmajor",
+      "expected": [
+        13,
+        13,
+        "failure"
+      ],
+      "answer": [
+        13,
+        13,
+        "failure"
+      ],
+      "producer_tokens": 451,
+      "recipient_tokens": 134
+    },
+    {
+      "task": "3-16",
+      "model": "gpt-6-luna",
+      "recipient": "gpt-6.1-terra",
+      "arm": "words",
+      "target": "nonmajor",
+      "expected": [
+        13,
+        13,
+        "failure"
+      ],
+      "answer": [
+        13,
+        13,
+        "failure"
+      ],
+      "producer_tokens": 454,
+      "recipient_tokens": 131
+    },
+    {
+      "task": "3-16",
+      "model": "gpt-6-luna",
+      "recipient": "gpt-6.1-terra",
+      "arm": "rows",
+      "target": "nonmajor",
+      "expected": [
+        13,
+        13,
+        "failure"
+      ],
+      "answer": [
+        13,
+        13,
+        "failure"
+      ],
+      "producer_tokens": 541,
+      "recipient_tokens": 158
+    },
+    {
+      "task": "1-36",
+      "model": "gpt-6-luna",
+      "recipient": "gpt-6.1-terra",
+      "arm": "rows",
+      "target": "smallest",
+      "expected": [
+        1,
+        1,
+        "failure"
+      ],
+      "answer": [
+        1,
+        1,
+        "failure"
+      ],
+      "producer_tokens": 479,
+      "recipient_tokens": 123
+    },
+    {
+      "task": "1-36",
+      "model": "gpt-6-luna",
+      "recipient": "gpt-6.1-terra",
+      "arm": "words",
+      "target": "smallest",
+      "expected": [
+        1,
+        1,
+        "failure"
+      ],
+      "answer": [
+        1,
+        1,
+        "failure"
+      ],
+      "producer_tokens": 457,
+      "recipient_tokens": 126
+    },
+    {
+      "task": "1-36",
+      "model": "gpt-6.1-terra",
+      "recipient": "gpt-6-luna",
+      "arm": "words",
+      "target": "smallest",
+      "expected": [
+        1,
+        1,
+        "failure"
+      ],
+      "answer": [
+        1,
+        1,
+        "failure"
+      ],
+      "producer_tokens": 442,
+      "recipient_tokens": 129
+    },
+    {
+      "task": "1-36",
+      "model": "gpt-6.1-terra",
+      "recipient": "gpt-6-luna",
+      "arm": "rows",
+      "target": "smallest",
+      "expected": [
+        1,
+        1,
+        "failure"
+      ],
+      "answer": [
+        1,
+        1,
+        "failure"
+      ],
+      "producer_tokens": 476,
+      "recipient_tokens": 126
+    },
+    {
+      "task": "2-1",
+      "model": "gpt-6.1-terra",
+      "recipient": "gpt-6-luna",
+      "arm": "rows",
+      "target": "largest",
+      "expected": [
+        38,
+        0,
+        "none"
+      ],
+      "answer": [
+        38,
+        0,
+        "none"
+      ],
+      "producer_tokens": 593,
+      "recipient_tokens": 223
+    },
+    {
+      "task": "2-1",
+      "model": "gpt-6.1-terra",
+      "recipient": "gpt-6-luna",
+      "arm": "words",
+      "target": "largest",
+      "expected": [
+        38,
+        0,
+        "none"
+      ],
+      "answer": [
+        38,
+        0,
+        "none"
+      ],
+      "producer_tokens": 435,
+      "recipient_tokens": 129
+    },
+    {
+      "task": "2-1",
+      "model": "gpt-6-luna",
+      "recipient": "gpt-6.1-terra",
+      "arm": "words",
+      "target": "largest",
+      "expected": [
+        38,
+        0,
+        "none"
+      ],
+      "answer": [
+        38,
+        0,
+        "none"
+      ],
+      "producer_tokens": 438,
+      "recipient_tokens": 126
+    },
+    {
+      "task": "2-1",
+      "model": "gpt-6-luna",
+      "recipient": "gpt-6.1-terra",
+      "arm": "rows",
+      "target": "largest",
+      "expected": [
+        38,
+        0,
+        "none"
+      ],
+      "answer": [
+        38,
+        0,
+        "none"
+      ],
+      "producer_tokens": 596,
+      "recipient_tokens": 197
+    }
+  ]
+}

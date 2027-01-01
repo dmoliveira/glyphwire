@@ -1,0 +1,142 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Glyphwire 17 · What should a coding agent read and write?</title>
+<style>
+:root{--ink:#103b39;--muted:#465f5d;--mint:#c2ff86;--light:#eef3e8;--rule:#c5d3c8;--green:#007962}
+*{box-sizing:border-box}body{margin:0;background:#f8f8f0;font:17px/1.5 system-ui,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+header{background:#0b3333;color:#fff}main,.wrap{max-width:1020px;margin:auto;padding:32px clamp(18px,5vw,56px)}main{padding-top:0}
+.brand,nav,.controls,.numbers,.barhead{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.brand,.barhead{justify-content:space-between}b.logo{background:var(--mint);color:#0b3333;display:inline-block;padding:1px 7px 4px;border-radius:8px;letter-spacing:-1px;margin-right:8px}
+h1,h2,h3,p{margin:0 0 16px}h1{font-size:clamp(36px,6.6vw,70px);line-height:1.02;letter-spacing:-.047em;margin:38px 0 22px}
+h2{font-size:clamp(26px,4vw,38px);letter-spacing:-.035em;line-height:1.12}h3{font-size:20px;margin-top:26px}em{color:var(--mint);font-style:normal}
+small,label,.kicker{font:650 13px/1.5 ui-monospace,monospace;letter-spacing:.05em;text-transform:uppercase}.kicker{color:var(--green);margin-bottom:10px}header p{color:#d9ece4;font-size:19px;max-width:720px}
+a{color:inherit;text-underline-offset:4px}nav{padding:20px 0;gap:12px 22px;font-weight:650;font-size:15px}section,footer{border-top:1px solid var(--rule);padding:36px 0}p{max-width:760px}
+.numbers{margin-top:29px;gap:18px 40px}.numbers strong{display:block;color:var(--mint);font-size:clamp(28px,4vw,42px);line-height:1.2;letter-spacing:-.04em}.numbers div{font-size:15px}
+select{display:block;max-width:100%;margin-top:4px;border:1px solid #86a599;padding:10px 12px;border-radius:7px;color:var(--ink);background:#fff;font:16px system-ui}label{max-width:100%}.controls{margin:20px 0;align-items:flex-end}
+.panel{border-radius:15px;padding:20px;background:#fff;border:1px solid #d4ded3;margin:18px 0}.bar+.bar{margin-top:17px}.barhead{font-size:16px;font-weight:650;gap:2px 10px}.track{height:13px;background:var(--light);border-radius:5px;margin:6px 0;overflow:hidden}.fill{height:100%;background:#526a76;border-radius:5px}
+.note{font-size:15px;color:var(--muted)}article{padding:16px 18px;background:#e1f3ce;margin-top:20px;border-radius:12px;font-weight:550}pre{background:#0b3333;color:#d9f7ed;border-radius:10px;padding:17px;white-space:pre-wrap;font:14px/1.55 ui-monospace,monospace;margin:10px 0;overflow-wrap:anywhere}details{border-top:1px solid var(--rule);padding:14px 0}summary{cursor:pointer;font-weight:650}.cols{display:grid;gap:12px;grid-template-columns:1fr 1fr}.cols>*{min-width:0}*{overflow-wrap:anywhere}
+@media(max-width:640px){.cols{grid-template-columns:1fr}.panel{padding:14px}.numbers{gap:14px 22px}select{font-size:15px}section{padding:28px 0}}
+</style></head>
+<body><header><div class="wrap">
+<div class="brand"><strong><b class="logo">gw</b>Glyphwire</strong><small>Field notes &nbsp; / &nbsp; 17</small></div>
+<h1>What should an agent<br><em>read and write?</em></h1>
+<p>Send a compact view of CI results to a model. Keep the job IDs in the host. Measure exactly what the model reads, what it returns and what it costs to move the data.</p>
+<div class="numbers"><div><strong id="sessions"></strong>live sessions</div><div><strong>2,470</strong>archived jobs</div><div><strong>15.2%</strong>model tokens saved¹</div></div>
+</div></header>
+<main><nav><a href="#live">Live trials</a><a href="#example">Try a handoff</a><a href="#handoff">Two agents</a><a href="#fresh">New projects</a><a href="#wire">Transport</a><a href="#checks">Checks</a></nav>
+<section id="live"><div class="kicker">01 / Measured model usage</div><h2>What changed during the entire turn?</h2>
+<p>Each path uses a fresh Codex session and one read-only tool. The primary trial varies the input. The follow-up asks the model to return rows or name whole groups. The replication uses new projects. Each trial has different questions, so compare paths within a trial.</p>
+<div class="controls">
+<label>Trial<select id="trial"><option value="summary">Input · 12 snapshots</option><option value="output">Output · 12 snapshots</option><option value="validation">Replication · 5 snapshots</option></select></label>
+<label>View<select id="subset"></select></label><label>Measure<select id="metric">
+<option value="tokens">Total model tokens</option><option value="prompt_tokens">Input tokens</option><option value="output">Output tokens</option><option value="seconds">Total seconds</option><option value="p50">Median seconds</option><option value="p95">p95 seconds</option><option value="turns">Model requests</option><option value="calls">Tool calls</option><option value="frames">Transport messages</option><option value="wire_bytes">Transport bytes</option><option value="passed">Exact answers</option><option value="omitted">Omitted rows</option><option value="extra">Extra rows</option></select></label></div>
+<div class="panel" id="agent"></div><article id="finding"></article>
+<p class="note" style="margin-top:12px">¹ Defaults with exceptions vs explicit rows across the primary trial. Time includes thread creation and service variation. Percentiles for small groups describe the observed trials only.</p>
+<details><summary>Paired uncertainty and extra requests</summary><div id="paired"></div></details>
+<details><summary>Inspect missed answers</summary><div id="errors"></div></details>
+</section>
+<section><div class="kicker">Cost breakdown / Output trial</div>
+<h2>One token per reply. Still more expensive.</h2>
+<p>Every letter reply was one visible token under both tested encodings. But the model also read a key next to each group. Across the entire exchange, words cost 124 fewer tokens.</p>
+<label>Compare<select id="phase"><option value="reply">Visible replies · o200k</option><option value="question">User prompts · o200k</option><option value="tool">Tool results · o200k</option><option value="input">Recorded input usage</option><option value="output">Recorded output usage</option></select></label>
+<div class="panel" id="parts"></div><p class="note">The first three measures tokenize individual strings locally. The last two are actual usage across both model requests. The components overlap. Do not add them together.</p></section>
+<section id="example"><div class="kicker">02 / Interactive example</div><h2>Keep the rows local</h2>
+<p>Switch between three real presentations of the same CI snapshot. The tool retains the mapping from row numbers to job IDs. Only questions that select entire groups qualify for the two shorter formats.</p>
+<div class="controls"><label>Example<select id="case"></select></label><label>Answer format<select id="mode"><option value="rows">Row numbers</option><option value="words" selected>Group names</option><option value="letters">Letter keys</option></select></label><label>Model<select id="who"></select></label></div>
+<p id="ask"></p><div class="cols"><div><small>Tool result</small><pre id="evidence"></pre></div><div><small>Recorded model reply</small><pre id="reply"></pre></div></div><article id="restored"></article>
+<p class="note">These replies are recorded. No inference runs in the browser. For a known typed rule, the host can compute the result directly.</p>
+</section>
+<section id="handoff"><div class="kicker">Two-agent extension / Recorded sender + live receiver</div>
+<h2>What survives a second agent?</h2>
+<p>The host checked the first model’s selection on the original snapshot. The second model received one status per job or a count per status. It had to report the total selected, the number without success and the highest-priority non-success status.</p>
+<div class="controls"><label>Cost boundary<select id="stage"><option value="combined">Both stages</option><option value="recipient">Receiver only</option></select></label>
+<label>Direction<select id="direction"><option value="both">Both directions</option><option value="gpt-6-luna">Luna → Terra</option><option value="gpt-6.1-terra">Terra → Luna</option></select></label>
+<label>Measure<select id="cost"><option value="tokens">Model tokens</option><option value="seconds">Sequential seconds</option><option value="passed">Exact results</option><option value="turns">Model requests</option></select></label></div>
+<div id="stages" class="panel"></div><article id="tradeoff"></article>
+<p class="note">The 48 new receiver sessions reuse 48 already measured senders. The combined estimate charges both stages once per workflow. Stage times were recorded separately. The combined timing interval barely excluded zero under the original 4,000 draws. A second 100,000-draw check spanned −0.13% to +14.59%, so the speed result is inconclusive. A host with the typed question can compute the answer directly.</p>
+<details><summary>Receiver discrepancies across both directions</summary><div id="bad"></div></details>
+</section>
+<section id="fresh"><div class="kicker">03 / Offline transfer</div><h2>Does one rule fit new projects?</h2>
+<p>Use a default with exceptions if at least nine jobs share a conclusion. Otherwise group row numbers by state. The rule needs no tokenizer. We froze it before collecting 60 new snapshots. This chart prices the tool result alone.</p>
+<div class="controls"><label>Project<select id="project"></select></label><label>Measure<select id="viewcost"><option value="o200k">o200k tokens</option><option value="cl100k">cl100k tokens</option><option value="bytes">UTF-8 bytes</option></select></label></div>
+<div class="panel" id="views"></div><p class="note" id="freshnote"></p></section>
+<section id="wire"><div class="kicker">04 / Tool-to-tool transport</div><h2>When does a dictionary pay for itself?</h2>
+<p>The receiver asks for a missing vocabulary once. Adjust how long it stays cached. Each column of costs includes the complete application frames, including requests and replies. These counts are separate from model usage.</p>
+<div class="controls"><label>Data<select id="workload"><option value="ci">180 CI snapshots</option><option value="keyword">46 Python keywords</option></select></label><label id="duration">Reuse<select id="reuse"></select></label><label>Measure<select id="wirecost"><option value="o200k">o200k tokens</option><option value="cl100k">cl100k tokens</option><option value="bytes">UTF-8 bytes</option><option value="messages">Messages</option></select></label></div>
+<div class="panel" id="transport"></div><article id="wiresummary"></article>
+<details><summary>How the encodings work</summary><p>Mixed radix uses menu sizes as positional bases. Fixed digits reserve space for each slot. Both need identical ordered menus. Palette carries just the labels used in one message and one packed index. The single-message selector prices labels, groups, exceptions and palette on two tokenizers.</p><p>CI changes snapshots within each archive. The keyword experiment repeats the same five batches to estimate setup cost. It is a reuse simulation.</p></details>
+</section>
+<section id="checks"><div class="kicker">05 / Correctness</div><h2>Transport preserves mistakes too</h2><p id="safety"></p><p id="guard"></p><p>A checksum helps detect accidental damage. The protocol assumes trusted endpoints, identical ordered inventories and a private ordered channel. No model text triggers a job or an edit.</p></section>
+<footer><nav><a href="glyphwire-studies.pdf">16 earlier studies + this one</a><a href="card.png">Reply graphic</a><a href="handoff.png">Two-agent graphic</a><a href="summary.json">Input data</a><a href="output.json">Output data</a><a href="validation.json">Replication</a><a href="https://github.com/dmoliveira/glyphwire/tree/research/shared-vocabulary/results/relay">Methods and replay</a></nav></footer></main>
+<script>__D3__</script>
+<script>
+const data=__DATA__,d=gwD3,el=id=>document.getElementById(id),v=id=>el(id).value;
+const names={pairs:'Explicit rows',groups:'Grouped rows',default:'Default + exceptions',rows:'Row numbers',words:'Group names',letters:'Letter keys',selected:'Nine-job rule',vector:'One status per job',hist:'Counts by status',L:'Label array',G:'Group members',X:'Default + exceptions',F:'Fixed digits',M:'Mixed radix',P:'Local palette',auto:'One-message selector'};
+const fmt=n=>n.toLocaleString('en-US',{maximumFractionDigits:2});
+const relative=(a,b)=>a===0?'No baseline':fmt(Math.abs(100*(1-b/a)))+'% '+(b>a?'more':'less');
+function options(id,pairs){el(id).replaceChildren(...pairs.map(([x,s])=>new Option(s,x)))}
+function label(id,t){el(id).textContent=t}
+function bars(id,items,k,detail){
+ const host=d.select('#'+id);host.selectAll('*').remove();
+ const series=Object.entries(items),max=Math.max(1,...series.map(([,r])=>r[k]));
+ const scale=d.scaleLinear().domain([0,max]).range([0,100]);
+ for(const [a,r] of series){
+ const row=host.append('div').attr('class','bar'),head=row.append('div').attr('class','barhead');
+ head.append('span').text(names[a]);head.append('strong').text(fmt(r[k]));
+ row.append('div').attr('class','track').append('div').attr('class','fill').style('width',scale(r[k])+'%').style('background',['default','words','selected','M','auto'].includes(a)?'#007962':'#526a76');
+ if(detail)row.append('div').attr('class','note').text(detail(r));
+ }
+}
+function phase(){
+ const k=v('phase'),values=Object.fromEntries(Object.entries(data.breakdown).map(([a,r])=>[a,{count:Array.isArray(r[k])?r[k][0]:r[k]}]));
+ bars('parts',values,'count');
+}
+function trial(){
+ const g=data[v('trial')];
+ options('subset',[['all','Both models'],...Object.keys(g.models).map(k=>[k,k]),...Object.entries(g.tasks).map(([k,r])=>[k,k+' · '+r.repo])]);draw()
+}
+function draw(){
+ const g=data[v('trial')],key=v('subset'),task=g.tasks[key],rows=g.models[key]||task?.totals||g.totals;
+ bars('agent',rows,v('metric'),r=>r.passed+'/'+r.n+' exact · '+fmt(r.tokens)+' total tokens · '+fmt(r.seconds)+' seconds');
+ const [base,...rest]=Object.keys(rows);
+ label('finding',(task?'Snapshot of '+task.size+' jobs. ':'')+rest.map(k=>names[k]+' used '+relative(rows[base].tokens,rows[k].tokens)+' in total tokens than '+names[base].toLowerCase()+'.').join(' '));
+ el('paired').replaceChildren();
+ for(const [k,c] of Object.entries(g.comparisons)){
+ const p=document.createElement('p'),[a,b]=k.split('-');
+ p.textContent=names[b]+' vs '+names[a]+', both models and all tasks. Time savings '+fmt(c.saved.seconds)+'% (95% batch bootstrap '+c.time_ci.map(x=>fmt(x)+'%').join(' to ')+'). '+c.extra_requests.length+' extra-turn flags. '+c.losses.length+' lost correct tasks.';el('paired').append(p)
+ }
+ const errors=g.errors.filter(e=>key==='all'||key===e.model||key===e.task);
+ label('errors',errors.length?errors.map(e=>e.task+' · '+e.model+' · '+names[e.arm]+' · expected '+JSON.stringify(e.expected)+' · reply '+e.reply).join(' / '):'No missed answers in this view.');
+}
+function sample(){
+ const r=data.examples[v('case')],a=v('mode'),z=r.replies[v('who')][a];
+ label('ask',r.question);label('evidence',r.views[a]);label('reply',z.reply);
+ label('restored',(z.correct?'Exact match. ':'Mismatch. ')+'Expanded positions '+JSON.stringify(z.answer)+' · '+fmt(z.tokens)+' model tokens.');
+}
+function handoff(){
+ const c=data.chain[v('stage')],items=c.directions[v('direction')]||c.totals;
+ bars('stages',{vector:items.rows,hist:items.words},v('cost'),r=>r.passed+'/'+r.n+' exact · '+fmt(r.tokens)+' model tokens · '+fmt(r.seconds)+' seconds');
+ label('tradeoff','Group counts used '+relative(items.rows.tokens,items.words.tokens)+' in model tokens. Both directions combined, the 95% interval for time saved was '+c.comparison.time_ci.map(x=>fmt(x)+'%').join(' to ')+'.');
+ label('bad',data.chain.errors.map(e=>e.task+' · '+e.recipient+' · '+names[e.arm]+' · expected '+JSON.stringify(e.expected)+' · got '+e.reply).join(' / ')||'Both paths were exact on the recorded tasks.');
+}
+function fresh(){
+ const group=data.transfer.projects[v('project')]||data.transfer.totals;
+ bars('views',group.views,v('viewcost'));
+ label('freshnote',group.count+' snapshots · '+group.jobs+' jobs · '+group.empty+' empty · defaults used '+(group.selected.default||0)+' times.');
+}
+function workload(){
+ const ci=v('workload')==='ci',source=ci?data.wire.ci:data.wire.keyword.horizons;
+ options('reuse',Object.keys(source).map(k=>[k,ci?'Reset every '+k:'Repeat × '+k]));wire()
+}
+function wire(){
+ const rows=(v('workload')==='ci'?data.wire.ci:data.wire.keyword.horizons)[v('reuse')],key=v('wirecost');
+ bars('transport',rows,key,r=>fmt(r.messages)+' messages · '+fmt(r.bytes)+' bytes');
+ label('wiresummary','Mixed radix vs label array, '+relative(rows.L[key],rows.M[key])+' by the selected measure. The extra messages are tool lookups, separate from model requests.');
+}
+options('case',Object.entries(data.examples).map(([k,r])=>[k,r.repo+' · '+k]));options('who',Object.keys(data.output.models).map(k=>[k,k]));
+options('project',[['all','All three projects'],...Object.keys(data.transfer.projects).map(k=>[k,k])]);
+label('sessions',fmt(data.chain.cases.length+['summary','output','validation'].reduce((sum,k)=>sum+Object.values(data[k].totals).reduce((s,r)=>s+r.n,0),0)));
+label('safety',fmt(data.checks.blocked)+' invalid or stale deliveries were rejected. '+fmt(data.checks.round_trips)+' round trips passed across six formats. In '+data.checks.wrong_source_preserved+' controls the sender supplied wrong labels in valid packets. All were preserved.');
+label('guard','For '+fmt(data.guard.typed)+' typed questions, a separate host check accepted '+fmt(data.guard.accepted)+' correct proposals and deferred '+fmt(data.guard.blocked)+' wrong proposals. This test enumerated all subsets of complete groups.');
+for(const [ids,fn] of [['stage direction cost',handoff],['trial',trial],['metric subset',draw],['case mode who',sample],['project viewcost',fresh],['workload',workload],['reuse wirecost',wire]])for(const id of ids.split(' '))el(id).onchange=fn;
+el('phase').onchange=phase;phase();trial();sample();handoff();fresh();workload();
+</script></body></html>
