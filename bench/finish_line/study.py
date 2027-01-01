@@ -35,7 +35,21 @@ CALL = (
 )
 
 
+REPEAT = ("rows", "both")
+
+
 def schedule(tasks=TASKS, arms=ARMS):
+    if arms == REPEAT:
+        for task in reversed(tasks):
+            for model in reversed(MODELS):
+                old = [
+                    p["arm"]
+                    for p in schedule(tasks)
+                    if p["task"] == task and p["model"] == model and p["arm"] in arms
+                ]
+                for pos, arm in enumerate(reversed(old)):
+                    yield dict(model=model, task=task, arm=arm, pos=pos, block=2)
+        return
     for i, task in enumerate(tasks):
         for m in (i % 2, 1 - i % 2):
             order = (
@@ -242,4 +256,4 @@ def main(path, tasks=TASKS, arms=ARMS):
 
 
 if __name__ == "__main__":
-    main(Path(sys.argv[1]))
+    main(Path(sys.argv[1]), arms=REPEAT if "--repeat" in sys.argv else ARMS)
