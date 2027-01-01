@@ -58,7 +58,7 @@ class Job:
         self.hits = self.misses = self.local = 0
         self.attempts = []
         self.initial = self.failures()
-        if arm == "hybrid":
+        if arm in ("hybrid", "names"):
             for i in self.initial:
                 files, allowed = self.sites[i]
                 call = ast.parse(files[CALLER]).body[1].body[0].value
@@ -79,14 +79,14 @@ class Job:
                     if test(trial, EXPECTED[task][i]):
                         self.sites[i] = trial, allowed
                         self.local += 1
-        self.pending = self.failures() if arm == "hybrid" else self.initial
+        self.pending = self.failures() if arm in ("hybrid", "names") else self.initial
         self.versions = [revision(f) for f, _ in self.sites]
 
     def failures(self, fresh=False):
         failed = []
         for i, (files, _) in enumerate(self.sites):
             key = i, revision(files)
-            if fresh or self.arm == "agent" or key not in self.memo:
+            if fresh or self.arm in ("agent", "upfront") or key not in self.memo:
                 self.memo[key] = test(files, EXPECTED[self.task][i])
                 self.misses += 1
             else:
@@ -152,6 +152,8 @@ class Job:
                 tool("inspect_failures", "Show failing callers, APIs and ordered choices.")
             )
             prompt += " Inspect failures first. Submit exact names."
+        elif self.arm in ("upfront", "names"):
+            prompt += " Failures below. Submit exact names.\n" + self.report()
         else:
             prompt += (
                 " Failures below. Submit A for first choice or B for second, per site.\n"
@@ -184,15 +186,16 @@ class Job:
         return [revision(f) for f, _ in self.sites]
 
 
-def schedule():
+def schedule(controls=False):
+    arms = ("upfront", "names") if controls else ("agent", "hybrid")
     for i, task in enumerate(CASES):
         for j, model in enumerate(MODELS):
-            for arm in ("agent", "hybrid")[:: 1 if (i + j) % 2 == 0 else -1]:
+            for arm in arms[:: 1 if (i + j) % 2 == 0 else -1]:
                 yield dict(task=task, model=model, arm=arm)
 
 
-def main(path):
-    plans = list(schedule())
+def main(path, controls=False):
+    plans = list(schedule(controls))
     done = [load(s) for s in path.read_text().splitlines()] if path.exists() else []
     if len(done) > len(plans) or any(
         not p.items() <= r.items() for p, r in zip(plans, done, strict=False)
@@ -212,4 +215,4 @@ def main(path):
 
 
 if __name__ == "__main__":
-    main(Path(sys.argv[1]))
+    main(Path(sys.argv[1]), "--controls" in sys.argv)
