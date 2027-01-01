@@ -1,0 +1,747 @@
+{
+  "hashes": [
+    "99a94db1bbe8d919554c2eceeb7be9cb28ef42746550b86c25afb9845bb55a8a",
+    "7c789cb28ca9d3b324deb3da44f28dbb407abeb28a1be2519a73f3bb2b7424cc",
+    "d420a592663a8805d1ad99ed99aa517a611f6696b965bca73a15ba24936eb654",
+    "33a01cdc887974b6e1c045284ab6355a2723309719cb86afe76c113ee262253a",
+    "7ec1561ddb5a8e721b0626e100c22dd188afa2d6ff240eb6a96372c66a6f1052"
+  ],
+  "requests": 103,
+  "distinct": 53,
+  "reasons": {
+    "accepted": 91,
+    "example": 10,
+    "address": 1,
+    "json": 1
+  },
+  "retried": [
+    {
+      "job": 9,
+      "task": "stride",
+      "model": "gpt-6-luna",
+      "first": "short",
+      "reason": "example",
+      "recovered": false
+    },
+    {
+      "job": 18,
+      "task": "sigma",
+      "model": "gpt-6-luna",
+      "first": "short",
+      "reason": "address",
+      "recovered": true
+    },
+    {
+      "job": 25,
+      "task": "rounding",
+      "model": "gpt-6-luna",
+      "first": "short",
+      "reason": "example",
+      "recovered": false
+    },
+    {
+      "job": 26,
+      "task": "rounding",
+      "model": "gpt-6-luna",
+      "first": "full",
+      "reason": "example",
+      "recovered": false
+    },
+    {
+      "job": 27,
+      "task": "rounding",
+      "model": "gpt-6.1-terra",
+      "first": "full",
+      "reason": "example",
+      "recovered": true
+    },
+    {
+      "job": 71,
+      "task": "rounding",
+      "model": "gpt-6-luna",
+      "first": "full",
+      "reason": "example",
+      "recovered": false
+    },
+    {
+      "job": 72,
+      "task": "rounding",
+      "model": "gpt-6-luna",
+      "first": "short",
+      "reason": "example",
+      "recovered": false
+    }
+  ],
+  "misses": [
+    {
+      "job": 82,
+      "task": "boundary",
+      "first": "short",
+      "model": "gpt-6-luna"
+    }
+  ],
+  "same_failures": [
+    9,
+    25,
+    26,
+    71,
+    72
+  ],
+  "added_tokens": 5469,
+  "normalized": [
+    {
+      "job": 18,
+      "attempt": 1,
+      "task": "sigma",
+      "first": "short",
+      "kind": "decimal",
+      "gate": true,
+      "passed": true,
+      "actual_job_passed": true,
+      "avoid_call": true,
+      "tokens_avoided": 864
+    },
+    {
+      "job": 25,
+      "attempt": 2,
+      "task": "rounding",
+      "first": "short",
+      "kind": "bracket",
+      "gate": false,
+      "passed": false,
+      "actual_job_passed": false,
+      "avoid_call": false,
+      "tokens_avoided": 0
+    }
+  ],
+  "feedback": {
+    "totals": {
+      "original": {
+        "n": 4,
+        "tokens": 3028,
+        "input": 2672,
+        "cached": 0,
+        "uncached": 2672,
+        "output": 356,
+        "generation": 18.940255,
+        "gate": 13.206795,
+        "elapsed": 32.147051,
+        "turns": 4,
+        "retries": 0,
+        "accepted": 2,
+        "passed": 2,
+        "escapes": 0,
+        "rescued": 0,
+        "exhausted": 0,
+        "regressions": 1,
+        "elapsed_quantiles": {
+          "50": 4.754928,
+          "95": 14.70129,
+          "99": 14.70129
+        },
+        "generation_quantiles": {
+          "50": 4.753636,
+          "95": 5.196195,
+          "99": 5.196195
+        },
+        "gate_quantiles": {
+          "50": 0.473024,
+          "95": 9.505095,
+          "99": 9.505095
+        }
+      },
+      "plain": {
+        "n": 4,
+        "tokens": 3504,
+        "input": 3025,
+        "cached": 0,
+        "uncached": 3025,
+        "output": 479,
+        "generation": 22.19983,
+        "gate": 15.493259,
+        "elapsed": 37.693089,
+        "turns": 4,
+        "retries": 0,
+        "accepted": 4,
+        "passed": 4,
+        "escapes": 0,
+        "rescued": 0,
+        "exhausted": 0,
+        "regressions": 0,
+        "elapsed_quantiles": {
+          "50": 7.530529,
+          "95": 13.444749,
+          "99": 13.444749
+        },
+        "generation_quantiles": {
+          "50": 4.529782,
+          "95": 8.568634,
+          "99": 8.568634
+        },
+        "gate_quantiles": {
+          "50": 3.000747,
+          "95": 5.64229,
+          "99": 5.64229
+        }
+      },
+      "rows": {
+        "n": 4,
+        "tokens": 3358,
+        "input": 3005,
+        "cached": 0,
+        "uncached": 3005,
+        "output": 353,
+        "generation": 21.70351,
+        "gate": 14.075653,
+        "elapsed": 35.779162,
+        "turns": 4,
+        "retries": 0,
+        "accepted": 3,
+        "passed": 3,
+        "escapes": 0,
+        "rescued": 0,
+        "exhausted": 0,
+        "regressions": 0,
+        "elapsed_quantiles": {
+          "50": 9.80913,
+          "95": 10.790684,
+          "99": 10.790684
+        },
+        "generation_quantiles": {
+          "50": 4.751858,
+          "95": 7.099737,
+          "99": 7.099737
+        },
+        "gate_quantiles": {
+          "50": 3.064517,
+          "95": 5.072754,
+          "99": 5.072754
+        }
+      }
+    },
+    "saved": {
+      "tokens": 4.167,
+      "input": 0.661,
+      "uncached": 0.661,
+      "output": 26.305,
+      "generation": 2.236,
+      "gate": 9.15,
+      "elapsed": 5.078
+    },
+    "losses": [
+      "1/rounding/gpt-6-luna"
+    ],
+    "gains": [],
+    "extra_turns": [],
+    "efficiency": {
+      "baseline": {
+        "task_count": 4,
+        "passed_tasks": 4,
+        "accuracy": 1.0,
+        "total_turns": 4,
+        "mean_turns": 1.0,
+        "prompt_tokens": 3025,
+        "completion_tokens": 479,
+        "total_tokens": 3504,
+        "priced_tasks": 0,
+        "total_cost_usd": null,
+        "cached_prompt_tokens": 0,
+        "uncached_prompt_tokens": 3025,
+        "prompt_cache_hit_rate": 0.0,
+        "initial_prompt_tokens": 3025,
+        "initial_cached_prompt_tokens": 0,
+        "total_elapsed_seconds": 37.693089,
+        "total_tool_calls": 0
+      },
+      "candidate": {
+        "task_count": 4,
+        "passed_tasks": 3,
+        "accuracy": 0.75,
+        "total_turns": 4,
+        "mean_turns": 1.0,
+        "prompt_tokens": 3005,
+        "completion_tokens": 353,
+        "total_tokens": 3358,
+        "priced_tasks": 0,
+        "total_cost_usd": null,
+        "cached_prompt_tokens": 0,
+        "uncached_prompt_tokens": 3005,
+        "prompt_cache_hit_rate": 0.0,
+        "initial_prompt_tokens": 3005,
+        "initial_cached_prompt_tokens": 0,
+        "total_elapsed_seconds": 35.779162,
+        "total_tool_calls": 0
+      },
+      "comparison": {
+        "accuracy_maintained": false,
+        "turns_increased": false,
+        "tokens_increased": false,
+        "uncached_prompt_token_delta": -20,
+        "prompt_delta_by_phase": {
+          "initial": {
+            "prompt_tokens": -20,
+            "cached_prompt_tokens": 0,
+            "uncached_prompt_tokens": -20
+          },
+          "followup": {
+            "prompt_tokens": 0,
+            "cached_prompt_tokens": 0,
+            "uncached_prompt_tokens": 0
+          }
+        },
+        "elapsed_seconds_increased": false,
+        "tool_calls_increased": false
+      },
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 1
+        }
+      ],
+      "passed": false
+    },
+    "rows": [
+      {
+        "job": 9,
+        "task": "stride",
+        "model": "gpt-6-luna",
+        "original": {
+          "task": "stride",
+          "project": "Suor/funcy",
+          "model": "gpt-6-luna",
+          "block": 1,
+          "first": "short",
+          "job": 9,
+          "pos": 0,
+          "changed": false,
+          "id": "1/stride/gpt-6-luna",
+          "passed": false,
+          "accepted": false,
+          "escapes": false,
+          "retries": 0,
+          "rescued": false,
+          "exhausted": false,
+          "regressions": 0,
+          "turns": 1,
+          "sessions": [
+            [
+              [
+                321,
+                0
+              ]
+            ]
+          ],
+          "tokens": 395,
+          "input": 321,
+          "cached": 0,
+          "uncached": 321,
+          "output": 74,
+          "generation": 5.003923,
+          "gate": 3.227384,
+          "elapsed": 8.231307
+        },
+        "plain": {
+          "task": "stride",
+          "project": "Suor/funcy",
+          "model": "gpt-6-luna",
+          "block": 1,
+          "first": "short",
+          "job": 9,
+          "pos": 0,
+          "changed": false,
+          "id": "1/stride/gpt-6-luna",
+          "passed": true,
+          "accepted": true,
+          "escapes": false,
+          "retries": 0,
+          "rescued": false,
+          "exhausted": false,
+          "regressions": 0,
+          "turns": 1,
+          "sessions": [
+            [
+              [
+                446,
+                0
+              ]
+            ]
+          ],
+          "tokens": 545,
+          "input": 446,
+          "cached": 0,
+          "uncached": 446,
+          "output": 99,
+          "generation": 5.774363,
+          "gate": 5.64229,
+          "elapsed": 11.416653
+        },
+        "rows": {
+          "task": "stride",
+          "project": "Suor/funcy",
+          "model": "gpt-6-luna",
+          "block": 1,
+          "first": "short",
+          "job": 9,
+          "pos": 1,
+          "changed": false,
+          "id": "1/stride/gpt-6-luna",
+          "passed": true,
+          "accepted": true,
+          "escapes": false,
+          "retries": 0,
+          "rescued": false,
+          "exhausted": false,
+          "regressions": 0,
+          "turns": 1,
+          "sessions": [
+            [
+              [
+                444,
+                0
+              ]
+            ]
+          ],
+          "tokens": 512,
+          "input": 444,
+          "cached": 0,
+          "uncached": 444,
+          "output": 68,
+          "generation": 4.751858,
+          "gate": 5.072754,
+          "elapsed": 9.824612
+        }
+      },
+      {
+        "job": 18,
+        "task": "sigma",
+        "model": "gpt-6-luna",
+        "original": {
+          "task": "sigma",
+          "project": "WoLpH/python-utils",
+          "model": "gpt-6-luna",
+          "block": 1,
+          "first": "short",
+          "job": 18,
+          "pos": 1,
+          "changed": true,
+          "id": "1/sigma/gpt-6-luna",
+          "passed": true,
+          "accepted": true,
+          "escapes": false,
+          "retries": 0,
+          "rescued": false,
+          "exhausted": false,
+          "regressions": 0,
+          "turns": 1,
+          "sessions": [
+            [
+              [
+                806,
+                0
+              ]
+            ]
+          ],
+          "tokens": 864,
+          "input": 806,
+          "cached": 0,
+          "uncached": 806,
+          "output": 58,
+          "generation": 3.986501,
+          "gate": 0.473024,
+          "elapsed": 4.459526
+        },
+        "plain": {
+          "task": "sigma",
+          "project": "WoLpH/python-utils",
+          "model": "gpt-6-luna",
+          "block": 1,
+          "first": "short",
+          "job": 18,
+          "pos": 1,
+          "changed": true,
+          "id": "1/sigma/gpt-6-luna",
+          "passed": true,
+          "accepted": true,
+          "escapes": false,
+          "retries": 0,
+          "rescued": false,
+          "exhausted": false,
+          "regressions": 0,
+          "turns": 1,
+          "sessions": [
+            [
+              [
+                872,
+                0
+              ]
+            ]
+          ],
+          "tokens": 928,
+          "input": 872,
+          "cached": 0,
+          "uncached": 872,
+          "output": 56,
+          "generation": 3.327051,
+          "gate": 1.974107,
+          "elapsed": 5.301158
+        },
+        "rows": {
+          "task": "sigma",
+          "project": "WoLpH/python-utils",
+          "model": "gpt-6-luna",
+          "block": 1,
+          "first": "short",
+          "job": 18,
+          "pos": 0,
+          "changed": true,
+          "id": "1/sigma/gpt-6-luna",
+          "passed": true,
+          "accepted": true,
+          "escapes": false,
+          "retries": 0,
+          "rescued": false,
+          "exhausted": false,
+          "regressions": 0,
+          "turns": 1,
+          "sessions": [
+            [
+              [
+                859,
+                0
+              ]
+            ]
+          ],
+          "tokens": 887,
+          "input": 859,
+          "cached": 0,
+          "uncached": 859,
+          "output": 28,
+          "generation": 3.107302,
+          "gate": 2.247434,
+          "elapsed": 5.354736
+        }
+      },
+      {
+        "job": 25,
+        "task": "rounding",
+        "model": "gpt-6-luna",
+        "original": {
+          "task": "rounding",
+          "project": "dgilland/pydash",
+          "model": "gpt-6-luna",
+          "block": 1,
+          "first": "short",
+          "job": 25,
+          "pos": 0,
+          "changed": true,
+          "id": "1/rounding/gpt-6-luna",
+          "passed": false,
+          "accepted": false,
+          "escapes": false,
+          "retries": 0,
+          "rescued": false,
+          "exhausted": false,
+          "regressions": 1,
+          "turns": 1,
+          "sessions": [
+            [
+              [
+                831,
+                0
+              ]
+            ]
+          ],
+          "tokens": 897,
+          "input": 831,
+          "cached": 0,
+          "uncached": 831,
+          "output": 66,
+          "generation": 4.753636,
+          "gate": 0.001292,
+          "elapsed": 4.754928
+        },
+        "plain": {
+          "task": "rounding",
+          "project": "dgilland/pydash",
+          "model": "gpt-6-luna",
+          "block": 1,
+          "first": "short",
+          "job": 25,
+          "pos": 0,
+          "changed": true,
+          "id": "1/rounding/gpt-6-luna",
+          "passed": true,
+          "accepted": true,
+          "escapes": false,
+          "retries": 0,
+          "rescued": false,
+          "exhausted": false,
+          "regressions": 0,
+          "turns": 1,
+          "sessions": [
+            [
+              [
+                917,
+                0
+              ]
+            ]
+          ],
+          "tokens": 1115,
+          "input": 917,
+          "cached": 0,
+          "uncached": 917,
+          "output": 198,
+          "generation": 8.568634,
+          "gate": 4.876115,
+          "elapsed": 13.444749
+        },
+        "rows": {
+          "task": "rounding",
+          "project": "dgilland/pydash",
+          "model": "gpt-6-luna",
+          "block": 1,
+          "first": "short",
+          "job": 25,
+          "pos": 1,
+          "changed": true,
+          "id": "1/rounding/gpt-6-luna",
+          "passed": false,
+          "accepted": false,
+          "escapes": false,
+          "retries": 0,
+          "rescued": false,
+          "exhausted": false,
+          "regressions": 0,
+          "turns": 1,
+          "sessions": [
+            [
+              [
+                914,
+                0
+              ]
+            ]
+          ],
+          "tokens": 974,
+          "input": 914,
+          "cached": 0,
+          "uncached": 914,
+          "output": 60,
+          "generation": 6.744613,
+          "gate": 3.064517,
+          "elapsed": 9.80913
+        }
+      },
+      {
+        "job": 27,
+        "task": "rounding",
+        "model": "gpt-6.1-terra",
+        "original": {
+          "task": "rounding",
+          "project": "dgilland/pydash",
+          "model": "gpt-6.1-terra",
+          "block": 1,
+          "first": "full",
+          "job": 27,
+          "pos": 0,
+          "changed": true,
+          "id": "1/rounding/gpt-6.1-terra",
+          "passed": true,
+          "accepted": true,
+          "escapes": false,
+          "retries": 0,
+          "rescued": false,
+          "exhausted": false,
+          "regressions": 0,
+          "turns": 1,
+          "sessions": [
+            [
+              [
+                714,
+                0
+              ]
+            ]
+          ],
+          "tokens": 872,
+          "input": 714,
+          "cached": 0,
+          "uncached": 714,
+          "output": 158,
+          "generation": 5.196195,
+          "gate": 9.505095,
+          "elapsed": 14.70129
+        },
+        "plain": {
+          "task": "rounding",
+          "project": "dgilland/pydash",
+          "model": "gpt-6.1-terra",
+          "block": 1,
+          "first": "full",
+          "job": 27,
+          "pos": 1,
+          "changed": true,
+          "id": "1/rounding/gpt-6.1-terra",
+          "passed": true,
+          "accepted": true,
+          "escapes": false,
+          "retries": 0,
+          "rescued": false,
+          "exhausted": false,
+          "regressions": 0,
+          "turns": 1,
+          "sessions": [
+            [
+              [
+                790,
+                0
+              ]
+            ]
+          ],
+          "tokens": 916,
+          "input": 790,
+          "cached": 0,
+          "uncached": 790,
+          "output": 126,
+          "generation": 4.529782,
+          "gate": 3.000747,
+          "elapsed": 7.530529
+        },
+        "rows": {
+          "task": "rounding",
+          "project": "dgilland/pydash",
+          "model": "gpt-6.1-terra",
+          "block": 1,
+          "first": "full",
+          "job": 27,
+          "pos": 0,
+          "changed": true,
+          "id": "1/rounding/gpt-6.1-terra",
+          "passed": true,
+          "accepted": true,
+          "escapes": false,
+          "retries": 0,
+          "rescued": false,
+          "exhausted": false,
+          "regressions": 0,
+          "turns": 1,
+          "sessions": [
+            [
+              [
+                788,
+                0
+              ]
+            ]
+          ],
+          "tokens": 985,
+          "input": 788,
+          "cached": 0,
+          "uncached": 788,
+          "output": 197,
+          "generation": 7.099737,
+          "gate": 3.690948,
+          "elapsed": 10.790684
+        }
+      }
+    ]
+  }
+}

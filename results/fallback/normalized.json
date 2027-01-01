@@ -1,0 +1,178 @@
+[
+  {
+    "job": 18,
+    "attempt": 1,
+    "original": "53b09bd6536a711fd812d0bd3dc8e8852420f237b004c718e06d0c103a8280fe",
+    "kind": "decimal",
+    "normalized": "[[73,\"        output.append(c)\"],[75,\"    return ''.join(output).lower()\"]]",
+    "gate": {
+      "status": "valid",
+      "patch": "a819765a79d5897d2c167b9cdc6123003ef0992b2369bd71774e4a1b696c5bfe",
+      "check": "evaluated",
+      "observed": [
+        [
+          "return",
+          "'\u03ba\u03bf\u03c2'"
+        ],
+        [
+          "return",
+          "'get_urls'"
+        ],
+        [
+          "return",
+          "'ids_and_names'"
+        ],
+        [
+          "return",
+          "'i_psec'"
+        ],
+        [
+          "return",
+          "'spam_and_bacon'"
+        ]
+      ],
+      "failed": []
+    },
+    "hidden": {
+      "status": "valid",
+      "patch": "a819765a79d5897d2c167b9cdc6123003ef0992b2369bd71774e4a1b696c5bfe",
+      "check": "evaluated",
+      "observed": [
+        [
+          "return",
+          "'\u03bf\u03c2'"
+        ],
+        [
+          "return",
+          "'\u03bf\u03b4\u03bf\u03c2'"
+        ],
+        [
+          "return",
+          "'\u03bf\u03c2_value'"
+        ],
+        [
+          "return",
+          "'\u03bf\u03c2_\u03c3'"
+        ],
+        [
+          "return",
+          "'\u03c3\u03bf\u03c2'"
+        ],
+        [
+          "return",
+          "'\u03c3'"
+        ],
+        [
+          "return",
+          "'\u03bf\u03c3\u03b1'"
+        ],
+        [
+          "return",
+          "'i\u0307_value'"
+        ]
+      ],
+      "failed": []
+    }
+  },
+  {
+    "job": 25,
+    "attempt": 2,
+    "original": "7f5aec43564f4ed73c31f610b04b19d0fa612c76f1746e2dfb59dfa725daaf6e",
+    "kind": "bracket",
+    "normalized": "[[1467,\"            (shift_exactly or (isinstance(precision, int) and precision < 0))\"]]",
+    "gate": {
+      "status": "valid",
+      "patch": "5835972448ef4f59b204c4e07bcb16d87f2b6701022d20564ecc14528bf3af02",
+      "check": "evaluated",
+      "observed": [
+        [
+          "return",
+          "399999.99999999994"
+        ],
+        [
+          "return",
+          "0.29"
+        ],
+        [
+          "return",
+          "2.0"
+        ],
+        [
+          "return",
+          "10100.0"
+        ],
+        [
+          "return",
+          "-10100.0"
+        ]
+      ],
+      "failed": [
+        0
+      ]
+    },
+    "hidden": {
+      "status": "valid",
+      "patch": "5835972448ef4f59b204c4e07bcb16d87f2b6701022d20564ecc14528bf3af02",
+      "check": "evaluated",
+      "observed": [
+        [
+          "return",
+          "700000.0"
+        ],
+        [
+          "return",
+          "700000.0"
+        ],
+        [
+          "return",
+          "-600000.0"
+        ],
+        [
+          "return",
+          "[700000.0, 700000.0]"
+        ],
+        [
+          "return",
+          "0.0"
+        ],
+        [
+          "return",
+          "100000000000.0"
+        ],
+        [
+          "return",
+          "600000.0"
+        ],
+        [
+          "return",
+          "-100000000000.0"
+        ],
+        [
+          "return",
+          "99999.99999999999"
+        ],
+        [
+          "return",
+          "-99999.99999999999"
+        ],
+        [
+          "return",
+          "100000.0"
+        ],
+        [
+          "return",
+          "199999.99999999997"
+        ]
+      ],
+      "failed": [
+        0,
+        3,
+        4,
+        5,
+        8,
+        9,
+        11
+      ]
+    }
+  }
+]

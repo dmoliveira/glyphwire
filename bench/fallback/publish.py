@@ -40,10 +40,10 @@ def card(report):
 <div class="hero">
 <header><div><b>gw</b>Glyphwire</div><small>FIELD NOTES &nbsp; / &nbsp; LIVE RETRIES &nbsp; / &nbsp; 20</small></header>
 <h1>Can one retry protect<br><em>a shorter prompt?</em></h1>
-<p>We gave GPT-6 Luna and GPT-6.1 Terra 12 real Python bugs. We tried the full function first, then tested the opposite order.</p>
+<p>GPT-6 Luna and GPT-6.1 Terra tried two ways to fix real Python bugs across six projects. We counted every failed attempt.</p>
 </div>
 <div class="method">
-<div class="tag">6 projects × 2 models &nbsp; / &nbsp; 48 matched pairs</div>
+<div class="tag">12 bugs × 2 models × 2 run orders</div>
 <p>The short view removed comments, blank lines and docstrings. When a local check failed, the host switched views for one fresh attempt. Separate tests graded the result.</p>
 </div>
 <div class="chart">
@@ -55,7 +55,7 @@ def card(report):
 <div><strong>{total}</strong>live retries</div>
 <div><strong>{recovered}</strong>repairs recovered</div>
 </div>
-<p class="note">Across both policies, {recovered} of {total} second attempts passed every check. Starting short lost {len(t["losses"])} passes and gained {len(t["gains"])}. The same bugs ran in two orders. We found no reliable speedup.</p>
+<p class="note">Starting short saved tokens but lost {len(t["losses"])} passing repairs. One loss came from identical inputs. The other patch passed the host checks and broke a hidden test. We found no reliable speedup.</p>
 <footer><span>github.com/dmoliveira/glyphwire</span><span>Study 20 &nbsp; / &nbsp; Conditional retries</span></footer>
 </main></html>
 """

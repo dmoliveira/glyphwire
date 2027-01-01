@@ -20,11 +20,16 @@ async function main(){
         function verify(ok,message){if(!ok)throw Error(message+" at state "+n)}
         function state(){
           verify(document.documentElement.scrollWidth<=innerWidth,"page overflow");
-          verify(!/undefined|NaN%|Infinity/.test(document.querySelector("main").textContent),"broken value");
+          // The original source includes “Version part undefined”. Verify raw code against its archive below.
+          const numbers=[...document.querySelectorAll(".stats,.bar,.flags,.measure,.heat,.heroMetrics")].map(e=>e.textContent).join(" ");
+          verify(!/undefined|NaN%|Infinity/.test(numbers),"broken value");
           n++;
         }
         function set(id,i){by(id).selectedIndex=i;by(id).dispatchEvent(new Event("change"))}
         verify(by("requests").textContent===String(requests),"call count");
+        verify(by("job").value==="82"&&by("attempts").textContent.includes("count=-1"),"negative count");
+        by("syntax").click();
+        verify(by("job").value==="18"&&by("attempts").children.length===2,"format retry");
         for(const arm of ["full","short"]){
           verify(by(arm).textContent===totals[arm].passed+"/"+totals[arm].n,"pass totals");
         }
@@ -57,6 +62,8 @@ async function main(){
             box.querySelector("details").open=true;
             const attempt=data.details[j+1][i];
             verify(box.querySelector("details pre:last-child").textContent===attempt.reply,"answer lost");
+            verify(box.querySelector("details pre").textContent===data.tasks[attempt.task].prompts[attempt.view],"source drift");
+            verify(box.querySelector("pre").textContent.trimEnd()===(attempt.diff||attempt.reply).trimEnd(),"diff drift");
             observed++;
           });
           state();

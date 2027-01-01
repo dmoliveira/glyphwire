@@ -71,7 +71,7 @@ def records():
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--job", type=int, choices=range(1, 97), metavar="1..96", default=18)
+    ap.add_argument("--job", type=int, choices=range(1, 97), metavar="1..96", default=82)
     ap.add_argument("--prompt", action="store_true")
     args = ap.parse_args()
     for r in records():

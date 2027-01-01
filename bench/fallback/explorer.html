@@ -19,7 +19,7 @@
 </div></header>
 <main>
 <section><span class="kicker">01 / The live comparison</span><h2>Do the savings survive a second call?</h2>
-<p>The short view keeps the signature and every executable line. It hides the docstring, blank lines and standalone comments. Both policies use GPT-6 Luna and GPT-6.1 Terra, twice per historical bug.</p>
+<p>Starting short saved 24.8% of tokens, took 2.2% longer and lost two passing repairs. The short view keeps the signature and every executable line. It hides the docstring, blank lines and standalone comments. Both policies use GPT-6 Luna and GPT-6.1 Terra, twice per historical bug.</p>
 <div class="controls" id="filters">
 <label>Run order<select id="block"><option value="0">Both blocks</option><option value="1">First block</option><option value="2">Reversed block</option></select></label>
 <label>Model<select id="model"><option value="">Both models</option><option value="gpt-6-luna">GPT-6 Luna</option><option value="gpt-6.1-terra">GPT-6.1 Terra</option></select></label>
@@ -44,13 +44,13 @@
 </section>
 <section id="example" class="box">
 <span class="kicker">03 / Inspect the trace</span>
-<h2>Follow one repair</h2>
-<p>Each host decision used the visible example and checks of existing behavior. A failed check stopped the first answer and triggered a new thread with the original issue. The model received no prior patch or test feedback.</p>
+<h2>A patch that slipped through</h2>
+<p>Job 82 passed every live check, so no retry was triggered. On a reserved input, a negative count should leave the string unchanged. The shorter prompt’s patch replaced it instead. Switch policies to compare the two edits.</p>
 <div class="controls"><label>Job and first prompt<select id="job"></select></label></div>
 <div class="title"><h3 id="symbol"></h3><a id="commit">Maintainer change ↗</a></div>
 <div class="flags" id="flags"></div>
 <button type="button" class="jump" id="other">Show the matched policy</button>
-<div id="attempts"></div>
+<button type="button" class="jump" id="syntax">See the quoted line numbers</button><div id="attempts"></div>
 <p class="meta">Diff positions are relative to the start of the function. Prompts use original file line numbers. Held-out checks ran after the live experiment and could never trigger a retry.</p>
 </section>
 <section>
@@ -148,7 +148,7 @@ function side(){
  for(const fields of [["Retry","Input","Total","Passed"],...[["original","No feedback"],["plain","English"],["rows","Rows"]].map(([key,title])=>[title,fmt(x[key].input),fmt(x[key].tokens),x[key].passed+"/"+x[key].n])]){
   const tr=node("div","","measure");for(const field of fields)tr.append(node("span",field));compare.append(tr)
  }
- el("advice").textContent="Input includes the feedback and instructions. The score requires both checks. The two new messages were compared on "+x.rows.n+" selected failures.";
+ el("advice").textContent="Input includes the feedback and instructions. The score requires both checks. The two new messages were compared on "+x.rows.n+" selected failures. On the three cases both passed, compact rows saved five tokens in total.";
  const n=data.normalized;
  el("parser").textContent="We replayed "+n.length+" malformed edits after correcting a quoted line number or a single surplus bracket. "+n.filter(r=>r.passed).length+" passed all checks. "+n.filter(r=>r.avoid_call).length+" recorded retries could have been avoided. This did not change the live scores.";
 }
@@ -157,7 +157,7 @@ for(const r of data.rows){
  el("job").add(new Option(title,r.job))
 }
 el("requests").textContent=data.requests;
-el("job").value="18";el("job").onchange=inspect;
+el("job").value="82";el("job").onchange=inspect;el("syntax").onclick=()=>{el("job").value="18";inspect()};
 for(const name of ["block","model","subset","metric"])el(name).onchange=draw;
 draw();inspect();side();
 </script></html>

@@ -1,0 +1,24 @@
+We saved 10,612 tokens. The coding agents took longer and fixed fewer bugs.
+
+In Glyphwire Study 20, GPT-6 Luna and GPT-6.1 Terra tackled 12 historical Python bugs from six open-source projects. Each model tried both prompt orders twice.
+
+One policy started with the complete function. The other hid docstrings, blank lines and standalone comments. If a local check failed, the host tried the other view once in a fresh thread.
+
+We counted all 103 calls.
+
+Full first   42,779 tokens · 46/48 passed
+Short first  32,167 tokens · 44/48 passed
+
+That’s 24.8% fewer tokens and 2.2% more measured time on a busy host. Two of the seven second attempts recovered a repair.
+
+The most useful failure involved the string "42". When the replacement count was negative, the function should have left that string alone. A patch returned "!" instead. Every local check had passed, so the agent never got a second chance. A held-out case caught it.
+
+One of the other lessons came from a control. Two byte-identical prompts produced different outcomes. We can’t attribute every difference to compression.
+
+My next priority is to improve the checks that decide when to retry. A shorter prompt is only useful if the host can recognize when it needs help.
+
+The downloadable dashboard includes all 96 jobs, the actual retries and the independent grades.
+
+https://github.com/dmoliveira/glyphwire/tree/research/live-fallback/results/fallback
+
+#CodingAgents #LLMEvaluation #OpenSource

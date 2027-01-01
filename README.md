@@ -13,7 +13,15 @@ Glyphwire helps coding agents use fewer tokens on **checked, read-only tasks**. 
 
 **[Explore the new study](https://dmoliveira.github.io/glyphwire/accuracy/)** · [Install for your agent](https://dmoliveira.github.io/glyphwire/install/) · [12 slides](docs/accuracy/glyphwire-accuracy.pdf) · [Share chart](docs/accuracy/job-ids.png) · [LinkedIn draft](docs/accuracy/linkedin.txt) · [Reproduce](docs/accuracy/reproduce.md) · [Release notes](CHANGELOG.md)
 
-## 🧪 Research branch · Same score, different bugs
+## 🧪 Research branch · Can one retry protect a shorter prompt?
+
+[**Study 20**](results/fallback/) · [Download Study 20 (.zip)](https://github.com/dmoliveira/glyphwire/raw/refs/heads/research/live-fallback/results/fallback/glyphwire-20.zip) · [All 20 studies](results/fallback/glyphwire-studies.pdf) · [Detailed tables](results/fallback/TABLES.md) · [Share graphic](results/fallback/card.png) · [LinkedIn draft](results/fallback/linkedin.txt)
+
+**24.8% fewer tokens, 2.2% more measured time.** Starting with the shorter function passed 44/48 repairs. Starting with the complete function passed 46/48. We ran both orders on 12 historical bugs across six new projects. This time the host actually requested a second patch after a failed check. Two of seven retries recovered a working fix.
+
+Run `python3 -m bench.fallback` to see a patch that passed local checks but failed a held-out example. `python3 -m bench.fallback.verify --quick` verifies the archived analysis offline. Production behavior is unchanged.
+
+### Earlier study · Same score, different bugs
 
 [**Study 19**](results/upstream/) · [Download Study 19 (.zip)](https://github.com/dmoliveira/glyphwire/raw/refs/heads/research/upstream-repairs/results/upstream/glyphwire-19.zip) · [19-study PDF](results/upstream/glyphwire-studies.pdf) · [Share card](results/upstream/card.png) · [LinkedIn draft](results/upstream/linkedin.txt) · [Replay](results/upstream/REPRODUCE.md)
 
