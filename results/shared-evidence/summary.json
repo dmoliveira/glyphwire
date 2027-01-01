@@ -1,0 +1,857 @@
+{
+  "eligible": false,
+  "speed": false,
+  "totals": {
+    "flat": {
+      "passed": 5,
+      "turns": 12,
+      "tokens": 10250,
+      "uncached": 8846,
+      "cached": 0,
+      "output": 1404,
+      "elapsed": 64.013217,
+      "prep": 0.003428,
+      "correct": 151,
+      "wrong": 3,
+      "abstain": 8,
+      "invalid": 0,
+      "n": 12,
+      "answered": 154,
+      "sites": 162,
+      "precision": 98.05
+    },
+    "adaptive": {
+      "passed": 5,
+      "turns": 12,
+      "tokens": 8339,
+      "uncached": 6974,
+      "cached": 0,
+      "output": 1365,
+      "elapsed": 65.308694,
+      "prep": 0.051293,
+      "correct": 144,
+      "wrong": 3,
+      "abstain": 15,
+      "invalid": 0,
+      "n": 12,
+      "answered": 147,
+      "sites": 162,
+      "precision": 97.96
+    }
+  },
+  "models": {
+    "gpt-6-luna": {
+      "flat": {
+        "passed": 2,
+        "turns": 6,
+        "tokens": 5413,
+        "uncached": 4423,
+        "cached": 0,
+        "output": 990,
+        "elapsed": 38.639078,
+        "prep": 0.002139,
+        "correct": 73,
+        "wrong": 3,
+        "abstain": 5,
+        "invalid": 0,
+        "n": 6,
+        "answered": 76,
+        "sites": 81,
+        "precision": 96.05
+      },
+      "adaptive": {
+        "passed": 2,
+        "turns": 6,
+        "tokens": 4438,
+        "uncached": 3487,
+        "cached": 0,
+        "output": 951,
+        "elapsed": 35.533395,
+        "prep": 0.026315,
+        "correct": 70,
+        "wrong": 3,
+        "abstain": 8,
+        "invalid": 0,
+        "n": 6,
+        "answered": 73,
+        "sites": 81,
+        "precision": 95.89
+      }
+    },
+    "gpt-6.1-terra": {
+      "flat": {
+        "passed": 3,
+        "turns": 6,
+        "tokens": 4837,
+        "uncached": 4423,
+        "cached": 0,
+        "output": 414,
+        "elapsed": 25.374139,
+        "prep": 0.001289,
+        "correct": 78,
+        "wrong": 0,
+        "abstain": 3,
+        "invalid": 0,
+        "n": 6,
+        "answered": 78,
+        "sites": 81,
+        "precision": 100.0
+      },
+      "adaptive": {
+        "passed": 3,
+        "turns": 6,
+        "tokens": 3901,
+        "uncached": 3487,
+        "cached": 0,
+        "output": 414,
+        "elapsed": 29.7753,
+        "prep": 0.024978,
+        "correct": 74,
+        "wrong": 0,
+        "abstain": 7,
+        "invalid": 0,
+        "n": 6,
+        "answered": 74,
+        "sites": 81,
+        "precision": 100.0
+      }
+    }
+  },
+  "comparison": {
+    "saved": {
+      "tokens": 18.644,
+      "uncached": 21.162,
+      "turns": 0.0,
+      "seconds": -2.024
+    },
+    "extra_requests": [],
+    "losses": [
+      "gpt-6-luna/5/1",
+      "gpt-6.1-terra/1/1"
+    ],
+    "time_ci": [
+      -14.306,
+      7.566
+    ],
+    "changed": 12,
+    "faster": 7,
+    "efficiency": {
+      "baseline": {
+        "task_count": 12,
+        "passed_tasks": 5,
+        "accuracy": 0.416667,
+        "total_turns": 12,
+        "mean_turns": 1.0,
+        "prompt_tokens": 8846,
+        "completion_tokens": 1404,
+        "total_tokens": 10250,
+        "priced_tasks": 0,
+        "total_cost_usd": null,
+        "cached_prompt_tokens": 0,
+        "uncached_prompt_tokens": 8846,
+        "prompt_cache_hit_rate": 0.0,
+        "initial_prompt_tokens": 8846,
+        "initial_cached_prompt_tokens": 0,
+        "total_elapsed_seconds": 64.013216668,
+        "total_tool_calls": 0
+      },
+      "candidate": {
+        "task_count": 12,
+        "passed_tasks": 5,
+        "accuracy": 0.416667,
+        "total_turns": 12,
+        "mean_turns": 1.0,
+        "prompt_tokens": 6974,
+        "completion_tokens": 1365,
+        "total_tokens": 8339,
+        "priced_tasks": 0,
+        "total_cost_usd": null,
+        "cached_prompt_tokens": 0,
+        "uncached_prompt_tokens": 6974,
+        "prompt_cache_hit_rate": 0.0,
+        "initial_prompt_tokens": 6974,
+        "initial_cached_prompt_tokens": 0,
+        "total_elapsed_seconds": 65.308694124,
+        "total_tool_calls": 0
+      },
+      "comparison": {
+        "accuracy_maintained": false,
+        "turns_increased": false,
+        "tokens_increased": false,
+        "uncached_prompt_token_delta": -1872,
+        "prompt_delta_by_phase": {
+          "initial": {
+            "prompt_tokens": -1872,
+            "cached_prompt_tokens": 0,
+            "uncached_prompt_tokens": -1872
+          },
+          "followup": {
+            "prompt_tokens": 0,
+            "cached_prompt_tokens": 0,
+            "uncached_prompt_tokens": 0
+          }
+        },
+        "elapsed_seconds_increased": true,
+        "tool_calls_increased": false
+      },
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 2
+        }
+      ],
+      "passed": false
+    }
+  },
+  "lost": 10,
+  "introduced": 3,
+  "transitions": {
+    "correct-correct": 141,
+    "abstain-wrong": 3,
+    "correct-abstain": 10,
+    "abstain-abstain": 4,
+    "wrong-abstain": 1,
+    "wrong-correct": 2,
+    "abstain-correct": 1
+  },
+  "exceptions": [
+    {
+      "model": "gpt-6-luna",
+      "batch": "1",
+      "id": 12,
+      "file": "attr/_make.py",
+      "line": 2799,
+      "col": 47,
+      "expected": "attrs",
+      "flat": null,
+      "adaptive": "ns",
+      "before": "abstain",
+      "after": "wrong"
+    },
+    {
+      "model": "gpt-6-luna",
+      "batch": "1",
+      "id": 13,
+      "file": "attr/_make.py",
+      "line": 2919,
+      "col": 33,
+      "expected": "attrs",
+      "flat": null,
+      "adaptive": "ns",
+      "before": "abstain",
+      "after": "wrong"
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "batch": "1",
+      "id": 2,
+      "file": "anyio/_core/_sockets.py",
+      "line": 472,
+      "col": 39,
+      "expected": "family",
+      "flat": "family",
+      "adaptive": null,
+      "before": "correct",
+      "after": "abstain"
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "batch": "1",
+      "id": 3,
+      "file": "anyio/_core/_sockets.py",
+      "line": 209,
+      "col": 38,
+      "expected": "family",
+      "flat": "family",
+      "adaptive": null,
+      "before": "correct",
+      "after": "abstain"
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "batch": "1",
+      "id": 11,
+      "file": "attr/_make.py",
+      "line": 2586,
+      "col": 29,
+      "expected": "attrs",
+      "flat": "attrs",
+      "adaptive": null,
+      "before": "correct",
+      "after": "abstain"
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "batch": "1",
+      "id": 12,
+      "file": "attr/_make.py",
+      "line": 2799,
+      "col": 47,
+      "expected": "attrs",
+      "flat": "attrs",
+      "adaptive": null,
+      "before": "correct",
+      "after": "abstain"
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "batch": "1",
+      "id": 13,
+      "file": "attr/_make.py",
+      "line": 2919,
+      "col": 33,
+      "expected": "attrs",
+      "flat": "attrs",
+      "adaptive": null,
+      "before": "correct",
+      "after": "abstain"
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "batch": "2",
+      "id": 5,
+      "file": "attr/validators.py",
+      "line": 236,
+      "col": 31,
+      "expected": "hash",
+      "flat": null,
+      "adaptive": null,
+      "before": "abstain",
+      "after": "abstain"
+    },
+    {
+      "model": "gpt-6-luna",
+      "batch": "2",
+      "id": 5,
+      "file": "attr/validators.py",
+      "line": 236,
+      "col": 31,
+      "expected": "hash",
+      "flat": null,
+      "adaptive": null,
+      "before": "abstain",
+      "after": "abstain"
+    },
+    {
+      "model": "gpt-6-luna",
+      "batch": "2",
+      "id": 11,
+      "file": "attr/validators.py",
+      "line": 598,
+      "col": 8,
+      "expected": "converter",
+      "flat": "default",
+      "adaptive": null,
+      "before": "wrong",
+      "after": "abstain"
+    },
+    {
+      "model": "gpt-6-luna",
+      "batch": "2",
+      "id": 12,
+      "file": "attr/validators.py",
+      "line": 604,
+      "col": 8,
+      "expected": "validator",
+      "flat": null,
+      "adaptive": null,
+      "before": "abstain",
+      "after": "abstain"
+    },
+    {
+      "model": "gpt-6-luna",
+      "batch": "2",
+      "id": 13,
+      "file": "click/_compat.py",
+      "line": 296,
+      "col": 8,
+      "expected": "force_readable",
+      "flat": "force_readable",
+      "adaptive": null,
+      "before": "correct",
+      "after": "abstain"
+    },
+    {
+      "model": "gpt-6-luna",
+      "batch": "2",
+      "id": 14,
+      "file": "click/_compat.py",
+      "line": 312,
+      "col": 8,
+      "expected": "force_writable",
+      "flat": "force_writable",
+      "adaptive": null,
+      "before": "correct",
+      "after": "abstain"
+    },
+    {
+      "model": "gpt-6-luna",
+      "batch": "3",
+      "id": 1,
+      "file": "click/core.py",
+      "line": 1223,
+      "col": 43,
+      "expected": "err",
+      "flat": "color",
+      "adaptive": "err",
+      "before": "wrong",
+      "after": "correct"
+    },
+    {
+      "model": "gpt-6-luna",
+      "batch": "3",
+      "id": 4,
+      "file": "click/core.py",
+      "line": 2411,
+      "col": 47,
+      "expected": "err",
+      "flat": "color",
+      "adaptive": "err",
+      "before": "wrong",
+      "after": "correct"
+    },
+    {
+      "model": "gpt-6-luna",
+      "batch": "5",
+      "id": 1,
+      "file": "jinja2/filters.py",
+      "line": 1306,
+      "col": 62,
+      "expected": "default",
+      "flat": "default",
+      "adaptive": null,
+      "before": "correct",
+      "after": "abstain"
+    },
+    {
+      "model": "gpt-6-luna",
+      "batch": "5",
+      "id": 2,
+      "file": "jinja2/filters.py",
+      "line": 1736,
+      "col": 63,
+      "expected": "default",
+      "flat": "default",
+      "adaptive": null,
+      "before": "correct",
+      "after": "abstain"
+    },
+    {
+      "model": "gpt-6-luna",
+      "batch": "5",
+      "id": 12,
+      "file": "typer/completion.py",
+      "line": 39,
+      "col": 30,
+      "expected": "shell",
+      "flat": "shell",
+      "adaptive": null,
+      "before": "correct",
+      "after": "abstain"
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "batch": "5",
+      "id": 12,
+      "file": "typer/completion.py",
+      "line": 39,
+      "col": 30,
+      "expected": "shell",
+      "flat": null,
+      "adaptive": "shell",
+      "before": "abstain",
+      "after": "correct"
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "batch": "6",
+      "id": 3,
+      "file": "pydantic/_internal/_decorators.py",
+      "line": 259,
+      "col": 45,
+      "expected": "unwrap_partial",
+      "flat": null,
+      "adaptive": null,
+      "before": "abstain",
+      "after": "abstain"
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "batch": "6",
+      "id": 4,
+      "file": "pydantic/_internal/_decorators.py",
+      "line": 704,
+      "col": 42,
+      "expected": "unwrap_class_static_method",
+      "flat": "unwrap_class_static_method",
+      "adaptive": "unwrap_class_static_method",
+      "before": "correct",
+      "after": "correct"
+    },
+    {
+      "model": "gpt-6-luna",
+      "batch": "6",
+      "id": 3,
+      "file": "pydantic/_internal/_decorators.py",
+      "line": 259,
+      "col": 45,
+      "expected": "unwrap_partial",
+      "flat": null,
+      "adaptive": "unwrap_class_static_method",
+      "before": "abstain",
+      "after": "wrong"
+    },
+    {
+      "model": "gpt-6-luna",
+      "batch": "6",
+      "id": 4,
+      "file": "pydantic/_internal/_decorators.py",
+      "line": 704,
+      "col": 42,
+      "expected": "unwrap_class_static_method",
+      "flat": "unwrap_class_static_method",
+      "adaptive": "unwrap_class_static_method",
+      "before": "correct",
+      "after": "correct"
+    }
+  ],
+  "batches": [
+    {
+      "layout": "groups",
+      "sites": 14,
+      "costs": {
+        "flat": [
+          603,
+          581
+        ],
+        "groups": [
+          472,
+          460
+        ],
+        "values": [
+          501,
+          483
+        ]
+      },
+      "totals": {
+        "flat": {
+          "passed": 1,
+          "turns": 2,
+          "tokens": 1522,
+          "uncached": 1316,
+          "cached": 0,
+          "output": 206,
+          "elapsed": 12.385978,
+          "prep": 0.000446,
+          "correct": 26,
+          "wrong": 0,
+          "abstain": 2,
+          "invalid": 0,
+          "n": 2,
+          "answered": 26,
+          "sites": 28,
+          "precision": 100.0
+        },
+        "adaptive": {
+          "passed": 0,
+          "turns": 2,
+          "tokens": 1240,
+          "uncached": 1054,
+          "cached": 0,
+          "output": 186,
+          "elapsed": 10.569525,
+          "prep": 0.005769,
+          "correct": 21,
+          "wrong": 2,
+          "abstain": 5,
+          "invalid": 0,
+          "n": 2,
+          "answered": 23,
+          "sites": 28,
+          "precision": 91.3
+        }
+      }
+    },
+    {
+      "layout": "groups",
+      "sites": 14,
+      "costs": {
+        "flat": [
+          915,
+          917
+        ],
+        "groups": [
+          532,
+          536
+        ],
+        "values": [
+          720,
+          714
+        ]
+      },
+      "totals": {
+        "flat": {
+          "passed": 0,
+          "turns": 2,
+          "tokens": 2110,
+          "uncached": 1940,
+          "cached": 0,
+          "output": 170,
+          "elapsed": 8.550347,
+          "prep": 0.000461,
+          "correct": 24,
+          "wrong": 1,
+          "abstain": 3,
+          "invalid": 0,
+          "n": 2,
+          "answered": 25,
+          "sites": 28,
+          "precision": 96.0
+        },
+        "adaptive": {
+          "passed": 0,
+          "turns": 2,
+          "tokens": 1465,
+          "uncached": 1174,
+          "cached": 0,
+          "output": 291,
+          "elapsed": 10.251068,
+          "prep": 0.005454,
+          "correct": 22,
+          "wrong": 0,
+          "abstain": 6,
+          "invalid": 0,
+          "n": 2,
+          "answered": 22,
+          "sites": 28,
+          "precision": 100.0
+        }
+      }
+    },
+    {
+      "layout": "values",
+      "sites": 14,
+      "costs": {
+        "flat": [
+          634,
+          611
+        ],
+        "groups": [
+          547,
+          526
+        ],
+        "values": [
+          546,
+          517
+        ]
+      },
+      "totals": {
+        "flat": {
+          "passed": 1,
+          "turns": 2,
+          "tokens": 1595,
+          "uncached": 1378,
+          "cached": 0,
+          "output": 217,
+          "elapsed": 8.552083,
+          "prep": 0.000411,
+          "correct": 26,
+          "wrong": 2,
+          "abstain": 0,
+          "invalid": 0,
+          "n": 2,
+          "answered": 28,
+          "sites": 28,
+          "precision": 92.86
+        },
+        "adaptive": {
+          "passed": 2,
+          "turns": 2,
+          "tokens": 1423,
+          "uncached": 1202,
+          "cached": 0,
+          "output": 221,
+          "elapsed": 8.953812,
+          "prep": 0.004227,
+          "correct": 28,
+          "wrong": 0,
+          "abstain": 0,
+          "invalid": 0,
+          "n": 2,
+          "answered": 28,
+          "sites": 28,
+          "precision": 100.0
+        }
+      }
+    },
+    {
+      "layout": "values",
+      "sites": 14,
+      "costs": {
+        "flat": [
+          744,
+          725
+        ],
+        "groups": [
+          564,
+          550
+        ],
+        "values": [
+          555,
+          533
+        ]
+      },
+      "totals": {
+        "flat": {
+          "passed": 2,
+          "turns": 2,
+          "tokens": 1835,
+          "uncached": 1598,
+          "cached": 0,
+          "output": 237,
+          "elapsed": 9.710524,
+          "prep": 0.000493,
+          "correct": 28,
+          "wrong": 0,
+          "abstain": 0,
+          "invalid": 0,
+          "n": 2,
+          "answered": 28,
+          "sites": 28,
+          "precision": 100.0
+        },
+        "adaptive": {
+          "passed": 2,
+          "turns": 2,
+          "tokens": 1422,
+          "uncached": 1220,
+          "cached": 0,
+          "output": 202,
+          "elapsed": 9.080328,
+          "prep": 0.009628,
+          "correct": 28,
+          "wrong": 0,
+          "abstain": 0,
+          "invalid": 0,
+          "n": 2,
+          "answered": 28,
+          "sites": 28,
+          "precision": 100.0
+        }
+      }
+    },
+    {
+      "layout": "values",
+      "sites": 14,
+      "costs": {
+        "flat": [
+          564,
+          552
+        ],
+        "groups": [
+          548,
+          537
+        ],
+        "values": [
+          530,
+          508
+        ]
+      },
+      "totals": {
+        "flat": {
+          "passed": 1,
+          "turns": 2,
+          "tokens": 1492,
+          "uncached": 1238,
+          "cached": 0,
+          "output": 254,
+          "elapsed": 9.971612,
+          "prep": 0.000406,
+          "correct": 27,
+          "wrong": 0,
+          "abstain": 1,
+          "invalid": 0,
+          "n": 2,
+          "answered": 27,
+          "sites": 28,
+          "precision": 100.0
+        },
+        "adaptive": {
+          "passed": 1,
+          "turns": 2,
+          "tokens": 1369,
+          "uncached": 1170,
+          "cached": 0,
+          "output": 199,
+          "elapsed": 11.989011,
+          "prep": 0.01426,
+          "correct": 25,
+          "wrong": 0,
+          "abstain": 3,
+          "invalid": 0,
+          "n": 2,
+          "answered": 25,
+          "sites": 28,
+          "precision": 100.0
+        }
+      }
+    },
+    {
+      "layout": "groups",
+      "sites": 11,
+      "costs": {
+        "flat": [
+          633,
+          618
+        ],
+        "groups": [
+          522,
+          511
+        ],
+        "values": [
+          547,
+          527
+        ]
+      },
+      "totals": {
+        "flat": {
+          "passed": 0,
+          "turns": 2,
+          "tokens": 1696,
+          "uncached": 1376,
+          "cached": 0,
+          "output": 320,
+          "elapsed": 14.842673,
+          "prep": 0.001211,
+          "correct": 20,
+          "wrong": 0,
+          "abstain": 2,
+          "invalid": 0,
+          "n": 2,
+          "answered": 20,
+          "sites": 22,
+          "precision": 100.0
+        },
+        "adaptive": {
+          "passed": 0,
+          "turns": 2,
+          "tokens": 1420,
+          "uncached": 1154,
+          "cached": 0,
+          "output": 266,
+          "elapsed": 14.464951,
+          "prep": 0.011955,
+          "correct": 20,
+          "wrong": 1,
+          "abstain": 1,
+          "invalid": 0,
+          "n": 2,
+          "answered": 21,
+          "sites": 22,
+          "precision": 95.24
+        }
+      }
+    }
+  ]
+}

@@ -9,3 +9,7 @@ Alternate order within model and batch. Use a single isolated request per cell, 
 ## Additional source check
 
 Before scanning two other locally available archives, pin Sphinx and Textual. Apply the same Study 13 resolver to every Python file. Keep ambiguous calls in traversal order, chunked by archive into batches of up to 14. Check all three representations for exact round trips, price them under both encodings and test for different reference labels under one reduced description. Record coverage and spelling disagreements. This separate offline check makes no claim about inference accuracy.
+
+## Exploratory response-only control
+
+After inspecting the primary results, keep the original flat evidence and replace the JSON answer with one ordered string. A means the first available choice at that site, B the second and so on. The question mark means abstain. Reject the entire batch on any wrong length or illegal symbol. Run 12 fresh trials with no retries. Count all output tokens, including any overhead outside the visible text. This later batch cannot establish a causal latency difference. Compare the flat and letter answers for exact agreement as a review filter and charge both requests.

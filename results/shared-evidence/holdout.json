@@ -1,0 +1,80 @@
+{
+  "sphinx-8.2.3-py3-none-any.whl": {
+    "scan": {
+      "files": 207,
+      "calls": 1862,
+      "direct": 526,
+      "single": 96,
+      "excluded_truth": 0,
+      "multiple": 11
+    },
+    "collisions": 0,
+    "hints": 3,
+    "wrong_hints": 0,
+    "tokens": {
+      "flat0": 486,
+      "selected0": 476,
+      "flat1": 489,
+      "selected1": 477
+    },
+    "batches": [
+      {
+        "n": 11,
+        "layout": "groups",
+        "costs": {
+          "flat": [
+            486,
+            489
+          ],
+          "groups": [
+            476,
+            477
+          ],
+          "values": [
+            515,
+            507
+          ]
+        }
+      }
+    ]
+  },
+  "textual-3.3.0-py3-none-any.whl": {
+    "scan": {
+      "files": 239,
+      "calls": 1664,
+      "direct": 1061,
+      "multiple": 5,
+      "excluded_truth": 0,
+      "single": 8
+    },
+    "collisions": 0,
+    "hints": 1,
+    "wrong_hints": 0,
+    "tokens": {
+      "flat0": 270,
+      "selected0": 232,
+      "flat1": 266,
+      "selected1": 228
+    },
+    "batches": [
+      {
+        "n": 5,
+        "layout": "groups",
+        "costs": {
+          "flat": [
+            270,
+            266
+          ],
+          "groups": [
+            232,
+            228
+          ],
+          "values": [
+            266,
+            259
+          ]
+        }
+      }
+    ]
+  }
+}
