@@ -38,10 +38,13 @@ class Engine:
         self.module = w.Module.from_file(self.engine, str(RUNTIME / "wasm/python.wasm"))
 
     def run(self, key, body, queries):
-        w = self.w
         code = "\n".join(
             (PREFIX, PRE.get(key, ""), dedent(body), adapter(key), "queries=" + repr(queries), RUN)
         )
+        return self.run_code(code, queries)
+
+    def run_code(self, code, queries):
+        w = self.w
         output = bytearray()
         err = bytearray()
 

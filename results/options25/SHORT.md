@@ -1,0 +1,3 @@
+# Exploratory follow-up · Shorten the repeated edit instructions
+
+The initial usage logs show roughly 200 input tokens per call even for a small function. Before seeing aggregate scores, add two further matched conditions. Keep the same system instruction, user prompt, parser and oracle. Replace the developer instruction with a compact description of the same output language. Use both Prose and Compact to separate policy wording from edit instructions. Reverse task order and alternate which format comes first across tasks and models. Compare with the earlier 24 jobs per condition, without treating overlapping calls or later timing as independent replication. No retries or changes to the original criteria.
