@@ -33,16 +33,20 @@ def schedule():
             yield dict(task=task, model=model)
 
 
-def supported(row, answer):
-    if answer is None:
-        return False
+def visible_name(value):
     try:
-        expr = ast.parse(row[7], mode="eval").body
+        expr = ast.parse(value, mode="eval").body
     except (SyntaxError, ValueError):
-        return False
-    return (isinstance(expr, ast.Name) and expr.id == answer) or (
-        isinstance(expr, ast.Attribute) and expr.attr == answer
-    )
+        return None
+    if isinstance(expr, ast.Name):
+        return expr.id
+    if isinstance(expr, ast.Attribute):
+        return expr.attr
+    return None
+
+
+def supported(row, answer):
+    return answer is not None and visible_name(row[7]) == answer
 
 
 def flagged(rows, answers):
