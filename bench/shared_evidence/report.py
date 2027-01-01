@@ -27,7 +27,13 @@ STATES = ("correct", "wrong", "abstain", "invalid")
 
 
 def score(row, rows, truth):
-    layout, text = select(rows, row["arm"])
+    if row["arm"] == "letters":
+        from .letters import parse, text_for
+
+        layout, text = "flat", text_for(rows)
+    else:
+        layout, text = select(rows, row["arm"])
+        parse = decode
     if (
         layout != row["layout"]
         or digest(text) != row["hash"]
@@ -38,7 +44,7 @@ def score(row, rows, truth):
         or row["prep"] + row["seconds"] > row["elapsed"] + 0.000002
     ):
         raise ValueError("observation drift")
-    answers = decode(row["reply"], rows)
+    answers = parse(row["reply"], rows)
     states = (
         ["invalid"] * len(rows)
         if answers is None
@@ -74,9 +80,9 @@ def score(row, rows, truth):
     )
 
 
-def table(rows):
+def table(rows, arms=ARMS):
     result = {}
-    for arm in ARMS:
+    for arm in arms:
         group = [r for r in rows if r["arm"] == arm]
         fields = (
             "passed",

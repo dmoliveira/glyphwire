@@ -1,0 +1,16 @@
+We cut model tokens by 18.6%. The error count stayed exactly the same. Would you ship it?
+
+We tested two layouts for the same 81 ambiguous Python calls on GPT Luna and Terra. One repeated every row. The other grouped shared evidence while keeping each call’s ID, location and answer separate.
+
+Both layouts had three wrong answers. All three errors moved to different calls.
+
+The flat version got 151 answers right and declined eight. The grouped version got 144 right and declined 15. Ten previously correct answers became abstentions.
+
+We also tried a compact letter vocabulary for replies. The shorter output saved 211 tokens. Explaining it added 228 input tokens, and only two of twelve replies met the strict format.
+
+Our decision was to keep the optimization experimental. Counting correct answers, mistakes and abstentions at each site changed how we interpreted the headline savings.
+
+The interactive report includes the actual failure cases and reproducible benchmarks.
+https://github.com/dmoliveira/glyphwire/tree/research/shared-evidence/results/shared-evidence
+
+#CodingAgents #DeveloperTools #OpenSource

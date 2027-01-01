@@ -13,7 +13,13 @@ Glyphwire helps coding agents use fewer tokens on **checked, read-only tasks**. 
 
 **[Explore the new study](https://dmoliveira.github.io/glyphwire/accuracy/)** · [Install for your agent](https://dmoliveira.github.io/glyphwire/install/) · [12 slides](docs/accuracy/glyphwire-accuracy.pdf) · [Share chart](docs/accuracy/job-ids.png) · [LinkedIn draft](docs/accuracy/linkedin.txt) · [Reproduce](docs/accuracy/reproduce.md) · [Release notes](CHANGELOG.md)
 
-## 🧪 Research branch · Signature discovery
+## 🧪 Research branch · Shared evidence
+
+[**Study 14**](results/shared-evidence/) · [Offline explorer](results/shared-evidence/index.html) · [Fourteen-study PDF](results/shared-evidence/glyphwire-studies.pdf) · [Share card](results/shared-evidence/card.png) · [LinkedIn draft](results/shared-evidence/linkedin.txt)
+
+**18.6% fewer tokens, seven fewer correct predictions.** On 81 ambiguous Python calls per model, grouping repeated evidence kept every field intact. Ten correct answers became abstentions and all three errors moved to different calls. The change remains experimental.
+
+### Earlier study · Signature discovery
 
 [**Study 13**](results/discovery/) · [Offline explorer](results/discovery/index.html) · [Thirteen-study PDF](results/discovery/glyphwire-studies.pdf) · [Share card](results/discovery/card.png) · [LinkedIn draft](results/discovery/linkedin.txt)
 

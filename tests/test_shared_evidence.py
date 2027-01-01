@@ -56,3 +56,20 @@ class SharedEvidence(unittest.TestCase):
             first = [r["arm"] for r in tasks[::2] if r["model"] == model]
             self.assertEqual(first.count("flat"), 3)
             self.assertEqual(first.count("adaptive"), 3)
+
+
+class Letters(unittest.TestCase):
+    def test_bad_length_and_codes(self):
+        from bench.shared_evidence.letters import parse, text_for
+
+        rows = [
+            ["1", "a.py", "f", [], ["x", "y"], 3, 8, "False", None],
+            ["2", "a.py", "f", [], ["x", "y"], 4, 8, "False", None],
+        ]
+        self.assertEqual(parse("AB", rows), ["x", "y"])
+        self.assertEqual(parse("B?", rows), ["y", None])
+        self.assertEqual(parse("??", rows), [None, None])
+        for bad in ["BAA", "A", "A B", "AC", "ab", "ΑB", None]:
+            self.assertIsNone(parse(bad, rows))
+        with self.assertRaises(ValueError):
+            text_for(rows[::-1])

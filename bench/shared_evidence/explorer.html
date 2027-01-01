@@ -1,0 +1,67 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Glyphwire 14 · Shared evidence</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#f7f8ee;color:#103b39;font:17px/1.5 system-ui}main,section{max-width:940px;padding:28px;margin:auto}header{background:#0b3333;color:white}b,em{color:#c2ff86;font-style:normal}h1{font-size:clamp(36px,6vw,65px);letter-spacing:-.045em;line-height:1.05;margin:30px 0 16px}p{max-width:710px}h2{margin:0}select{padding:8px;font:inherit;background:white;color:inherit;border-radius:6px}details{border-top:1px solid #b5c8bb;padding:15px 0;overflow-wrap:anywhere}summary{cursor:pointer;font-weight:650;margin-bottom:6px}.line{display:grid;grid-template-columns:54px 1fr 62px;align-items:center;font-size:15px;font-variant-numeric:tabular-nums;text-align:right;gap:10px}.line span:first-child{text-align:left}i{height:12px;background:#05826b;border-radius:3px}.line+.line i{background:#526a76}article{padding:14px;background:#e1f3ce;border-radius:8px;margin:18px 0}code{white-space:pre-wrap}small{letter-spacing:.12em}
+</style>
+<style>article,section,details{overflow-wrap:anywhere}select{max-width:100%}h2{margin-top:28px}summary{font-weight:700}.outcome{border-bottom:1px solid #ccd7c7;padding:13px 0}.outcome div{font-family:ui-monospace,monospace;font-size:14px}#cases{margin-bottom:30px}</style>
+<header><section><small><b>GLYPHWIRE</b> &nbsp; / &nbsp; STUDY 14</small>
+<h1>Share the evidence.<br><em>Keep each decision.</em></h1>
+<p>81 ambiguous calls, two models and two ways to deliver the same evidence. Every call keeps its own ID, location and answer. The model can decline by returning null.</p></section></header>
+<main><h2>Measured cost and accuracy</h2>
+<p><select aria-label="Subset" id="model"></select> <select aria-label="Measure" id="metric"><option value="tokens">Total tokens</option><option value="uncached">Uncached input</option><option value="output">Output tokens</option><option value="elapsed">Wall seconds</option><option value="prep">Encoding ms</option><option value="correct">Correct labels</option><option value="wrong">Wrong labels</option><option value="abstain">Abstentions</option></select></p>
+<div id="chart"></div>
+<article id="score"></article>
+<h2>What changed at each call?</h2>
+<p>Explore the two Pydantic calls that required different answers in Study 13, or inspect all cases where either method was wrong or declined. This list covers both models and all batches.</p>
+<select id="filter" aria-label="Which sites"><option value="collision">Pydantic counterexample</option><option value="lost">Correct answers lost</option><option value="gain">Correct answers gained</option><option value="wrong">Wrong after grouping</option><option value="all">All tracked sites</option></select>
+<div id="cases"></div>
+<h2>What does grouping cost?</h2>
+<p>The selector prices three complete prompts. It accepts a change only if both tokenizers predict savings and every original row can be reconstructed. These estimates exclude the model response.</p>
+<select id="batch" aria-label="Batch"></select> <select id="tokenizer" aria-label="Tokenizer"><option>o200k_base</option><option>cl100k_base</option></select>
+<article id="prices"></article>
+<h2>Can one letter replace each answer?</h2>
+<p>We kept the flat input rows and asked the model to return one character per ID. A question mark meant abstain. We rejected a whole response if its length or alphabet was invalid. These trials ran after the primary comparison.</p>
+<article id="letters"></article>
+<h2>What if we require agreement?</h2>
+<p>For each model, accept a label only when the flat JSON run and a second run both returned it. Count both requests and leave everything else for review.</p>
+<select id="second" aria-label="Second response"><option value="adaptive">Shared evidence</option><option value="letters">Letter string</option></select>
+<article id="agreement"></article>
+</main>
+<script>__D3__</script>
+<script>
+const data=__DATA__,d=gwD3,el=id=>document.getElementById(id);
+for(const key of Object.keys(data.groups))d.select('#model').append('option').text(key);
+data.batches.forEach((b,i)=>d.select('#batch').append('option').text('Batch '+(i+1)));
+function draw(){
+ const k=el('metric').value,rows=Object.values(data.groups[el('model').value]);
+ const scale=d.scaleLinear().domain([0,Math.max(1,d.max(rows,r=>r[k]))]).range([0,100]);
+ const chart=d.select('#chart');chart.selectAll('*').remove();
+ rows.forEach((r,i)=>{
+ const panel=chart.append('details').attr('open','');
+ const value=k==='elapsed'?r[k].toFixed(2)+' s':k==='prep'?(1000*r[k]).toFixed(2)+' ms':r[k].toLocaleString('en-US');
+ panel.append('summary').text((i?'Adaptive':'Flat rows')+' · '+value);
+ panel.append('i').style('display','block').style('width',scale(r[k])+'%').style('background',i?'#008568':'#526a76');
+ panel.append('div').text(r.correct+'/'+r.sites+' correct · '+r.wrong+' wrong · '+r.abstain+' declined · '+r.invalid+' invalid');
+ panel.append('div').text('Answered '+r.answered+' · '+(r.precision??'—')+'% correct among answers');
+ });
+ const a=rows[0],b=rows[1];
+ el('score').textContent='Token change '+((b.tokens/a.tokens-1)*100).toFixed(1)+'% · correct labels '+a.correct+' → '+b.correct+' · wrong labels '+a.wrong+' → '+b.wrong;
+ const filter=el('filter').value;
+ const cases=d.select('#cases');cases.selectAll('*').remove();
+ const list=data.exceptions.filter(x=>({collision:x.file.endsWith('_decorators.py')&&[259,704].includes(x.line),lost:x.before==='correct'&&x.after!=='correct',gain:x.before!=='correct'&&x.after==='correct',wrong:x.after==='wrong',all:true})[filter]);
+ if(!list.length)cases.append('p').text('No cases in this selection.');
+ for(const x of list){
+ const row=cases.append('div').attr('class','outcome');
+ row.append('strong').text(x.file+' · '+x.line+' · '+x.model);
+ row.append('div').text('Reference '+x.expected);
+ row.append('div').text('Flat '+(x.flat??x.before)+' → adaptive '+(x.adaptive??x.after));
+ }
+ const control=data.control.letters;
+ el('letters').textContent=control.tokens+' tokens · '+control.correct+' correct · '+control.wrong+' wrong · '+control.abstain+' declined · '+control.invalid+' invalid sites';
+ const ag=data.agreement[el('second').value];
+ el('agreement').textContent=ag.tokens+' tokens · '+ag.correct+' correct · '+ag.wrong+' wrong · '+ag.review+' for review';
+ const sel=data.batches[el('batch').selectedIndex],i=el('tokenizer').selectedIndex;
+ el('prices').textContent=sel.sites+' sites · flat '+sel.costs.flat[i]+' · shared metadata '+sel.costs.groups[i]+' · shared values '+sel.costs.values[i]+' · selected '+sel.layout;
+}
+document.querySelectorAll('select').forEach(e=>e.onchange=draw);draw();
+</script></html>

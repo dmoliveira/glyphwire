@@ -1,0 +1,1400 @@
+{
+  "totals": {
+    "flat": {
+      "passed": 5,
+      "turns": 12,
+      "tokens": 10250,
+      "uncached": 8846,
+      "cached": 0,
+      "output": 1404,
+      "elapsed": 64.013217,
+      "prep": 0.003428,
+      "correct": 151,
+      "wrong": 3,
+      "abstain": 8,
+      "invalid": 0,
+      "n": 12,
+      "answered": 154,
+      "sites": 162,
+      "precision": 98.05
+    },
+    "adaptive": {
+      "passed": 5,
+      "turns": 12,
+      "tokens": 8339,
+      "uncached": 6974,
+      "cached": 0,
+      "output": 1365,
+      "elapsed": 65.308694,
+      "prep": 0.051293,
+      "correct": 144,
+      "wrong": 3,
+      "abstain": 15,
+      "invalid": 0,
+      "n": 12,
+      "answered": 147,
+      "sites": 162,
+      "precision": 97.96
+    },
+    "letters": {
+      "passed": 1,
+      "turns": 12,
+      "tokens": 10267,
+      "uncached": 9074,
+      "cached": 0,
+      "output": 1193,
+      "elapsed": 61.518004,
+      "prep": 0.001775,
+      "correct": 23,
+      "wrong": 3,
+      "abstain": 2,
+      "invalid": 134,
+      "n": 12,
+      "answered": 26,
+      "sites": 162,
+      "precision": 88.46
+    }
+  },
+  "models": {
+    "gpt-6-luna": {
+      "flat": {
+        "passed": 2,
+        "turns": 6,
+        "tokens": 5413,
+        "uncached": 4423,
+        "cached": 0,
+        "output": 990,
+        "elapsed": 38.639078,
+        "prep": 0.002139,
+        "correct": 73,
+        "wrong": 3,
+        "abstain": 5,
+        "invalid": 0,
+        "n": 6,
+        "answered": 76,
+        "sites": 81,
+        "precision": 96.05
+      },
+      "adaptive": {
+        "passed": 2,
+        "turns": 6,
+        "tokens": 4438,
+        "uncached": 3487,
+        "cached": 0,
+        "output": 951,
+        "elapsed": 35.533395,
+        "prep": 0.026315,
+        "correct": 70,
+        "wrong": 3,
+        "abstain": 8,
+        "invalid": 0,
+        "n": 6,
+        "answered": 73,
+        "sites": 81,
+        "precision": 95.89
+      },
+      "letters": {
+        "passed": 0,
+        "turns": 6,
+        "tokens": 5480,
+        "uncached": 4537,
+        "cached": 0,
+        "output": 943,
+        "elapsed": 35.67244,
+        "prep": 0.001058,
+        "correct": 0,
+        "wrong": 0,
+        "abstain": 0,
+        "invalid": 81,
+        "n": 6,
+        "answered": 0,
+        "sites": 81,
+        "precision": null
+      }
+    },
+    "gpt-6.1-terra": {
+      "flat": {
+        "passed": 3,
+        "turns": 6,
+        "tokens": 4837,
+        "uncached": 4423,
+        "cached": 0,
+        "output": 414,
+        "elapsed": 25.374139,
+        "prep": 0.001289,
+        "correct": 78,
+        "wrong": 0,
+        "abstain": 3,
+        "invalid": 0,
+        "n": 6,
+        "answered": 78,
+        "sites": 81,
+        "precision": 100.0
+      },
+      "adaptive": {
+        "passed": 3,
+        "turns": 6,
+        "tokens": 3901,
+        "uncached": 3487,
+        "cached": 0,
+        "output": 414,
+        "elapsed": 29.7753,
+        "prep": 0.024978,
+        "correct": 74,
+        "wrong": 0,
+        "abstain": 7,
+        "invalid": 0,
+        "n": 6,
+        "answered": 74,
+        "sites": 81,
+        "precision": 100.0
+      },
+      "letters": {
+        "passed": 1,
+        "turns": 6,
+        "tokens": 4787,
+        "uncached": 4537,
+        "cached": 0,
+        "output": 250,
+        "elapsed": 25.845564,
+        "prep": 0.000717,
+        "correct": 23,
+        "wrong": 3,
+        "abstain": 2,
+        "invalid": 53,
+        "n": 6,
+        "answered": 26,
+        "sites": 81,
+        "precision": 88.46
+      }
+    }
+  },
+  "comparison": {
+    "saved": {
+      "tokens": -0.166,
+      "uncached": -2.577,
+      "turns": 0.0,
+      "seconds": 3.898
+    },
+    "extra_requests": [],
+    "losses": [
+      "gpt-6-luna/4/1",
+      "gpt-6-luna/5/1",
+      "gpt-6.1-terra/3/1",
+      "gpt-6.1-terra/4/1"
+    ],
+    "time_ci": [
+      -19.556,
+      23.526
+    ],
+    "changed": 12,
+    "faster": 6,
+    "efficiency": {
+      "baseline": {
+        "task_count": 12,
+        "passed_tasks": 5,
+        "accuracy": 0.416667,
+        "total_turns": 12,
+        "mean_turns": 1.0,
+        "prompt_tokens": 8846,
+        "completion_tokens": 1404,
+        "total_tokens": 10250,
+        "priced_tasks": 0,
+        "total_cost_usd": null,
+        "cached_prompt_tokens": 0,
+        "uncached_prompt_tokens": 8846,
+        "prompt_cache_hit_rate": 0.0,
+        "initial_prompt_tokens": 8846,
+        "initial_cached_prompt_tokens": 0,
+        "total_elapsed_seconds": 64.013216668,
+        "total_tool_calls": 0
+      },
+      "candidate": {
+        "task_count": 12,
+        "passed_tasks": 1,
+        "accuracy": 0.083333,
+        "total_turns": 12,
+        "mean_turns": 1.0,
+        "prompt_tokens": 9074,
+        "completion_tokens": 1193,
+        "total_tokens": 10267,
+        "priced_tasks": 0,
+        "total_cost_usd": null,
+        "cached_prompt_tokens": 0,
+        "uncached_prompt_tokens": 9074,
+        "prompt_cache_hit_rate": 0.0,
+        "initial_prompt_tokens": 9074,
+        "initial_cached_prompt_tokens": 0,
+        "total_elapsed_seconds": 61.518004208,
+        "total_tool_calls": 0
+      },
+      "comparison": {
+        "accuracy_maintained": false,
+        "turns_increased": false,
+        "tokens_increased": true,
+        "uncached_prompt_token_delta": 228,
+        "prompt_delta_by_phase": {
+          "initial": {
+            "prompt_tokens": 228,
+            "cached_prompt_tokens": 0,
+            "uncached_prompt_tokens": 228
+          },
+          "followup": {
+            "prompt_tokens": 0,
+            "cached_prompt_tokens": 0,
+            "uncached_prompt_tokens": 0
+          }
+        },
+        "elapsed_seconds_increased": false,
+        "tool_calls_increased": false
+      },
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 4
+        }
+      ],
+      "passed": false
+    }
+  },
+  "agreement": {
+    "adaptive": {
+      "correct": 141,
+      "wrong": 0,
+      "review": 21,
+      "tokens": 18589,
+      "requests": 24
+    },
+    "letters": {
+      "correct": 23,
+      "wrong": 0,
+      "review": 139,
+      "tokens": 20517,
+      "requests": 24
+    }
+  },
+  "transitions": {
+    "correct-invalid": 124,
+    "abstain-invalid": 7,
+    "correct-correct": 23,
+    "correct-wrong": 3,
+    "correct-abstain": 1,
+    "abstain-abstain": 1,
+    "wrong-invalid": 3
+  },
+  "exceptions": [
+    {
+      "model": "gpt-6-luna",
+      "file": "anyio/_core/_sockets.py",
+      "line": 304,
+      "expected": "family",
+      "actual": null,
+      "state": "invalid"
+    },
+    {
+      "model": "gpt-6-luna",
+      "file": "anyio/_core/_sockets.py",
+      "line": 472,
+      "expected": "family",
+      "actual": null,
+      "state": "invalid"
+    },
+    {
+      "model": "gpt-6-luna",
+      "file": "anyio/_core/_sockets.py",
+      "line": 209,
+      "expected": "family",
+      "actual": null,
+      "state": "invalid"
+    },
+    {
+      "model": "gpt-6-luna",
+      "file": "anyio/_core/_sockets.py",
+      "line": 416,
+      "expected": "family",
+      "actual": null,
+      "state": "invalid"
+    },
+    {
+      "model": "gpt-6-luna",
+      "file": "anyio/_core/_sockets.py",
+      "line": 464,
+      "expected": "family",
+      "actual": null,
+      "state": "invalid"
+    },
+    {
+      "model": "gpt-6-luna",
+      "file": "attr/_funcs.py",
+      "line": 299,
+      "expected": "tuple_factory",
+      "actual": null,
+      "state": "invalid"
+    },
+    {
+      "model": "gpt-6-luna",
+      "file": "attr/_funcs.py",
+      "line": 308,
+      "expected": "tuple_factory",
+      "actual": null,
+      "state": "invalid"
+    },
+    {
+      "model": "gpt-6-luna",
+      "file": "attr/_make.py",
+      "line": 1636,
+      "expected": "filename",
+      "actual": null,
+      "state": "invalid"
+    },
+    {
+      "model": "gpt-6-luna",
+      "file": "attr/_make.py",
+      "line": 1756,
+      "expected": "filename",
+      "actual": null,
+      "state": "invalid"
+    },
+    {
+      "model": "gpt-6-luna",
+      "file": "attr/_make.py",
+      "line": 1830,
+      "expected": "filename",
+      "actual": null,
+      "state": "invalid"
+    },
+    {
+      "model": "gpt-6-luna",
+      "file": "attr/_make.py",
+      "line": 2586,
+      "expected": "attrs",
+      "actual": null,
+      "state": "invalid"
+    },
+    {
+      "model": "gpt-6-luna",
+      "file": "attr/_make.py",
+      "line": 2799,
+      "expected": "attrs",
+      "actual": null,
+      "state": "invalid"
+    },
+    {
+      "model": "gpt-6-luna",
+      "file": "attr/_make.py",
+      "line": 2919,
+      "expected": "attrs",
+      "actual": null,
+      "state": "invalid"
+    },
+    {
+      "model": "gpt-6-luna",
+      "file": "attr/_next_gen.py",
+      "line": 581,
+      "expected": "default",
+      "actual": null,
+      "state": "invalid"
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "file": "attr/_version_info.py",
+      "line": 33,
+      "expected": "type",
+      "actual": "converter",
+      "state": "wrong"
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "file": "attr/_version_info.py",
+      "line": 34,
+      "expected": "type",
+      "actual": "converter",
+      "state": "wrong"
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "file": "attr/_version_info.py",
+      "line": 35,
+      "expected": "type",
+      "actual": "converter",
+      "state": "wrong"
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "file": "attr/_version_info.py",
+      "line": 36,
+      "expected": "type",
+      "actual": null,
+      "state": "abstain"
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "file": "attr/validators.py",
+      "line": 236,
+      "expected": "hash",
+      "actual": null,
+      "state": "abstain"
+    },
+    {
+      "model": "gpt-6-luna",
+      "file": "attr/_version_info.py",
+      "line": 33,
+      "expected": "type",
+      "actual": null,
+      "state": "invalid"
+    },
+    {
+      "model": "gpt-6-luna",
+      "file": "attr/_version_info.py",
+      "line": 34,
+      "expected": "type",
+      "actual": null,
+      "state": "invalid"
+    },
+    {
+      "model": "gpt-6-luna",
+      "file": "attr/_version_info.py",
+      "line": 35,
+      "expected": "type",
+      "actual": null,
+      "state": "invalid"
+    },
+    {
+      "model": "gpt-6-luna",
+      "file": "attr/_version_info.py",
+      "line": 36,
+      "expected": "type",
+      "actual": null,
+      "state": "invalid"
+    },
+    {
+      "model": "gpt-6-luna",
+      "file": "attr/validators.py",
+      "line": 236,
+      "expected": "hash",
+      "actual": null,
+      "state": "invalid"
+    },
+    {
+      "model": "gpt-6-luna",
+      "file": "attr/validators.py",
+      "line": 332,
+      "expected": "validator",
+      "actual": null,
+      "state": "invalid"
+    },
+    {
+      "model": "gpt-6-luna",
+      "file": "attr/validators.py",
+      "line": 334,
+      "expected": "default",
+      "actual": null,
+      "state": "invalid"
+    },
+    {
+      "model": "gpt-6-luna",
+      "file": "attr/validators.py",
+      "line": 381,
+      "expected": "validator",
+      "actual": null,
+      "state": "invalid"
+    },
+    {
+      "model": "gpt-6-luna",
+      "file": "attr/validators.py",
+      "line": 382,
+      "expected": "validator",
+      "actual": null,
+      "state": "invalid"
+    },
+    {
+      "model": "gpt-6-luna",
+      "file": "attr/validators.py",
+      "line": 383,
+      "expected": "default",
+      "actual": null,
+      "state": "invalid"
+    },
+    {
+      "model": "gpt-6-luna",
+      "file": "attr/validators.py",
+      "line": 598,
+      "expected": "converter",
+      "actual": null,
+      "state": "invalid"
+    },
+    {
+      "model": "gpt-6-luna",
+      "file": "attr/validators.py",
+      "line": 604,
+      "expected": "validator",
+      "actual": null,
+      "state": "invalid"
+    },
+    {
+      "model": "gpt-6-luna",
+      "file": "click/_compat.py",
+      "line": 296,
+      "expected": "force_readable",
+      "actual": null,
+      "state": "invalid"
+    },
+    {
+      "model": "gpt-6-luna",
+      "file": "click/_compat.py",
+      "line": 312,
+      "expected": "force_writable",
+      "actual": null,
+      "state": "invalid"
+    },
+    {
+      "model": "gpt-6-luna",
+      "file": "click/core.py",
+      "line": 1223,
+      "expected": "err",
+      "actual": null,
+      "state": "invalid"
+    },
+    {
+      "model": "gpt-6-luna",
+      "file": "click/core.py",
+      "line": 1223,
+      "expected": "fg",
+      "actual": null,
+      "state": "invalid"
+    },
+    {
+      "model": "gpt-6-luna",
+      "file": "click/core.py",
+      "line": 1405,
+      "expected": "file",
+      "actual": null,
+      "state": "invalid"
+    },
+    {
+      "model": "gpt-6-luna",
+      "file": "click/core.py",
+      "line": 2411,
+      "expected": "err",
+      "actual": null,
+      "state": "invalid"
+    },
+    {
+      "model": "gpt-6-luna",
+      "file": "click/core.py",
+      "line": 1375,
+      "expected": "file",
+      "actual": null,
+      "state": "invalid"
+    },
+    {
+      "model": "gpt-6-luna",
+      "file": "click/core.py",
+      "line": 2411,
+      "expected": "fg",
+      "actual": null,
+      "state": "invalid"
+    },
+    {
+      "model": "gpt-6-luna",
+      "file": "click/decorators.py",
+      "line": 512,
+      "expected": "color",
+      "actual": null,
+      "state": "invalid"
+    },
+    {
+      "model": "gpt-6-luna",
+      "file": "click/decorators.py",
+      "line": 539,
+      "expected": "color",
+      "actual": null,
+      "state": "invalid"
+    },
+    {
+      "model": "gpt-6-luna",
+      "file": "click/exceptions.py",
+      "line": 51,
+      "expected": "file",
+      "actual": null,
+      "state": "invalid"
+    },
+    {
+      "model": "gpt-6-luna",
+      "file": "click/exceptions.py",
+      "line": 90,
+      "expected": "file",
+      "actual": null,
+      "state": "invalid"
+    },
+    {
+      "model": "gpt-6-luna",
+      "file": "click/exceptions.py",
+      "line": 274,
+      "expected": "file",
+      "actual": null,
+      "state": "invalid"
+    },
+    {
+      "model": "gpt-6-luna",
+      "file": "click/exceptions.py",
+      "line": 87,
+      "expected": "file",
+      "actual": null,
+      "state": "invalid"
+    },
+    {
+      "model": "gpt-6-luna",
+      "file": "click/formatting.py",
+      "line": 243,
+      "expected": "preserve_paragraphs",
+      "actual": null,
+      "state": "invalid"
+    },
+    {
+      "model": "gpt-6-luna",
+      "file": "click/formatting.py",
+      "line": 168,
+      "expected": "initial_indent",
+      "actual": null,
+      "state": "invalid"
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "file": "click/core.py",
+      "line": 1223,
+      "expected": "err",
+      "actual": null,
+      "state": "invalid"
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "file": "click/core.py",
+      "line": 1223,
+      "expected": "fg",
+      "actual": null,
+      "state": "invalid"
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "file": "click/core.py",
+      "line": 1405,
+      "expected": "file",
+      "actual": null,
+      "state": "invalid"
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "file": "click/core.py",
+      "line": 2411,
+      "expected": "err",
+      "actual": null,
+      "state": "invalid"
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "file": "click/core.py",
+      "line": 1375,
+      "expected": "file",
+      "actual": null,
+      "state": "invalid"
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "file": "click/core.py",
+      "line": 2411,
+      "expected": "fg",
+      "actual": null,
+      "state": "invalid"
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "file": "click/decorators.py",
+      "line": 512,
+      "expected": "color",
+      "actual": null,
+      "state": "invalid"
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "file": "click/decorators.py",
+      "line": 539,
+      "expected": "color",
+      "actual": null,
+      "state": "invalid"
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "file": "click/exceptions.py",
+      "line": 51,
+      "expected": "file",
+      "actual": null,
+      "state": "invalid"
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "file": "click/exceptions.py",
+      "line": 90,
+      "expected": "file",
+      "actual": null,
+      "state": "invalid"
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "file": "click/exceptions.py",
+      "line": 274,
+      "expected": "file",
+      "actual": null,
+      "state": "invalid"
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "file": "click/exceptions.py",
+      "line": 87,
+      "expected": "file",
+      "actual": null,
+      "state": "invalid"
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "file": "click/formatting.py",
+      "line": 243,
+      "expected": "preserve_paragraphs",
+      "actual": null,
+      "state": "invalid"
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "file": "click/formatting.py",
+      "line": 168,
+      "expected": "initial_indent",
+      "actual": null,
+      "state": "invalid"
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "file": "click/formatting.py",
+      "line": 179,
+      "expected": "initial_indent",
+      "actual": null,
+      "state": "invalid"
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "file": "click/shell_completion.py",
+      "line": 334,
+      "expected": "err",
+      "actual": null,
+      "state": "invalid"
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "file": "click/shell_completion.py",
+      "line": 329,
+      "expected": "err",
+      "actual": null,
+      "state": "invalid"
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "file": "fastapi/dependencies/utils.py",
+      "line": 223,
+      "expected": "skip_repeats",
+      "actual": null,
+      "state": "invalid"
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "file": "fastapi/encoders.py",
+      "line": 237,
+      "expected": "exclude_none",
+      "actual": null,
+      "state": "invalid"
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "file": "fastapi/encoders.py",
+      "line": 283,
+      "expected": "by_alias",
+      "actual": null,
+      "state": "invalid"
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "file": "fastapi/encoders.py",
+      "line": 291,
+      "expected": "by_alias",
+      "actual": null,
+      "state": "invalid"
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "file": "httpx/_api.py",
+      "line": 198,
+      "expected": "params",
+      "actual": null,
+      "state": "invalid"
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "file": "httpx/_api.py",
+      "line": 234,
+      "expected": "params",
+      "actual": null,
+      "state": "invalid"
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "file": "httpx/_api.py",
+      "line": 270,
+      "expected": "params",
+      "actual": null,
+      "state": "invalid"
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "file": "httpx/_api.py",
+      "line": 429,
+      "expected": "params",
+      "actual": null,
+      "state": "invalid"
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "file": "jinja2/filters.py",
+      "line": 462,
+      "expected": "postprocess",
+      "actual": null,
+      "state": "invalid"
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "file": "jinja2/filters.py",
+      "line": 501,
+      "expected": "postprocess",
+      "actual": null,
+      "state": "invalid"
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "file": "jinja2/filters.py",
+      "line": 1279,
+      "expected": "default",
+      "actual": null,
+      "state": "invalid"
+    },
+    {
+      "model": "gpt-6-luna",
+      "file": "click/formatting.py",
+      "line": 179,
+      "expected": "initial_indent",
+      "actual": null,
+      "state": "invalid"
+    },
+    {
+      "model": "gpt-6-luna",
+      "file": "click/shell_completion.py",
+      "line": 334,
+      "expected": "err",
+      "actual": null,
+      "state": "invalid"
+    },
+    {
+      "model": "gpt-6-luna",
+      "file": "click/shell_completion.py",
+      "line": 329,
+      "expected": "err",
+      "actual": null,
+      "state": "invalid"
+    },
+    {
+      "model": "gpt-6-luna",
+      "file": "fastapi/dependencies/utils.py",
+      "line": 223,
+      "expected": "skip_repeats",
+      "actual": null,
+      "state": "invalid"
+    },
+    {
+      "model": "gpt-6-luna",
+      "file": "fastapi/encoders.py",
+      "line": 237,
+      "expected": "exclude_none",
+      "actual": null,
+      "state": "invalid"
+    },
+    {
+      "model": "gpt-6-luna",
+      "file": "fastapi/encoders.py",
+      "line": 283,
+      "expected": "by_alias",
+      "actual": null,
+      "state": "invalid"
+    },
+    {
+      "model": "gpt-6-luna",
+      "file": "fastapi/encoders.py",
+      "line": 291,
+      "expected": "by_alias",
+      "actual": null,
+      "state": "invalid"
+    },
+    {
+      "model": "gpt-6-luna",
+      "file": "httpx/_api.py",
+      "line": 198,
+      "expected": "params",
+      "actual": null,
+      "state": "invalid"
+    },
+    {
+      "model": "gpt-6-luna",
+      "file": "httpx/_api.py",
+      "line": 234,
+      "expected": "params",
+      "actual": null,
+      "state": "invalid"
+    },
+    {
+      "model": "gpt-6-luna",
+      "file": "httpx/_api.py",
+      "line": 270,
+      "expected": "params",
+      "actual": null,
+      "state": "invalid"
+    },
+    {
+      "model": "gpt-6-luna",
+      "file": "httpx/_api.py",
+      "line": 429,
+      "expected": "params",
+      "actual": null,
+      "state": "invalid"
+    },
+    {
+      "model": "gpt-6-luna",
+      "file": "jinja2/filters.py",
+      "line": 462,
+      "expected": "postprocess",
+      "actual": null,
+      "state": "invalid"
+    },
+    {
+      "model": "gpt-6-luna",
+      "file": "jinja2/filters.py",
+      "line": 501,
+      "expected": "postprocess",
+      "actual": null,
+      "state": "invalid"
+    },
+    {
+      "model": "gpt-6-luna",
+      "file": "jinja2/filters.py",
+      "line": 1279,
+      "expected": "default",
+      "actual": null,
+      "state": "invalid"
+    },
+    {
+      "model": "gpt-6-luna",
+      "file": "jinja2/filters.py",
+      "line": 1306,
+      "expected": "default",
+      "actual": null,
+      "state": "invalid"
+    },
+    {
+      "model": "gpt-6-luna",
+      "file": "jinja2/filters.py",
+      "line": 1736,
+      "expected": "default",
+      "actual": null,
+      "state": "invalid"
+    },
+    {
+      "model": "gpt-6-luna",
+      "file": "jinja2/filters.py",
+      "line": 174,
+      "expected": "for_qs",
+      "actual": null,
+      "state": "invalid"
+    },
+    {
+      "model": "gpt-6-luna",
+      "file": "jinja2/filters.py",
+      "line": 174,
+      "expected": "for_qs",
+      "actual": null,
+      "state": "invalid"
+    },
+    {
+      "model": "gpt-6-luna",
+      "file": "packaging/tags.py",
+      "line": 656,
+      "expected": "interpreter",
+      "actual": null,
+      "state": "invalid"
+    },
+    {
+      "model": "gpt-6-luna",
+      "file": "packaging/tags.py",
+      "line": 646,
+      "expected": "warn",
+      "actual": null,
+      "state": "invalid"
+    },
+    {
+      "model": "gpt-6-luna",
+      "file": "werkzeug/debug/tbtools.py",
+      "line": 211,
+      "expected": "hide",
+      "actual": null,
+      "state": "invalid"
+    },
+    {
+      "model": "gpt-6-luna",
+      "file": "werkzeug/debug/tbtools.py",
+      "line": 215,
+      "expected": "hide",
+      "actual": null,
+      "state": "invalid"
+    },
+    {
+      "model": "gpt-6-luna",
+      "file": "werkzeug/formparser.py",
+      "line": 200,
+      "expected": "max_content_length",
+      "actual": null,
+      "state": "invalid"
+    },
+    {
+      "model": "gpt-6-luna",
+      "file": "werkzeug/test.py",
+      "line": 154,
+      "expected": "use_tempfile",
+      "actual": null,
+      "state": "invalid"
+    },
+    {
+      "model": "gpt-6-luna",
+      "file": "_pytest/runner.py",
+      "line": 113,
+      "expected": "nextitem",
+      "actual": null,
+      "state": "invalid"
+    },
+    {
+      "model": "gpt-6-luna",
+      "file": "typer/completion.py",
+      "line": 39,
+      "expected": "shell",
+      "actual": null,
+      "state": "invalid"
+    },
+    {
+      "model": "gpt-6-luna",
+      "file": "huggingface_hub/file_download.py",
+      "line": 1728,
+      "expected": "proxies",
+      "actual": null,
+      "state": "invalid"
+    },
+    {
+      "model": "gpt-6-luna",
+      "file": "huggingface_hub/serialization/_tensorflow.py",
+      "line": 64,
+      "expected": "max_shard_size",
+      "actual": null,
+      "state": "invalid"
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "file": "jinja2/filters.py",
+      "line": 1306,
+      "expected": "default",
+      "actual": null,
+      "state": "invalid"
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "file": "jinja2/filters.py",
+      "line": 1736,
+      "expected": "default",
+      "actual": null,
+      "state": "invalid"
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "file": "jinja2/filters.py",
+      "line": 174,
+      "expected": "for_qs",
+      "actual": null,
+      "state": "invalid"
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "file": "jinja2/filters.py",
+      "line": 174,
+      "expected": "for_qs",
+      "actual": null,
+      "state": "invalid"
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "file": "packaging/tags.py",
+      "line": 656,
+      "expected": "interpreter",
+      "actual": null,
+      "state": "invalid"
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "file": "packaging/tags.py",
+      "line": 646,
+      "expected": "warn",
+      "actual": null,
+      "state": "invalid"
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "file": "werkzeug/debug/tbtools.py",
+      "line": 211,
+      "expected": "hide",
+      "actual": null,
+      "state": "invalid"
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "file": "werkzeug/debug/tbtools.py",
+      "line": 215,
+      "expected": "hide",
+      "actual": null,
+      "state": "invalid"
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "file": "werkzeug/formparser.py",
+      "line": 200,
+      "expected": "max_content_length",
+      "actual": null,
+      "state": "invalid"
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "file": "werkzeug/test.py",
+      "line": 154,
+      "expected": "use_tempfile",
+      "actual": null,
+      "state": "invalid"
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "file": "_pytest/runner.py",
+      "line": 113,
+      "expected": "nextitem",
+      "actual": null,
+      "state": "invalid"
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "file": "typer/completion.py",
+      "line": 39,
+      "expected": "shell",
+      "actual": null,
+      "state": "invalid"
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "file": "huggingface_hub/file_download.py",
+      "line": 1728,
+      "expected": "proxies",
+      "actual": null,
+      "state": "invalid"
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "file": "huggingface_hub/serialization/_tensorflow.py",
+      "line": 64,
+      "expected": "max_shard_size",
+      "actual": null,
+      "state": "invalid"
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "file": "huggingface_hub/serialization/_torch.py",
+      "line": 855,
+      "expected": "discard_names",
+      "actual": null,
+      "state": "invalid"
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "file": "huggingface_hub/serialization/_torch.py",
+      "line": 542,
+      "expected": "map_location",
+      "actual": null,
+      "state": "invalid"
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "file": "pydantic/_internal/_decorators.py",
+      "line": 259,
+      "expected": "unwrap_partial",
+      "actual": null,
+      "state": "invalid"
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "file": "pydantic/_internal/_decorators.py",
+      "line": 704,
+      "expected": "unwrap_class_static_method",
+      "actual": null,
+      "state": "invalid"
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "file": "pydantic/_internal/_generate_schema.py",
+      "line": 1404,
+      "expected": "pydantic_js_updates",
+      "actual": null,
+      "state": "invalid"
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "file": "pydantic/_internal/_generate_schema.py",
+      "line": 2237,
+      "expected": "pydantic_js_updates",
+      "actual": null,
+      "state": "invalid"
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "file": "pydantic/_internal/_generate_schema.py",
+      "line": 2300,
+      "expected": "pydantic_js_annotation_functions",
+      "actual": null,
+      "state": "invalid"
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "file": "pydantic/_internal/_generate_schema.py",
+      "line": 2357,
+      "expected": "pydantic_js_updates",
+      "actual": null,
+      "state": "invalid"
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "file": "pydantic/_internal/_generate_schema.py",
+      "line": 1944,
+      "expected": "typevars_map",
+      "actual": null,
+      "state": "invalid"
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "file": "pydantic/v1/schema.py",
+      "line": 189,
+      "expected": "by_alias",
+      "actual": null,
+      "state": "invalid"
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "file": "pydantic/v1/schema.py",
+      "line": 149,
+      "expected": "by_alias",
+      "actual": null,
+      "state": "invalid"
+    },
+    {
+      "model": "gpt-6-luna",
+      "file": "huggingface_hub/serialization/_torch.py",
+      "line": 855,
+      "expected": "discard_names",
+      "actual": null,
+      "state": "invalid"
+    },
+    {
+      "model": "gpt-6-luna",
+      "file": "huggingface_hub/serialization/_torch.py",
+      "line": 542,
+      "expected": "map_location",
+      "actual": null,
+      "state": "invalid"
+    },
+    {
+      "model": "gpt-6-luna",
+      "file": "pydantic/_internal/_decorators.py",
+      "line": 259,
+      "expected": "unwrap_partial",
+      "actual": null,
+      "state": "invalid"
+    },
+    {
+      "model": "gpt-6-luna",
+      "file": "pydantic/_internal/_decorators.py",
+      "line": 704,
+      "expected": "unwrap_class_static_method",
+      "actual": null,
+      "state": "invalid"
+    },
+    {
+      "model": "gpt-6-luna",
+      "file": "pydantic/_internal/_generate_schema.py",
+      "line": 1404,
+      "expected": "pydantic_js_updates",
+      "actual": null,
+      "state": "invalid"
+    },
+    {
+      "model": "gpt-6-luna",
+      "file": "pydantic/_internal/_generate_schema.py",
+      "line": 2237,
+      "expected": "pydantic_js_updates",
+      "actual": null,
+      "state": "invalid"
+    },
+    {
+      "model": "gpt-6-luna",
+      "file": "pydantic/_internal/_generate_schema.py",
+      "line": 2300,
+      "expected": "pydantic_js_annotation_functions",
+      "actual": null,
+      "state": "invalid"
+    },
+    {
+      "model": "gpt-6-luna",
+      "file": "pydantic/_internal/_generate_schema.py",
+      "line": 2357,
+      "expected": "pydantic_js_updates",
+      "actual": null,
+      "state": "invalid"
+    },
+    {
+      "model": "gpt-6-luna",
+      "file": "pydantic/_internal/_generate_schema.py",
+      "line": 1944,
+      "expected": "typevars_map",
+      "actual": null,
+      "state": "invalid"
+    },
+    {
+      "model": "gpt-6-luna",
+      "file": "pydantic/v1/schema.py",
+      "line": 189,
+      "expected": "by_alias",
+      "actual": null,
+      "state": "invalid"
+    },
+    {
+      "model": "gpt-6-luna",
+      "file": "pydantic/v1/schema.py",
+      "line": 149,
+      "expected": "by_alias",
+      "actual": null,
+      "state": "invalid"
+    }
+  ]
+}

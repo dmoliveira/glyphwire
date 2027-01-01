@@ -1,0 +1,139 @@
+{
+  "trials": [
+    {
+      "task": "1",
+      "model": "gpt-6-luna",
+      "arm": "letters",
+      "original_valid": false,
+      "after": "length",
+      "sites": {
+        "invalid": 14
+      }
+    },
+    {
+      "task": "1",
+      "model": "gpt-6.1-terra",
+      "arm": "letters",
+      "original_valid": true,
+      "after": "valid",
+      "sites": {
+        "correct": 14
+      }
+    },
+    {
+      "task": "2",
+      "model": "gpt-6.1-terra",
+      "arm": "letters",
+      "original_valid": true,
+      "after": "valid",
+      "sites": {
+        "wrong": 3,
+        "abstain": 2,
+        "correct": 9
+      }
+    },
+    {
+      "task": "2",
+      "model": "gpt-6-luna",
+      "arm": "letters",
+      "original_valid": false,
+      "after": "length",
+      "sites": {
+        "invalid": 14
+      }
+    },
+    {
+      "task": "3",
+      "model": "gpt-6-luna",
+      "arm": "letters",
+      "original_valid": false,
+      "after": "length",
+      "sites": {
+        "invalid": 14
+      }
+    },
+    {
+      "task": "3",
+      "model": "gpt-6.1-terra",
+      "arm": "letters",
+      "original_valid": false,
+      "after": "valid",
+      "sites": {
+        "correct": 14
+      }
+    },
+    {
+      "task": "4",
+      "model": "gpt-6.1-terra",
+      "arm": "letters",
+      "original_valid": false,
+      "after": "valid",
+      "sites": {
+        "correct": 14
+      }
+    },
+    {
+      "task": "4",
+      "model": "gpt-6-luna",
+      "arm": "letters",
+      "original_valid": false,
+      "after": "valid",
+      "sites": {
+        "correct": 14
+      }
+    },
+    {
+      "task": "5",
+      "model": "gpt-6-luna",
+      "arm": "letters",
+      "original_valid": false,
+      "after": "length",
+      "sites": {
+        "invalid": 14
+      }
+    },
+    {
+      "task": "5",
+      "model": "gpt-6.1-terra",
+      "arm": "letters",
+      "original_valid": false,
+      "after": "valid",
+      "sites": {
+        "correct": 13,
+        "wrong": 1
+      }
+    },
+    {
+      "task": "6",
+      "model": "gpt-6.1-terra",
+      "arm": "letters",
+      "original_valid": false,
+      "after": "choice",
+      "sites": {
+        "invalid": 11
+      }
+    },
+    {
+      "task": "6",
+      "model": "gpt-6-luna",
+      "arm": "letters",
+      "original_valid": false,
+      "after": "valid",
+      "sites": {
+        "correct": 10,
+        "wrong": 1
+      }
+    }
+  ],
+  "totals": {
+    "invalid": 67,
+    "correct": 88,
+    "wrong": 5,
+    "abstain": 2
+  },
+  "outcomes": {
+    "length": 4,
+    "valid": 7,
+    "choice": 1
+  }
+}
