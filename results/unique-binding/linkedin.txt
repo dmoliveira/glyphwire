@@ -1,0 +1,17 @@
+When should a coding agent skip the model entirely?
+
+We tested a small Python example. A keyword label is missing, and only one replacement satisfies the function signature. Can a local tool restore it and leave ambiguous cases to the agent?
+
+Across 16 matched pairs, the tool-first approach used 47.6% fewer model tokens and 51.7% less elapsed time. Both paths got every first edit right.
+
+The most important number is the one we chose in advance. Half of the test tasks were deliberately solvable locally.
+
+At 10% eligibility, our group averages would project about 7% token savings. On the fallback cases alone, token use rose 2.7%. Two fallback runs needed an extra request.
+
+The test used seeded errors in pytest, Typer, Pydantic and Hugging Face Hub. We ran 24 isolated Luna and Terra sessions and eight local checks. The technique remains experimental.
+
+I included a workload slider in the offline report so you can try different assumptions.
+
+https://github.com/dmoliveira/glyphwire/tree/research/unique-binding/results/unique-binding
+
+#CodingAgents #Python #AIEngineering

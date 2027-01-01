@@ -1,0 +1,1094 @@
+{
+  "sha256": "2a1f4e1451400b36692526f8f563dd26123e92319ecf422cd2b8ea6a32b5639a",
+  "criteria_met": false,
+  "groups": {
+    "combined": {
+      "agent": {
+        "n": 16,
+        "sessions": 16,
+        "first_correct": 16,
+        "passed": 16,
+        "turns": 75,
+        "calls": 59,
+        "tokens": 44371,
+        "uncached": 42681,
+        "cached": 0,
+        "output": 1690,
+        "elapsed": 200.868225
+      },
+      "gate": {
+        "n": 16,
+        "sessions": 8,
+        "first_correct": 16,
+        "passed": 16,
+        "turns": 38,
+        "calls": 30,
+        "tokens": 23254,
+        "uncached": 22404,
+        "cached": 0,
+        "output": 850,
+        "elapsed": 97.004651
+      },
+      "savings": {
+        "turns": 49.333,
+        "tokens": 47.592,
+        "uncached": 47.508,
+        "elapsed": 51.707
+      },
+      "time_ci": [
+        41.913,
+        59.632
+      ],
+      "extra_requests": [
+        "gpt-6.1-terra/hints-two/1",
+        "gpt-6-luna/setup-two/1"
+      ],
+      "losses": [],
+      "faster": 12
+    },
+    "local": {
+      "agent": {
+        "n": 8,
+        "sessions": 8,
+        "first_correct": 8,
+        "passed": 8,
+        "turns": 37,
+        "calls": 29,
+        "tokens": 21730,
+        "uncached": 20911,
+        "cached": 0,
+        "output": 819,
+        "elapsed": 104.080977
+      },
+      "gate": {
+        "n": 8,
+        "sessions": 0,
+        "first_correct": 8,
+        "passed": 8,
+        "turns": 0,
+        "calls": 0,
+        "tokens": 0,
+        "uncached": 0,
+        "cached": 0,
+        "output": 0,
+        "elapsed": 0.245196
+      },
+      "savings": {
+        "turns": 100.0,
+        "tokens": 100.0,
+        "uncached": 100.0,
+        "elapsed": 99.764
+      },
+      "time_ci": [
+        99.536,
+        99.949
+      ],
+      "extra_requests": [],
+      "losses": [],
+      "faster": 8
+    },
+    "fallback": {
+      "agent": {
+        "n": 8,
+        "sessions": 8,
+        "first_correct": 8,
+        "passed": 8,
+        "turns": 38,
+        "calls": 30,
+        "tokens": 22641,
+        "uncached": 21770,
+        "cached": 0,
+        "output": 871,
+        "elapsed": 96.787248
+      },
+      "gate": {
+        "n": 8,
+        "sessions": 8,
+        "first_correct": 8,
+        "passed": 8,
+        "turns": 38,
+        "calls": 30,
+        "tokens": 23254,
+        "uncached": 22404,
+        "cached": 0,
+        "output": 850,
+        "elapsed": 96.759455
+      },
+      "savings": {
+        "turns": 0.0,
+        "tokens": -2.707,
+        "uncached": -2.912,
+        "elapsed": 0.029
+      },
+      "time_ci": [
+        -37.97,
+        20.079
+      ],
+      "extra_requests": [
+        "gpt-6.1-terra/hints-two/1",
+        "gpt-6-luna/setup-two/1"
+      ],
+      "losses": [],
+      "faster": 4
+    }
+  },
+  "models": {
+    "gpt-6-luna": {
+      "agent": {
+        "n": 8,
+        "sessions": 8,
+        "first_correct": 8,
+        "passed": 8,
+        "turns": 43,
+        "calls": 35,
+        "tokens": 30090,
+        "uncached": 29009,
+        "cached": 0,
+        "output": 1081,
+        "elapsed": 107.571289
+      },
+      "gate": {
+        "n": 8,
+        "sessions": 4,
+        "first_correct": 8,
+        "passed": 8,
+        "turns": 21,
+        "calls": 17,
+        "tokens": 14544,
+        "uncached": 14022,
+        "cached": 0,
+        "output": 522,
+        "elapsed": 50.413158
+      },
+      "savings": {
+        "turns": 51.163,
+        "tokens": 51.665,
+        "uncached": 51.663,
+        "elapsed": 53.135
+      },
+      "time_ci": [
+        46.943,
+        60.286
+      ],
+      "extra_requests": [
+        "gpt-6-luna/setup-two/1"
+      ],
+      "losses": [],
+      "faster": 6
+    },
+    "gpt-6.1-terra": {
+      "agent": {
+        "n": 8,
+        "sessions": 8,
+        "first_correct": 8,
+        "passed": 8,
+        "turns": 32,
+        "calls": 24,
+        "tokens": 14281,
+        "uncached": 13672,
+        "cached": 0,
+        "output": 609,
+        "elapsed": 93.296936
+      },
+      "gate": {
+        "n": 8,
+        "sessions": 4,
+        "first_correct": 8,
+        "passed": 8,
+        "turns": 17,
+        "calls": 13,
+        "tokens": 8710,
+        "uncached": 8382,
+        "cached": 0,
+        "output": 328,
+        "elapsed": 46.591493
+      },
+      "savings": {
+        "turns": 46.875,
+        "tokens": 39.01,
+        "uncached": 38.692,
+        "elapsed": 50.061
+      },
+      "time_ci": [
+        34.385,
+        59.267
+      ],
+      "extra_requests": [
+        "gpt-6.1-terra/hints-two/1"
+      ],
+      "losses": [],
+      "faster": 6
+    }
+  },
+  "fallback_comparison": {
+    "saved": {
+      "tokens": -2.707,
+      "uncached": -2.912,
+      "turns": 0.0,
+      "seconds": -5.226
+    },
+    "extra_requests": [
+      "gpt-6-luna/setup-two/1",
+      "gpt-6.1-terra/hints-two/1"
+    ],
+    "losses": [],
+    "time_ci": [
+      -37.97,
+      20.079
+    ],
+    "changed": 8,
+    "faster": 4,
+    "efficiency": {
+      "baseline": {
+        "task_count": 8,
+        "passed_tasks": 8,
+        "accuracy": 1.0,
+        "total_turns": 38,
+        "mean_turns": 4.75,
+        "prompt_tokens": 21770,
+        "completion_tokens": 871,
+        "total_tokens": 22641,
+        "priced_tasks": 0,
+        "total_cost_usd": null,
+        "cached_prompt_tokens": 0,
+        "uncached_prompt_tokens": 21770,
+        "prompt_cache_hit_rate": 0.0,
+        "initial_prompt_tokens": 2552,
+        "initial_cached_prompt_tokens": 0,
+        "total_elapsed_seconds": 96.787248,
+        "total_tool_calls": 30
+      },
+      "candidate": {
+        "task_count": 8,
+        "passed_tasks": 8,
+        "accuracy": 1.0,
+        "total_turns": 38,
+        "mean_turns": 4.75,
+        "prompt_tokens": 22404,
+        "completion_tokens": 850,
+        "total_tokens": 23254,
+        "priced_tasks": 0,
+        "total_cost_usd": null,
+        "cached_prompt_tokens": 0,
+        "uncached_prompt_tokens": 22404,
+        "prompt_cache_hit_rate": 0.0,
+        "initial_prompt_tokens": 2552,
+        "initial_cached_prompt_tokens": 0,
+        "total_elapsed_seconds": 96.759455,
+        "total_tool_calls": 30
+      },
+      "comparison": {
+        "accuracy_maintained": true,
+        "turns_increased": false,
+        "tokens_increased": true,
+        "uncached_prompt_token_delta": 634,
+        "prompt_delta_by_phase": {
+          "initial": {
+            "prompt_tokens": 0,
+            "cached_prompt_tokens": 0,
+            "uncached_prompt_tokens": 0
+          },
+          "followup": {
+            "prompt_tokens": 634,
+            "cached_prompt_tokens": 0,
+            "uncached_prompt_tokens": 634
+          }
+        },
+        "elapsed_seconds_increased": false,
+        "tool_calls_increased": false,
+        "uncached_increases": {
+          "prompt_growth": {
+            "task_count": 2,
+            "extra_tokens": 2508
+          }
+        },
+        "followups": {
+          "paired": {
+            "lost_read_positions": 0,
+            "gained_read_positions": 0,
+            "baseline_requests": 28,
+            "baseline_with_reads": 0,
+            "prompt_tokens": 712,
+            "cached_prompt_tokens": 0,
+            "uncached_prompt_tokens": 712,
+            "candidate_requests": 28,
+            "candidate_with_reads": 0
+          },
+          "extra": {
+            "baseline_requests": 2,
+            "baseline_with_reads": 0,
+            "prompt_tokens": -78,
+            "cached_prompt_tokens": 0,
+            "uncached_prompt_tokens": -78,
+            "candidate_requests": 2,
+            "candidate_with_reads": 0
+          }
+        }
+      },
+      "flags": [
+        {
+          "code": "token_regression",
+          "token_delta": 613
+        },
+        {
+          "code": "task_turn_regression",
+          "task_count": 2,
+          "max_turn_delta": 1
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "task_uncached_prompt_regression",
+          "task_count": 2,
+          "max_uncached_prompt_token_delta": 1552
+        },
+        {
+          "code": "task_latency_regression",
+          "task_count": 4,
+          "max_elapsed_seconds_delta": 5.858046
+        },
+        {
+          "code": "task_tool_call_regression",
+          "task_count": 2,
+          "max_tool_call_delta": 1
+        }
+      ],
+      "passed": false
+    }
+  },
+  "projected": {
+    "0": {
+      "turns": 0.0,
+      "tokens": -2.707,
+      "uncached": -2.912,
+      "elapsed": 0.029
+    },
+    "5": {
+      "turns": 4.875,
+      "tokens": 2.231,
+      "uncached": 2.04,
+      "elapsed": 5.371
+    },
+    "10": {
+      "turns": 9.763,
+      "tokens": 7.19,
+      "uncached": 7.012,
+      "elapsed": 10.674
+    },
+    "25": {
+      "turns": 24.503,
+      "tokens": 22.187,
+      "uncached": 22.047,
+      "elapsed": 26.346
+    },
+    "50": {
+      "turns": 49.333,
+      "tokens": 47.592,
+      "uncached": 47.508,
+      "elapsed": 51.707
+    },
+    "75": {
+      "turns": 74.497,
+      "tokens": 73.524,
+      "uncached": 73.487,
+      "elapsed": 76.164
+    },
+    "100": {
+      "turns": 100.0,
+      "tokens": 100.0,
+      "uncached": 100.0,
+      "elapsed": 99.764
+    }
+  },
+  "trials": [
+    {
+      "task": "shards-optional",
+      "model": "gpt-6.1-terra",
+      "policy": "agent",
+      "pos": 0,
+      "local": null,
+      "first_correct": true,
+      "passed": true,
+      "turns": 4,
+      "calls": 3,
+      "tokens": 1818,
+      "uncached": 1738,
+      "cached": 0,
+      "output": 80,
+      "elapsed": 18.3511,
+      "actions": [
+        "run_tests",
+        "rename",
+        "run_tests"
+      ]
+    },
+    {
+      "task": "shards-optional",
+      "model": "gpt-6.1-terra",
+      "policy": "gate",
+      "pos": 1,
+      "local": null,
+      "first_correct": true,
+      "passed": true,
+      "turns": 4,
+      "calls": 3,
+      "tokens": 1817,
+      "uncached": 1738,
+      "cached": 0,
+      "output": 79,
+      "elapsed": 11.946955,
+      "actions": [
+        "run_tests",
+        "rename",
+        "run_tests"
+      ]
+    },
+    {
+      "task": "shards-optional",
+      "model": "gpt-6-luna",
+      "policy": "gate",
+      "pos": 0,
+      "local": null,
+      "first_correct": true,
+      "passed": true,
+      "turns": 5,
+      "calls": 4,
+      "tokens": 3678,
+      "uncached": 3539,
+      "cached": 0,
+      "output": 139,
+      "elapsed": 13.803053,
+      "actions": [
+        "run_tests",
+        "context",
+        "rename",
+        "run_tests"
+      ]
+    },
+    {
+      "task": "shards-optional",
+      "model": "gpt-6-luna",
+      "policy": "agent",
+      "pos": 1,
+      "local": null,
+      "first_correct": true,
+      "passed": true,
+      "turns": 6,
+      "calls": 5,
+      "tokens": 4719,
+      "uncached": 4537,
+      "cached": 0,
+      "output": 182,
+      "elapsed": 15.93421,
+      "actions": [
+        "run_tests",
+        "context",
+        "rename",
+        "rename",
+        "run_tests"
+      ]
+    },
+    {
+      "task": "completion-two",
+      "model": "gpt-6-luna",
+      "policy": "gate",
+      "pos": 0,
+      "local": null,
+      "first_correct": true,
+      "passed": true,
+      "turns": 5,
+      "calls": 4,
+      "tokens": 3172,
+      "uncached": 3046,
+      "cached": 0,
+      "output": 126,
+      "elapsed": 14.701268,
+      "actions": [
+        "run_tests",
+        "context",
+        "rename",
+        "run_tests"
+      ]
+    },
+    {
+      "task": "completion-two",
+      "model": "gpt-6-luna",
+      "policy": "agent",
+      "pos": 1,
+      "local": null,
+      "first_correct": true,
+      "passed": true,
+      "turns": 6,
+      "calls": 5,
+      "tokens": 4099,
+      "uncached": 3922,
+      "cached": 0,
+      "output": 177,
+      "elapsed": 15.592638,
+      "actions": [
+        "run_tests",
+        "context",
+        "rename",
+        "rename",
+        "run_tests"
+      ]
+    },
+    {
+      "task": "completion-two",
+      "model": "gpt-6.1-terra",
+      "policy": "agent",
+      "pos": 0,
+      "local": null,
+      "first_correct": true,
+      "passed": true,
+      "turns": 4,
+      "calls": 3,
+      "tokens": 1709,
+      "uncached": 1637,
+      "cached": 0,
+      "output": 72,
+      "elapsed": 13.706606,
+      "actions": [
+        "run_tests",
+        "rename",
+        "run_tests"
+      ]
+    },
+    {
+      "task": "completion-two",
+      "model": "gpt-6.1-terra",
+      "policy": "gate",
+      "pos": 1,
+      "local": null,
+      "first_correct": true,
+      "passed": true,
+      "turns": 4,
+      "calls": 3,
+      "tokens": 1709,
+      "uncached": 1637,
+      "cached": 0,
+      "output": 72,
+      "elapsed": 10.498409,
+      "actions": [
+        "run_tests",
+        "rename",
+        "run_tests"
+      ]
+    },
+    {
+      "task": "hints-two",
+      "model": "gpt-6.1-terra",
+      "policy": "gate",
+      "pos": 0,
+      "local": null,
+      "first_correct": true,
+      "passed": true,
+      "turns": 5,
+      "calls": 4,
+      "tokens": 3363,
+      "uncached": 3264,
+      "cached": 0,
+      "output": 99,
+      "elapsed": 7.858233,
+      "actions": [
+        "run_tests",
+        "context",
+        "rename",
+        "run_tests"
+      ]
+    },
+    {
+      "task": "hints-two",
+      "model": "gpt-6.1-terra",
+      "policy": "agent",
+      "pos": 1,
+      "local": null,
+      "first_correct": true,
+      "passed": true,
+      "turns": 4,
+      "calls": 3,
+      "tokens": 1787,
+      "uncached": 1712,
+      "cached": 0,
+      "output": 75,
+      "elapsed": 6.518738,
+      "actions": [
+        "run_tests",
+        "rename",
+        "run_tests"
+      ]
+    },
+    {
+      "task": "hints-two",
+      "model": "gpt-6-luna",
+      "policy": "agent",
+      "pos": 0,
+      "local": null,
+      "first_correct": true,
+      "passed": true,
+      "turns": 5,
+      "calls": 4,
+      "tokens": 3339,
+      "uncached": 3236,
+      "cached": 0,
+      "output": 103,
+      "elapsed": 8.619073,
+      "actions": [
+        "run_tests",
+        "context",
+        "rename",
+        "run_tests"
+      ]
+    },
+    {
+      "task": "hints-two",
+      "model": "gpt-6-luna",
+      "policy": "gate",
+      "pos": 1,
+      "local": null,
+      "first_correct": true,
+      "passed": true,
+      "turns": 5,
+      "calls": 4,
+      "tokens": 3343,
+      "uncached": 3236,
+      "cached": 0,
+      "output": 107,
+      "elapsed": 9.193207,
+      "actions": [
+        "run_tests",
+        "context",
+        "rename",
+        "run_tests"
+      ]
+    },
+    {
+      "task": "hints-one",
+      "model": "gpt-6-luna",
+      "policy": "agent",
+      "pos": 0,
+      "local": null,
+      "first_correct": true,
+      "passed": true,
+      "turns": 5,
+      "calls": 4,
+      "tokens": 3341,
+      "uncached": 3236,
+      "cached": 0,
+      "output": 105,
+      "elapsed": 8.467125,
+      "actions": [
+        "run_tests",
+        "context",
+        "rename",
+        "run_tests"
+      ]
+    },
+    {
+      "task": "hints-one",
+      "model": "gpt-6-luna",
+      "policy": "gate",
+      "pos": 1,
+      "local": {
+        "old": "slot3",
+        "new": "localns",
+        "result": "352ed2290bed0e09ec01ddfb9a3aadc0f875f6d779ec527af4bb1c78ee52cb02"
+      },
+      "first_correct": true,
+      "passed": true,
+      "turns": 0,
+      "calls": 0,
+      "tokens": 0,
+      "uncached": 0,
+      "cached": 0,
+      "output": 0,
+      "elapsed": 0.052071,
+      "actions": []
+    },
+    {
+      "task": "hints-one",
+      "model": "gpt-6.1-terra",
+      "policy": "gate",
+      "pos": 0,
+      "local": {
+        "old": "slot3",
+        "new": "localns",
+        "result": "352ed2290bed0e09ec01ddfb9a3aadc0f875f6d779ec527af4bb1c78ee52cb02"
+      },
+      "first_correct": true,
+      "passed": true,
+      "turns": 0,
+      "calls": 0,
+      "tokens": 0,
+      "uncached": 0,
+      "cached": 0,
+      "output": 0,
+      "elapsed": 0.048292,
+      "actions": []
+    },
+    {
+      "task": "hints-one",
+      "model": "gpt-6.1-terra",
+      "policy": "agent",
+      "pos": 1,
+      "local": null,
+      "first_correct": true,
+      "passed": true,
+      "turns": 4,
+      "calls": 3,
+      "tokens": 1787,
+      "uncached": 1712,
+      "cached": 0,
+      "output": 75,
+      "elapsed": 10.10681,
+      "actions": [
+        "run_tests",
+        "rename",
+        "run_tests"
+      ]
+    },
+    {
+      "task": "setup-two",
+      "model": "gpt-6.1-terra",
+      "policy": "gate",
+      "pos": 0,
+      "local": null,
+      "first_correct": true,
+      "passed": true,
+      "turns": 4,
+      "calls": 3,
+      "tokens": 1821,
+      "uncached": 1743,
+      "cached": 0,
+      "output": 78,
+      "elapsed": 16.161775,
+      "actions": [
+        "run_tests",
+        "rename",
+        "run_tests"
+      ]
+    },
+    {
+      "task": "setup-two",
+      "model": "gpt-6.1-terra",
+      "policy": "agent",
+      "pos": 1,
+      "local": null,
+      "first_correct": true,
+      "passed": true,
+      "turns": 4,
+      "calls": 3,
+      "tokens": 1820,
+      "uncached": 1743,
+      "cached": 0,
+      "output": 77,
+      "elapsed": 10.303729,
+      "actions": [
+        "run_tests",
+        "rename",
+        "run_tests"
+      ]
+    },
+    {
+      "task": "setup-two",
+      "model": "gpt-6-luna",
+      "policy": "agent",
+      "pos": 0,
+      "local": null,
+      "first_correct": true,
+      "passed": true,
+      "turns": 5,
+      "calls": 4,
+      "tokens": 3350,
+      "uncached": 3245,
+      "cached": 0,
+      "output": 105,
+      "elapsed": 7.761154,
+      "actions": [
+        "run_tests",
+        "context",
+        "rename",
+        "run_tests"
+      ]
+    },
+    {
+      "task": "setup-two",
+      "model": "gpt-6-luna",
+      "policy": "gate",
+      "pos": 1,
+      "local": null,
+      "first_correct": true,
+      "passed": true,
+      "turns": 6,
+      "calls": 5,
+      "tokens": 4351,
+      "uncached": 4201,
+      "cached": 0,
+      "output": 150,
+      "elapsed": 12.596555,
+      "actions": [
+        "run_tests",
+        "context",
+        "rename",
+        "rename",
+        "run_tests"
+      ]
+    },
+    {
+      "task": "completion-one",
+      "model": "gpt-6-luna",
+      "policy": "gate",
+      "pos": 0,
+      "local": {
+        "old": "slot2",
+        "new": "complete_var",
+        "result": "775022a6daec13051e48f41a200e688afe13dd7cb7303ab9a375488cadfd41e8"
+      },
+      "first_correct": true,
+      "passed": true,
+      "turns": 0,
+      "calls": 0,
+      "tokens": 0,
+      "uncached": 0,
+      "cached": 0,
+      "output": 0,
+      "elapsed": 0.005473,
+      "actions": []
+    },
+    {
+      "task": "completion-one",
+      "model": "gpt-6-luna",
+      "policy": "agent",
+      "pos": 1,
+      "local": null,
+      "first_correct": true,
+      "passed": true,
+      "turns": 5,
+      "calls": 4,
+      "tokens": 3121,
+      "uncached": 3005,
+      "cached": 0,
+      "output": 116,
+      "elapsed": 13.143354,
+      "actions": [
+        "run_tests",
+        "context",
+        "rename",
+        "run_tests"
+      ]
+    },
+    {
+      "task": "completion-one",
+      "model": "gpt-6.1-terra",
+      "policy": "agent",
+      "pos": 0,
+      "local": null,
+      "first_correct": true,
+      "passed": true,
+      "turns": 4,
+      "calls": 3,
+      "tokens": 1709,
+      "uncached": 1637,
+      "cached": 0,
+      "output": 72,
+      "elapsed": 11.915229,
+      "actions": [
+        "run_tests",
+        "rename",
+        "run_tests"
+      ]
+    },
+    {
+      "task": "completion-one",
+      "model": "gpt-6.1-terra",
+      "policy": "gate",
+      "pos": 1,
+      "local": {
+        "old": "slot2",
+        "new": "complete_var",
+        "result": "775022a6daec13051e48f41a200e688afe13dd7cb7303ab9a375488cadfd41e8"
+      },
+      "first_correct": true,
+      "passed": true,
+      "turns": 0,
+      "calls": 0,
+      "tokens": 0,
+      "uncached": 0,
+      "cached": 0,
+      "output": 0,
+      "elapsed": 0.013948,
+      "actions": []
+    },
+    {
+      "task": "shards-required",
+      "model": "gpt-6.1-terra",
+      "policy": "agent",
+      "pos": 0,
+      "local": null,
+      "first_correct": true,
+      "passed": true,
+      "turns": 4,
+      "calls": 3,
+      "tokens": 1824,
+      "uncached": 1744,
+      "cached": 0,
+      "output": 80,
+      "elapsed": 11.177733,
+      "actions": [
+        "run_tests",
+        "rename",
+        "run_tests"
+      ]
+    },
+    {
+      "task": "shards-required",
+      "model": "gpt-6.1-terra",
+      "policy": "gate",
+      "pos": 1,
+      "local": {
+        "old": "slot2",
+        "new": "filename_pattern",
+        "result": "cc73af10c83e2470b9e459b8ae80d3dcb5020cee7307daad5d97df1b4eb94403"
+      },
+      "first_correct": true,
+      "passed": true,
+      "turns": 0,
+      "calls": 0,
+      "tokens": 0,
+      "uncached": 0,
+      "cached": 0,
+      "output": 0,
+      "elapsed": 0.00507,
+      "actions": []
+    },
+    {
+      "task": "shards-required",
+      "model": "gpt-6-luna",
+      "policy": "gate",
+      "pos": 0,
+      "local": {
+        "old": "slot2",
+        "new": "filename_pattern",
+        "result": "cc73af10c83e2470b9e459b8ae80d3dcb5020cee7307daad5d97df1b4eb94403"
+      },
+      "first_correct": true,
+      "passed": true,
+      "turns": 0,
+      "calls": 0,
+      "tokens": 0,
+      "uncached": 0,
+      "cached": 0,
+      "output": 0,
+      "elapsed": 0.00458,
+      "actions": []
+    },
+    {
+      "task": "shards-required",
+      "model": "gpt-6-luna",
+      "policy": "agent",
+      "pos": 1,
+      "local": null,
+      "first_correct": true,
+      "passed": true,
+      "turns": 6,
+      "calls": 5,
+      "tokens": 4723,
+      "uncached": 4549,
+      "cached": 0,
+      "output": 174,
+      "elapsed": 21.274147,
+      "actions": [
+        "run_tests",
+        "context",
+        "rename",
+        "rename",
+        "run_tests"
+      ]
+    },
+    {
+      "task": "setup-one",
+      "model": "gpt-6-luna",
+      "policy": "agent",
+      "pos": 0,
+      "local": null,
+      "first_correct": true,
+      "passed": true,
+      "turns": 5,
+      "calls": 4,
+      "tokens": 3398,
+      "uncached": 3279,
+      "cached": 0,
+      "output": 119,
+      "elapsed": 16.779588,
+      "actions": [
+        "run_tests",
+        "context",
+        "rename",
+        "run_tests"
+      ]
+    },
+    {
+      "task": "setup-one",
+      "model": "gpt-6-luna",
+      "policy": "gate",
+      "pos": 1,
+      "local": {
+        "old": "slot1",
+        "new": "inifile",
+        "result": "0a1e588b3691ac27ccca412e65d1c5d11688cafb56be84972f8bfa1350aef856"
+      },
+      "first_correct": true,
+      "passed": true,
+      "turns": 0,
+      "calls": 0,
+      "tokens": 0,
+      "uncached": 0,
+      "cached": 0,
+      "output": 0,
+      "elapsed": 0.056951,
+      "actions": []
+    },
+    {
+      "task": "setup-one",
+      "model": "gpt-6.1-terra",
+      "policy": "gate",
+      "pos": 0,
+      "local": {
+        "old": "slot1",
+        "new": "inifile",
+        "result": "0a1e588b3691ac27ccca412e65d1c5d11688cafb56be84972f8bfa1350aef856"
+      },
+      "first_correct": true,
+      "passed": true,
+      "turns": 0,
+      "calls": 0,
+      "tokens": 0,
+      "uncached": 0,
+      "cached": 0,
+      "output": 0,
+      "elapsed": 0.058811,
+      "actions": []
+    },
+    {
+      "task": "setup-one",
+      "model": "gpt-6.1-terra",
+      "policy": "agent",
+      "pos": 1,
+      "local": null,
+      "first_correct": true,
+      "passed": true,
+      "turns": 4,
+      "calls": 3,
+      "tokens": 1827,
+      "uncached": 1749,
+      "cached": 0,
+      "output": 78,
+      "elapsed": 11.216991,
+      "actions": [
+        "run_tests",
+        "rename",
+        "run_tests"
+      ]
+    }
+  ]
+}

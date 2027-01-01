@@ -13,7 +13,15 @@ Glyphwire helps coding agents use fewer tokens on **checked, read-only tasks**. 
 
 **[Explore the new study](https://dmoliveira.github.io/glyphwire/accuracy/)** · [Install for your agent](https://dmoliveira.github.io/glyphwire/install/) · [12 slides](docs/accuracy/glyphwire-accuracy.pdf) · [Share chart](docs/accuracy/job-ids.png) · [LinkedIn draft](docs/accuracy/linkedin.txt) · [Reproduce](docs/accuracy/reproduce.md) · [Release notes](CHANGELOG.md)
 
-## 🧪 Research branch · Choosing context by model
+## 🧪 Research branch · Local keyword repair
+
+[**16 matched pairs**](results/unique-binding/) · [Eight-study PDF](results/unique-binding/glyphwire-studies.pdf) · [Share card](results/unique-binding/card.png) · [LinkedIn draft](results/unique-binding/linkedin.txt)
+
+**Local binding saved 47.6% of model tokens and 51.7% of elapsed time on a workload deliberately split 50/50 between unique and ambiguous repairs.** Both methods passed all 16 first attempts. The tool handled eight attempts without a model. These were four distinct mutations repeated across two model pairings.
+
+Try `python3 -m bench.unique_binding.demo` in this research checkout. It runs locally without model access. Scope is narrow and two fallback cases required extra requests. The release remains unchanged.
+
+### Earlier study · Choosing context by model
 
 [**32 sessions across four packages**](results/dispatch/) · [Seven-study PDF](results/dispatch/glyphwire-studies.pdf) · [Share card](results/dispatch/card.png) · [LinkedIn draft](results/dispatch/linkedin.txt)
 

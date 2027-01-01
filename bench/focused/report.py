@@ -62,6 +62,7 @@ def check_packet(ws, packet, base):
 def replay(row, project=Project):
     ws = project(row["task"], row["arm"])
     plain = Plain(row["task"], "paths", tasks={row["task"]: ws.lines}, files=ws.original)
+    plain.files = ws.files.copy()  # The caller may seed only a subset of keyword labels.
     schema = {t["name"]: set(t["inputSchema"]["required"]) for t in TOOLS}
     first = {}
     lookups = bad = hints = contexts = 0

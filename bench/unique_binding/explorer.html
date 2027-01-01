@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Glyphwire · When can Python skip the model?</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f7f6ee;color:#112f30;font:17px/1.5 system-ui;--ink:#0c3434;--mint:#bfff87;--green:#007b63;--blue:#506a78}
+main{max-width:1040px;margin:auto;padding:28px 28px 60px}
+header,nav,.pair,.legend,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.row{justify-content:space-between}
+header{padding-bottom:14px;border-bottom:1px solid #b8c8c1;font-weight:750}
+b.logo{background:var(--mint);padding:6px;border-radius:9px;margin-right:5px}
+small,summary,select{font:600 14px/1.5 ui-monospace,monospace}
+h1{font-size:clamp(34px,6vw,61px);line-height:1.05;letter-spacing:-.055em;margin:38px 0 14px}
+h1 em{color:var(--green);font-style:normal}
+p{max-width:760px;margin:12px 0 20px}
+nav{margin:30px 0 16px}
+select{color:inherit;padding:10px 9px;border:1px solid #adbdb6;background:#fff;border-radius:9px;cursor:pointer;max-width:100%}
+#summary{display:grid;grid-template-columns:repeat(3,1fr);background:var(--ink);padding:22px;border-radius:15px;color:white;gap:18px}
+#summary strong{display:block;font-size:clamp(21px,4vw,38px);font-weight:650;letter-spacing:-.045em}
+#summary div:last-child{color:var(--mint)}
+.legend{font-size:14px;font-weight:600;margin:20px 0}
+.legend i{display:inline-block;width:20px;height:10px;border-radius:4px;background:var(--blue);margin-right:6px}
+.legend span+span i{background:var(--green)}
+details{border-top:1px solid #c7d1cc;padding:14px 0}
+summary{cursor:pointer}
+.row{display:grid;grid-template-columns:120px 1fr 84px;gap:8px;padding:2px 0;font:14px ui-monospace,monospace}
+.track{height:14px;background:#e5e9df;border-radius:3px}
+.track i{background:var(--blue);height:100%;display:block;border-radius:3px}
+.row.gate .track i{background:var(--green)}
+.row span:last-child{text-align:right}
+.pair{align-items:stretch}
+article{flex:1 1 300px;background:white;border-radius:10px;font-size:14px;padding:16px}
+article p{margin:6px 0}
+code{overflow-wrap:anywhere;font-size:13px}
+footer{margin-top:30px;border-top:1px solid;padding-top:20px;font-size:14px}
+@media(max-width:600px){main{padding:18px 15px}#summary{padding:12px;gap:8px;font-size:12px}header small{font-size:11px}.row{grid-template-columns:77px 1fr 63px;font-size:12px}.legend{font-size:13px}select{font-size:13px}}
+#mix{margin:24px 0;padding:20px;background:#e3eddb;border-radius:12px}
+input{accent-color:var(--green);width:100%;margin:16px 0}
+#mix p{margin:4px 0}output{color:#005849;font-weight:700}
+</style>
+<main>
+<header><span><b class="logo">gw</b> Glyphwire</span><small>FIELD NOTES / 08</small></header>
+<h1>Can Python solve it<br><em>before the model starts?</em></h1>
+<p>We removed keyword labels from real Python calls. When only one replacement was legal, a local tool restored the call. Ambiguous cases went to Luna or Terra. Half the test tasks were deliberately solvable locally.</p>
+<nav>
+<select aria-label="Group" id="group"><option value="all">All repairs</option><option value="local">Local decisions</option><option value="fallback">Model fallback</option></select>
+<select aria-label="Model" id="model"><option value="">Both models</option><option value="gpt-6-luna">GPT-6 Luna</option><option value="gpt-6.1-terra">GPT-6.1 Terra</option></select>
+<select aria-label="Metric" id="metric"><option value="tokens">Total tokens</option><option value="uncached">Uncached input</option><option value="turns">Model requests</option><option value="elapsed">Elapsed seconds</option><option value="output">Output tokens</option></select>
+</nav>
+<section id="summary" aria-live="polite"></section>
+<p id="quality"></p>
+<section id="mix">
+<small>WHAT IF THE WORKLOAD CHANGES?</small>
+<p><label for="share">Share resolvable locally · <output id="pct"></output></label></p>
+<input type="range" id="share" min="0" max="100" value="10">
+<p id="estimate"></p>
+<small>Projection using both group averages for the selected model and metric. The measured totals above stay fixed. Real eligibility is unknown.</small>
+</section>
+<div class="legend"><span><i></i>Agent only</span><span><i></i>Tool first</span></div>
+<small>Open a pair to inspect tool calls and local decisions.</small>
+<section id="chart"></section>
+<footer>16 matched pairs · 24 live sessions and eight local checks on four distinct solvable mutations. Total tokens include cache reads and output. Time includes orchestration after fixture preparation. One observation per condition, task and model.</footer>
+</main>
+<script>__D3__</script>
+<script>
+const trials=__DATA__,d=gwD3,el=id=>document.getElementById(id);
+const fmt=v=>d.format(el('metric').value==='elapsed'?',.3f':',d')(v);
+function draw(){
+ const m=el('model').value,g=el('group').value,k=el('metric').value;
+ const full=trials.filter(r=>r.policy==='agent'&&(!m||r.model===m)).map(a=>[a,trials.find(b=>b.policy==='gate'&&a.model===b.model&&a.task===b.task)]);
+ const local=full.filter(p=>p[1].local),fallback=full.filter(p=>!p[1].local);
+ const pairs=g==='all'?full:g==='local'?local:fallback;
+ const sums=(set,field)=>[0,1].map(i=>set.reduce((s,p)=>s+Number(p[i][field]),0));
+ const [a,b]=sums(pairs,k),labels=['Agent only','Tool first'];
+ const summary=d.select('#summary').text('');
+ [fmt(a),fmt(b),d.format('.1%')(Math.abs(1-b/a))].forEach((v,i)=>summary.append('div').text(labels[i]||(b>a?'Increase':'Reduction')).append('strong').text(v));
+ el('quality').textContent='First pass '+sums(pairs,'first_correct').join(' → ')+' out of '+pairs.length+'. Final success '+sums(pairs,'passed').join(' → ')+' out of '+pairs.length+'.';
+ const f=el('share').value/100;
+ el('pct').value=d.format('.0%')(f);
+ const projection=[0,1].map(i=>sums(local,k)[i]*f/local.length+sums(fallback,k)[i]*(1-f)/fallback.length);
+ const delta=1-projection[1]/projection[0];
+ el('estimate').textContent=el('metric').selectedOptions[0].textContent+' per task · '+projection.map(v=>d.format(',.2f')(v)).join(' → ')+' ('+d.format('.1%')(Math.abs(delta))+(delta<0?' increase':' reduction')+').';
+ const scale=d.scaleLinear().domain([0,d.max(pairs.flat(),r=>r[k])]).range([0,100]);
+ const chart=d.select('#chart').text('');
+ for(const pair of pairs){
+   const [base,test]=pair;
+   const box=chart.append('details');
+   const title=box.append('summary').text(base.task+' · '+(base.model.endsWith('terra')?'Terra':'Luna')+' · '+(test.local?'local':'fallback'));
+   const body=box.append('div').attr('class','pair');
+   pair.forEach((r,i)=>{
+     const row=title.append('span').attr('class','row '+r.policy);
+     row.append('span').text(labels[i]);
+     row.append('span').attr('class','track').append('i').style('width',scale(r[k])+'%');
+     row.append('span').text(fmt(r[k]));
+     const panel=body.append('article');
+     panel.append('strong').text(labels[i]+' · ran '+(r.pos?'second':'first'));
+     panel.append('p').text((r.passed?'Passed':'Failed')+' · '+r.turns+' requests');
+     panel.append('code').text(r.local?r.local.old+' → '+r.local.new:r.actions.join(' → '));
+   });
+ }
+}
+document.querySelectorAll('select').forEach(s=>s.onchange=draw);
+el('share').oninput=draw;
+draw();
+</script>
+</html>

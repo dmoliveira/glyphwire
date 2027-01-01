@@ -5,10 +5,10 @@ const path = require("node:path");
 const { pathToFileURL } = require("node:url");
 
 async function exportCards() {
-  const studies = ["agents", "paths", "columns", "contracts"];
-  if (["imports", "focused", "dispatch"].includes(process.argv[2])) studies.push("imports");
-  if (["focused", "dispatch"].includes(process.argv[2])) studies.push("focused");
-  if (process.argv[2] === "dispatch") studies.push("dispatch");
+  const sequence = ["agents", "paths", "columns", "contracts", "imports", "focused", "dispatch", "unique-binding"];
+  const end = sequence.indexOf(process.argv[2] || "contracts");
+  if (end < 3) throw Error("Unknown study");
+  const studies = sequence.slice(0, end + 1);
   const folder = "results/" + studies.at(-1);
   const cards = studies.map(
     name => fs.readFileSync("results/" + name + "/card.html", "utf8")

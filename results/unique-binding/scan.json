@@ -1,0 +1,168 @@
+{
+  "counts": {
+    "modules": 55,
+    "keyword_calls": 613,
+    "named_slots": 1446,
+    "direct_import_calls": 44,
+    "eligible_calls": 7,
+    "mutations": 21,
+    "previous": 18,
+    "restored": 20
+  },
+  "sites": [
+    {
+      "path": "huggingface_hub/_tensorflow.py",
+      "line": 62,
+      "symbol": "split_state_dict_into_shards_factory",
+      "results": [
+        {
+          "label": "max_shard_size",
+          "previous": false,
+          "restored": false
+        },
+        {
+          "label": "filename_pattern",
+          "previous": false,
+          "restored": true
+        },
+        {
+          "label": "get_storage_size",
+          "previous": false,
+          "restored": true
+        }
+      ]
+    },
+    {
+      "path": "huggingface_hub/_torch.py",
+      "line": 369,
+      "symbol": "split_state_dict_into_shards_factory",
+      "results": [
+        {
+          "label": "max_shard_size",
+          "previous": true,
+          "restored": true
+        },
+        {
+          "label": "filename_pattern",
+          "previous": true,
+          "restored": true
+        },
+        {
+          "label": "get_storage_size",
+          "previous": true,
+          "restored": true
+        },
+        {
+          "label": "get_storage_id",
+          "previous": true,
+          "restored": true
+        }
+      ]
+    },
+    {
+      "path": "pydantic/_dataclasses.py",
+      "line": 80,
+      "symbol": "collect_dataclass_fields",
+      "results": [
+        {
+          "label": "ns_resolver",
+          "previous": true,
+          "restored": true
+        },
+        {
+          "label": "typevars_map",
+          "previous": true,
+          "restored": true
+        },
+        {
+          "label": "config_wrapper",
+          "previous": true,
+          "restored": true
+        }
+      ]
+    },
+    {
+      "path": "pydantic/_decorators.py",
+      "line": 795,
+      "symbol": "get_function_type_hints",
+      "results": [
+        {
+          "label": "include_keys",
+          "previous": true,
+          "restored": true
+        },
+        {
+          "label": "globalns",
+          "previous": true,
+          "restored": true
+        },
+        {
+          "label": "localns",
+          "previous": true,
+          "restored": true
+        }
+      ]
+    },
+    {
+      "path": "pydantic/_model_construction.py",
+      "line": 544,
+      "symbol": "collect_model_fields",
+      "results": [
+        {
+          "label": "typevars_map",
+          "previous": true,
+          "restored": true
+        }
+      ]
+    },
+    {
+      "path": "pytest/__init__.py",
+      "line": 1239,
+      "symbol": "determine_setup",
+      "results": [
+        {
+          "label": "inifile",
+          "previous": true,
+          "restored": true
+        },
+        {
+          "label": "args",
+          "previous": true,
+          "restored": true
+        },
+        {
+          "label": "rootdir_cmd_arg",
+          "previous": true,
+          "restored": true
+        },
+        {
+          "label": "invocation_dir",
+          "previous": true,
+          "restored": true
+        }
+      ]
+    },
+    {
+      "path": "typer/completion.py",
+      "line": 59,
+      "symbol": "get_completion_script",
+      "results": [
+        {
+          "label": "prog_name",
+          "previous": true,
+          "restored": true
+        },
+        {
+          "label": "complete_var",
+          "previous": true,
+          "restored": true
+        },
+        {
+          "label": "shell",
+          "previous": true,
+          "restored": true
+        }
+      ]
+    }
+  ]
+}
