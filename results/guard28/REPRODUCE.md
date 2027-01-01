@@ -37,3 +37,13 @@ node bench/guard28/check.cjs
 node bench/contracts/export.cjs guard28
 python3 -B -S -m bench.guard28.publish --pack
 ~~~
+
+## Optional package census
+
+Prepare the pinned source directories described in [the Study 20 instructions](../fallback/REPRODUCE.md). Use Python 3.12. The census verifies the package manifests, parses Python files without importing them and counts syntactic call sites.
+
+~~~sh
+python3 -B -S -m bench.guard28.coverage --check
+~~~
+
+The unit of deduplication is repository, path and file digest. Changed file versions can repeat unchanged functions. Count direct two-argument calls spelled isinstance within function bodies, skipping nested classes, lambdas and definitions. Nested functions are counted separately. Comprehensions remain part of their containing function for this conservative count. Each unique subject contributes one site. Typed uniqueness additionally uses the original type expression’s AST. This measures syntactic addressability, with no inference about aliases, runtime binding, author intent or patch correctness.

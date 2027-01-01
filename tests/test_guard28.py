@@ -77,3 +77,19 @@ class Guard(unittest.TestCase):
         other = next(n for n in TASKS[k]["names"] if n not in TASKS[k]["targets"])
         row = dict(task=k, arm="name", reply=expand(dump([other])))
         self.assertEqual(score(row)["status"], "wrong")
+
+    def test_scope_counts(self):
+        from bench.guard28.coverage import census
+
+        counts = census("""def outer(x):
+    if isinstance(x,int):
+        return isinstance(x,float)
+    def inner(x):
+        return isinstance(x,int)
+    return isinstance(x.attr,int)
+""")
+        self.assertEqual(counts["calls"], 4)
+        self.assertEqual(counts["simple"], 3)
+        self.assertEqual(counts["unique"], 1)
+        self.assertEqual(counts["typed_unique"], 3)
+        self.assertEqual(counts["int_unique"], 2)

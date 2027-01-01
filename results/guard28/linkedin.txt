@@ -14,7 +14,7 @@ Then we inserted a check above the targets and replayed the same replies.
 
 That was a deliberate stress test. We also tried giving the resolver a different valid variable. It accepted all 24 wrong requests. We still need a separate check that the agent chose the right target.
 
-The scope is narrow, and we saw no speedup. Next up is testing variables that repeat across scopes.
+We saw no speedup. And real source is messier. In a separate static count of 659 type checks, a variable alone uniquely identified 314 sites in their functions. Pairing it with the original type expression identified 591. That’s a lead for the next experiment. Repair accuracy remains untested there.
 
 Interactive charts, raw traces and reproduction steps
 https://github.com/dmoliveira/glyphwire/tree/research/guard-addresses/results/guard28

@@ -58,7 +58,7 @@ def artifacts():
 
 
 def pack(check):
-    names = "PROTOCOL.md OPERATION.md REPRODUCE.md audit.json controls.json model-0.jsonl model-1.jsonl operation/model-0.jsonl operation/model-1.jsonl summary.json operation/summary.json card.html card.png card.pdf glyphwire-studies.pdf linkedin.txt index.html".split()
+    names = "PROTOCOL.md OPERATION.md REPRODUCE.md audit.json coverage.json controls.json model-0.jsonl model-1.jsonl operation/model-0.jsonl operation/model-1.jsonl summary.json operation/summary.json card.html card.png card.pdf glyphwire-studies.pdf linkedin.txt index.html".split()
     contents = {n: (OUT / n).read_bytes() for n in names}
     contents["LICENSE"] = Path("LICENSE").read_bytes()
     path = OUT / "glyphwire-28.zip"
