@@ -1,0 +1,53 @@
+{
+  "all": {
+    "passed": 48,
+    "local": 8,
+    "reserved": 1
+  },
+  "covered": {
+    "local": 1,
+    "reserved": 1,
+    "passed": 1
+  },
+  "details": [
+    {
+      "index": 14,
+      "task": "rounding",
+      "status": "local",
+      "hits": [
+        {
+          "line": 1469,
+          "old": "precision",
+          "new": "item"
+        }
+      ],
+      "alert": true
+    },
+    {
+      "index": 17,
+      "task": "rounding",
+      "status": "reserved",
+      "hits": [
+        {
+          "line": 1468,
+          "old": "item",
+          "new": "item"
+        }
+      ],
+      "alert": false
+    },
+    {
+      "index": 43,
+      "task": "rounding",
+      "status": "passed",
+      "hits": [
+        {
+          "line": 1468,
+          "old": "item",
+          "new": "item"
+        }
+      ],
+      "alert": false
+    }
+  ]
+}

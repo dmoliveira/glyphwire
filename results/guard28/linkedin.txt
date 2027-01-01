@@ -1,0 +1,20 @@
+What if a coding agent could stop counting lines?
+
+We tested a small edit grammar on 12 synthetic Python functions with GPT-6 Luna and GPT-6.1 Terra. Each task asked for one or three named type checks to accept floats.
+
+Using variable names instead of line numbers saved 15.2% of total tokens. Every matched job used fewer tokens. All 24 edits passed.
+
+The surprising part was where the savings came from. The replies used 46 MORE tokens. Removing line numbers from the input and changing the instructions saved 1,280.
+
+Then we inserted a check above the targets and replayed the same replies.
+
+• Plain line numbers silently changed the wrong checks in 24/24 jobs.
+• Checking the line and variable blocked all 24.
+• Unique variable names still selected the correct targets in 24/24.
+
+That was a deliberate stress test. We also tried giving the resolver a different valid variable. It accepted all 24 wrong requests. We still need a separate check that the agent chose the right target.
+
+The scope is narrow, and we saw no speedup. Next up is testing variables that repeat across scopes.
+
+Interactive charts, raw traces and reproduction steps
+https://github.com/dmoliveira/glyphwire/tree/research/guard-addresses/results/guard28

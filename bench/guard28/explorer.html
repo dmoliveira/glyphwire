@@ -1,0 +1,55 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Glyphwire 28 · Addressing an edit</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f6ef;color:#123632;font:17px/1.5 system-ui,sans-serif}
+header{background:#0b3333;color:white}header div,main{margin:auto;max-width:1020px;padding:36px 5%}
+header b{color:#c2ff86;letter-spacing:2px;font-size:14px}h1{font-size:clamp(36px,6vw,64px);line-height:1.05;letter-spacing:-.05em;margin:26px 0 12px}
+p{max-width:750px}nav,.grid{display:flex;gap:16px;flex-wrap:wrap}label,article{flex:1 1 210px;min-width:0}
+select{font:inherit;color:inherit;display:block;width:100%;padding:10px;border:1px solid #b4c8bd;background:white;border-radius:8px}
+section{background:white;border:1px solid #dce7dc;margin:24px 0;padding:20px;border-radius:16px}
+h2{font-size:25px;margin:0 0 12px;letter-spacing:-.035em}h3{margin:8px 0}#bars div{margin:18px 0}
+i{display:block;height:20px;border-radius:4px;background:#456479;margin:5px 0}small{display:block;color:#365b51}
+pre{font:13px/1.5 monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:#f4f7ef;padding:12px;border-radius:7px}
+a{color:#006652}article{overflow-wrap:anywhere}strong{font-size:21px}label{font-size:15px;font-weight:600}
+</style>
+<header><div><b>GLYPHWIRE / FIELD NOTES 28</b><h1>Can a variable replace<br>a line number?</h1>
+<p>Widen one or three integer checks to accept floats. Compare four ways to specify the edit, then replay each reply after inserting a guard above the targets.</p></div></header>
+<main><nav>
+<label>Model<select id="model"><option value="">Both models</option><option>gpt-6-luna</option><option>gpt-6.1-terra</option></select></label>
+<label>Source<select id="subset"><option value="0">Original</option><option value="1">One guard inserted</option></select></label>
+<label>Measure<select id="measure"><option value="tokens">Total tokens</option><option value="input">Input tokens</option><option value="output">Output tokens</option><option value="seconds">Summed seconds</option><option value="correct">Correct jobs</option></select></label></nav>
+<section><h2 id="heading"></h2><div id="bars"></div><p id="hint"></p><small>Operation was a later run where the host knew the change. Shifting the source reuses recorded replies and costs. It represents a deliberate stress test.</small></section>
+<section id="case"><h2>Inspect the edit</h2><label>Task and model<select id="job"></select></label><p id="feedback"></p>
+<details><summary>Show source with reference lines</summary><pre id="source"></pre><small>Name and Operation received the original source without numbers.</small></details>
+<div class="grid" id="cards"></div></section>
+<a href="https://github.com/dmoliveira/glyphwire/tree/research/guard-addresses/results/guard28">Read the study and reproduce the results</a></main>
+<script>__D3__</script><script>
+const data=__DATA__,el=id=>document.getElementById(id),arms=['line','pair','name','operation'],fmt=x=>x.toLocaleString('en-US',{maximumFractionDigits:1});
+function render(){
+ const shift=+el('subset').value,key=el('measure').value,keys=Object.keys(data).filter(id=>!el('model').value||data[id].model===el('model').value);
+ el('heading').textContent=el('measure').selectedOptions[0].text+' · '+keys.length+' jobs';
+ const sums=arms.map(arm=>{
+ const a=keys.map(k=>data[k][arm]),correct=a.filter(v=>v.status[shift]==='correct').length,wrong=a.filter(v=>v.status[shift]==='wrong').length;
+ return {arm,correct,wrong,blocked:a.length-correct-wrong,value:key==='correct'?correct:a.reduce((n,v)=>n+(key==='tokens'?v.input+v.output:v[key]),0)}});
+ const scale=gwD3.scaleLinear().domain([0,Math.max(...sums.map(d=>d.value))]).range([0,100]);
+ el('bars').replaceChildren();
+ const bars=gwD3.select('#bars').selectAll('div').data(sums).enter().append('div');
+ bars.append('strong').text(d=>d.arm.toUpperCase()+' · '+fmt(d.value));
+ bars.append('i').style('width',d=>scale(d.value)+'%').style('background',d=>d.wrong?'#b94c29':d.arm==='name'?'#008568':'#456479');
+ bars.append('small').text(d=>d.correct+' correct · '+d.wrong+' wrong edits · '+d.blocked+' blocked');
+ el('hint').textContent='Adding an automatic variable check to Line would block '+keys.filter(k=>data[k].infer[shift]==='subject').length+' of these '+keys.length+' replies without another model call.';
+ const selected=el('job').value;el('job').replaceChildren(...keys.map(k=>new Option(k,k)));
+ if(keys.includes(selected))el('job').value=selected;inspect()
+}
+function inspect(){
+ const r=data[el('job').value],s=+el('subset').value;el('cards').replaceChildren();
+ el('feedback').textContent='Requested variables · '+r.targets.join(', ');
+ el('source').textContent=(s?r.shifted:r.original).map((l,i)=>(r.start+i)+'|'+l).join('\n');
+ for(const name of arms){
+ const a=document.createElement('article'),d=r[name];el('cards').append(a);
+ function add(tag,text){const x=document.createElement(tag);x.textContent=text;a.append(x)}
+ add('h3',name.toUpperCase()+' · '+d.status[s]);add('small',d.input+' input + '+d.output+' output');add('pre',d.reply)
+ }}
+for(const id of ['model','subset','measure'])el(id).onchange=render;
+el('job').onchange=inspect;render();
+</script></html>
