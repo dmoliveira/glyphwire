@@ -1,0 +1,9 @@
+# Independent replication of a simple selector
+
+We saw the results of the first 72 trials and the historical CI archive sweep before choosing this heuristic. Freeze the following exploratory replication before downloading its pages.
+
+Collect the latest 12 completed push runs and eight distinct failed runs for each of astral-sh/ruff, django/django and numpy/numpy from the first 50 results in API order. Attempt-specific pages only. Keep counts and numeric job IDs, run and attempt identifiers and outcomes, no commands or log text. Keep pages with no jobs in the offline sweep. Mark incomplete pages, inconsistent IDs, nonterminal jobs, missing outcomes or more than 100 jobs unsupported. Do not substitute easier pages. Count held pages separately.
+
+Choose defaults with exceptions when at least nine jobs share a state. Otherwise group by state. This counts the largest bucket once and requires no tokenizer in the live path. Compare against explicit rows, grouping alone and default alone on both tokenizers. Price a one-frame transport that uses ordinary labels for up to two rows and the local palette thereafter. Compare against one text frame per label vector and the measured tokenizer-based selector. Report new data separately.
+
+Live follow-up on the first nonempty supported page per repository and collection stratum. Compare explicit rows against the frozen selector on both models in alternating order. Use the same one-frame transport for both. Request failures on completed-push pages and the most common observed state on failure pages (first observed breaks ties). Include the largest set even if long. Never retry by outcome. Use the same grading and speed criteria as the main protocol, with at most 24 additional sessions. These tests concern representation on read-only snapshots and do not measure workflow runtime.
