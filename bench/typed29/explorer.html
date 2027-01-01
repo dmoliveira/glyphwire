@@ -1,0 +1,63 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Glyphwire 29 · Finding the right call</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f6ef;color:#123632;font:17px/1.5 system-ui,sans-serif}
+header{background:#0b3333;color:white}header div,main{margin:auto;max-width:1020px;padding:36px 5%}
+header b{color:#c2ff86;letter-spacing:2px;font-size:14px}h1{font-size:clamp(36px,6vw,64px);line-height:1.05;letter-spacing:-.05em;margin:26px 0 12px}
+p{max-width:750px}nav,.grid{display:flex;gap:16px;flex-wrap:wrap}label,article{flex:1 1 210px;min-width:0}
+select{font:inherit;color:inherit;display:block;width:100%;padding:10px;border:1px solid #b4c8bd;background:white;border-radius:8px}
+section{background:white;border:1px solid #dce7dc;margin:24px 0;padding:20px;border-radius:16px}
+h2{font-size:25px;margin:0 0 12px;letter-spacing:-.035em}h3{margin:8px 0}#bars div{margin:18px 0}
+i{display:block;height:20px;border-radius:4px;background:#456479;margin:5px 0}small{display:block;color:#365b51}
+pre{font:13px/1.5 monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:#f4f7ef;padding:12px;border-radius:7px}
+a{color:#006652}article{overflow-wrap:anywhere}strong{font-size:21px}label{font-size:15px;font-weight:600}
+</style>
+<style>
+i{display:flex;overflow:hidden}i b{background:#c98d32}i em{background:#147466}
+details{margin:12px 0}summary{cursor:pointer}article{border-top:1px solid #c8d7ce;padding-top:10px}
+</style>
+<header><div><b>GLYPHWIRE / FIELD NOTES 29</b><h1>Which check did<br>the agent mean?</h1>
+<p>Compare five ways to identify a Python type check. Name and Typed can ask a follow-up when multiple calls match. Sparse and ID label only eligible checks.</p></div></header>
+<main><nav>
+<label>Model<select id="model"><option value="">Both models</option><option>gpt-6-luna</option><option>gpt-6.1-terra</option></select></label>
+<label>Target<select id="subset"><option value="">All functions</option><option value="unique">Name is unique</option><option value="type">Type distinguishes</option><option value="repeated">Both repeat</option></select></label>
+<label>Measure<select id="measure"><option value="tokens">Total tokens</option><option value="first">First step tokens</option><option value="retry">Retry tokens</option><option value="steps">Model steps</option><option value="seconds">Summed seconds</option><option value="correct">Final correct</option></select></label></nav>
+<section><h2 id="heading"></h2><div id="bars"></div><p id="hint"></p><small>Sparse and ID were separate follow-up runs on the same tasks. Timings include service and transport. These trials measure selection of a source location.</small></section>
+<section id="case"><h2>Inspect one selection</h2><label>Function and model<select id="job"></select></label><p id="feedback"></p>
+<details><summary>Original numbered source</summary><pre id="source"></pre></details>
+<div class="grid" id="cards"></div></section>
+<a href="https://github.com/dmoliveira/glyphwire/tree/research/typed-guards/results/typed29">Methods, source attribution and evidence</a></main>
+<script>__D3__</script><script>
+const data=__DATA__,el=id=>document.getElementById(id),arms=['line','name','typed','sparse','id'],fmt=x=>x.toLocaleString('en-US',{maximumFractionDigits:1});
+function render(){
+ const group=el('subset').value,key=el('measure').value,keys=Object.keys(data).filter(id=>(!el('model').value||data[id].model===el('model').value)&&(!group||data[id].group===group));
+ el('heading').textContent=el('measure').selectedOptions[0].text+' · '+keys.length+' jobs';
+ const sums=arms.map(arm=>{
+ const a=keys.map(k=>data[k][arm]),sum=k=>a.reduce((n,v)=>n+v[k],0);
+ return {arm,value:sum(key),start:sum('first'),right:sum('correct'),tries:sum('steps')-keys.length,firstRight:sum('immediate')}});
+ const scale=gwD3.scaleLinear().domain([0,Math.max(1,...sums.map(d=>d.value))]).range([0,100]);
+ el('bars').replaceChildren();
+ const bars=gwD3.select('#bars').selectAll('div').data(sums).enter().append('div');
+ bars.append('strong').text(d=>d.arm.toUpperCase()+' · '+fmt(d.value));
+ const rails=bars.append('i').style('width',d=>scale(d.value)+'%');
+ rails.append('em').style('width',d=>key==='tokens'?100*d.start/d.value+'%':'100%');
+ rails.append('b').style('flex','1');
+ bars.append('small').text(d=>d.firstRight+' initially correct · '+d.tries+' clarifications · '+d.right+'/'+keys.length+' final');
+ el('hint').textContent=key==='tokens'?'Green shows the first step. Gold shows the cost of clarifications.':'Each matched job includes all model steps.';
+ const selected=el('job').value;el('job').replaceChildren(...keys.map(k=>new Option(k,k)));
+ if(keys.includes(selected))el('job').value=selected;inspect()
+}
+function inspect(){
+ const r=data[el('job').value];el('cards').replaceChildren();
+ el('feedback').textContent=r.hint+' · Expected line '+r.target;
+ el('source').textContent=r.line.prompt;
+ for(const name of arms){
+ const a=document.createElement('article'),d=r[name];el('cards').append(a);
+ function add(tag,text,parent=a){const x=document.createElement(tag);x.textContent=text;parent.append(x);return x}
+ add('h3',name.toUpperCase()+' · '+d.status);add('small',d.first+' initial + '+d.retry+' retry tokens');add('pre',d.reply);
+ if(d.question){add('pre',d.question);add('pre',d.answer)}
+ const box=add('details','');add('summary','Instructions and source',box);add('pre',d.prompt,box)
+ }}
+for(const id of ['model','subset','measure'])el(id).onchange=render;
+el('job').onchange=inspect;render();
+</script></html>

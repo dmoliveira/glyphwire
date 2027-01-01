@@ -1,0 +1,411 @@
+{
+  "unique": {
+    "sites": 57,
+    "line": 52,
+    "name": 16,
+    "typed": 51,
+    "sparse": 52,
+    "id": 57
+  },
+  "ambiguities": [
+    {
+      "task": "iterator",
+      "ordinal": 1,
+      "line": 164,
+      "format": "name",
+      "count": 2
+    },
+    {
+      "task": "iterator",
+      "ordinal": 2,
+      "line": 170,
+      "format": "name",
+      "count": 2
+    },
+    {
+      "task": "last_index_of",
+      "ordinal": 1,
+      "line": 1137,
+      "format": "name",
+      "count": 2
+    },
+    {
+      "task": "last_index_of",
+      "ordinal": 1,
+      "line": 1137,
+      "format": "typed",
+      "count": 2
+    },
+    {
+      "task": "last_index_of",
+      "ordinal": 2,
+      "line": 1153,
+      "format": "name",
+      "count": 2
+    },
+    {
+      "task": "last_index_of",
+      "ordinal": 2,
+      "line": 1153,
+      "format": "typed",
+      "count": 2
+    },
+    {
+      "task": "compare",
+      "ordinal": 1,
+      "line": 559,
+      "format": "name",
+      "count": 4
+    },
+    {
+      "task": "compare",
+      "ordinal": 2,
+      "line": 561,
+      "format": "name",
+      "count": 4
+    },
+    {
+      "task": "compare",
+      "ordinal": 3,
+      "line": 563,
+      "format": "name",
+      "count": 4
+    },
+    {
+      "task": "compare",
+      "ordinal": 4,
+      "line": 565,
+      "format": "name",
+      "count": 4
+    },
+    {
+      "task": "_factory",
+      "ordinal": 1,
+      "line": 35,
+      "format": "name",
+      "count": 3
+    },
+    {
+      "task": "_factory",
+      "ordinal": 2,
+      "line": 39,
+      "format": "name",
+      "count": 3
+    },
+    {
+      "task": "_factory",
+      "ordinal": 3,
+      "line": 41,
+      "format": "name",
+      "count": 3
+    },
+    {
+      "task": "_equals",
+      "ordinal": 1,
+      "line": 2798,
+      "format": "name",
+      "count": 2
+    },
+    {
+      "task": "_equals",
+      "ordinal": 2,
+      "line": 2805,
+      "format": "name",
+      "count": 2
+    },
+    {
+      "task": "iteratee",
+      "ordinal": 1,
+      "line": 491,
+      "format": "name",
+      "count": 6
+    },
+    {
+      "task": "iteratee",
+      "ordinal": 2,
+      "line": 494,
+      "format": "name",
+      "count": 6
+    },
+    {
+      "task": "iteratee",
+      "ordinal": 3,
+      "line": 496,
+      "format": "name",
+      "count": 6
+    },
+    {
+      "task": "iteratee",
+      "ordinal": 3,
+      "line": 496,
+      "format": "typed",
+      "count": 2
+    },
+    {
+      "task": "iteratee",
+      "ordinal": 4,
+      "line": 498,
+      "format": "name",
+      "count": 6
+    },
+    {
+      "task": "iteratee",
+      "ordinal": 4,
+      "line": 498,
+      "format": "typed",
+      "count": 2
+    },
+    {
+      "task": "iteratee",
+      "ordinal": 5,
+      "line": 500,
+      "format": "name",
+      "count": 6
+    },
+    {
+      "task": "iteratee",
+      "ordinal": 6,
+      "line": 502,
+      "format": "name",
+      "count": 6
+    },
+    {
+      "task": "is_nan",
+      "ordinal": 1,
+      "line": 1412,
+      "format": "name",
+      "count": 2
+    },
+    {
+      "task": "is_nan",
+      "ordinal": 2,
+      "line": 1413,
+      "format": "name",
+      "count": 2
+    },
+    {
+      "task": "base_set",
+      "ordinal": 1,
+      "line": 270,
+      "format": "name",
+      "count": 2
+    },
+    {
+      "task": "base_set",
+      "ordinal": 2,
+      "line": 273,
+      "format": "name",
+      "count": 2
+    },
+    {
+      "task": "__init__",
+      "ordinal": 1,
+      "line": 189,
+      "format": "name",
+      "count": 2
+    },
+    {
+      "task": "__init__",
+      "ordinal": 2,
+      "line": 191,
+      "format": "name",
+      "count": 2
+    },
+    {
+      "task": "make_func",
+      "ordinal": 1,
+      "line": 16,
+      "format": "name",
+      "count": 4
+    },
+    {
+      "task": "make_func",
+      "ordinal": 2,
+      "line": 18,
+      "format": "name",
+      "count": 4
+    },
+    {
+      "task": "make_func",
+      "ordinal": 3,
+      "line": 20,
+      "format": "name",
+      "count": 4
+    },
+    {
+      "task": "make_func",
+      "ordinal": 4,
+      "line": 22,
+      "format": "name",
+      "count": 4
+    },
+    {
+      "task": "random",
+      "ordinal": 1,
+      "line": 1001,
+      "format": "name",
+      "count": 2
+    },
+    {
+      "task": "random",
+      "ordinal": 2,
+      "line": 1003,
+      "format": "name",
+      "count": 3
+    },
+    {
+      "task": "random",
+      "ordinal": 2,
+      "line": 1003,
+      "format": "typed",
+      "count": 2
+    },
+    {
+      "task": "random",
+      "ordinal": 3,
+      "line": 1005,
+      "format": "name",
+      "count": 3
+    },
+    {
+      "task": "random",
+      "ordinal": 3,
+      "line": 1005,
+      "format": "typed",
+      "count": 2
+    },
+    {
+      "task": "random",
+      "ordinal": 4,
+      "line": 1008,
+      "format": "line",
+      "count": 2
+    },
+    {
+      "task": "random",
+      "ordinal": 4,
+      "line": 1008,
+      "format": "name",
+      "count": 2
+    },
+    {
+      "task": "random",
+      "ordinal": 4,
+      "line": 1008,
+      "format": "sparse",
+      "count": 2
+    },
+    {
+      "task": "random",
+      "ordinal": 5,
+      "line": 1008,
+      "format": "line",
+      "count": 2
+    },
+    {
+      "task": "random",
+      "ordinal": 5,
+      "line": 1008,
+      "format": "name",
+      "count": 3
+    },
+    {
+      "task": "random",
+      "ordinal": 5,
+      "line": 1008,
+      "format": "sparse",
+      "count": 2
+    },
+    {
+      "task": "_func_type",
+      "ordinal": 1,
+      "line": 295,
+      "format": "name",
+      "count": 5
+    },
+    {
+      "task": "_func_type",
+      "ordinal": 2,
+      "line": 297,
+      "format": "name",
+      "count": 5
+    },
+    {
+      "task": "_func_type",
+      "ordinal": 3,
+      "line": 299,
+      "format": "name",
+      "count": 5
+    },
+    {
+      "task": "_func_type",
+      "ordinal": 4,
+      "line": 301,
+      "format": "name",
+      "count": 5
+    },
+    {
+      "task": "_func_type",
+      "ordinal": 5,
+      "line": 303,
+      "format": "name",
+      "count": 5
+    },
+    {
+      "task": "_parse_extended_color",
+      "ordinal": 3,
+      "line": 219,
+      "format": "line",
+      "count": 3
+    },
+    {
+      "task": "_parse_extended_color",
+      "ordinal": 3,
+      "line": 219,
+      "format": "sparse",
+      "count": 3
+    },
+    {
+      "task": "_parse_extended_color",
+      "ordinal": 4,
+      "line": 219,
+      "format": "line",
+      "count": 3
+    },
+    {
+      "task": "_parse_extended_color",
+      "ordinal": 4,
+      "line": 219,
+      "format": "sparse",
+      "count": 3
+    },
+    {
+      "task": "_parse_extended_color",
+      "ordinal": 5,
+      "line": 219,
+      "format": "line",
+      "count": 3
+    },
+    {
+      "task": "_parse_extended_color",
+      "ordinal": 5,
+      "line": 219,
+      "format": "sparse",
+      "count": 3
+    },
+    {
+      "task": "to_integer",
+      "ordinal": 1,
+      "line": 2122,
+      "format": "name",
+      "count": 2
+    },
+    {
+      "task": "to_integer",
+      "ordinal": 2,
+      "line": 2125,
+      "format": "name",
+      "count": 2
+    }
+  ]
+}

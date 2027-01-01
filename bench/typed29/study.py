@@ -3,6 +3,7 @@
 import ast
 import sys
 from concurrent.futures import ThreadPoolExecutor
+from functools import lru_cache
 from itertools import permutations
 from pathlib import Path
 
@@ -25,10 +26,14 @@ ORDER = list(permutations(DEV))
 
 
 def candidates(t):
-    src = t["source"]
+    return [dict(v) for v in _sites(t["source"], t["start"])]
+
+
+@lru_cache(maxsize=64)
+def _sites(src, start):
     return [
         dict(
-            line=v.lineno + t["start"] - 1,
+            line=v.lineno + start - 1,
             name=v.args[0].id,
             kind=ast.get_source_segment(src, v.args[1]),
             col=v.col_offset,

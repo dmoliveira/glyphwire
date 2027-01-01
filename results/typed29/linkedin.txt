@@ -1,0 +1,21 @@
+A shorter first prompt cost us more tokens.
+
+We asked GPT-6 Luna and GPT-6.1 Terra to locate a Python type check in 18 functions from six open-source projects.
+
+Our hypothesis was that giving the variable and its type would replace line numbers. It saved 2,657 tokens on the first requests.
+
+Then the same variable and type appeared twice. Six clarifications cost 3,963 tokens. We ended up 7.5% above baseline.
+
+Two simpler alternatives worked better on the same 36 jobs.
+
+• Number only candidate lines → 15.6% fewer tokens
+• Give each candidate call a local ID → 15.7% fewer tokens
+
+Both found all 36 targets in one step. IDs could also distinguish multiple calls sharing the same line.
+
+The lesson I’m taking forward is to measure the entire interaction, including clarification turns.
+
+These were localization tasks on real code with constructed prompts. We haven’t established faster execution or better bug repair.
+
+Interactive charts, traces and reproduction steps
+https://github.com/dmoliveira/glyphwire/tree/research/typed-guards/results/typed29
