@@ -4,12 +4,17 @@ import ast
 import difflib
 import sys
 from pathlib import Path
-from textwrap import dedent
 
 from glyphwire._json import load
 
 from .prepare import sha
 from .study import PINS, schedule
+
+
+def dedent(text):
+    # Some docstring continuations start at column zero inside class methods.
+    prefix = text[: len(text) - len(text.lstrip(" \t"))]
+    return "\n".join(s.removeprefix(prefix) for s in text.split("\n"))
 
 
 def function(text):
@@ -27,7 +32,10 @@ def identity(text):
 
 
 def apply(key, raw):
-    s = PINS[key]["snippet"]
+    return apply_to(PINS[key]["snippet"], raw)
+
+
+def apply_to(s, raw):
     before = s["body"]
     lines = before.splitlines()
     start = s["start"]
