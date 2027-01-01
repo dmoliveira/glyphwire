@@ -69,9 +69,9 @@ def explorer():
 
 
 def pack(check):
-    names = """COMPACT.md PROTOCOL.md REPRODUCE.md card.html card.pdf card.png
+    names = """COMPACT.md CUE.md cue/summary.json PROTOCOL.md REPRODUCE.md card.html card.pdf card.png
     glyphwire-studies.pdf index.html linkedin.txt summary.json probe.jsonl wire.json""".split()
-    for prefix in ("", "compact/"):
+    for prefix in ("", "compact/", "cue/"):
         names.extend(prefix + f for f in ("grades.json", "model-0.jsonl", "model-1.jsonl"))
     items = {n: (OUT / n).read_bytes() for n in names}
     items["LICENSE"] = Path("LICENSE").read_bytes()

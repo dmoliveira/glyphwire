@@ -61,3 +61,21 @@ class Shape(unittest.TestCase):
         self.assertEqual(parse(m | dict(arm="compact", reply='{"e":["A12|"]}'))[0], "targets")
         with self.assertRaises(ValueError):
             verify(m | dict(calls=1), m)
+
+    def test_counterfactual_representations(self):
+        from bench.shape24.wire import encode
+
+        goal = {"A": [[12, "  x|y\n  z"]], "B": [[3, ""]]}
+        for arm, text in encode(goal).items():
+            self.assertEqual(edits(text, arm, "AB"), goal)
+
+    def test_archived_comparisons(self):
+        import json
+
+        from bench.shape24 import cue, report
+        from bench.shape24.study import OUT
+
+        self.assertEqual(report.analyze(), json.loads((OUT / "summary.json").read_text()))
+        self.assertEqual(
+            cue.summary(OUT / "cue"), json.loads((OUT / "cue/summary.json").read_text())
+        )

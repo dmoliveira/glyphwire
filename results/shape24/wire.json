@@ -1,0 +1,71 @@
+{
+  "version": "0.14.0",
+  "cl100k_base": {
+    "batch": {
+      "n": 95,
+      "tokens": {
+        "array": 7161,
+        "object": 8656,
+        "compact": 6494
+      },
+      "schema_tokens": {
+        "schema": 72,
+        "compact": 29
+      },
+      "schema_bytes": {
+        "schema": 286,
+        "compact": 125
+      }
+    },
+    "joint": {
+      "n": 24,
+      "tokens": {
+        "array": 2289,
+        "object": 2667,
+        "compact": 2113
+      },
+      "schema_tokens": {
+        "schema": 74,
+        "compact": 29
+      },
+      "schema_bytes": {
+        "schema": 290,
+        "compact": 125
+      }
+    }
+  },
+  "o200k_base": {
+    "batch": {
+      "n": 95,
+      "tokens": {
+        "array": 7100,
+        "object": 8798,
+        "compact": 6634
+      },
+      "schema_tokens": {
+        "schema": 75,
+        "compact": 30
+      },
+      "schema_bytes": {
+        "schema": 286,
+        "compact": 125
+      }
+    },
+    "joint": {
+      "n": 24,
+      "tokens": {
+        "array": 2290,
+        "object": 2716,
+        "compact": 2171
+      },
+      "schema_tokens": {
+        "schema": 77,
+        "compact": 30
+      },
+      "schema_bytes": {
+        "schema": 290,
+        "compact": 125
+      }
+    }
+  }
+}

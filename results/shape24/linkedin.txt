@@ -1,0 +1,17 @@
+Four ways to ask a coding agent for two fixes. Four identical scores. Different bugs.
+
+In Glyphwire Study 24, GPT-6 Luna and GPT-6.1 Terra worked on 24 historical Python defects grouped into 12 batches. Each format passed 20 of 24 model and batch combinations.
+
+Adding a response schema to the same JSON prompt cost exactly 60 extra input tokens per batch. It gained one pass and lost another.
+
+A shorter edit language saved 12.1% against the full schema, but just 1.4% against a nested array.
+
+The most useful finding came from a failure. Seven replies missed the same interaction between brackets and a deprecation marker. One extra sentence fixed that example in three of four follow-ups. Only two passed the full batch. One answer broke a neighboring case.
+
+My takeaway is to measure which cases change, even when the headline score stays flat.
+
+128 scored sessions including the separate follow-ups. No general speedup claim. Prompts, patches, test failures and an offline explorer are available here.
+
+https://github.com/dmoliveira/glyphwire/tree/research/structured-edits/results/shape24
+
+#AIEngineering #CodingAgents #OpenSource
