@@ -1,0 +1,7 @@
+# Study 05 · Can a failure line narrow the search?
+
+Use Glyphwire 1ef65fa and the pinned Rich 13.9.4 wheel. Replace all keyword labels with numbered placeholders at ten handpicked calls. The primary tasks each couple two files (scope, config, rows, checks). Two single-file controls contain nested calls (nested, decode). Use both models, both formats and one run per combination, balancing order within each group and reversing across models. Record interruptions.
+
+Both arms expose failures, line numbers, equal context windows and on-demand signature lookup. Auto adds at most one copy of each signature per response, only for a single call spanning the line that resolves to a supported relative import. This is a static heuristic for these snapshots. No agent code runs.
+
+Score exact restoration of every affected file, reproduction before edits, inspection of all affected files, a final green check and at most twelve calls. First-pass success requires the first saved label list in each file to be correct. Compare total tokens, uncached input, elapsed time, lookup counts and requests. Flag extra requests at equal or better accuracy. Apply the prior per-model thresholds on paired two-file tasks, including more first-pass wins than losses, no final losses, no flagged requests, at least 20% token savings, no uncached input growth, lower 95% time savings bound above 10% and at most 5% p95 regression. Treat the small sample as exploratory even if it passes.
