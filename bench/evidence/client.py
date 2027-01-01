@@ -87,7 +87,18 @@ class Client:
             max_calls=3,
         )
 
-    def session(self, model, prompt, tools, instructions, developer, respond, *, max_calls):
+    def session(
+        self,
+        model,
+        prompt,
+        tools,
+        instructions,
+        developer,
+        respond,
+        *,
+        max_calls,
+        output_schema=None,
+    ):
         schemas = {t["name"]: t["inputSchema"] for t in tools}
         info = self.request(
             "thread/start",
@@ -113,6 +124,7 @@ class Client:
             model=model,
             effort="low",
             input=[dict(type="text", text=prompt)],
+            **({"outputSchema": output_schema} if output_schema is not None else {}),
         )["turn"]["id"]
         updates = []
         messages = []
