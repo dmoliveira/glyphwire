@@ -13,7 +13,13 @@ Glyphwire helps coding agents use fewer tokens on **checked, read-only tasks**. 
 
 **[Explore the new study](https://dmoliveira.github.io/glyphwire/accuracy/)** · [Install for your agent](https://dmoliveira.github.io/glyphwire/install/) · [12 slides](docs/accuracy/glyphwire-accuracy.pdf) · [Share chart](docs/accuracy/job-ids.png) · [LinkedIn draft](docs/accuracy/linkedin.txt) · [Reproduce](docs/accuracy/reproduce.md) · [Release notes](CHANGELOG.md)
 
-## 🧪 Research branch · One less round trip
+## 🧪 Research branch · Adaptive vocabulary
+
+[**Study 11**](results/vocabulary/) · [Offline explorer](results/vocabulary/index.html) · [Eleven-study PDF](results/vocabulary/glyphwire-studies.pdf) · [Share card](results/vocabulary/card.png) · [LinkedIn draft](results/vocabulary/linkedin.txt)
+
+**48/48 exact answers on read-only Python audits.** Grouping rows saved 25.9% of model tokens and adaptive aliases saved 17.0% in a sample chosen to test repetition. A wider offline sweep saved about 3% of prompt tokens with selective grouping. Timing was inconclusive.
+
+### Earlier study · One less round trip
 
 [**Study 10**](results/mixed/) · [Offline explorer](results/mixed/index.html) · [Ten-study PDF](results/mixed/glyphwire-studies.pdf) · [Share card](results/mixed/card.png) · [LinkedIn draft](results/mixed/linkedin.txt)
 

@@ -1,0 +1,1961 @@
+{
+  "tasks": {
+    "huggingface_hub/once": {
+      "targets": [
+        "DDUFCorruptedFileError",
+        "get_torch_storage_size",
+        "is_traceable_wrapper_subclass"
+      ],
+      "rows": [
+        [
+          1,
+          "DDUFCorruptedFileError",
+          1
+        ],
+        [
+          2,
+          "is_traceable_wrapper_subclass",
+          1
+        ],
+        [
+          3,
+          "DDUFExportError",
+          1
+        ],
+        [
+          4,
+          "get_torch_storage_size",
+          1
+        ]
+      ],
+      "locations": [
+        [
+          "huggingface_hub/_dduf.py",
+          136,
+          22
+        ],
+        [
+          "huggingface_hub/_torch.py",
+          722,
+          11
+        ],
+        [
+          "huggingface_hub/_dduf.py",
+          223,
+          22
+        ],
+        [
+          "huggingface_hub/_torch.py",
+          758,
+          54
+        ]
+      ],
+      "expected": [
+        1,
+        4,
+        2
+      ],
+      "aliases": {},
+      "estimates": {
+        "plain": [
+          106,
+          106
+        ],
+        "adaptive": [
+          106,
+          106
+        ],
+        "grouped": [
+          116,
+          115
+        ],
+        "fixed": [
+          127,
+          127
+        ]
+      }
+    },
+    "huggingface_hub/repeat": {
+      "targets": [
+        "DDUFCorruptedFileError",
+        "DDUFExportError",
+        "get_torch_storage_size"
+      ],
+      "rows": [
+        [
+          1,
+          "DDUFCorruptedFileError",
+          1
+        ],
+        [
+          2,
+          "DDUFCorruptedFileError",
+          1
+        ],
+        [
+          3,
+          "get_torch_storage_size",
+          1
+        ],
+        [
+          4,
+          "is_traceable_wrapper_subclass",
+          1
+        ],
+        [
+          5,
+          "DDUFCorruptedFileError",
+          1
+        ],
+        [
+          6,
+          "get_torch_storage_size",
+          1
+        ],
+        [
+          7,
+          "DDUFExportError",
+          1
+        ],
+        [
+          8,
+          "DDUFCorruptedFileError",
+          1
+        ],
+        [
+          9,
+          "DDUFExportError",
+          1
+        ],
+        [
+          10,
+          "DDUFCorruptedFileError",
+          1
+        ],
+        [
+          11,
+          "get_torch_storage_size",
+          1
+        ],
+        [
+          12,
+          "DDUFCorruptedFileError",
+          1
+        ],
+        [
+          13,
+          "DDUFCorruptedFileError",
+          1
+        ],
+        [
+          14,
+          "DDUFExportError",
+          1
+        ],
+        [
+          15,
+          "is_traceable_wrapper_subclass",
+          1
+        ],
+        [
+          16,
+          "DDUFExportError",
+          1
+        ],
+        [
+          17,
+          "DDUFExportError",
+          1
+        ],
+        [
+          18,
+          "get_torch_storage_size",
+          1
+        ],
+        [
+          19,
+          "is_traceable_wrapper_subclass",
+          1
+        ],
+        [
+          20,
+          "DDUFCorruptedFileError",
+          1
+        ],
+        [
+          21,
+          "DDUFExportError",
+          1
+        ],
+        [
+          22,
+          "get_torch_storage_size",
+          1
+        ],
+        [
+          23,
+          "is_traceable_wrapper_subclass",
+          1
+        ],
+        [
+          24,
+          "DDUFExportError",
+          1
+        ]
+      ],
+      "locations": [
+        [
+          "huggingface_hub/_dduf.py",
+          141,
+          22
+        ],
+        [
+          "huggingface_hub/_dduf.py",
+          341,
+          14
+        ],
+        [
+          "huggingface_hub/_torch.py",
+          780,
+          23
+        ],
+        [
+          "huggingface_hub/_torch.py",
+          933,
+          11
+        ],
+        [
+          "huggingface_hub/_dduf.py",
+          348,
+          18
+        ],
+        [
+          "huggingface_hub/_torch.py",
+          942,
+          9
+        ],
+        [
+          "huggingface_hub/_dduf.py",
+          235,
+          22
+        ],
+        [
+          "huggingface_hub/_dduf.py",
+          377,
+          14
+        ],
+        [
+          "huggingface_hub/_dduf.py",
+          245,
+          14
+        ],
+        [
+          "huggingface_hub/_dduf.py",
+          151,
+          14
+        ],
+        [
+          "huggingface_hub/_torch.py",
+          919,
+          52
+        ],
+        [
+          "huggingface_hub/_dduf.py",
+          346,
+          18
+        ],
+        [
+          "huggingface_hub/_dduf.py",
+          136,
+          22
+        ],
+        [
+          "huggingface_hub/_dduf.py",
+          308,
+          14
+        ],
+        [
+          "huggingface_hub/_torch.py",
+          826,
+          11
+        ],
+        [
+          "huggingface_hub/_dduf.py",
+          295,
+          18
+        ],
+        [
+          "huggingface_hub/_dduf.py",
+          223,
+          22
+        ],
+        [
+          "huggingface_hub/_torch.py",
+          758,
+          54
+        ],
+        [
+          "huggingface_hub/_torch.py",
+          778,
+          11
+        ],
+        [
+          "huggingface_hub/_dduf.py",
+          367,
+          14
+        ],
+        [
+          "huggingface_hub/_dduf.py",
+          241,
+          14
+        ],
+        [
+          "huggingface_hub/_torch.py",
+          917,
+          72
+        ],
+        [
+          "huggingface_hub/_torch.py",
+          722,
+          11
+        ],
+        [
+          "huggingface_hub/_dduf.py",
+          230,
+          26
+        ]
+      ],
+      "expected": [
+        1,
+        7,
+        3
+      ],
+      "aliases": {
+        "DDUFCorruptedFileError": "A",
+        "DDUFExportError": "B",
+        "get_torch_storage_size": "C",
+        "is_traceable_wrapper_subclass": "D"
+      },
+      "estimates": {
+        "plain": [
+          315,
+          315
+        ],
+        "adaptive": [
+          245,
+          245
+        ],
+        "grouped": [
+          194,
+          193
+        ],
+        "fixed": [
+          245,
+          245
+        ]
+      }
+    },
+    "pydantic/once": {
+      "targets": [
+        "PydanticUndefinedAnnotation.from_name_error",
+        "self._get_args_resolving_forward_refs",
+        "self._get_first_arg_or_any"
+      ],
+      "rows": [
+        [
+          1,
+          "self._infer_discriminator_values_for_choice",
+          1
+        ],
+        [
+          2,
+          "self._get_first_arg_or_any",
+          1
+        ],
+        [
+          3,
+          "self._get_args_resolving_forward_refs",
+          1
+        ],
+        [
+          4,
+          "PydanticUndefinedAnnotation.from_name_error",
+          1
+        ]
+      ],
+      "locations": [
+        [
+          "pydantic/_discriminated_union.py",
+          278,
+          44
+        ],
+        [
+          "pydantic/_generate_schema.py",
+          1107,
+          16
+        ],
+        [
+          "pydantic/_generate_schema.py",
+          808,
+          64
+        ],
+        [
+          "pydantic/_generate_schema.py",
+          771,
+          30
+        ]
+      ],
+      "expected": [
+        4,
+        3,
+        2
+      ],
+      "aliases": {},
+      "estimates": {
+        "plain": [
+          122,
+          120
+        ],
+        "adaptive": [
+          122,
+          120
+        ],
+        "grouped": [
+          132,
+          129
+        ],
+        "fixed": [
+          143,
+          141
+        ]
+      }
+    },
+    "pydantic/repeat": {
+      "targets": [
+        "self._get_args_resolving_forward_refs",
+        "self._get_first_arg_or_any",
+        "PydanticUndefinedAnnotation.from_name_error"
+      ],
+      "rows": [
+        [
+          1,
+          "self._infer_discriminator_values_for_choice",
+          1
+        ],
+        [
+          2,
+          "self._get_args_resolving_forward_refs",
+          1
+        ],
+        [
+          3,
+          "self._get_first_arg_or_any",
+          1
+        ],
+        [
+          4,
+          "self._infer_discriminator_values_for_choice",
+          1
+        ],
+        [
+          5,
+          "self._get_first_arg_or_any",
+          1
+        ],
+        [
+          6,
+          "PydanticUndefinedAnnotation.from_name_error",
+          1
+        ],
+        [
+          7,
+          "PydanticUndefinedAnnotation.from_name_error",
+          1
+        ],
+        [
+          8,
+          "self._get_args_resolving_forward_refs",
+          1
+        ],
+        [
+          9,
+          "PydanticUndefinedAnnotation.from_name_error",
+          1
+        ],
+        [
+          10,
+          "self._infer_discriminator_values_for_choice",
+          1
+        ],
+        [
+          11,
+          "self._get_first_arg_or_any",
+          1
+        ],
+        [
+          12,
+          "PydanticUndefinedAnnotation.from_name_error",
+          1
+        ],
+        [
+          13,
+          "self._get_args_resolving_forward_refs",
+          1
+        ],
+        [
+          14,
+          "self._get_args_resolving_forward_refs",
+          1
+        ],
+        [
+          15,
+          "PydanticUndefinedAnnotation.from_name_error",
+          1
+        ],
+        [
+          16,
+          "self._infer_discriminator_values_for_choice",
+          1
+        ],
+        [
+          17,
+          "PydanticUndefinedAnnotation.from_name_error",
+          1
+        ],
+        [
+          18,
+          "self._infer_discriminator_values_for_choice",
+          1
+        ],
+        [
+          19,
+          "self._get_first_arg_or_any",
+          1
+        ],
+        [
+          20,
+          "self._get_first_arg_or_any",
+          1
+        ],
+        [
+          21,
+          "self._infer_discriminator_values_for_choice",
+          1
+        ],
+        [
+          22,
+          "self._infer_discriminator_values_for_choice",
+          1
+        ],
+        [
+          23,
+          "self._get_first_arg_or_any",
+          1
+        ],
+        [
+          24,
+          "self._infer_discriminator_values_for_choice",
+          1
+        ],
+        [
+          25,
+          "PydanticUndefinedAnnotation.from_name_error",
+          1
+        ],
+        [
+          26,
+          "self._infer_discriminator_values_for_choice",
+          1
+        ],
+        [
+          27,
+          "self._infer_discriminator_values_for_choice",
+          1
+        ],
+        [
+          28,
+          "self._get_args_resolving_forward_refs",
+          1
+        ],
+        [
+          29,
+          "self._get_first_arg_or_any",
+          1
+        ],
+        [
+          30,
+          "self._get_args_resolving_forward_refs",
+          1
+        ],
+        [
+          31,
+          "self._get_first_arg_or_any",
+          1
+        ],
+        [
+          32,
+          "PydanticUndefinedAnnotation.from_name_error",
+          1
+        ],
+        [
+          33,
+          "self._get_args_resolving_forward_refs",
+          1
+        ],
+        [
+          34,
+          "self._infer_discriminator_values_for_choice",
+          1
+        ],
+        [
+          35,
+          "self._get_first_arg_or_any",
+          1
+        ],
+        [
+          36,
+          "PydanticUndefinedAnnotation.from_name_error",
+          1
+        ],
+        [
+          37,
+          "self._get_first_arg_or_any",
+          1
+        ],
+        [
+          38,
+          "self._get_args_resolving_forward_refs",
+          1
+        ]
+      ],
+      "locations": [
+        [
+          "pydantic/_discriminated_union.py",
+          319,
+          35
+        ],
+        [
+          "pydantic/_generate_schema.py",
+          975,
+          15
+        ],
+        [
+          "pydantic/_generate_schema.py",
+          1164,
+          48
+        ],
+        [
+          "pydantic/_discriminated_union.py",
+          327,
+          35
+        ],
+        [
+          "pydantic/_generate_schema.py",
+          1150,
+          37
+        ],
+        [
+          "pydantic/_generate_schema.py",
+          2414,
+          26
+        ],
+        [
+          "pydantic/_generate_schema.py",
+          1940,
+          34
+        ],
+        [
+          "pydantic/_generate_schema.py",
+          2247,
+          36
+        ],
+        [
+          "pydantic/_generate_schema.py",
+          940,
+          18
+        ],
+        [
+          "pydantic/_discriminated_union.py",
+          304,
+          19
+        ],
+        [
+          "pydantic/_generate_schema.py",
+          1158,
+          45
+        ],
+        [
+          "pydantic/_generate_schema.py",
+          1540,
+          26
+        ],
+        [
+          "pydantic/_generate_schema.py",
+          1726,
+          17
+        ],
+        [
+          "pydantic/_generate_schema.py",
+          969,
+          15
+        ],
+        [
+          "pydantic/_generate_schema.py",
+          1464,
+          26
+        ],
+        [
+          "pydantic/_discriminated_union.py",
+          354,
+          19
+        ],
+        [
+          "pydantic/_generate_schema.py",
+          1608,
+          22
+        ],
+        [
+          "pydantic/_discriminated_union.py",
+          339,
+          19
+        ],
+        [
+          "pydantic/_generate_schema.py",
+          1107,
+          16
+        ],
+        [
+          "pydantic/_generate_schema.py",
+          1777,
+          21
+        ],
+        [
+          "pydantic/_discriminated_union.py",
+          310,
+          22
+        ],
+        [
+          "pydantic/_discriminated_union.py",
+          333,
+          19
+        ],
+        [
+          "pydantic/_generate_schema.py",
+          1160,
+          38
+        ],
+        [
+          "pydantic/_discriminated_union.py",
+          278,
+          44
+        ],
+        [
+          "pydantic/_generate_schema.py",
+          2460,
+          26
+        ],
+        [
+          "pydantic/_discriminated_union.py",
+          309,
+          20
+        ],
+        [
+          "pydantic/_discriminated_union.py",
+          301,
+          19
+        ],
+        [
+          "pydantic/_generate_schema.py",
+          1856,
+          16
+        ],
+        [
+          "pydantic/_generate_schema.py",
+          1154,
+          42
+        ],
+        [
+          "pydantic/_generate_schema.py",
+          1427,
+          15
+        ],
+        [
+          "pydantic/_generate_schema.py",
+          1152,
+          36
+        ],
+        [
+          "pydantic/_generate_schema.py",
+          2207,
+          22
+        ],
+        [
+          "pydantic/_generate_schema.py",
+          1772,
+          15
+        ],
+        [
+          "pydantic/_discriminated_union.py",
+          336,
+          19
+        ],
+        [
+          "pydantic/_generate_schema.py",
+          1170,
+          41
+        ],
+        [
+          "pydantic/_generate_schema.py",
+          771,
+          30
+        ],
+        [
+          "pydantic/_generate_schema.py",
+          1839,
+          20
+        ],
+        [
+          "pydantic/_generate_schema.py",
+          808,
+          64
+        ]
+      ],
+      "expected": [
+        2,
+        3,
+        6
+      ],
+      "aliases": {
+        "PydanticUndefinedAnnotation.from_name_error": "A",
+        "self._get_args_resolving_forward_refs": "B",
+        "self._get_first_arg_or_any": "C",
+        "self._infer_discriminator_values_for_choice": "D"
+      },
+      "estimates": {
+        "plain": [
+          562,
+          553
+        ],
+        "adaptive": [
+          347,
+          345
+        ],
+        "grouped": [
+          268,
+          265
+        ],
+        "fixed": [
+          347,
+          345
+        ]
+      }
+    },
+    "pytest/once": {
+      "targets": [
+        "PytestConfigWarning",
+        "absolutepath",
+        "self._parser.parse_known_and_unknown_args"
+      ],
+      "rows": [
+        [
+          1,
+          "PytestConfigWarning",
+          1
+        ],
+        [
+          2,
+          "self._parser.parse_known_and_unknown_args",
+          1
+        ],
+        [
+          3,
+          "self.issue_config_time_warning",
+          1
+        ],
+        [
+          4,
+          "absolutepath",
+          1
+        ]
+      ],
+      "locations": [
+        [
+          "pytest/__init__.py",
+          493,
+          16
+        ],
+        [
+          "pytest/__init__.py",
+          1236,
+          27
+        ],
+        [
+          "pytest/__init__.py",
+          1348,
+          28
+        ],
+        [
+          "pytest/__init__.py",
+          565,
+          12
+        ]
+      ],
+      "expected": [
+        1,
+        4,
+        2
+      ],
+      "aliases": {},
+      "estimates": {
+        "plain": [
+          105,
+          103
+        ],
+        "adaptive": [
+          105,
+          103
+        ],
+        "grouped": [
+          115,
+          112
+        ],
+        "fixed": [
+          126,
+          124
+        ]
+      }
+    },
+    "pytest/repeat": {
+      "targets": [
+        "PytestConfigWarning",
+        "self._parser.parse_known_and_unknown_args",
+        "absolutepath"
+      ],
+      "rows": [
+        [
+          1,
+          "absolutepath",
+          1
+        ],
+        [
+          2,
+          "absolutepath",
+          1
+        ],
+        [
+          3,
+          "PytestConfigWarning",
+          1
+        ],
+        [
+          4,
+          "absolutepath",
+          1
+        ],
+        [
+          5,
+          "PytestConfigWarning",
+          1
+        ],
+        [
+          6,
+          "absolutepath",
+          1
+        ],
+        [
+          7,
+          "PytestConfigWarning",
+          1
+        ],
+        [
+          8,
+          "PytestConfigWarning",
+          1
+        ],
+        [
+          9,
+          "PytestConfigWarning",
+          1
+        ],
+        [
+          10,
+          "self._parser.parse_known_and_unknown_args",
+          1
+        ],
+        [
+          11,
+          "absolutepath",
+          1
+        ],
+        [
+          12,
+          "self.issue_config_time_warning",
+          1
+        ],
+        [
+          13,
+          "self.issue_config_time_warning",
+          1
+        ],
+        [
+          14,
+          "absolutepath",
+          1
+        ],
+        [
+          15,
+          "self._parser.parse_known_and_unknown_args",
+          1
+        ],
+        [
+          16,
+          "self._parser.parse_known_and_unknown_args",
+          1
+        ],
+        [
+          17,
+          "self.issue_config_time_warning",
+          1
+        ],
+        [
+          18,
+          "self.issue_config_time_warning",
+          1
+        ],
+        [
+          19,
+          "absolutepath",
+          1
+        ],
+        [
+          20,
+          "self.issue_config_time_warning",
+          1
+        ],
+        [
+          21,
+          "PytestConfigWarning",
+          1
+        ]
+      ],
+      "locations": [
+        [
+          "pytest/__init__.py",
+          565,
+          12
+        ],
+        [
+          "pytest/findpaths.py",
+          191,
+          19
+        ],
+        [
+          "pytest/__init__.py",
+          1406,
+          20
+        ],
+        [
+          "pytest/findpaths.py",
+          158,
+          8
+        ],
+        [
+          "pytest/__init__.py",
+          1480,
+          39
+        ],
+        [
+          "pytest/findpaths.py",
+          214,
+          18
+        ],
+        [
+          "pytest/__init__.py",
+          1349,
+          32
+        ],
+        [
+          "pytest/__init__.py",
+          1813,
+          16
+        ],
+        [
+          "pytest/__init__.py",
+          1806,
+          16
+        ],
+        [
+          "pytest/__init__.py",
+          1267,
+          27
+        ],
+        [
+          "pytest/findpaths.py",
+          103,
+          18
+        ],
+        [
+          "pytest/__init__.py",
+          1405,
+          16
+        ],
+        [
+          "pytest/__init__.py",
+          1812,
+          12
+        ],
+        [
+          "pytest/__init__.py",
+          576,
+          21
+        ],
+        [
+          "pytest/__init__.py",
+          1236,
+          27
+        ],
+        [
+          "pytest/__init__.py",
+          1305,
+          12
+        ],
+        [
+          "pytest/__init__.py",
+          1480,
+          8
+        ],
+        [
+          "pytest/__init__.py",
+          1348,
+          28
+        ],
+        [
+          "pytest/__init__.py",
+          1661,
+          26
+        ],
+        [
+          "pytest/__init__.py",
+          1805,
+          12
+        ],
+        [
+          "pytest/__init__.py",
+          493,
+          16
+        ]
+      ],
+      "expected": [
+        3,
+        10,
+        1
+      ],
+      "aliases": {
+        "PytestConfigWarning": "A",
+        "absolutepath": "B",
+        "self._parser.parse_known_and_unknown_args": "C",
+        "self.issue_config_time_warning": "D"
+      },
+      "estimates": {
+        "plain": [
+          276,
+          268
+        ],
+        "adaptive": [
+          228,
+          226
+        ],
+        "grouped": [
+          183,
+          180
+        ],
+        "fixed": [
+          228,
+          226
+        ]
+      }
+    },
+    "typer/once": {
+      "targets": [
+        "inspect.cleandoc",
+        "get_params_from_function",
+        "lenient_issubclass"
+      ],
+      "rows": [
+        [
+          1,
+          "get_params_from_function",
+          1
+        ],
+        [
+          2,
+          "lenient_issubclass",
+          2
+        ],
+        [
+          3,
+          "inspect.cleandoc",
+          1
+        ],
+        [
+          4,
+          "click.shell_completion.add_completion_class",
+          2
+        ]
+      ],
+      "locations": [
+        [
+          "typer/completion.py",
+          26,
+          21
+        ],
+        [
+          "typer/main.py",
+          559,
+          15
+        ],
+        [
+          "typer/main.py",
+          394,
+          15
+        ],
+        [
+          "typer/_completion_classes.py",
+          205,
+          4
+        ]
+      ],
+      "expected": [
+        3,
+        1,
+        2
+      ],
+      "aliases": {},
+      "estimates": {
+        "plain": [
+          102,
+          102
+        ],
+        "adaptive": [
+          102,
+          102
+        ],
+        "grouped": [
+          112,
+          111
+        ],
+        "fixed": [
+          123,
+          123
+        ]
+      }
+    },
+    "typer/repeat": {
+      "targets": [
+        "lenient_issubclass",
+        "click.shell_completion.add_completion_class",
+        "inspect.cleandoc"
+      ],
+      "rows": [
+        [
+          1,
+          "inspect.cleandoc",
+          1
+        ],
+        [
+          2,
+          "inspect.cleandoc",
+          1
+        ],
+        [
+          3,
+          "lenient_issubclass",
+          2
+        ],
+        [
+          4,
+          "lenient_issubclass",
+          2
+        ],
+        [
+          5,
+          "lenient_issubclass",
+          2
+        ],
+        [
+          6,
+          "lenient_issubclass",
+          2
+        ],
+        [
+          7,
+          "get_params_from_function",
+          1
+        ],
+        [
+          8,
+          "lenient_issubclass",
+          2
+        ],
+        [
+          9,
+          "click.shell_completion.add_completion_class",
+          2
+        ],
+        [
+          10,
+          "lenient_issubclass",
+          2
+        ],
+        [
+          11,
+          "inspect.cleandoc",
+          1
+        ],
+        [
+          12,
+          "lenient_issubclass",
+          2
+        ],
+        [
+          13,
+          "click.shell_completion.add_completion_class",
+          2
+        ],
+        [
+          14,
+          "click.shell_completion.add_completion_class",
+          2
+        ],
+        [
+          15,
+          "inspect.cleandoc",
+          1
+        ],
+        [
+          16,
+          "lenient_issubclass",
+          2
+        ],
+        [
+          17,
+          "click.shell_completion.add_completion_class",
+          2
+        ],
+        [
+          18,
+          "inspect.cleandoc",
+          1
+        ],
+        [
+          19,
+          "get_params_from_function",
+          1
+        ],
+        [
+          20,
+          "get_params_from_function",
+          1
+        ],
+        [
+          21,
+          "click.shell_completion.add_completion_class",
+          2
+        ],
+        [
+          22,
+          "inspect.cleandoc",
+          1
+        ],
+        [
+          23,
+          "lenient_issubclass",
+          2
+        ],
+        [
+          24,
+          "inspect.cleandoc",
+          1
+        ],
+        [
+          25,
+          "get_params_from_function",
+          1
+        ],
+        [
+          26,
+          "lenient_issubclass",
+          2
+        ],
+        [
+          27,
+          "get_params_from_function",
+          1
+        ],
+        [
+          28,
+          "lenient_issubclass",
+          2
+        ],
+        [
+          29,
+          "lenient_issubclass",
+          2
+        ],
+        [
+          30,
+          "get_params_from_function",
+          1
+        ]
+      ],
+      "locations": [
+        [
+          "typer/main.py",
+          406,
+          19
+        ],
+        [
+          "typer/main.py",
+          581,
+          19
+        ],
+        [
+          "typer/main.py",
+          854,
+          11
+        ],
+        [
+          "typer/main.py",
+          774,
+          9
+        ],
+        [
+          "typer/main.py",
+          758,
+          9
+        ],
+        [
+          "typer/main.py",
+          618,
+          7
+        ],
+        [
+          "typer/main.py",
+          682,
+          17
+        ],
+        [
+          "typer/main.py",
+          616,
+          7
+        ],
+        [
+          "typer/_completion_classes.py",
+          205,
+          4
+        ],
+        [
+          "typer/main.py",
+          559,
+          15
+        ],
+        [
+          "typer/rich_utils.py",
+          187,
+          16
+        ],
+        [
+          "typer/main.py",
+          782,
+          9
+        ],
+        [
+          "typer/_completion_classes.py",
+          206,
+          4
+        ],
+        [
+          "typer/_completion_classes.py",
+          207,
+          4
+        ],
+        [
+          "typer/rich_utils.py",
+          331,
+          17
+        ],
+        [
+          "typer/main.py",
+          766,
+          9
+        ],
+        [
+          "typer/_completion_classes.py",
+          211,
+          4
+        ],
+        [
+          "typer/rich_utils.py",
+          160,
+          11
+        ],
+        [
+          "typer/completion.py",
+          28,
+          21
+        ],
+        [
+          "typer/main.py",
+          557,
+          21
+        ],
+        [
+          "typer/_completion_classes.py",
+          208,
+          4
+        ],
+        [
+          "typer/main.py",
+          394,
+          15
+        ],
+        [
+          "typer/main.py",
+          790,
+          9
+        ],
+        [
+          "typer/main.py",
+          399,
+          19
+        ],
+        [
+          "typer/main.py",
+          979,
+          17
+        ],
+        [
+          "typer/main.py",
+          987,
+          13
+        ],
+        [
+          "typer/completion.py",
+          26,
+          21
+        ],
+        [
+          "typer/main.py",
+          985,
+          11
+        ],
+        [
+          "typer/main.py",
+          860,
+          13
+        ],
+        [
+          "typer/main.py",
+          1029,
+          17
+        ]
+      ],
+      "expected": [
+        3,
+        9,
+        1
+      ],
+      "aliases": {
+        "click.shell_completion.add_completion_class": "A",
+        "get_params_from_function": "B",
+        "inspect.cleandoc": "C",
+        "lenient_issubclass": "D"
+      },
+      "estimates": {
+        "plain": [
+          374,
+          374
+        ],
+        "adaptive": [
+          281,
+          281
+        ],
+        "grouped": [
+          218,
+          217
+        ],
+        "fixed": [
+          281,
+          281
+        ]
+      }
+    }
+  },
+  "totals": {
+    "plain": {
+      "n": 16,
+      "passed": 16,
+      "turns": 16,
+      "tokens": 4796,
+      "uncached": 4596,
+      "cached": 0,
+      "output": 200,
+      "elapsed": 72.437047,
+      "prep": 0.002702
+    },
+    "adaptive": {
+      "n": 16,
+      "passed": 16,
+      "turns": 16,
+      "tokens": 3979,
+      "uncached": 3744,
+      "cached": 0,
+      "output": 235,
+      "elapsed": 81.683936,
+      "prep": 0.299622
+    },
+    "grouped": {
+      "n": 16,
+      "passed": 16,
+      "turns": 16,
+      "tokens": 3552,
+      "uncached": 3348,
+      "cached": 0,
+      "output": 204,
+      "elapsed": 71.541343,
+      "prep": 0.007397
+    }
+  },
+  "models": {
+    "gpt-6-luna": {
+      "plain": {
+        "n": 8,
+        "passed": 8,
+        "turns": 8,
+        "tokens": 2410,
+        "uncached": 2298,
+        "cached": 0,
+        "output": 112,
+        "elapsed": 37.653853,
+        "prep": 0.000408
+      },
+      "adaptive": {
+        "n": 8,
+        "passed": 8,
+        "turns": 8,
+        "tokens": 2019,
+        "uncached": 1872,
+        "cached": 0,
+        "output": 147,
+        "elapsed": 44.499688,
+        "prep": 0.192917
+      },
+      "grouped": {
+        "n": 8,
+        "passed": 8,
+        "turns": 8,
+        "tokens": 1786,
+        "uncached": 1674,
+        "cached": 0,
+        "output": 112,
+        "elapsed": 37.14061,
+        "prep": 0.003972
+      }
+    },
+    "gpt-6.1-terra": {
+      "plain": {
+        "n": 8,
+        "passed": 8,
+        "turns": 8,
+        "tokens": 2386,
+        "uncached": 2298,
+        "cached": 0,
+        "output": 88,
+        "elapsed": 34.783194,
+        "prep": 0.002293
+      },
+      "adaptive": {
+        "n": 8,
+        "passed": 8,
+        "turns": 8,
+        "tokens": 1960,
+        "uncached": 1872,
+        "cached": 0,
+        "output": 88,
+        "elapsed": 37.184248,
+        "prep": 0.106705
+      },
+      "grouped": {
+        "n": 8,
+        "passed": 8,
+        "turns": 8,
+        "tokens": 1766,
+        "uncached": 1674,
+        "cached": 0,
+        "output": 92,
+        "elapsed": 34.400733,
+        "prep": 0.003425
+      }
+    }
+  },
+  "buckets": {
+    "once": {
+      "plain": {
+        "n": 8,
+        "passed": 8,
+        "turns": 8,
+        "tokens": 1306,
+        "uncached": 1206,
+        "cached": 0,
+        "output": 100,
+        "elapsed": 39.155469,
+        "prep": 0.000526
+      },
+      "adaptive": {
+        "n": 8,
+        "passed": 8,
+        "turns": 8,
+        "tokens": 1306,
+        "uncached": 1206,
+        "cached": 0,
+        "output": 100,
+        "elapsed": 40.588736,
+        "prep": 0.110862
+      },
+      "grouped": {
+        "n": 8,
+        "passed": 8,
+        "turns": 8,
+        "tokens": 1388,
+        "uncached": 1286,
+        "cached": 0,
+        "output": 102,
+        "elapsed": 36.158922,
+        "prep": 0.000376
+      }
+    },
+    "repeat": {
+      "plain": {
+        "n": 8,
+        "passed": 8,
+        "turns": 8,
+        "tokens": 3490,
+        "uncached": 3390,
+        "cached": 0,
+        "output": 100,
+        "elapsed": 33.281577,
+        "prep": 0.002175
+      },
+      "adaptive": {
+        "n": 8,
+        "passed": 8,
+        "turns": 8,
+        "tokens": 2673,
+        "uncached": 2538,
+        "cached": 0,
+        "output": 135,
+        "elapsed": 41.0952,
+        "prep": 0.18876
+      },
+      "grouped": {
+        "n": 8,
+        "passed": 8,
+        "turns": 8,
+        "tokens": 2164,
+        "uncached": 2062,
+        "cached": 0,
+        "output": 102,
+        "elapsed": 35.382421,
+        "prep": 0.007022
+      }
+    }
+  },
+  "comparisons": {
+    "adaptive": {
+      "saved": {
+        "tokens": 17.035,
+        "uncached": 18.538,
+        "turns": 0.0,
+        "seconds": -12.765
+      },
+      "extra_requests": [],
+      "losses": [],
+      "time_ci": [
+        -32.85,
+        5.493
+      ],
+      "changed": 16,
+      "faster": 6,
+      "efficiency": {
+        "baseline": {
+          "task_count": 16,
+          "passed_tasks": 16,
+          "accuracy": 1.0,
+          "total_turns": 16,
+          "mean_turns": 1.0,
+          "prompt_tokens": 4596,
+          "completion_tokens": 200,
+          "total_tokens": 4796,
+          "priced_tasks": 0,
+          "total_cost_usd": null,
+          "cached_prompt_tokens": 0,
+          "uncached_prompt_tokens": 4596,
+          "prompt_cache_hit_rate": 0.0,
+          "initial_prompt_tokens": 4596,
+          "initial_cached_prompt_tokens": 0,
+          "total_elapsed_seconds": 72.437046541,
+          "total_tool_calls": 0
+        },
+        "candidate": {
+          "task_count": 16,
+          "passed_tasks": 16,
+          "accuracy": 1.0,
+          "total_turns": 16,
+          "mean_turns": 1.0,
+          "prompt_tokens": 3744,
+          "completion_tokens": 235,
+          "total_tokens": 3979,
+          "priced_tasks": 0,
+          "total_cost_usd": null,
+          "cached_prompt_tokens": 0,
+          "uncached_prompt_tokens": 3744,
+          "prompt_cache_hit_rate": 0.0,
+          "initial_prompt_tokens": 3744,
+          "initial_cached_prompt_tokens": 0,
+          "total_elapsed_seconds": 81.683936456,
+          "total_tool_calls": 0
+        },
+        "comparison": {
+          "accuracy_maintained": true,
+          "turns_increased": false,
+          "tokens_increased": false,
+          "uncached_prompt_token_delta": -852,
+          "prompt_delta_by_phase": {
+            "initial": {
+              "prompt_tokens": -852,
+              "cached_prompt_tokens": 0,
+              "uncached_prompt_tokens": -852
+            },
+            "followup": {
+              "prompt_tokens": 0,
+              "cached_prompt_tokens": 0,
+              "uncached_prompt_tokens": 0
+            }
+          },
+          "elapsed_seconds_increased": true,
+          "tool_calls_increased": false
+        },
+        "flags": [
+          {
+            "code": "latency_regression",
+            "elapsed_seconds_delta": 9.246889915
+          }
+        ],
+        "passed": false
+      }
+    },
+    "grouped": {
+      "saved": {
+        "tokens": 25.938,
+        "uncached": 27.154,
+        "turns": 0.0,
+        "seconds": 1.237
+      },
+      "extra_requests": [],
+      "losses": [],
+      "time_ci": [
+        -20.603,
+        21.469
+      ],
+      "changed": 16,
+      "faster": 10,
+      "efficiency": {
+        "baseline": {
+          "task_count": 16,
+          "passed_tasks": 16,
+          "accuracy": 1.0,
+          "total_turns": 16,
+          "mean_turns": 1.0,
+          "prompt_tokens": 4596,
+          "completion_tokens": 200,
+          "total_tokens": 4796,
+          "priced_tasks": 0,
+          "total_cost_usd": null,
+          "cached_prompt_tokens": 0,
+          "uncached_prompt_tokens": 4596,
+          "prompt_cache_hit_rate": 0.0,
+          "initial_prompt_tokens": 4596,
+          "initial_cached_prompt_tokens": 0,
+          "total_elapsed_seconds": 72.437046541,
+          "total_tool_calls": 0
+        },
+        "candidate": {
+          "task_count": 16,
+          "passed_tasks": 16,
+          "accuracy": 1.0,
+          "total_turns": 16,
+          "mean_turns": 1.0,
+          "prompt_tokens": 3348,
+          "completion_tokens": 204,
+          "total_tokens": 3552,
+          "priced_tasks": 0,
+          "total_cost_usd": null,
+          "cached_prompt_tokens": 0,
+          "uncached_prompt_tokens": 3348,
+          "prompt_cache_hit_rate": 0.0,
+          "initial_prompt_tokens": 3348,
+          "initial_cached_prompt_tokens": 0,
+          "total_elapsed_seconds": 71.541343043,
+          "total_tool_calls": 0
+        },
+        "comparison": {
+          "accuracy_maintained": true,
+          "turns_increased": false,
+          "tokens_increased": false,
+          "uncached_prompt_token_delta": -1248,
+          "prompt_delta_by_phase": {
+            "initial": {
+              "prompt_tokens": -1248,
+              "cached_prompt_tokens": 0,
+              "uncached_prompt_tokens": -1248
+            },
+            "followup": {
+              "prompt_tokens": 0,
+              "cached_prompt_tokens": 0,
+              "uncached_prompt_tokens": 0
+            }
+          },
+          "elapsed_seconds_increased": false,
+          "tool_calls_increased": false,
+          "uncached_increases": {
+            "prompt_growth": {
+              "task_count": 8,
+              "extra_tokens": 80
+            }
+          }
+        },
+        "flags": [],
+        "diagnostics": [
+          {
+            "code": "task_token_regression",
+            "task_count": 8,
+            "max_token_delta": 12
+          },
+          {
+            "code": "task_uncached_prompt_regression",
+            "task_count": 8,
+            "max_uncached_prompt_token_delta": 10
+          },
+          {
+            "code": "task_latency_regression",
+            "task_count": 6,
+            "max_elapsed_seconds_delta": 6.180012876
+          }
+        ],
+        "passed": true
+      }
+    }
+  },
+  "preferred": "grouped",
+  "misses": []
+}

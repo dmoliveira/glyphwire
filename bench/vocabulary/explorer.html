@@ -1,0 +1,44 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Glyphwire 11 · Identifier reuse</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#f7f8ee;color:#103b39;font:17px/1.5 system-ui}main,section{max-width:940px;padding:28px;margin:auto}header{background:#0b3333;color:white}b,em{color:#c2ff86;font-style:normal}h1{font-size:clamp(36px,6vw,65px);letter-spacing:-.045em;line-height:1.05;margin:30px 0 16px}p{max-width:710px}h2{margin:0}select{padding:8px;font:inherit;background:white;color:inherit;border-radius:6px}details{border-top:1px solid #b5c8bb;padding:15px 0;overflow-wrap:anywhere}summary{cursor:pointer;font-weight:650;margin-bottom:6px}.line{display:grid;grid-template-columns:54px 1fr 62px;align-items:center;font-size:15px;font-variant-numeric:tabular-nums;text-align:right;gap:10px}.line span:first-child{text-align:left}i{height:12px;background:#05826b;border-radius:3px}.line+.line i{background:#526a76}article{padding:14px;background:#e1f3ce;border-radius:8px;margin:18px 0}code{white-space:pre-wrap}small{letter-spacing:.12em}
+</style>
+<header><section><small><b>GLYPHWIRE</b> &nbsp; / &nbsp; STUDY 11</small>
+<h1>When is a shorter<br><em>name worth it?</em></h1>
+<p>48 interleaved source audits · 4 Python packages · 2 models. Each model selected the call with the most positional arguments for three targets.</p></section></header>
+<main><h2>Compare measured usage</h2>
+<p><select aria-label="Subset" id="model"></select> <select aria-label="Measure" id="metric"><option value="tokens">Total tokens</option><option value="elapsed">Wall seconds</option><option value="output">Output tokens</option><option value="uncached">Uncached input</option><option value="prep">Encoding ms</option></select></p>
+<article id="summary"></article><div id="chart"></div>
+<h2>What does the dictionary cost?</h2>
+<p>Compare the same source rows using o200k_base. These estimates include the question and legend. Model output and harness instructions are excluded.</p>
+<select aria-label="Packet" id="task"></select><article id="prices"></article>
+<h2>How often would this help?</h2>
+<p>In a separate offline scan, we kept 3,977 calls in file order. The selector chose full names 105 times and grouped rows 46 times. No batch needed a dictionary.</p>
+<label>Tokenizer <select id="encoding"><option>o200k_base</option><option>cl100k_base</option></select></label>
+<article id="wide"></article>
+<p>Only the live tasks above selected frequently repeated names in advance. Timings include prompt encoding and thread setup. The sweep measures prompt size alone.</p></main>
+<script>__D3__</script>
+<script>
+const data=__DATA__,d=gwD3;
+for(const key of Object.keys(data.groups))d.select('#model').append('option').text(key);
+for(const key of Object.keys(data.tasks))d.select('#task').append('option').text(key);
+function draw(){
+ const k=metric.value,rows=Object.values(data.groups[model.value]);
+ const scale=d.scaleLinear().domain([0,d.max(rows,r=>r[k])]).range([0,100]);
+ const chart=d.select('#chart');chart.selectAll('*').remove();
+ const fmt=v=>k==='elapsed'?v.toFixed(2)+' s':k==='prep'?(v*1000).toFixed(2)+' ms':v.toLocaleString('en-US');
+ const delta=v=>{const p=100*(v/rows[0][k]-1);return (p>=0?'+':'')+p.toFixed(1)+'%'};
+ d.select('#summary').text('Compared with full names · aliases '+delta(rows[1][k])+' · grouped '+delta(rows[2][k]));
+ rows.forEach((r,i)=>{
+ const panel=chart.append('details').attr('open','');
+ panel.append('summary').text(data.labels[i]+' · '+fmt(r[k]));
+ panel.append('i').style('display','block').style('width',scale(r[k])+'%').style('background',i===2?'#008568':'#526a76');
+ panel.append('div').text(r.passed+'/'+r.n+' exact · '+r.turns+' model requests');
+ });
+ const packet=data.tasks[task.value],e=packet.estimates;
+ d.select('#prices').text(packet.rows.length+' calls · full '+e.plain[0]+' · always alias '+e.fixed[0]+' · adaptive '+e.adaptive[0]+' · grouped '+e.grouped[0]);
+ const i=encoding.selectedIndex,w=data.sweep;
+ d.select('#wide').text('Full '+w.plain[i]+' · always grouped '+w.grouped[i]+' · selected '+w.selected[i]+' tokens');
+}
+document.querySelectorAll('select').forEach(el=>el.onchange=draw);draw();
+</script></html>

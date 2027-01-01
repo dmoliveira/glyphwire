@@ -1,0 +1,21 @@
+Should AI coding agents invent a shorter vocabulary?
+
+We tested three ways to send the same Python call data to GPT Luna and Terra. The task was to identify which calls passed the most positional arguments.
+
+Across 48 interleaved trials, every answer matched the source.
+
+• Full names used 4,796 tokens.
+• Adaptive aliases used 3,979, including the dictionary.
+• Grouping rows by function name used 3,552.
+
+Grouping saved 38% when names repeated. When each name appeared once, grouping cost 6.3% more.
+
+Then we removed the repetition filter. In a separate offline scan of 3,977 calls, the selector left 105 of 151 batches alone. Overall prompt savings were about 3%.
+
+My takeaway is to count the entire message before sending it. Sometimes the most efficient vocabulary is the original name, written once.
+
+We found no reliable speedup in this small read-only study. The source locations, raw observations and chart are available here.
+
+https://github.com/dmoliveira/glyphwire/tree/research/adaptive-vocabulary/results/vocabulary
+
+#CodingAgents #DeveloperTools #OpenSource

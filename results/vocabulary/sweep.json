@@ -1,0 +1,2744 @@
+{
+  "files": 55,
+  "nonempty": 47,
+  "rows": 3977,
+  "batches": 151,
+  "choices": {
+    "plain": 105,
+    "grouped": 46
+  },
+  "totals": {
+    "plain": [
+      41242,
+      40954
+    ],
+    "grouped": [
+      41924,
+      41547
+    ],
+    "selected": [
+      40033,
+      39722
+    ]
+  },
+  "trials": [
+    {
+      "path": "huggingface_hub/_base.py",
+      "start": 0,
+      "count": 32,
+      "choice": "plain",
+      "plain": [
+        293,
+        291
+      ],
+      "selected": [
+        293,
+        291
+      ],
+      "grouped": [
+        305,
+        302
+      ]
+    },
+    {
+      "path": "huggingface_hub/_dduf.py",
+      "start": 0,
+      "count": 32,
+      "choice": "plain",
+      "plain": [
+        322,
+        315
+      ],
+      "selected": [
+        322,
+        315
+      ],
+      "grouped": [
+        330,
+        323
+      ]
+    },
+    {
+      "path": "huggingface_hub/_dduf.py",
+      "start": 32,
+      "count": 32,
+      "choice": "grouped",
+      "plain": [
+        322,
+        317
+      ],
+      "selected": [
+        312,
+        306
+      ],
+      "grouped": [
+        312,
+        306
+      ]
+    },
+    {
+      "path": "huggingface_hub/_dduf.py",
+      "start": 64,
+      "count": 21,
+      "choice": "grouped",
+      "plain": [
+        243,
+        243
+      ],
+      "selected": [
+        219,
+        218
+      ],
+      "grouped": [
+        219,
+        218
+      ]
+    },
+    {
+      "path": "huggingface_hub/_tensorflow.py",
+      "start": 0,
+      "count": 8,
+      "choice": "plain",
+      "plain": [
+        121,
+        121
+      ],
+      "selected": [
+        121,
+        121
+      ],
+      "grouped": [
+        138,
+        137
+      ]
+    },
+    {
+      "path": "huggingface_hub/_torch.py",
+      "start": 0,
+      "count": 32,
+      "choice": "plain",
+      "plain": [
+        316,
+        316
+      ],
+      "selected": [
+        316,
+        316
+      ],
+      "grouped": [
+        348,
+        347
+      ]
+    },
+    {
+      "path": "huggingface_hub/_torch.py",
+      "start": 32,
+      "count": 32,
+      "choice": "grouped",
+      "plain": [
+        313,
+        313
+      ],
+      "selected": [
+        294,
+        293
+      ],
+      "grouped": [
+        294,
+        293
+      ]
+    },
+    {
+      "path": "huggingface_hub/_torch.py",
+      "start": 64,
+      "count": 32,
+      "choice": "plain",
+      "plain": [
+        299,
+        295
+      ],
+      "selected": [
+        299,
+        295
+      ],
+      "grouped": [
+        337,
+        331
+      ]
+    },
+    {
+      "path": "huggingface_hub/_torch.py",
+      "start": 96,
+      "count": 32,
+      "choice": "plain",
+      "plain": [
+        327,
+        326
+      ],
+      "selected": [
+        327,
+        326
+      ],
+      "grouped": [
+        335,
+        332
+      ]
+    },
+    {
+      "path": "huggingface_hub/_torch.py",
+      "start": 128,
+      "count": 32,
+      "choice": "plain",
+      "plain": [
+        309,
+        306
+      ],
+      "selected": [
+        309,
+        306
+      ],
+      "grouped": [
+        313,
+        309
+      ]
+    },
+    {
+      "path": "huggingface_hub/_torch.py",
+      "start": 160,
+      "count": 15,
+      "choice": "plain",
+      "plain": [
+        154,
+        151
+      ],
+      "selected": [
+        154,
+        151
+      ],
+      "grouped": [
+        161,
+        158
+      ]
+    },
+    {
+      "path": "pydantic/_config.py",
+      "start": 0,
+      "count": 32,
+      "choice": "grouped",
+      "plain": [
+        286,
+        285
+      ],
+      "selected": [
+        270,
+        268
+      ],
+      "grouped": [
+        270,
+        268
+      ]
+    },
+    {
+      "path": "pydantic/_config.py",
+      "start": 32,
+      "count": 32,
+      "choice": "grouped",
+      "plain": [
+        288,
+        287
+      ],
+      "selected": [
+        239,
+        237
+      ],
+      "grouped": [
+        239,
+        237
+      ]
+    },
+    {
+      "path": "pydantic/_config.py",
+      "start": 64,
+      "count": 13,
+      "choice": "plain",
+      "plain": [
+        150,
+        150
+      ],
+      "selected": [
+        150,
+        150
+      ],
+      "grouped": [
+        168,
+        167
+      ]
+    },
+    {
+      "path": "pydantic/_core_metadata.py",
+      "start": 0,
+      "count": 10,
+      "choice": "plain",
+      "plain": [
+        125,
+        123
+      ],
+      "selected": [
+        125,
+        123
+      ],
+      "grouped": [
+        125,
+        123
+      ]
+    },
+    {
+      "path": "pydantic/_core_utils.py",
+      "start": 0,
+      "count": 32,
+      "choice": "grouped",
+      "plain": [
+        305,
+        301
+      ],
+      "selected": [
+        301,
+        299
+      ],
+      "grouped": [
+        301,
+        299
+      ]
+    },
+    {
+      "path": "pydantic/_core_utils.py",
+      "start": 32,
+      "count": 2,
+      "choice": "plain",
+      "plain": [
+        73,
+        73
+      ],
+      "selected": [
+        73,
+        73
+      ],
+      "grouped": [
+        79,
+        78
+      ]
+    },
+    {
+      "path": "pydantic/_dataclasses.py",
+      "start": 0,
+      "count": 28,
+      "choice": "plain",
+      "plain": [
+        299,
+        299
+      ],
+      "selected": [
+        299,
+        299
+      ],
+      "grouped": [
+        325,
+        323
+      ]
+    },
+    {
+      "path": "pydantic/_decorators.py",
+      "start": 0,
+      "count": 32,
+      "choice": "grouped",
+      "plain": [
+        297,
+        293
+      ],
+      "selected": [
+        296,
+        290
+      ],
+      "grouped": [
+        296,
+        290
+      ]
+    },
+    {
+      "path": "pydantic/_decorators.py",
+      "start": 32,
+      "count": 32,
+      "choice": "plain",
+      "plain": [
+        282,
+        273
+      ],
+      "selected": [
+        282,
+        273
+      ],
+      "grouped": [
+        287,
+        279
+      ]
+    },
+    {
+      "path": "pydantic/_decorators.py",
+      "start": 64,
+      "count": 32,
+      "choice": "grouped",
+      "plain": [
+        336,
+        336
+      ],
+      "selected": [
+        330,
+        329
+      ],
+      "grouped": [
+        330,
+        329
+      ]
+    },
+    {
+      "path": "pydantic/_decorators.py",
+      "start": 96,
+      "count": 32,
+      "choice": "grouped",
+      "plain": [
+        319,
+        318
+      ],
+      "selected": [
+        265,
+        263
+      ],
+      "grouped": [
+        265,
+        263
+      ]
+    },
+    {
+      "path": "pydantic/_decorators.py",
+      "start": 128,
+      "count": 32,
+      "choice": "grouped",
+      "plain": [
+        295,
+        293
+      ],
+      "selected": [
+        280,
+        277
+      ],
+      "grouped": [
+        280,
+        277
+      ]
+    },
+    {
+      "path": "pydantic/_decorators.py",
+      "start": 160,
+      "count": 2,
+      "choice": "plain",
+      "plain": [
+        65,
+        65
+      ],
+      "selected": [
+        65,
+        65
+      ],
+      "grouped": [
+        71,
+        70
+      ]
+    },
+    {
+      "path": "pydantic/_decorators_v1.py",
+      "start": 0,
+      "count": 23,
+      "choice": "plain",
+      "plain": [
+        220,
+        218
+      ],
+      "selected": [
+        220,
+        218
+      ],
+      "grouped": [
+        238,
+        235
+      ]
+    },
+    {
+      "path": "pydantic/_discriminated_union.py",
+      "start": 0,
+      "count": 32,
+      "choice": "grouped",
+      "plain": [
+        324,
+        323
+      ],
+      "selected": [
+        304,
+        302
+      ],
+      "grouped": [
+        304,
+        302
+      ]
+    },
+    {
+      "path": "pydantic/_discriminated_union.py",
+      "start": 32,
+      "count": 32,
+      "choice": "grouped",
+      "plain": [
+        412,
+        411
+      ],
+      "selected": [
+        328,
+        326
+      ],
+      "grouped": [
+        328,
+        326
+      ]
+    },
+    {
+      "path": "pydantic/_discriminated_union.py",
+      "start": 64,
+      "count": 16,
+      "choice": "grouped",
+      "plain": [
+        221,
+        220
+      ],
+      "selected": [
+        182,
+        180
+      ],
+      "grouped": [
+        182,
+        180
+      ]
+    },
+    {
+      "path": "pydantic/_docs_extraction.py",
+      "start": 0,
+      "count": 24,
+      "choice": "plain",
+      "plain": [
+        241,
+        242
+      ],
+      "selected": [
+        241,
+        242
+      ],
+      "grouped": [
+        246,
+        246
+      ]
+    },
+    {
+      "path": "pydantic/_fields.py",
+      "start": 0,
+      "count": 32,
+      "choice": "plain",
+      "plain": [
+        315,
+        310
+      ],
+      "selected": [
+        315,
+        310
+      ],
+      "grouped": [
+        338,
+        336
+      ]
+    },
+    {
+      "path": "pydantic/_fields.py",
+      "start": 32,
+      "count": 32,
+      "choice": "plain",
+      "plain": [
+        336,
+        334
+      ],
+      "selected": [
+        336,
+        334
+      ],
+      "grouped": [
+        364,
+        360
+      ]
+    },
+    {
+      "path": "pydantic/_fields.py",
+      "start": 64,
+      "count": 32,
+      "choice": "plain",
+      "plain": [
+        351,
+        347
+      ],
+      "selected": [
+        351,
+        347
+      ],
+      "grouped": [
+        351,
+        347
+      ]
+    },
+    {
+      "path": "pydantic/_fields.py",
+      "start": 96,
+      "count": 2,
+      "choice": "plain",
+      "plain": [
+        65,
+        65
+      ],
+      "selected": [
+        65,
+        65
+      ],
+      "grouped": [
+        71,
+        70
+      ]
+    },
+    {
+      "path": "pydantic/_generate_schema.py",
+      "start": 0,
+      "count": 32,
+      "choice": "plain",
+      "plain": [
+        314,
+        311
+      ],
+      "selected": [
+        314,
+        311
+      ],
+      "grouped": [
+        343,
+        339
+      ]
+    },
+    {
+      "path": "pydantic/_generate_schema.py",
+      "start": 32,
+      "count": 32,
+      "choice": "grouped",
+      "plain": [
+        337,
+        336
+      ],
+      "selected": [
+        327,
+        325
+      ],
+      "grouped": [
+        327,
+        325
+      ]
+    },
+    {
+      "path": "pydantic/_generate_schema.py",
+      "start": 64,
+      "count": 32,
+      "choice": "grouped",
+      "plain": [
+        352,
+        352
+      ],
+      "selected": [
+        314,
+        313
+      ],
+      "grouped": [
+        314,
+        313
+      ]
+    },
+    {
+      "path": "pydantic/_generate_schema.py",
+      "start": 96,
+      "count": 32,
+      "choice": "grouped",
+      "plain": [
+        384,
+        384
+      ],
+      "selected": [
+        336,
+        335
+      ],
+      "grouped": [
+        336,
+        335
+      ]
+    },
+    {
+      "path": "pydantic/_generate_schema.py",
+      "start": 128,
+      "count": 32,
+      "choice": "plain",
+      "plain": [
+        372,
+        369
+      ],
+      "selected": [
+        372,
+        369
+      ],
+      "grouped": [
+        429,
+        425
+      ]
+    },
+    {
+      "path": "pydantic/_generate_schema.py",
+      "start": 160,
+      "count": 32,
+      "choice": "plain",
+      "plain": [
+        354,
+        344
+      ],
+      "selected": [
+        354,
+        344
+      ],
+      "grouped": [
+        398,
+        390
+      ]
+    },
+    {
+      "path": "pydantic/_generate_schema.py",
+      "start": 192,
+      "count": 32,
+      "choice": "plain",
+      "plain": [
+        346,
+        337
+      ],
+      "selected": [
+        346,
+        337
+      ],
+      "grouped": [
+        371,
+        365
+      ]
+    },
+    {
+      "path": "pydantic/_generate_schema.py",
+      "start": 224,
+      "count": 32,
+      "choice": "plain",
+      "plain": [
+        334,
+        330
+      ],
+      "selected": [
+        334,
+        330
+      ],
+      "grouped": [
+        339,
+        336
+      ]
+    },
+    {
+      "path": "pydantic/_generate_schema.py",
+      "start": 256,
+      "count": 32,
+      "choice": "plain",
+      "plain": [
+        357,
+        358
+      ],
+      "selected": [
+        357,
+        358
+      ],
+      "grouped": [
+        416,
+        416
+      ]
+    },
+    {
+      "path": "pydantic/_generate_schema.py",
+      "start": 288,
+      "count": 32,
+      "choice": "plain",
+      "plain": [
+        363,
+        363
+      ],
+      "selected": [
+        363,
+        363
+      ],
+      "grouped": [
+        410,
+        409
+      ]
+    },
+    {
+      "path": "pydantic/_generate_schema.py",
+      "start": 320,
+      "count": 32,
+      "choice": "grouped",
+      "plain": [
+        398,
+        398
+      ],
+      "selected": [
+        392,
+        391
+      ],
+      "grouped": [
+        392,
+        391
+      ]
+    },
+    {
+      "path": "pydantic/_generate_schema.py",
+      "start": 352,
+      "count": 32,
+      "choice": "grouped",
+      "plain": [
+        349,
+        341
+      ],
+      "selected": [
+        313,
+        307
+      ],
+      "grouped": [
+        313,
+        307
+      ]
+    },
+    {
+      "path": "pydantic/_generate_schema.py",
+      "start": 384,
+      "count": 32,
+      "choice": "plain",
+      "plain": [
+        369,
+        362
+      ],
+      "selected": [
+        369,
+        362
+      ],
+      "grouped": [
+        408,
+        401
+      ]
+    },
+    {
+      "path": "pydantic/_generate_schema.py",
+      "start": 416,
+      "count": 32,
+      "choice": "plain",
+      "plain": [
+        370,
+        367
+      ],
+      "selected": [
+        370,
+        367
+      ],
+      "grouped": [
+        406,
+        402
+      ]
+    },
+    {
+      "path": "pydantic/_generate_schema.py",
+      "start": 448,
+      "count": 32,
+      "choice": "plain",
+      "plain": [
+        359,
+        356
+      ],
+      "selected": [
+        359,
+        356
+      ],
+      "grouped": [
+        409,
+        405
+      ]
+    },
+    {
+      "path": "pydantic/_generate_schema.py",
+      "start": 480,
+      "count": 32,
+      "choice": "plain",
+      "plain": [
+        327,
+        323
+      ],
+      "selected": [
+        327,
+        323
+      ],
+      "grouped": [
+        330,
+        326
+      ]
+    },
+    {
+      "path": "pydantic/_generate_schema.py",
+      "start": 512,
+      "count": 32,
+      "choice": "plain",
+      "plain": [
+        372,
+        370
+      ],
+      "selected": [
+        372,
+        370
+      ],
+      "grouped": [
+        374,
+        371
+      ]
+    },
+    {
+      "path": "pydantic/_generate_schema.py",
+      "start": 544,
+      "count": 32,
+      "choice": "plain",
+      "plain": [
+        388,
+        385
+      ],
+      "selected": [
+        388,
+        385
+      ],
+      "grouped": [
+        396,
+        392
+      ]
+    },
+    {
+      "path": "pydantic/_generate_schema.py",
+      "start": 576,
+      "count": 32,
+      "choice": "plain",
+      "plain": [
+        364,
+        360
+      ],
+      "selected": [
+        364,
+        360
+      ],
+      "grouped": [
+        421,
+        415
+      ]
+    },
+    {
+      "path": "pydantic/_generate_schema.py",
+      "start": 608,
+      "count": 32,
+      "choice": "plain",
+      "plain": [
+        342,
+        339
+      ],
+      "selected": [
+        342,
+        339
+      ],
+      "grouped": [
+        371,
+        367
+      ]
+    },
+    {
+      "path": "pydantic/_generate_schema.py",
+      "start": 640,
+      "count": 32,
+      "choice": "plain",
+      "plain": [
+        332,
+        329
+      ],
+      "selected": [
+        332,
+        329
+      ],
+      "grouped": [
+        357,
+        353
+      ]
+    },
+    {
+      "path": "pydantic/_generate_schema.py",
+      "start": 672,
+      "count": 32,
+      "choice": "plain",
+      "plain": [
+        387,
+        385
+      ],
+      "selected": [
+        387,
+        385
+      ],
+      "grouped": [
+        443,
+        440
+      ]
+    },
+    {
+      "path": "pydantic/_generate_schema.py",
+      "start": 704,
+      "count": 32,
+      "choice": "grouped",
+      "plain": [
+        359,
+        358
+      ],
+      "selected": [
+        355,
+        353
+      ],
+      "grouped": [
+        355,
+        353
+      ]
+    },
+    {
+      "path": "pydantic/_generate_schema.py",
+      "start": 736,
+      "count": 32,
+      "choice": "grouped",
+      "plain": [
+        409,
+        406
+      ],
+      "selected": [
+        356,
+        353
+      ],
+      "grouped": [
+        356,
+        353
+      ]
+    },
+    {
+      "path": "pydantic/_generate_schema.py",
+      "start": 768,
+      "count": 32,
+      "choice": "plain",
+      "plain": [
+        361,
+        356
+      ],
+      "selected": [
+        361,
+        356
+      ],
+      "grouped": [
+        366,
+        362
+      ]
+    },
+    {
+      "path": "pydantic/_generate_schema.py",
+      "start": 800,
+      "count": 13,
+      "choice": "plain",
+      "plain": [
+        159,
+        159
+      ],
+      "selected": [
+        159,
+        159
+      ],
+      "grouped": [
+        172,
+        171
+      ]
+    },
+    {
+      "path": "pydantic/_generics.py",
+      "start": 0,
+      "count": 32,
+      "choice": "plain",
+      "plain": [
+        296,
+        294
+      ],
+      "selected": [
+        296,
+        294
+      ],
+      "grouped": [
+        321,
+        319
+      ]
+    },
+    {
+      "path": "pydantic/_generics.py",
+      "start": 32,
+      "count": 32,
+      "choice": "plain",
+      "plain": [
+        288,
+        286
+      ],
+      "selected": [
+        288,
+        286
+      ],
+      "grouped": [
+        295,
+        293
+      ]
+    },
+    {
+      "path": "pydantic/_generics.py",
+      "start": 64,
+      "count": 32,
+      "choice": "plain",
+      "plain": [
+        313,
+        311
+      ],
+      "selected": [
+        313,
+        311
+      ],
+      "grouped": [
+        342,
+        340
+      ]
+    },
+    {
+      "path": "pydantic/_generics.py",
+      "start": 96,
+      "count": 22,
+      "choice": "grouped",
+      "plain": [
+        257,
+        257
+      ],
+      "selected": [
+        245,
+        244
+      ],
+      "grouped": [
+        245,
+        244
+      ]
+    },
+    {
+      "path": "pydantic/_git.py",
+      "start": 0,
+      "count": 3,
+      "choice": "plain",
+      "plain": [
+        78,
+        78
+      ],
+      "selected": [
+        78,
+        78
+      ],
+      "grouped": [
+        79,
+        78
+      ]
+    },
+    {
+      "path": "pydantic/_known_annotated_metadata.py",
+      "start": 0,
+      "count": 32,
+      "choice": "plain",
+      "plain": [
+        310,
+        308
+      ],
+      "selected": [
+        310,
+        308
+      ],
+      "grouped": [
+        332,
+        329
+      ]
+    },
+    {
+      "path": "pydantic/_known_annotated_metadata.py",
+      "start": 32,
+      "count": 26,
+      "choice": "plain",
+      "plain": [
+        247,
+        243
+      ],
+      "selected": [
+        247,
+        243
+      ],
+      "grouped": [
+        267,
+        263
+      ]
+    },
+    {
+      "path": "pydantic/_mock_val_ser.py",
+      "start": 0,
+      "count": 32,
+      "choice": "grouped",
+      "plain": [
+        335,
+        333
+      ],
+      "selected": [
+        263,
+        261
+      ],
+      "grouped": [
+        263,
+        261
+      ]
+    },
+    {
+      "path": "pydantic/_mock_val_ser.py",
+      "start": 32,
+      "count": 8,
+      "choice": "grouped",
+      "plain": [
+        122,
+        122
+      ],
+      "selected": [
+        120,
+        119
+      ],
+      "grouped": [
+        120,
+        119
+      ]
+    },
+    {
+      "path": "pydantic/_model_construction.py",
+      "start": 0,
+      "count": 32,
+      "choice": "plain",
+      "plain": [
+        296,
+        292
+      ],
+      "selected": [
+        296,
+        292
+      ],
+      "grouped": [
+        334,
+        330
+      ]
+    },
+    {
+      "path": "pydantic/_model_construction.py",
+      "start": 32,
+      "count": 32,
+      "choice": "plain",
+      "plain": [
+        304,
+        298
+      ],
+      "selected": [
+        304,
+        298
+      ],
+      "grouped": [
+        338,
+        333
+      ]
+    },
+    {
+      "path": "pydantic/_model_construction.py",
+      "start": 64,
+      "count": 32,
+      "choice": "plain",
+      "plain": [
+        297,
+        294
+      ],
+      "selected": [
+        297,
+        294
+      ],
+      "grouped": [
+        332,
+        328
+      ]
+    },
+    {
+      "path": "pydantic/_model_construction.py",
+      "start": 96,
+      "count": 32,
+      "choice": "plain",
+      "plain": [
+        315,
+        312
+      ],
+      "selected": [
+        315,
+        312
+      ],
+      "grouped": [
+        321,
+        318
+      ]
+    },
+    {
+      "path": "pydantic/_model_construction.py",
+      "start": 128,
+      "count": 32,
+      "choice": "plain",
+      "plain": [
+        351,
+        350
+      ],
+      "selected": [
+        351,
+        350
+      ],
+      "grouped": [
+        379,
+        376
+      ]
+    },
+    {
+      "path": "pydantic/_model_construction.py",
+      "start": 160,
+      "count": 12,
+      "choice": "plain",
+      "plain": [
+        150,
+        151
+      ],
+      "selected": [
+        150,
+        151
+      ],
+      "grouped": [
+        171,
+        170
+      ]
+    },
+    {
+      "path": "pydantic/_namespace_utils.py",
+      "start": 0,
+      "count": 26,
+      "choice": "grouped",
+      "plain": [
+        253,
+        252
+      ],
+      "selected": [
+        232,
+        230
+      ],
+      "grouped": [
+        232,
+        230
+      ]
+    },
+    {
+      "path": "pydantic/_repr.py",
+      "start": 0,
+      "count": 32,
+      "choice": "plain",
+      "plain": [
+        303,
+        310
+      ],
+      "selected": [
+        303,
+        310
+      ],
+      "grouped": [
+        306,
+        304
+      ]
+    },
+    {
+      "path": "pydantic/_repr.py",
+      "start": 32,
+      "count": 6,
+      "choice": "plain",
+      "plain": [
+        95,
+        95
+      ],
+      "selected": [
+        95,
+        95
+      ],
+      "grouped": [
+        102,
+        101
+      ]
+    },
+    {
+      "path": "pydantic/_schema_gather.py",
+      "start": 0,
+      "count": 32,
+      "choice": "grouped",
+      "plain": [
+        314,
+        314
+      ],
+      "selected": [
+        244,
+        243
+      ],
+      "grouped": [
+        244,
+        243
+      ]
+    },
+    {
+      "path": "pydantic/_schema_gather.py",
+      "start": 32,
+      "count": 17,
+      "choice": "grouped",
+      "plain": [
+        189,
+        191
+      ],
+      "selected": [
+        141,
+        142
+      ],
+      "grouped": [
+        141,
+        142
+      ]
+    },
+    {
+      "path": "pydantic/_schema_generation_shared.py",
+      "start": 0,
+      "count": 12,
+      "choice": "plain",
+      "plain": [
+        181,
+        179
+      ],
+      "selected": [
+        181,
+        179
+      ],
+      "grouped": [
+        195,
+        192
+      ]
+    },
+    {
+      "path": "pydantic/_serializers.py",
+      "start": 0,
+      "count": 7,
+      "choice": "plain",
+      "plain": [
+        108,
+        104
+      ],
+      "selected": [
+        108,
+        104
+      ],
+      "grouped": [
+        124,
+        119
+      ]
+    },
+    {
+      "path": "pydantic/_signature.py",
+      "start": 0,
+      "count": 28,
+      "choice": "plain",
+      "plain": [
+        273,
+        272
+      ],
+      "selected": [
+        273,
+        272
+      ],
+      "grouped": [
+        280,
+        278
+      ]
+    },
+    {
+      "path": "pydantic/_typing_extra.py",
+      "start": 0,
+      "count": 32,
+      "choice": "grouped",
+      "plain": [
+        313,
+        313
+      ],
+      "selected": [
+        290,
+        289
+      ],
+      "grouped": [
+        290,
+        289
+      ]
+    },
+    {
+      "path": "pydantic/_typing_extra.py",
+      "start": 32,
+      "count": 32,
+      "choice": "grouped",
+      "plain": [
+        309,
+        304
+      ],
+      "selected": [
+        301,
+        297
+      ],
+      "grouped": [
+        301,
+        297
+      ]
+    },
+    {
+      "path": "pydantic/_typing_extra.py",
+      "start": 64,
+      "count": 32,
+      "choice": "grouped",
+      "plain": [
+        300,
+        296
+      ],
+      "selected": [
+        297,
+        294
+      ],
+      "grouped": [
+        297,
+        294
+      ]
+    },
+    {
+      "path": "pydantic/_typing_extra.py",
+      "start": 96,
+      "count": 14,
+      "choice": "plain",
+      "plain": [
+        158,
+        151
+      ],
+      "selected": [
+        158,
+        151
+      ],
+      "grouped": [
+        166,
+        160
+      ]
+    },
+    {
+      "path": "pydantic/_utils.py",
+      "start": 0,
+      "count": 32,
+      "choice": "plain",
+      "plain": [
+        302,
+        301
+      ],
+      "selected": [
+        302,
+        301
+      ],
+      "grouped": [
+        315,
+        313
+      ]
+    },
+    {
+      "path": "pydantic/_utils.py",
+      "start": 32,
+      "count": 32,
+      "choice": "grouped",
+      "plain": [
+        297,
+        292
+      ],
+      "selected": [
+        291,
+        287
+      ],
+      "grouped": [
+        291,
+        287
+      ]
+    },
+    {
+      "path": "pydantic/_utils.py",
+      "start": 64,
+      "count": 13,
+      "choice": "plain",
+      "plain": [
+        152,
+        154
+      ],
+      "selected": [
+        152,
+        154
+      ],
+      "grouped": [
+        172,
+        171
+      ]
+    },
+    {
+      "path": "pydantic/_validate_call.py",
+      "start": 0,
+      "count": 29,
+      "choice": "grouped",
+      "plain": [
+        318,
+        317
+      ],
+      "selected": [
+        312,
+        310
+      ],
+      "grouped": [
+        312,
+        310
+      ]
+    },
+    {
+      "path": "pydantic/_validators.py",
+      "start": 0,
+      "count": 32,
+      "choice": "grouped",
+      "plain": [
+        294,
+        293
+      ],
+      "selected": [
+        266,
+        264
+      ],
+      "grouped": [
+        266,
+        264
+      ]
+    },
+    {
+      "path": "pydantic/_validators.py",
+      "start": 32,
+      "count": 32,
+      "choice": "grouped",
+      "plain": [
+        322,
+        322
+      ],
+      "selected": [
+        250,
+        249
+      ],
+      "grouped": [
+        250,
+        249
+      ]
+    },
+    {
+      "path": "pydantic/_validators.py",
+      "start": 64,
+      "count": 32,
+      "choice": "grouped",
+      "plain": [
+        306,
+        299
+      ],
+      "selected": [
+        239,
+        237
+      ],
+      "grouped": [
+        239,
+        237
+      ]
+    },
+    {
+      "path": "pydantic/_validators.py",
+      "start": 96,
+      "count": 32,
+      "choice": "plain",
+      "plain": [
+        303,
+        299
+      ],
+      "selected": [
+        303,
+        299
+      ],
+      "grouped": [
+        307,
+        304
+      ]
+    },
+    {
+      "path": "pydantic/_validators.py",
+      "start": 128,
+      "count": 6,
+      "choice": "plain",
+      "plain": [
+        95,
+        95
+      ],
+      "selected": [
+        95,
+        95
+      ],
+      "grouped": [
+        104,
+        103
+      ]
+    },
+    {
+      "path": "pytest/__init__.py",
+      "start": 0,
+      "count": 32,
+      "choice": "plain",
+      "plain": [
+        306,
+        305
+      ],
+      "selected": [
+        306,
+        305
+      ],
+      "grouped": [
+        346,
+        344
+      ]
+    },
+    {
+      "path": "pytest/__init__.py",
+      "start": 32,
+      "count": 32,
+      "choice": "plain",
+      "plain": [
+        317,
+        314
+      ],
+      "selected": [
+        317,
+        314
+      ],
+      "grouped": [
+        350,
+        347
+      ]
+    },
+    {
+      "path": "pytest/__init__.py",
+      "start": 64,
+      "count": 32,
+      "choice": "plain",
+      "plain": [
+        308,
+        302
+      ],
+      "selected": [
+        308,
+        302
+      ],
+      "grouped": [
+        336,
+        332
+      ]
+    },
+    {
+      "path": "pytest/__init__.py",
+      "start": 96,
+      "count": 32,
+      "choice": "plain",
+      "plain": [
+        349,
+        345
+      ],
+      "selected": [
+        349,
+        345
+      ],
+      "grouped": [
+        356,
+        352
+      ]
+    },
+    {
+      "path": "pytest/__init__.py",
+      "start": 128,
+      "count": 32,
+      "choice": "plain",
+      "plain": [
+        335,
+        331
+      ],
+      "selected": [
+        335,
+        331
+      ],
+      "grouped": [
+        361,
+        359
+      ]
+    },
+    {
+      "path": "pytest/__init__.py",
+      "start": 160,
+      "count": 32,
+      "choice": "plain",
+      "plain": [
+        312,
+        308
+      ],
+      "selected": [
+        312,
+        308
+      ],
+      "grouped": [
+        354,
+        347
+      ]
+    },
+    {
+      "path": "pytest/__init__.py",
+      "start": 192,
+      "count": 32,
+      "choice": "plain",
+      "plain": [
+        332,
+        328
+      ],
+      "selected": [
+        332,
+        328
+      ],
+      "grouped": [
+        368,
+        364
+      ]
+    },
+    {
+      "path": "pytest/__init__.py",
+      "start": 224,
+      "count": 32,
+      "choice": "plain",
+      "plain": [
+        341,
+        337
+      ],
+      "selected": [
+        341,
+        337
+      ],
+      "grouped": [
+        354,
+        350
+      ]
+    },
+    {
+      "path": "pytest/__init__.py",
+      "start": 256,
+      "count": 32,
+      "choice": "plain",
+      "plain": [
+        342,
+        342
+      ],
+      "selected": [
+        342,
+        342
+      ],
+      "grouped": [
+        365,
+        364
+      ]
+    },
+    {
+      "path": "pytest/__init__.py",
+      "start": 288,
+      "count": 32,
+      "choice": "plain",
+      "plain": [
+        339,
+        337
+      ],
+      "selected": [
+        339,
+        337
+      ],
+      "grouped": [
+        350,
+        348
+      ]
+    },
+    {
+      "path": "pytest/__init__.py",
+      "start": 320,
+      "count": 32,
+      "choice": "plain",
+      "plain": [
+        319,
+        316
+      ],
+      "selected": [
+        319,
+        316
+      ],
+      "grouped": [
+        342,
+        338
+      ]
+    },
+    {
+      "path": "pytest/__init__.py",
+      "start": 352,
+      "count": 32,
+      "choice": "plain",
+      "plain": [
+        332,
+        330
+      ],
+      "selected": [
+        332,
+        330
+      ],
+      "grouped": [
+        346,
+        343
+      ]
+    },
+    {
+      "path": "pytest/__init__.py",
+      "start": 384,
+      "count": 32,
+      "choice": "plain",
+      "plain": [
+        286,
+        286
+      ],
+      "selected": [
+        286,
+        286
+      ],
+      "grouped": [
+        296,
+        294
+      ]
+    },
+    {
+      "path": "pytest/__init__.py",
+      "start": 416,
+      "count": 2,
+      "choice": "plain",
+      "plain": [
+        63,
+        63
+      ],
+      "selected": [
+        63,
+        63
+      ],
+      "grouped": [
+        63,
+        62
+      ]
+    },
+    {
+      "path": "pytest/argparsing.py",
+      "start": 0,
+      "count": 32,
+      "choice": "plain",
+      "plain": [
+        316,
+        313
+      ],
+      "selected": [
+        316,
+        313
+      ],
+      "grouped": [
+        364,
+        360
+      ]
+    },
+    {
+      "path": "pytest/argparsing.py",
+      "start": 32,
+      "count": 32,
+      "choice": "plain",
+      "plain": [
+        286,
+        284
+      ],
+      "selected": [
+        286,
+        284
+      ],
+      "grouped": [
+        299,
+        296
+      ]
+    },
+    {
+      "path": "pytest/argparsing.py",
+      "start": 64,
+      "count": 32,
+      "choice": "plain",
+      "plain": [
+        284,
+        280
+      ],
+      "selected": [
+        284,
+        280
+      ],
+      "grouped": [
+        288,
+        284
+      ]
+    },
+    {
+      "path": "pytest/argparsing.py",
+      "start": 96,
+      "count": 3,
+      "choice": "plain",
+      "plain": [
+        75,
+        75
+      ],
+      "selected": [
+        75,
+        75
+      ],
+      "grouped": [
+        83,
+        82
+      ]
+    },
+    {
+      "path": "pytest/compat.py",
+      "start": 0,
+      "count": 13,
+      "choice": "plain",
+      "plain": [
+        146,
+        144
+      ],
+      "selected": [
+        146,
+        144
+      ],
+      "grouped": [
+        164,
+        161
+      ]
+    },
+    {
+      "path": "pytest/findpaths.py",
+      "start": 0,
+      "count": 32,
+      "choice": "plain",
+      "plain": [
+        306,
+        303
+      ],
+      "selected": [
+        306,
+        303
+      ],
+      "grouped": [
+        335,
+        332
+      ]
+    },
+    {
+      "path": "pytest/findpaths.py",
+      "start": 32,
+      "count": 15,
+      "choice": "plain",
+      "plain": [
+        185,
+        180
+      ],
+      "selected": [
+        185,
+        180
+      ],
+      "grouped": [
+        196,
+        192
+      ]
+    },
+    {
+      "path": "typer/__main__.py",
+      "start": 0,
+      "count": 1,
+      "choice": "plain",
+      "plain": [
+        51,
+        51
+      ],
+      "selected": [
+        51,
+        51
+      ],
+      "grouped": [
+        55,
+        54
+      ]
+    },
+    {
+      "path": "typer/_completion_classes.py",
+      "start": 0,
+      "count": 32,
+      "choice": "grouped",
+      "plain": [
+        318,
+        320
+      ],
+      "selected": [
+        274,
+        275
+      ],
+      "grouped": [
+        274,
+        275
+      ]
+    },
+    {
+      "path": "typer/_completion_classes.py",
+      "start": 32,
+      "count": 6,
+      "choice": "grouped",
+      "plain": [
+        119,
+        119
+      ],
+      "selected": [
+        97,
+        96
+      ],
+      "grouped": [
+        97,
+        96
+      ]
+    },
+    {
+      "path": "typer/_completion_shared.py",
+      "start": 0,
+      "count": 32,
+      "choice": "plain",
+      "plain": [
+        332,
+        332
+      ],
+      "selected": [
+        332,
+        332
+      ],
+      "grouped": [
+        346,
+        345
+      ]
+    },
+    {
+      "path": "typer/_completion_shared.py",
+      "start": 32,
+      "count": 22,
+      "choice": "plain",
+      "plain": [
+        225,
+        226
+      ],
+      "selected": [
+        225,
+        226
+      ],
+      "grouped": [
+        249,
+        249
+      ]
+    },
+    {
+      "path": "typer/_types.py",
+      "start": 0,
+      "count": 6,
+      "choice": "plain",
+      "plain": [
+        97,
+        96
+      ],
+      "selected": [
+        97,
+        96
+      ],
+      "grouped": [
+        107,
+        105
+      ]
+    },
+    {
+      "path": "typer/_typing.py",
+      "start": 0,
+      "count": 7,
+      "choice": "plain",
+      "plain": [
+        103,
+        103
+      ],
+      "selected": [
+        103,
+        103
+      ],
+      "grouped": [
+        114,
+        113
+      ]
+    },
+    {
+      "path": "typer/cli.py",
+      "start": 0,
+      "count": 32,
+      "choice": "grouped",
+      "plain": [
+        305,
+        302
+      ],
+      "selected": [
+        294,
+        291
+      ],
+      "grouped": [
+        294,
+        291
+      ]
+    },
+    {
+      "path": "typer/cli.py",
+      "start": 32,
+      "count": 32,
+      "choice": "plain",
+      "plain": [
+        307,
+        300
+      ],
+      "selected": [
+        307,
+        300
+      ],
+      "grouped": [
+        315,
+        311
+      ]
+    },
+    {
+      "path": "typer/cli.py",
+      "start": 64,
+      "count": 32,
+      "choice": "grouped",
+      "plain": [
+        322,
+        322
+      ],
+      "selected": [
+        320,
+        319
+      ],
+      "grouped": [
+        320,
+        319
+      ]
+    },
+    {
+      "path": "typer/cli.py",
+      "start": 96,
+      "count": 1,
+      "choice": "plain",
+      "plain": [
+        51,
+        51
+      ],
+      "selected": [
+        51,
+        51
+      ],
+      "grouped": [
+        55,
+        54
+      ]
+    },
+    {
+      "path": "typer/completion.py",
+      "start": 0,
+      "count": 32,
+      "choice": "plain",
+      "plain": [
+        286,
+        287
+      ],
+      "selected": [
+        286,
+        287
+      ],
+      "grouped": [
+        289,
+        289
+      ]
+    },
+    {
+      "path": "typer/completion.py",
+      "start": 32,
+      "count": 1,
+      "choice": "plain",
+      "plain": [
+        53,
+        53
+      ],
+      "selected": [
+        53,
+        53
+      ],
+      "grouped": [
+        57,
+        56
+      ]
+    },
+    {
+      "path": "typer/core.py",
+      "start": 0,
+      "count": 32,
+      "choice": "plain",
+      "plain": [
+        297,
+        295
+      ],
+      "selected": [
+        297,
+        295
+      ],
+      "grouped": [
+        317,
+        314
+      ]
+    },
+    {
+      "path": "typer/core.py",
+      "start": 32,
+      "count": 32,
+      "choice": "plain",
+      "plain": [
+        315,
+        317
+      ],
+      "selected": [
+        315,
+        317
+      ],
+      "grouped": [
+        320,
+        321
+      ]
+    },
+    {
+      "path": "typer/core.py",
+      "start": 64,
+      "count": 32,
+      "choice": "plain",
+      "plain": [
+        310,
+        308
+      ],
+      "selected": [
+        310,
+        308
+      ],
+      "grouped": [
+        323,
+        320
+      ]
+    },
+    {
+      "path": "typer/core.py",
+      "start": 96,
+      "count": 24,
+      "choice": "grouped",
+      "plain": [
+        236,
+        238
+      ],
+      "selected": [
+        227,
+        227
+      ],
+      "grouped": [
+        227,
+        227
+      ]
+    },
+    {
+      "path": "typer/main.py",
+      "start": 0,
+      "count": 32,
+      "choice": "plain",
+      "plain": [
+        296,
+        293
+      ],
+      "selected": [
+        296,
+        293
+      ],
+      "grouped": [
+        304,
+        300
+      ]
+    },
+    {
+      "path": "typer/main.py",
+      "start": 32,
+      "count": 32,
+      "choice": "grouped",
+      "plain": [
+        256,
+        256
+      ],
+      "selected": [
+        208,
+        207
+      ],
+      "grouped": [
+        208,
+        207
+      ]
+    },
+    {
+      "path": "typer/main.py",
+      "start": 64,
+      "count": 32,
+      "choice": "grouped",
+      "plain": [
+        288,
+        287
+      ],
+      "selected": [
+        274,
+        272
+      ],
+      "grouped": [
+        274,
+        272
+      ]
+    },
+    {
+      "path": "typer/main.py",
+      "start": 96,
+      "count": 32,
+      "choice": "plain",
+      "plain": [
+        321,
+        319
+      ],
+      "selected": [
+        321,
+        319
+      ],
+      "grouped": [
+        332,
+        330
+      ]
+    },
+    {
+      "path": "typer/main.py",
+      "start": 128,
+      "count": 32,
+      "choice": "plain",
+      "plain": [
+        310,
+        309
+      ],
+      "selected": [
+        310,
+        309
+      ],
+      "grouped": [
+        345,
+        343
+      ]
+    },
+    {
+      "path": "typer/main.py",
+      "start": 160,
+      "count": 32,
+      "choice": "grouped",
+      "plain": [
+        310,
+        310
+      ],
+      "selected": [
+        275,
+        274
+      ],
+      "grouped": [
+        275,
+        274
+      ]
+    },
+    {
+      "path": "typer/main.py",
+      "start": 192,
+      "count": 32,
+      "choice": "plain",
+      "plain": [
+        318,
+        318
+      ],
+      "selected": [
+        318,
+        318
+      ],
+      "grouped": [
+        328,
+        327
+      ]
+    },
+    {
+      "path": "typer/main.py",
+      "start": 224,
+      "count": 26,
+      "choice": "grouped",
+      "plain": [
+        270,
+        270
+      ],
+      "selected": [
+        257,
+        256
+      ],
+      "grouped": [
+        257,
+        256
+      ]
+    },
+    {
+      "path": "typer/models.py",
+      "start": 0,
+      "count": 27,
+      "choice": "grouped",
+      "plain": [
+        217,
+        217
+      ],
+      "selected": [
+        196,
+        195
+      ],
+      "grouped": [
+        196,
+        195
+      ]
+    },
+    {
+      "path": "typer/params.py",
+      "start": 0,
+      "count": 2,
+      "choice": "plain",
+      "plain": [
+        63,
+        63
+      ],
+      "selected": [
+        63,
+        63
+      ],
+      "grouped": [
+        69,
+        68
+      ]
+    },
+    {
+      "path": "typer/rich_utils.py",
+      "start": 0,
+      "count": 32,
+      "choice": "plain",
+      "plain": [
+        259,
+        259
+      ],
+      "selected": [
+        259,
+        259
+      ],
+      "grouped": [
+        261,
+        260
+      ]
+    },
+    {
+      "path": "typer/rich_utils.py",
+      "start": 32,
+      "count": 32,
+      "choice": "grouped",
+      "plain": [
+        302,
+        297
+      ],
+      "selected": [
+        292,
+        290
+      ],
+      "grouped": [
+        292,
+        290
+      ]
+    },
+    {
+      "path": "typer/rich_utils.py",
+      "start": 64,
+      "count": 32,
+      "choice": "plain",
+      "plain": [
+        312,
+        312
+      ],
+      "selected": [
+        312,
+        312
+      ],
+      "grouped": [
+        331,
+        330
+      ]
+    },
+    {
+      "path": "typer/rich_utils.py",
+      "start": 96,
+      "count": 32,
+      "choice": "plain",
+      "plain": [
+        290,
+        288
+      ],
+      "selected": [
+        290,
+        288
+      ],
+      "grouped": [
+        295,
+        293
+      ]
+    },
+    {
+      "path": "typer/rich_utils.py",
+      "start": 128,
+      "count": 32,
+      "choice": "plain",
+      "plain": [
+        301,
+        297
+      ],
+      "selected": [
+        301,
+        297
+      ],
+      "grouped": [
+        301,
+        299
+      ]
+    },
+    {
+      "path": "typer/rich_utils.py",
+      "start": 160,
+      "count": 25,
+      "choice": "plain",
+      "plain": [
+        251,
+        250
+      ],
+      "selected": [
+        251,
+        250
+      ],
+      "grouped": [
+        260,
+        258
+      ]
+    },
+    {
+      "path": "typer/testing.py",
+      "start": 0,
+      "count": 2,
+      "choice": "plain",
+      "plain": [
+        63,
+        63
+      ],
+      "selected": [
+        63,
+        63
+      ],
+      "grouped": [
+        69,
+        68
+      ]
+    },
+    {
+      "path": "typer/utils.py",
+      "start": 0,
+      "count": 28,
+      "choice": "grouped",
+      "plain": [
+        283,
+        283
+      ],
+      "selected": [
+        277,
+        276
+      ],
+      "grouped": [
+        277,
+        276
+      ]
+    }
+  ]
+}
