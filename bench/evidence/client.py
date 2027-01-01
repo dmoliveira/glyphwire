@@ -98,6 +98,7 @@ class Client:
         *,
         max_calls,
         output_schema=None,
+        followup=None,
     ):
         schemas = {t["name"]: t["inputSchema"] for t in tools}
         info = self.request(
@@ -117,6 +118,19 @@ class Client:
         if info["model"] != model or not info["isolatedDynamicTools"]:
             raise ValueError("different model or missing isolation")
         tid = info["thread"]["id"]
+        updates = []
+        result = self._turn(tid, model, prompt, schemas, respond, max_calls, output_schema, updates)
+        if followup is not None:
+            next_prompt = followup(result)
+            if next_prompt is not None:
+                result["continuation"] = self._turn(
+                    tid, model, next_prompt, schemas, respond, max_calls, output_schema, updates
+                )
+        self.request("thread/unsubscribe", threadId=tid)
+        return result
+
+    def _turn(self, tid, model, prompt, schemas, respond, max_calls, output_schema, updates):
+        before = usage_steps(updates) if updates else dict(steps=[], output=0)
         started = perf_counter()
         turn = self.request(
             "turn/start",
@@ -126,7 +140,6 @@ class Client:
             input=[dict(type="text", text=prompt)],
             **({"outputSchema": output_schema} if output_schema is not None else {}),
         )["turn"]["id"]
-        updates = []
         messages = []
         calls = 0
         while True:
@@ -171,7 +184,10 @@ class Client:
                         raise RuntimeError(str(p["turn"].get("error"))[:300])
                     break
         result = usage_steps(updates)
-        self.request("thread/unsubscribe", threadId=tid)
+        result["steps"] = result["steps"][len(before["steps"]) :]
+        result["output"] -= before["output"]
+        if not result["steps"] or result["output"] <= 0:
+            raise ValueError("missing turn usage")
         return dict(
             **result, seconds=round(elapsed, 6), calls=calls, reply=messages[-1] if messages else ""
         )

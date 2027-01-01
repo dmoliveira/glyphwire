@@ -1,0 +1,7 @@
+# Study 27 · Keep the thread on failure
+
+Repeat the twelve Study 26 historical tasks with the same two models, original pinned source, tests and budgets. This is a paired replication on familiar tasks. Counterbalance Short and Host order by alternating task and reversing across models. Use two streams. No reserved feedback.
+
+Short repeats the checked edit exactly as in Study 26. Host submits once after lookup and read. The host tests the returned edit. On a local pass, finish immediately. On a local failure, evaluate both recovery strategies on the identical first attempt. Continue in the original thread with the counterexample and request a different edit, or use the Study 26 fresh retry with the old edit and feedback. Alternate retry order by failure within model, reversing across models. Charge the shared first attempt once to each strategy. Reuse of source is allowed only in the same thread after a successful read. Count all model steps, calls, cached input and output. Charge local grading time. Exclude setup, unsubscribe and reserved grading. The two retry prompts differ, so this compares policies, not session identity alone.
+
+Primary target for continuation against Short is at least 30% fewer total tokens and no paired pass losses. Report noncached input plus output, extra turns at equal or better accuracy, and elapsed time separately. Compare fresh and continued recovery only on observed local failures. A lack of retries cannot support a recovery claim. No default changes from this repeat sample.
