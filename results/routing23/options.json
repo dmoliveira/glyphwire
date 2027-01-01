@@ -1,0 +1,206 @@
+{
+  "intersection": [
+    {
+      "file": "pydash/arrays.py",
+      "symbol": "intersection",
+      "src": "892|def intersection(array: t.Sequence[T], *others: t.Iterable[t.Any]) -> t.List[T]:\n916|    return intersection_with(array, *others)"
+    },
+    {
+      "file": "pydash/chaining/chaining.py",
+      "symbol": "Chain.to_string",
+      "src": "50|    def to_string(self) -> str:\n57|        return self.module.to_string(self.value())"
+    },
+    {
+      "file": "pydash/collections.py",
+      "symbol": "find_last",
+      "src": "392|def find_last(\n393|    collection: t.Dict[T, T2],\n394|    predicate: t.Union[t.Callable[[T2, T, t.Dict[T, T2]], t.Any], IterateeObjT, None] = None,\n395|) -> t.Union[T2, None]: ..."
+    }
+  ],
+  "slice": [
+    {
+      "file": "semver/__main__.py",
+      "symbol": "main",
+      "src": "18|def main(cliargs: Optional[List[str]] = None) -> int:\n19|    if __package__ == \"\":\n20|        path = os.path.dirname(os.path.dirname(__file__))\n21|        sys.path[0:0] = [path]\n23|    from semver import cli\n25|    return cli.main(cliargs, prog=\"semver\")"
+    },
+    {
+      "file": "semver/_deprecated.py",
+      "symbol": "parse_version_info",
+      "src": "146|def parse_version_info(version):\n170|    return Version.parse(version)"
+    },
+    {
+      "file": "semver/version.py",
+      "symbol": "Version.__getitem__",
+      "src": "702|    def __getitem__(\n703|        self, index: Union[SupportsIndex, slice]\n704|    ) -> Union[int, Optional[str], Tuple[Union[int, str], ...]]:\n721|        if isinstance(index, slice):\n722|            start = None if index.start is None else operator.index(index.start)\n723|            stop = None if index.stop is None else operator.index(index.stop)\n724|            index = slice(start, stop, index.step)\n725|        else:\n726|            start = operator.index(index)\n727|            stop = start + 1\n728|            index = slice(start, stop)\n730|        if (start is not None and start < 0) or (stop is not None and stop < 0):\n731|            raise IndexError(\"Version index cannot be negative\")\n733|        part = tuple(\n734|            filter(lambda p: p is not None, cast(Iterable, self.to_tuple()[index]))\n735|        )\n737|        if len(part) == 1:\n738|            return part[0]\n739|        elif not part:\n740|            raise IndexError(\"Version part undefined\")\n741|        return part"
+    }
+  ],
+  "stride": [
+    {
+      "file": "funcy/debug.py",
+      "symbol": "log_iter_durations",
+      "src": "183|def log_iter_durations(seq, print_func, label=None, unit='auto'):\n185|    if unit not in time_formatters:\n186|        raise ValueError('Unknown time unit: %s. It should be ns, mks, ms, s or auto.' % unit)\n187|    _format_time = time_formatters[unit]\n188|    suffix = \" of %s\" % label if label else \"\"\n189|    it = iter(seq)\n190|    for i, item in enumerate(it):\n191|        start = timer()\n192|        yield item\n193|        duration = _format_time(timer() - start)\n194|        print_func(\"%s in iteration %d%s\" % (duration, i, suffix))"
+    },
+    {
+      "file": "funcy/seqs.py",
+      "symbol": "_cut_iter",
+      "src": "359|def _cut_iter(drop_tail, n, step, seq):\n360|    it = iter(seq)\n361|    pool = take(n, it)\n362|    while True:\n363|        if len(pool) < n:\n364|            break\n365|        yield pool\n366|        pool = pool[step:]\n367|        pool.extend(islice(it, step))\n368|    if not drop_tail:\n369|        for item in _cut_seq(drop_tail, n, step, pool):\n370|            yield item"
+    },
+    {
+      "file": "funcy/strings.py",
+      "symbol": "re_iter",
+      "src": "32|def re_iter(regex, s, flags=0):\n34|    regex, getter = _prepare(regex, flags)\n35|    return map(getter, regex.finditer(s))"
+    }
+  ],
+  "boundary": [
+    {
+      "file": "pydash/arrays.py",
+      "symbol": "chunk",
+      "src": "112|def chunk(array: t.Sequence[T], size: int = 1) -> t.List[t.Sequence[T]]:\n132|    if size < 1:\n133|        return []\n134|    if isinstance(array, deque):\n135|        array = list(array)\n136|    chunks = (len(array) + size - 1) // size\n137|    return [array[i * size : (i + 1) * size] for i in range(chunks)]"
+    },
+    {
+      "file": "pydash/collections.py",
+      "symbol": "count_by",
+      "src": "116|def count_by(\n117|    collection: t.Mapping[T, T2], iteratee: t.Callable[[T2, T, t.Dict[T, T2]], T3]\n118|) -> t.Dict[T3, int]: ..."
+    },
+    {
+      "file": "pydash/strings.py",
+      "symbol": "replace",
+      "src": "1493|def replace(  # noqa: PLR0917\n1494|    text: t.Any,\n1495|    pattern: t.Any,\n1496|    repl: t.Union[str, t.Callable[[re.Match[str]], str]],\n1497|    ignore_case: bool = False,\n1498|    count: int = 0,\n1499|    escape: bool = True,\n1500|    from_start: bool = False,\n1501|    from_end: bool = False,\n1502|) -> str:\n1544|    text = pyd.to_string(text)\n1546|    if pattern is None:\n1547|        return text\n1549|    if not pyd.is_function(repl):\n1550|        repl = pyd.to_string(repl)\n1552|    flags = re.IGNORECASE if ignore_case else 0\n1554|    if isinstance(pattern, typing.Pattern):\n1555|        pat = pattern\n1556|        if flags & ~pattern.flags:\n1557|            pat = re.compile(pattern.pattern, flags=pattern.flags | flags)\n1558|    else:\n1559|        pattern = pyd.to_string(pattern)\n1561|        if escape:\n1562|            pattern = re.escape(pattern)\n1563|            if isinstance(repl, str):\n1565|                repl = repl.replace(\"\\\\\", r\"\\\\\")\n1567|        pat = re.compile(pattern, flags=flags)\n1569|    if from_start or from_end:\n1570|        pattern = pat.pattern\n1573|        prefix = r\"\\(\\?[aiLmsux]+\\)|\\(\\?#(?:\\\\.|[^\\\\)])*\\)\"\n1574|        if pat.flags & re.VERBOSE:\n1575|            prefix += r\"|[ \\t\\n\\r\\f\\v]+|#[^\\n]*(?:\\n|$)\"\n1576|        pattern = re.sub(f\"^(?:{prefix})+\", \"\", pattern)\n1577|        if pat.flags & re.VERBOSE:\n1578|            pattern += \"\\n\"\n1579|        pattern = f\"(?:{pattern})\"\n1580|        if from_start:\n1581|            pattern = r\"\\A\" + pattern\n1582|        if from_end:\n1583|            pattern += r\"\\Z\"\n1584|        pat = re.compile(pattern, flags=pat.flags)\n1586|    return pat.sub(repl, text, count=count)"
+    }
+  ],
+  "sigma": [
+    {
+      "file": "python_utils/aio.py",
+      "symbol": "_wide_context",
+      "src": "434|def _wide_context(context: decimal.Context) -> decimal.Context:\n440|    return decimal.Context(\n441|        prec=context.prec,\n442|        rounding=context.rounding,\n443|        Emax=decimal.MAX_EMAX,\n444|        Emin=decimal.MIN_EMIN,\n445|        traps=[],\n446|    )"
+    },
+    {
+      "file": "python_utils/containers.py",
+      "symbol": "_searched_to_the_end",
+      "src": "1986|def _searched_to_the_end(iterator: object, items: list[typing.Any]) -> bool:\n2005|    described: tuple[typing.Any, ...] = _LIST_ITERATOR_REDUCE(iterator)\n2006|    return described[1][0] is not items"
+    },
+    {
+      "file": "python_utils/formatters.py",
+      "symbol": "camel_to_underscore",
+      "src": "22|def camel_to_underscore(name: str) -> str:\n50|    if not issubclass(type(name), str):\n51|        raise TypeError(f'expected str, got {_messages.type_name(name)}')\n53|    output: list[str] = []\n54|    for i, c in enumerate(name):\n55|        if i > 0:\n56|            pc = name[i - 1]\n57|            if c.isupper() and not pc.isupper() and pc != '_':\n60|                output.append('_')\n61|            elif i > 1 and c.islower():\n66|                previous = name[i - 2 : i]\n69|                plural: bool = c == 's' and not name[i + 1 : i + 2].islower()\n70|                if previous.isalpha() and previous.isupper() and not plural:\n71|                    output.insert(len(output) - 1, '_')\n73|        output.append(c.lower())\n75|    return ''.join(output)"
+    }
+  ],
+  "build": [
+    {
+      "file": "semver/_deprecated.py",
+      "symbol": "bump_build",
+      "src": "335|def bump_build(version, token=\"build\"):\n350|    return str(Version.parse(version).bump_build(token))"
+    },
+    {
+      "file": "semver/cli.py",
+      "symbol": "cmd_bump",
+      "src": "21|def cmd_bump(args: argparse.Namespace) -> str:\n31|    maptable = {\n32|        \"major\": \"bump_major\",\n33|        \"minor\": \"bump_minor\",\n34|        \"patch\": \"bump_patch\",\n35|        \"prerelease\": \"bump_prerelease\",\n36|        \"build\": \"bump_build\",\n37|    }\n38|    if args.bump is None:\n41|        args.parser.parse_args([\"bump\", \"-h\"])\n43|    ver = Version.parse(args.version)\n45|    func = getattr(ver, maptable[cast(str, args.bump)])\n46|    return str(func())"
+    },
+    {
+      "file": "semver/version.py",
+      "symbol": "Version.bump_build",
+      "src": "379|    def bump_build(self, token: Optional[str] = \"build\") -> \"Version\":\n393|        cls = type(self)\n394|        if self._build is not None:\n395|            build = self._build\n396|        elif token == \"\":\n397|            build = \"0\"\n398|        elif token is None:\n399|            build = \"build.0\"\n400|        else:\n401|            build = str(token) + \".0\"\n403|        build = cls._increment_string(build)\n404|        return cls(self._major, self._minor, self._patch, self._prerelease, build)"
+    }
+  ],
+  "rounding": [
+    {
+      "file": "pydash/chaining/chaining.py",
+      "symbol": "Chain.value",
+      "src": "41|    def value(self) -> ValueT_co:\n48|        return self(self._value)"
+    },
+    {
+      "file": "pydash/numerical.py",
+      "symbol": "rounder",
+      "src": "1458|def rounder(func, x, precision, shift_exactly=False):\n1459|    factor = pow(10, precision)\n1461|    def rounder_func(item):\n1462|        if isinstance(item, decimal.Decimal) and isinstance(precision, int):\n1463|            exact = item if item.is_finite() else None\n1464|            if exact is None and precision < 0:\n1465|                return func(item)\n1466|        elif (\n1467|            shift_exactly\n1468|            and isinstance(item, float)\n1469|            and isinstance(precision, int)\n1470|            and math.isfinite(item)\n1471|        ):\n1474|            exact = decimal.Decimal(repr(float(item)))\n1475|        else:\n1476|            exact = None\n1478|        if exact is not None:\n1480|            original = exact.as_tuple()\n1481|            shifted = decimal.Decimal(\n1482|                (original.sign, original.digits, int(original.exponent) + precision)\n1483|            )\n1484|            rounded = decimal.Decimal(func(shifted)).as_tuple()\n1485|            return float(\n1486|                decimal.Decimal((rounded.sign, rounded.digits, int(rounded.exponent) - precision))\n1487|            )\n1488|        if (\n1489|            func is round\n1490|            and isinstance(item, float)\n1491|            and math.isfinite(item)\n1492|            and isinstance(precision, int)\n1493|            and (factor == 0 or precision > sys.float_info.max_10_exp)\n1494|        ):\n1495|            return round(item, precision)\n1496|        scaled = item * factor\n1497|        if (\n1498|            func is round\n1499|            and isinstance(item, float)\n1500|            and math.isfinite(item)\n1503|            and (not math.isfinite(scaled) or abs(scaled) >= 2**53)\n1504|        ):\n1505|            return round(item, precision)\n1506|        return func(scaled) / factor\n1508|    result = None\n1510|    if pyd.is_number(x):\n1511|        result = rounder_func(x)\n1512|    elif pyd.is_iterable(x):\n1513|        try:\n1514|            result = [rounder_func(item) for item in x]\n1515|        except TypeError:\n1516|            pass\n1518|    return result"
+    },
+    {
+      "file": "pydash/objects.py",
+      "symbol": "to_integer",
+      "src": "2096|def to_integer(obj: t.Any) -> int:\n2122|    if isinstance(obj, int) and type(obj).__float__ is int.__float__:\n2123|        return int.__int__(obj)\n2125|    if isinstance(obj, str) and not hasattr(type(obj), \"__float__\"):\n2126|        try:\n2127|            return int(str.__str__(obj))\n2128|        except ValueError:\n2129|            try:\n2132|                num = int(float(obj))\n2133|            except (ValueError, OverflowError):\n2134|                return 0\n2135|            try:\n2136|                return int(Decimal(str.__str__(obj)))\n2137|            except (InvalidOperation, ValueError, OverflowError):\n2138|                return num\n2140|    try:\n2143|        num = int(float(obj))\n2144|    except (ValueError, TypeError, OverflowError):\n2145|        num = 0\n2147|    return num"
+    }
+  ],
+  "exponent": [
+    {
+      "file": "jmespath/functions.py",
+      "symbol": "Functions._func_to_number",
+      "src": "196|    def _func_to_number(self, arg):\n197|        if isinstance(arg, (list, dict, bool)):\n198|            return None\n199|        elif arg is None:\n200|            return None\n201|        elif isinstance(arg, (int, float)):\n202|            return arg\n203|        else:\n204|            try:\n205|                if '.' in arg:\n206|                    return float(arg)\n207|                else:\n208|                    return int(arg)\n209|            except ValueError:\n210|                return None"
+    },
+    {
+      "file": "jmespath/lexer.py",
+      "symbol": "Lexer._consume_number",
+      "src": "106|    def _consume_number(self):\n107|        start = self._position\n108|        buff = self._current\n109|        while self._next() in self.VALID_NUMBER:\n110|            buff += self._current\n111|        return buff"
+    },
+    {
+      "file": "jmespath/visitor.py",
+      "symbol": "_is_actual_number",
+      "src": "46|def _is_actual_number(x):\n54|    if x is True or x is False:\n55|        return False\n56|    return isinstance(x, Number)"
+    }
+  ],
+  "clip": [
+    {
+      "file": "wcwidth/_clip.py",
+      "symbol": "_clip_simple",
+      "src": "214|def _clip_simple(\n215|    text: str,\n216|    start: int,\n217|    end: int,\n218|    *,\n219|    propagate_sgr: bool,\n220|    ambiguous_width: int,\n221|    term_program: bool | str,\n222|    fillchar: str,\n223|    tabsize: int,\n224|    control_codes: Literal['parse', 'strict', 'ignore'],\n225|) -> tuple[str, Optional[_SGRState], Optional[_SGRState]]:\n235|    strict = control_codes == 'strict'\n237|    output: list[str] = []\n238|    col = 0\n239|    idx = 0\n240|    captured_style: Optional[_SGRState] = None\n241|    end_style: Optional[_SGRState] = None\n242|    current_style = _SGR_STATE_DEFAULT if propagate_sgr else None\n244|    while idx < len(text):\n245|        char = text[idx]\n248|        if col >= end and char not in '\\r\\x08\\t\\x1b':\n249|            if captured_style is not None:\n250|                break\n255|            next_esc = text.find('\\x1b', idx + 1)\n256|            if next_esc == -1:\n257|                break\n258|            idx = next_esc\n259|            continue\n261|        if char == '\\x1b':\n262|            m = _SEQUENCE_CLASSIFY.match(text, idx)\n263|            if not m:\n264|                output.append(char)\n265|                idx += 1\n266|                continue\n272|            if m.group('sgr_params') is not None and propagate_sgr and current_style is not None:\n273|                current_style = _sgr_state_update(current_style, m.group())\n274|                if captured_style is not None and col < end:\n275|                    output.append(m.group())\n276|                    end_style = current_style\n277|                idx = m.end()\n278|                continue\n281|            if hl_state := HyperlinkParams.parse(m.group()):\n282|                r = _process_hyperlink(\n283|                    text, start, end, fillchar, tabsize, ambiguous_width,\n284|                    term_program,\n285|                    control_codes,\n286|                    params=hl_state, match_end=m.end(), col=col,\n287|                )\n288|                if r.action is _HyperlinkAction.NO_CLOSE:\n289|                    output.append(m.group())\n290|                    idx = m.end()\n291|                elif r.action is _HyperlinkAction.EMPTY:\n292|                    idx = r.close_end\n293|                elif r.action is _HyperlinkAction.OUTSIDE:\n294|                    col += r.inner_width\n295|                    idx = r.close_end\n296|                else:\n297|                    output.append(r.open_seq)\n298|                    output.append(r.clipped_inner)\n299|                    output.append(r.close_seq)\n300|                    if propagate_sgr and captured_style is None:\n301|                        captured_style = current_style\n304|                    if propagate_sgr and current_style is not None:\n305|                        for sgr_m in _SGR_PATTERN.finditer(r.clipped_inner):\n306|                            current_style = _sgr_state_update(current_style, sgr_m.group())\n307|                            end_style = current_style\n308|                    col += r.inner_width\n309|                    idx = r.close_end\n310|                continue\n313|            if (ts_meta := m.group('ts_meta')) is not None:\n314|                ts_text = m.group('ts_text') or ''\n315|                ts_term = m.group('ts_term')\n316|                assert ts_term is not None\n317|                ts = TextSizing(\n318|                    TextSizingParams.from_params(ts_meta, control_codes=control_codes),\n319|                    ts_text, ts_term)\n320|                ts_width = ts.display_width(ambiguous_width)\n322|                if col >= start and col + ts_width <= end:\n323|                    output.append(ts.make_sequence())\n324|                    if propagate_sgr and captured_style is None:\n325|                        captured_style = current_style\n326|                    col += ts_width\n327|                elif col < end and col + ts_width > start:\n328|                    ts_parts: list[str] = []\n330|                    def _ts_write(s: str, _w: int, _col: int) -> None:\n331|                        ts_parts.append(s)\n332|                    col = _text_sizing_clip(\n333|                        ts, col, start, end, fillchar, ambiguous_width,\n334|                        term_program,\n335|                        _ts_write)\n336|                    output.extend(ts_parts)\n337|                    if propagate_sgr and captured_style is None:\n338|                        captured_style = current_style\n339|                else:\n340|                    col += ts_width\n341|                idx = m.end()\n342|                continue\n345|            seq = m.group()\n346|            if strict and INDETERMINATE_EFFECT_SEQUENCE.match(seq):\n347|                raise ValueError(\n348|                    f\"Indeterminate cursor sequence at position {idx}, \"\n349|                    f\"{seq!r}\"\n350|                )\n353|            output.append(seq)\n354|            idx = m.end()\n355|            continue\n357|        if char == '\\t':\n359|            if tabsize > 0:\n360|                next_tab = col + (tabsize - (col % tabsize))\n361|                while col < next_tab:\n362|                    if start <= col < end:\n363|                        output.append(' ')\n364|                        if propagate_sgr and captured_style is None:\n365|                            captured_style = current_style\n366|                    col += 1\n367|            else:\n368|                output.append('\\t')\n369|            idx += 1\n370|            continue\n372|        grapheme = next(iter_graphemes(text, start=idx))\n373|        grapheme_w = width(grapheme, ambiguous_width=ambiguous_width,\n374|                           term_program=term_program)\n377|        if grapheme_w == 0:\n378|            if start <= col < end:\n379|                output.append(grapheme)\n380|        elif col >= start and col + grapheme_w <= end:\n381|            output.append(grapheme)\n382|            if propagate_sgr and captured_style is None:\n383|                captured_style = current_style\n384|        elif col < end and col + grapheme_w > start:\n385|            output.append(fillchar * (min(end, col + grapheme_w) - max(start, col)))\n386|            if propagate_sgr and captured_style is None:\n387|                captured_style = current_style\n389|        col += grapheme_w\n390|        idx += len(grapheme)\n392|    return ''.join(output), captured_style, end_style"
+    },
+    {
+      "file": "wcwidth/grapheme.py",
+      "symbol": "_simple_break_check",
+      "src": "137|def _simple_break_check(prev_gcb: GCB, curr_gcb: GCB) -> Optional[BreakResult]:\n145|    if prev_gcb == GCB.CR and curr_gcb == GCB.LF:\n146|        return BreakResult(should_break=False, ri_count=0)\n149|    if prev_gcb in (GCB.CONTROL, GCB.CR, GCB.LF):\n150|        return BreakResult(should_break=True, ri_count=0)\n153|    if curr_gcb in (GCB.CONTROL, GCB.CR, GCB.LF):\n154|        return BreakResult(should_break=True, ri_count=0)\n157|    if prev_gcb == GCB.L and curr_gcb in (GCB.L, GCB.V, GCB.LV, GCB.LVT):\n158|        return BreakResult(should_break=False, ri_count=0)\n161|    if prev_gcb in (GCB.LV, GCB.V) and curr_gcb in (GCB.V, GCB.T):\n162|        return BreakResult(should_break=False, ri_count=0)\n165|    if prev_gcb in (GCB.LVT, GCB.T) and curr_gcb == GCB.T:\n166|        return BreakResult(should_break=False, ri_count=0)\n169|    if curr_gcb == GCB.EXTEND:\n170|        return BreakResult(should_break=False, ri_count=0)\n173|    if curr_gcb == GCB.SPACING_MARK:\n174|        return BreakResult(should_break=False, ri_count=0)\n177|    if prev_gcb == GCB.PREPEND:\n178|        return BreakResult(should_break=False, ri_count=0)\n182|    return None"
+    },
+    {
+      "file": "wcwidth/hyperlink.py",
+      "symbol": "HyperlinkParams.make_open",
+      "src": "52|    def make_open(self) -> str:\n54|        return f'\\x1b]8;{self.params};{self.url}{self.terminator}'"
+    }
+  ],
+  "truncate": [
+    {
+      "file": "pydash/arrays.py",
+      "symbol": "find_last_index",
+      "src": "599|def find_last_index(\n600|    array: t.Iterable[T], predicate: t.Callable[[T, int, t.List[T]], t.Any]\n601|) -> int: ..."
+    },
+    {
+      "file": "pydash/collections.py",
+      "symbol": "find_last",
+      "src": "392|def find_last(\n393|    collection: t.Dict[T, T2],\n394|    predicate: t.Union[t.Callable[[T2, T, t.Dict[T, T2]], t.Any], IterateeObjT, None] = None,\n395|) -> t.Union[T2, None]: ..."
+    },
+    {
+      "file": "pydash/strings.py",
+      "symbol": "truncate",
+      "src": "2225|def truncate(\n2226|    text: t.Any,\n2227|    length: int = 30,\n2228|    omission: str = \"...\",\n2229|    separator: t.Union[str, re.Pattern[str], None] = None,\n2230|) -> str:\n2264|    text = pyd.to_string(text)\n2266|    if len(text) <= length:\n2267|        return text\n2269|    omission_len = len(omission)\n2270|    text_len = max(0, length - omission_len)\n2271|    trunc_len = text_len\n2273|    if pyd.is_string(separator):\n2274|        if not text.startswith(separator, text_len):\n2275|            separator_index = text[:text_len].rfind(separator)\n2276|            if separator_index != -1:\n2277|                trunc_len = separator_index\n2278|    elif pyd.is_reg_exp(separator):\n2279|        if separator.match(text, text_len) is None:\n2280|            last = None\n2281|            for match in separator.finditer(text[:text_len]):\n2282|                last = match\n2284|            if last is not None:\n2285|                trunc_len = last.start()\n2287|    return text[:trunc_len] + omission"
+    }
+  ],
+  "order": [
+    {
+      "file": "semver/__main__.py",
+      "symbol": "main",
+      "src": "20|def main(cliargs: Optional[List[str]] = None) -> int:\n21|    if __package__ == \"\":\n22|        path = os.path.dirname(os.path.dirname(__file__))\n23|        sys.path[0:0] = [path]\n25|    return cli.main(cliargs)"
+    },
+    {
+      "file": "semver/_deprecated.py",
+      "symbol": "parse_version_info",
+      "src": "146|def parse_version_info(version):\n170|    return Version.parse(version)"
+    },
+    {
+      "file": "semver/version.py",
+      "symbol": "Version.next_version",
+      "src": "506|    def next_version(self, part: str, prerelease_token: str = \"rc\") -> \"Version\":\n525|        cls = type(self)\n527|        validparts = cls.NAMES[:-1]\n528|        if part not in validparts:\n529|            raise ValueError(\n530|                f\"Invalid part. Expected one of {validparts}, but got {part!r}\"\n531|            )\n532|        version = self\n533|        if version.prerelease and (\n534|            part == \"patch\"\n535|            or (part == \"minor\" and version.patch == 0)\n536|            or (part == \"major\" and version.minor == version.patch == 0)\n537|        ):\n538|            return version.replace(prerelease=None, build=None)\n541|        if part in cls.NAMES[:3]:\n542|            return getattr(version, \"bump_\" + part)()\n543|        else:\n544|            if version.prerelease and prerelease_token:\n545|                prerelease_token = str(prerelease_token)\n546|                cls._validate_identifiers(\n547|                    prerelease_token,\n548|                    cls._PRERELEASE_IDENTIFIER,\n549|                    \"prerelease token\",\n550|                )\n552|                match = re.fullmatch(\n553|                    rf\"{re.escape(prerelease_token)}(\\d+)\", version.prerelease\n554|                )\n555|                if match:\n556|                    num = int(match.group(1))\n557|                    return version.replace(\n558|                        prerelease=f\"{prerelease_token}{num + 1}\", build=None\n559|                    )\n561|                if not (\n562|                    version.prerelease == prerelease_token\n563|                    or version.prerelease.startswith(prerelease_token + \".\")\n564|                ):\n565|                    return version.replace(prerelease=f\"{prerelease_token}.1\", build=None)\n566|            return version.bump_prerelease(prerelease_token, bump_when_empty=True)"
+    }
+  ],
+  "root": [
+    {
+      "file": "pydash/collections.py",
+      "symbol": "for_each",
+      "src": "701|def for_each(\n702|    collection: t.Dict[T, T2],\n703|    iteratee: t.Union[t.Callable[[T2, T, t.Dict[T, T2]], t.Any], IterateeObjT, None] = None,\n704|) -> t.Dict[T, T2]: ..."
+    },
+    {
+      "file": "pydash/predicates.py",
+      "symbol": "is_function",
+      "src": "914|def is_function(value: t.Any) -> bool:\n935|    return callable(value)"
+    },
+    {
+      "file": "pydash/strings.py",
+      "symbol": "delimitedpathjoin",
+      "src": "2529|def delimitedpathjoin(delimiter, *paths):\n2547|    paths = [pyd.to_string(path) for path in pyd.flatten_deep(paths) if path]\n2549|    if len(paths) == 1:\n2552|        path = paths[0]\n2553|    else:\n2554|        leading = delimiter if paths and paths[0].startswith(delimiter) else \"\"\n2555|        trailing = delimiter if paths and paths[-1].endswith(delimiter) else \"\"\n2556|        middle = delimiter.join([path.strip(delimiter) for path in paths if path.strip(delimiter)])\n2557|        path = \"\".join([leading, middle, trailing])\n2559|    return path"
+    }
+  ]
+}
