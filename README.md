@@ -13,7 +13,13 @@ Glyphwire helps coding agents use fewer tokens on **checked, read-only tasks**. 
 
 **[Explore the new study](https://dmoliveira.github.io/glyphwire/accuracy/)** · [Install for your agent](https://dmoliveira.github.io/glyphwire/install/) · [12 slides](docs/accuracy/glyphwire-accuracy.pdf) · [Share chart](docs/accuracy/job-ids.png) · [LinkedIn draft](docs/accuracy/linkedin.txt) · [Reproduce](docs/accuracy/reproduce.md) · [Release notes](CHANGELOG.md)
 
-## 🧪 Research branch · Exact report queries
+## 🧪 Research branch · One less round trip
+
+[**Study 10**](results/mixed/) · [Offline explorer](results/mixed/index.html) · [Ten-study PDF](results/mixed/glyphwire-studies.pdf) · [Share card](results/mixed/card.png) · [LinkedIn draft](results/mixed/linkedin.txt)
+
+**36.2% fewer tokens and 42.1% less elapsed time** across eight matched pairs of synthetic Python repairs. All 32 sessions including controls passed on the first attempt. Giving the agent the failure report upfront saved most of the tokens. Ordinary keyword names beat A/B labels on token count in a separate control batch.
+
+### Earlier study · Exact report queries
 
 [**Read study 09**](results/operation-coverage/) · [Offline explorer](results/operation-coverage/index.html) · [Nine-study PDF](results/operation-coverage/glyphwire-studies.pdf) · [Share card](results/operation-coverage/card.png) · [LinkedIn draft](results/operation-coverage/linkedin.txt)
 

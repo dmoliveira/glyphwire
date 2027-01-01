@@ -5,7 +5,7 @@ const path = require("node:path");
 const { pathToFileURL } = require("node:url");
 
 async function exportCards() {
-  const sequence = ["agents", "paths", "columns", "contracts", "imports", "focused", "dispatch", "unique-binding", "operation-coverage"];
+  const sequence = ["agents", "paths", "columns", "contracts", "imports", "focused", "dispatch", "unique-binding", "operation-coverage", "mixed"];
   const end = sequence.indexOf(process.argv[2] || "contracts");
   if (end < 3) throw Error("Unknown study");
   const studies = sequence.slice(0, end + 1);

@@ -1,0 +1,34 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Glyphwire 10 · Two-site repairs</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#f7f8ee;color:#103b39;font:17px/1.5 system-ui}main,section{max-width:940px;padding:28px;margin:auto}header{background:#0b3333;color:white}b,em{color:#c2ff86;font-style:normal}h1{font-size:clamp(36px,6vw,65px);letter-spacing:-.045em;line-height:1.05;margin:30px 0 16px}p{max-width:710px}h2{margin:0}select{padding:8px;font:inherit;background:white;color:inherit;border-radius:6px}details{border-top:1px solid #b5c8bb;padding:15px 0;overflow-wrap:anywhere}summary{cursor:pointer;font-weight:650;margin-bottom:6px}.line{display:grid;grid-template-columns:54px 1fr 62px;align-items:center;font-size:15px;font-variant-numeric:tabular-nums;text-align:right;gap:10px}.line span:first-child{text-align:left}i{height:12px;background:#05826b;border-radius:3px}.line+.line i{background:#526a76}article{padding:14px;background:#e1f3ce;border-radius:8px;margin:18px 0}code{white-space:pre-wrap}small{letter-spacing:.12em}
+</style>
+<header><section><small><b>GLYPHWIRE</b> &nbsp; / &nbsp; STUDY 10</small>
+<h1>One less round trip.<br><em>What does it save?</em></h1>
+<p>Four synthetic Python repairs, two broken calls each. Every path includes preparation, edits and fresh final tests.</p></section></header>
+<main><h2>Compare the four paths</h2>
+<p><select aria-label="Model" id="model"></select> <select aria-label="Measure" id="metric"><option value="tokens">Total tokens</option><option value="elapsed">Elapsed seconds</option><option value="turns">Model requests</option><option value="output">Output tokens</option><option value="uncached">Uncached input tokens</option></select></p>
+<article id="summary"></article><div id="chart"></div>
+<h2>What changed?</h2>
+<p><strong>Inspect first</strong> asks for the report through a tool. <strong>Report upfront</strong> includes it in the initial prompt. Both submit keyword names.</p>
+<p><strong>Local + names</strong> also tests unique local repairs and reuses unchanged results. <strong>Local + A/B</strong> adds short choice labels.</p>
+<p>The first and last paths ran together. The middle two ran in a second batch. Timing differences between batches may reflect service conditions. Every chart starts at zero.</p></main>
+<script>__D3__</script>
+<script>
+const data=__DATA__,d=gwD3;
+for(const key of Object.keys(data.groups))d.select('#model').append('option').text(key);
+function draw(){
+ const key=d.select('#metric').property('value'), rows=Object.values(data.groups[d.select('#model').property('value')]);
+ const scale=d.scaleLinear().domain([0,d.max(rows,r=>r[key])]).range([0,100]);
+ const chart=d.select('#chart');chart.selectAll('*').remove();
+ const delta=(1-rows[3][key]/rows[0][key])*100;
+ d.select('#summary').text('Local + A/B vs inspect first · '+Math.abs(delta).toFixed(1)+'% '+(delta>=0?'lower':'higher')+' · '+rows[3].passed+' passing sessions vs '+rows[0].passed);
+ rows.forEach((r,i)=>{
+ const panel=chart.append('details').attr('open','');
+ panel.append('summary').text(data.labels[i]+' · '+(key==='elapsed'?r[key].toFixed(2)+' s':r[key].toLocaleString('en-US')));
+ panel.append('i').style('display','block').style('width',scale(r[key])+'%').style('background',i===3?'#008568':'#526a76');
+ panel.append('div').text(r.first_correct+' first attempts passed · '+r.retries+' retries · '+r.local+' local fixes');
+ });
+}
+d.select('#metric').on('change',draw);d.select('#model').on('change',draw);draw();
+</script></html>

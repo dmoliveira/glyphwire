@@ -1,0 +1,17 @@
+Can a coding agent save tokens by choosing A or B instead of writing a keyword?
+
+We ran 32 small Python repair sessions with GPT Luna and Terra. Every session passed its tests on the first attempt.
+
+The combined approach cut model requests from 24 to 16, used 36.2% fewer tokens and took 42.1% less time across eight matched pairs.
+
+Then we separated the changes.
+
+Giving the agent the failure report upfront accounted for most of the token difference. The lowest token count came from resolving unambiguous cases locally and letting the agent use ordinary keyword names. Adding A/B labels cost 147 more tokens across eight sessions.
+
+Four synthetic tasks are a pilot. The controls ran separately, so we still need to test speed across larger projects with every approach interleaved.
+
+My takeaway for agent builders is to look for an unnecessary round trip before inventing a shorter vocabulary.
+
+https://github.com/dmoliveira/glyphwire/tree/research/mixed-repairs/results/mixed
+
+#CodingAgents #OpenSource #DeveloperTools
