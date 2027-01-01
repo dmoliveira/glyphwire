@@ -1,5 +1,6 @@
 import ast
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from itertools import permutations
 from pathlib import Path
 from time import perf_counter
@@ -214,14 +215,17 @@ def main(root, mode):
     elif mode == "grade":
         out = root / "grades.jsonl"
         prior = records(out) if out.exists() else []
-        with out.open("a") as f:
-            for i, r in enumerate(walk(rows)):
-                key = identity(dump(r))
-                if i < len(prior):
-                    require(prior[i]["record"] == key, "grade drift")
-                    continue
-                g = score(r, r["reply"], r["calls"], True, engine)
-                print(dump(dict(record=key, **g)), file=f, flush=True)
+        work = list(walk(rows))
+        require(len(prior) <= len(work), "extra grades")
+        for r, g in zip(work, prior, strict=False):
+            require(identity(dump(r)) == g["record"], "grade drift")
+
+        def grade(r):
+            return dict(record=identity(dump(r)), **score(r, r["reply"], r["calls"], True, engine))
+
+        with out.open("a") as f, ThreadPoolExecutor(max_workers=3) as pool:
+            for i, g in enumerate(pool.map(grade, work[len(prior) :]), len(prior)):
+                print(dump(g), file=f, flush=True)
                 print(i + 1, len(rows), flush=True)
 
 

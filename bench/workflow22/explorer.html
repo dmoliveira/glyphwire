@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glyphwire / Study 22 · Inside the source tool</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6ee;color:#103b38;font:17px/1.5 system-ui,sans-serif}
+header{background:#0b3333;color:#f6f8ec}header>div,main{max-width:1100px;padding:36px 5%;margin:auto}
+h1,h2,h3{letter-spacing:-.05em;line-height:1.06}h1{font-size:clamp(40px,7vw,80px);margin:60px 0 20px}h1 span{color:#c2ff86}
+h2{font-size:clamp(30px,4vw,46px);margin:30px 0 15px}p{max-width:790px}header p{font-size:21px;color:#d7eade}
+small,label{font:600 13px/1.5 ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase}header b{font-size:21px}header small{color:#c2ff86}
+.flex{display:flex;flex-wrap:wrap;gap:15px;align-items:center;justify-content:space-between}
+section{border-radius:20px;border:1px solid #cbdbd3;background:white;padding:clamp(14px,3vw,30px);margin:20px 0 48px}
+select,button{font:inherit;color:inherit;border:1px solid #93b8aa;background:white;border-radius:8px;padding:9px;max-width:100%;cursor:pointer}
+select{display:block;font:16px system-ui;width:100%;margin-top:6px}label{flex:1;min-width:165px}
+#top{font-size:20px;font-weight:640;letter-spacing:-.02em}
+.bar{display:grid;grid-template-columns:115px 1fr 88px 65px;align-items:center;gap:12px;margin:18px 0;font-variant-numeric:tabular-nums}
+.track{background:#eef3e8;height:26px;border-radius:5px;display:flex;overflow:hidden}.bar strong,.bar span{text-align:right}
+.chartnote,footer{font-size:15px;color:#41615a}#summary{padding:14px;background:#e4f3d0;border-radius:9px}
+.grid{display:grid;grid-template-columns:1.2fr repeat(3,1fr);gap:7px;align-items:center;margin-top:18px}
+.grid>*{min-width:0;text-align:center;overflow-wrap:anywhere}.grid b{text-align:left}.grid button{background:#e2f2df;border:2px solid transparent}.grid button[aria-pressed=true]{border-color:#0c3834}.grid .bad{background:#ffe2d3;color:#8b350a}
+.grid button span{display:block;font-size:13px}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#edf2ea;padding:14px;border-radius:9px;font:14px/1.55 ui-monospace,monospace}pre.reply{background:#103b38;color:#dfffbe}summary{cursor:pointer;font-weight:600}a{color:#006750}footer{padding-bottom:40px}
+@media(max-width:600px){body{font-size:15px}.bar{grid-template-columns:1fr 76px 48px;gap:4px}.track{grid-column:1/-1;grid-row:2}.grid{gap:3px;font-size:12px}.grid small,.grid button span{font-size:10px;letter-spacing:0}.grid button{padding:6px 2px}.grid{grid-template-columns:repeat(4,1fr)}}
+</style>
+<header><div><div class="flex"><b>gw &nbsp; Glyphwire</b><small>Field notes &nbsp; / &nbsp; 22</small></div>
+<h1>What should a source<br><span>tool send back?</span></h1>
+<p>Two coding agents called a tool, read a Python module and proposed a patch. We counted every model turn, then ran the edited modules in isolated guests.</p>
+<small>4 projects &nbsp; · &nbsp; 8 seeded bugs &nbsp; · &nbsp; 48 jobs</small></div></header>
+<main><small>01 &nbsp; / &nbsp; Matched comparison</small>
+<h2>From first request to tested patch</h2>
+<p>Full sends every numbered line. Trim removes docstrings, blank lines and standalone comments. Combined also supplies a second example and, on retry, the editable line range.</p>
+<p id="top"></p>
+<section><div class="flex"><label>Model<select id="model"><option value="">Both models</option><option>gpt-6-luna</option><option>gpt-6.1-terra</option></select></label>
+<label>Measure<select id="metric"><option value="tokens">Total tokens</option><option value="uncached">Uncached input</option><option value="first_input">Input before read</option><option value="after_read">Input after read</option><option value="completion_tokens">Output tokens</option><option value="elapsed_seconds">Seconds to decision</option><option value="generation">Seconds through reply</option><option value="gate">Seconds in checker</option><option value="turns">Model turns</option></select></label></div>
+<div id="bars" aria-live="polite"></div><div class="chartnote" id="key"></div><p id="summary"></p></section>
+<small>02 &nbsp; / &nbsp; Individual outcomes</small><h2>Which jobs changed?</h2>
+<p>Each cell shows passes and total tokens. Select a cell to inspect the actual calls and their test results. With both models selected, the inspector shows both answers.</p>
+<section><div class="grid" id="grid"></div><div id="detail"></div></section>
+<small>03 &nbsp; / &nbsp; Limits</small><h2>How to read this experiment</h2>
+<p id="bounds"></p><p>These controlled, single-line regressions start with a known module. The checker uses ten inputs per bug, including six withheld from the model. It compares return representations and exception classes. The benchmark excludes full upstream suites, repository search, one-time setup and independent grading. A busy host adds timing noise.</p>
+<footer><a href="https://github.com/dmoliveira/glyphwire/tree/research/checked-workflow/results/workflow22">Report, sources and reproduction instructions</a></footer></main>
+<script>__D3__</script>
+<script>
+const data=__DATA__,el=id=>document.getElementById(id),names={full:"Full",trim:"Trim",combined:"Combined"},keys=Object.keys(names);
+const node=(tag,text,cls="")=>{const v=document.createElement(tag);v.textContent=text;v.className=cls;return v};
+const sum=(rows,k)=>rows.reduce((n,r)=>n+Number(r[k]),0),num=x=>x.toLocaleString("en-US",{maximumFractionDigits:2});
+const score=g=>sum(g,"passed")+"/"+g.length,delta=(a,b)=>a===b?"the same":(100*Math.abs(1-b/a)).toFixed(1)+"% "+(b<a?"lower":"higher");
+let chosen=["sign","combined"];
+function draw(){
+ const model=el("model").value,m=el("metric").value,rows=data.rows.filter(r=>!model||model===r.model);
+ const groups=keys.map(k=>rows.filter(r=>r.arm===k)),[f,t,c]=groups;
+ const scale=gwD3.scaleLinear().domain([0,Math.max(1,...groups.map(g=>sum(g,m)))]).range([0,100]);
+ el("bars").replaceChildren();
+ groups.forEach((g,i)=>{
+ const row=node("div","","bar"),track=node("div","","track");
+ const parts=m==="tokens"?["first_input","after_read","completion_tokens"]:m==="elapsed_seconds"?["generation","gate"]:[m];
+ parts.forEach((p,j)=>{const b=node("i","");b.style.width=scale(sum(g,p))+"%";b.style.background=parts.length===1?"#008268":["#526a76","#008268","#c96738"][j];track.append(b)});
+ row.append(node("b",names[keys[i]]),track,node("strong",num(sum(g,m))),node("span",score(g)));el("bars").append(row)});
+ el("key").textContent=(m==="tokens"?"Slate shows initial input, green shows input after the read and orange shows output. ":m==="elapsed_seconds"?"Slate shows time through the reply. Green shows time checking the patch. ":"")+"The last column counts passing jobs.";
+ el("summary").textContent="Compared with full source, total token use was "+delta(sum(f,"tokens"),sum(t,"tokens"))+" for Trim and "+delta(sum(f,"tokens"),sum(c,"tokens"))+" for Combined.";
+ const grid=el("grid");grid.replaceChildren(...["Bug",...Object.values(names)].map(x=>node("small",x)));
+ for(const k of Object.keys(data.tasks)){
+ grid.append(node("b",k));
+ for(const a of keys){const g=rows.filter(r=>r.key===k&&r.arm===a),b=node("button",score(g),g.some(r=>!r.passed)?"bad":"");
+ b.append(node("span",num(sum(g,"tokens"))));b.setAttribute("aria-pressed",String(k===chosen[0]&&a===chosen[1]));b.onclick=()=>{chosen=[k,a];draw();el("detail").scrollIntoView()};grid.append(b)}}
+ const detail=el("detail");detail.replaceChildren(node("h2",data.tasks[chosen[0]]));
+ for(const r of rows.filter(r=>r.key===chosen[0]&&r.arm===chosen[1])){
+ detail.append(node("h3","#"+r.job+" · "+r.model+" · "+names[r.arm]),node("p",(r.passed?"Passed":"Failed")+" · "+r.tokens+" tokens · "+num(r.elapsed_seconds)+" s"));
+ for(const x of data.trace[r.job]){
+ const d=node("details","");d.append(node("summary","Instructions, request and tool response"),node("pre",x.prompt));
+ detail.append(d,node("pre",x.reply,"reply"),node("pre",x.diff),node("p",x.result))}}}
+const cmp=data.comparisons.full_combined;
+el("top").textContent="Combined used "+num(data.totals.combined.tokens)+" tokens and passed "+data.totals.combined.passed+"/16 jobs. Full source used "+num(data.totals.full.tokens)+" tokens and passed "+data.totals.full.passed+"/16.";
+el("bounds").textContent="Resampling four whole projects gave a 95% interval of "+cmp.ci.tokens.map(num).join("% to ")+"% for token savings and "+cmp.ci.elapsed_seconds.map(num).join("% to ")+"% for time savings with Combined versus Full. Four projects give limited precision.";
+el("metric").onchange=draw;el("model").onchange=draw;draw()
+</script></html>
