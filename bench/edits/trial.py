@@ -2,6 +2,7 @@
 
 import os
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from time import perf_counter
 
@@ -206,23 +207,30 @@ def grade(root, recheck=False):
     side = list(controls(groups, records(root / "controls.jsonl")))
     rows = [r for g in groups for r in g] + side
     refs = references()
-    engine = Engine()
     path = root / ("rechecked.jsonl" if recheck else "grades.jsonl")
     prior = records(path) if path.exists() else []
     require(len(prior) <= len(rows), "excess grades")
-    with path.open("a") as f:
-        for i, row in enumerate(rows):
-            ref = refs[row["task"]]
-            parts = (engine, row["task"], row["view"], row["reply"], ref)
-            if i < len(prior):
-                require(prior[i]["record"] == identity(dump(row)), "grade binding")
-                validate(row | prior[i], ref, True)
-                continue
-            if recheck:
-                require(check(*parts).items() <= row.items(), "live mismatch")
-            grade = dict(record=identity(dump(row)), **check(*parts, hidden=True))
+    for i, old in enumerate(prior):
+        row = rows[i]
+        require(old["record"] == identity(dump(row)), "grade binding")
+        validate(row | old, refs[row["task"]], True)
+    if len(prior) == len(rows):
+        return
+    workers = int(os.getenv("GLYPHWIRE_GRADE_WORKERS", "3"))
+    require(1 <= workers <= 3, "use one to three grading workers")
+    engine = Engine()
+
+    def evaluate(row):
+        # Only the compiled interpreter is shared. The guest allocates per-call state.
+        parts = (engine, row["task"], row["view"], row["reply"], refs[row["task"]])
+        if recheck:
+            require(check(*parts).items() <= row.items(), "live mismatch")
+        return dict(record=identity(dump(row)), **check(*parts, hidden=True))
+
+    with path.open("a") as f, ThreadPoolExecutor(max_workers=workers) as pool:
+        for i, grade in enumerate(pool.map(evaluate, rows[len(prior) :]), len(prior)):
             print(dump(grade), file=f, flush=True)
-            if i % 12 == 0:
+            if i % 12 == 0 or i + 1 == len(rows):
                 print(i + 1, len(rows), flush=True)
 
 

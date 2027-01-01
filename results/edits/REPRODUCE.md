@@ -54,6 +54,8 @@ cmp results/edits/grades.jsonl runs/edits/replay/rechecked.jsonl
 cmp results/edits/variants.jsonl runs/edits/replay/variants.jsonl
 ~~~
 
+The timed live jobs are serial. After the schedule and its controls, the independent grader can run three separate guests concurrently and writes their observations in schedule order. Use `GLYPHWIRE_GRADE_WORKERS=1` for sequential grading. This scheduling improvement was made after the protocol freeze, before held-out evaluation. The cases and scoring rules are unchanged.
+
 Wasmtime compiles the [pinned interpreter](https://github.com/brettcannon/cpython-wasi-build/releases/tag/v3.13.15) once per process. A new guest receives a read-only standard library, no project directory and no network handles. It has a 160 MiB memory bound and an instruction fuel budget. The checker compares repr strings or exception class names. It does not establish universal equivalence. The independent [selection study](SELECTION.md) groups only its predetermined synthetic variants inside a guest to reduce setup cost. Actual model proposals are isolated individually.
 
 ## New inference, optional
