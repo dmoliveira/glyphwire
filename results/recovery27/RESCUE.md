@@ -1,0 +1,3 @@
+# Exploratory fallback after local failure
+
+After seeing both retries miss Luna rounding, before reserved grading, add a separate escalation experiment. Run a new Short session on every first Host local failure, in original task order per model, without disclosing any previous edits. Allow Short its usual two attempts. Charge all first Host costs and all escalation costs, even if the fallback fails. On local success retain the first Host patch without consulting any reserved results. This permits three local attempts in total and is a later, selectively run diagnostic. It does not change either primary policy or its score. Do not use this result to claim equal-budget improvement or to select a default.
