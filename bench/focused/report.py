@@ -10,7 +10,6 @@ from glyphwire._json import load
 
 from ..agents.report import compare, score
 from ..imports.study import Project as Plain
-from ..imports.study import source
 from ..stats import pairs, saving
 from .study import ARMS, MODELS, TASKS, TOOLS, Project, digest, schedule
 
@@ -50,7 +49,7 @@ def check_packet(ws, packet, base):
             target = p.split("/")[0] + "/" + module + ".py"
             (fn,) = [
                 n
-                for n in ast.parse(source()[target]).body
+                for n in ast.parse(ws.original[target]).body
                 if isinstance(n, ast.FunctionDef) and n.name == c.func.id
             ]
             if names.split() != [a.arg for a in fn.args.kwonlyargs]:
@@ -60,9 +59,9 @@ def check_packet(ws, packet, base):
     return hints
 
 
-def replay(row):
-    ws = Project(row["task"], row["arm"])
-    plain = Plain(row["task"], "paths")
+def replay(row, project=Project):
+    ws = project(row["task"], row["arm"])
+    plain = Plain(row["task"], "paths", tasks={row["task"]: ws.lines}, files=ws.original)
     schema = {t["name"]: set(t["inputSchema"]["required"]) for t in TOOLS}
     first = {}
     lookups = bad = hints = contexts = 0
@@ -90,11 +89,11 @@ def replay(row):
                 contexts += 1
             if name == "rename" and reply == "Saved":
                 sequence &= seen and ws.reproduced
-                first.setdefault(p, ws.files[p] == source()[p])
+                first.setdefault(p, ws.files[p] == ws.original[p])
         if digest(reply) != a["result"]:
             raise ValueError("digest")
     for p in ws.lines:
-        if ws.files[p] == source()[p]:
+        if ws.files[p] == ws.original[p]:
             compile(ws.files[p], p, "exec")
     r = score(
         row,

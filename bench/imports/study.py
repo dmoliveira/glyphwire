@@ -92,11 +92,12 @@ def patch(text, line, labels=None):
 
 
 class Project:
-    def __init__(self, task, arm):
+    def __init__(self, task, arm, *, tasks=TASKS, files=None):
         self.arm = arm
-        self.lines = dict(TASKS[task])
+        self.lines = dict(tasks[task])
         self.target = next(iter(self.lines))
-        self.files = source().copy()
+        self.original = source() if files is None else files
+        self.files = self.original.copy()
         self.want = {}
         for p, line in self.lines.items():
             self.files[p], self.want[p] = patch(self.files[p], line)
@@ -109,7 +110,7 @@ class Project:
         if name == "run_tests":
             failures = []
             for path, line in self.lines.items():
-                if self.files[path] == source()[path]:
+                if self.files[path] == self.original[path]:
                     continue
                 item = dict(
                     path=path, line=line, error="Keyword mapping differs from the reference"
@@ -142,7 +143,7 @@ class Project:
                 re.fullmatch("[a-z_]{1,40}", x) for x in labels
             ):
                 return "Invalid labels"
-            self.files[p] = patch(source()[p], line, labels)[0]
+            self.files[p] = patch(self.original[p], line, labels)[0]
             self.edits.append((p, labels == self.want[p]))
             self.green = False
             return "Saved"
@@ -153,7 +154,7 @@ class Project:
             reproduced=self.reproduced,
             read=set(self.lines) == self.read,
             green=self.green,
-            hidden_failures=sum(self.files[p] != source()[p] for p in self.lines),
+            hidden_failures=sum(self.files[p] != self.original[p] for p in self.lines),
         )
 
 

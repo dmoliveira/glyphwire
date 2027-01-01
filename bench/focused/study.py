@@ -100,8 +100,8 @@ def unique_def(tree, fn):
 
 
 class Project(Original):
-    def __init__(self, task, arm):
-        super().__init__(task, arm)
+    def __init__(self, task, arm, **snapshot):
+        super().__init__(task, arm, **snapshot)
         self.sent = set()
         self.explicit = set()
 
@@ -145,8 +145,8 @@ def schedule():
                 yield dict(task=task, model=model, arm=arm, pos=pos)
 
 
-def collect(client, plan):
-    ws = Project(plan["task"], plan["arm"])
+def collect(client, plan, project=Project):
+    ws = project(plan["task"], plan["arm"])
     actions = []
 
     def respond(name, args):
@@ -167,7 +167,7 @@ def collect(client, plan):
     return dict(**plan, **result, actions=actions)
 
 
-def main(path):
+def main(path, schedule=schedule, project=Project):
     plans = list(schedule())
     done = [load(line) for line in path.read_text().splitlines()] if path.exists() else []
     if len(done) > len(plans) or any(
@@ -176,7 +176,7 @@ def main(path):
         raise ValueError("unexpected schedule")
     with connected() as client, path.open("a") as stream:
         for i, plan in enumerate(plans[len(done) :], len(done) + 1):
-            row = collect(client, plan)
+            row = collect(client, plan, project)
             print(dump(row), file=stream, flush=True)
             print(i, plan, row["seconds"], row["calls"], len(row["steps"]), flush=True)
 
