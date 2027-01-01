@@ -1,0 +1,19 @@
+Can a coding agent save tokens by saying “OK” instead of repeating a tested patch?
+
+We tried it on 12 historical Python bugs across six projects, with GPT-6 Luna and GPT-6.1 Terra.
+
+Against a short prompt that repeated the patch, “OK” cut output by 13.2%. Total tokens went UP by 0.8%. The model still received the conversation on the final turn, and three different tool paths erased the savings elsewhere.
+
+Then we moved the test after delivery. The host asked for another edit only if a local check failed.
+
+• 98 → 83 model turns
+• 76,456 → 47,752 total tokens, including all retries
+• 18.9% fewer tokens after excluding cache reads
+• 24 → 23 passing repairs out of 24
+
+The lost repair is worth studying. Luna saw its rounding error and submitted the identical edit again. Two other retries did fix their bugs.
+
+That’s why we’re keeping this experimental. The tasks had known stack frames, the follow-up ran later under different load, and we can’t claim a speedup. Next I’d test whether keeping the original session on failure helps the model change its approach.
+
+Open data, offline interactive charts and reproducible checks
+https://github.com/dmoliveira/glyphwire/tree/research/checked-receipts/results/receipt26

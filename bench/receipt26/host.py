@@ -61,7 +61,7 @@ def attempt(c, engine, k, meta, p, files):
         )
         return result
 
-    r = c.session(meta["model"], p, TOOLS[:2], SYSTEM, LEAN, None, respond, max_calls=8)
+    r = c.session(meta["model"], p, TOOLS[:2], SYSTEM, LEAN, respond, max_calls=8)
     started = perf_counter()
 
     def evaluate(task, raw):
