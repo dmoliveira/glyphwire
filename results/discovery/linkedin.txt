@@ -1,0 +1,18 @@
+We saved 26% of model tokens and decided against shipping the optimization.
+
+In Glyphwire Study 13, we hid one Python keyword at a time. Across 5,407 calls in 15 packages, static analysis found exactly one legal replacement for 315 calls. Every one matched the original.
+
+For 81 ambiguous calls, we tested whether Luna and Terra could answer repeated questions once. That took us from 7,319 to 5,406 tokens. Accuracy went from 155 to 157 correct predictions out of 162.
+
+The aggregate hid two new errors.
+
+Two calls in Pydantic looked identical in the compressed report. Both used False. One needed unwrap_partial and the other needed unwrap_class_static_method. Sharing a single answer made a perfect result impossible.
+
+We added surrounding code in a follow-up. Both models still agreed on one wrong answer.
+
+What I would keep is the source evidence and its location. Each ambiguous call still needs its own decision.
+
+The raw observations, limitations and interactive error explorer are available here.
+https://github.com/dmoliveira/glyphwire/tree/research/signature-discovery/results/discovery
+
+#CodingAgents #DeveloperTools #OpenSource

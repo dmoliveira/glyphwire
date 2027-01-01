@@ -13,7 +13,13 @@ Glyphwire helps coding agents use fewer tokens on **checked, read-only tasks**. 
 
 **[Explore the new study](https://dmoliveira.github.io/glyphwire/accuracy/)** · [Install for your agent](https://dmoliveira.github.io/glyphwire/install/) · [12 slides](docs/accuracy/glyphwire-accuracy.pdf) · [Share chart](docs/accuracy/job-ids.png) · [LinkedIn draft](docs/accuracy/linkedin.txt) · [Reproduce](docs/accuracy/reproduce.md) · [Release notes](CHANGELOG.md)
 
-## 🧪 Research branch · Keyword repair
+## 🧪 Research branch · Signature discovery
+
+[**Study 13**](results/discovery/) · [Offline explorer](results/discovery/index.html) · [Thirteen-study PDF](results/discovery/glyphwire-studies.pdf) · [Share card](results/discovery/card.png) · [LinkedIn draft](results/discovery/linkedin.txt)
+
+Python signatures uniquely identified **315 of 5,407** withheld labels. All 315 matched the source. On 81 ambiguous sites, reusing predictions saved 26.1% of total model tokens but introduced two new errors. The study documents an example where identical rows require different answers. Automatic answer reuse remains disabled.
+
+### Earlier study · Keyword repair
 
 [**Study 12**](results/routing/) · [Offline explorer](results/routing/index.html) · [Twelve-study PDF](results/routing/glyphwire-studies.pdf) · [Share card](results/routing/card.png) · [LinkedIn draft](results/routing/linkedin.txt)
 

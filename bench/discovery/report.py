@@ -21,8 +21,17 @@ def score(r):
         raise ValueError("attempt count")
     predictions = None
     for i, a in enumerate(attempts):
-        rows, indices = pack(batch, "all" if i else r["arm"])
-        text = INSTRUCTION + dump(rows)
+        if r["arm"] == "context":
+            from .context import enriched
+            from .context import prompt as context_prompt
+
+            if len(attempts) != 1:
+                raise ValueError("follow-up trial count")
+            rows, indices = enriched(batch)
+            text = context_prompt(rows)
+        else:
+            rows, indices = pack(batch, "all" if i else r["arm"])
+            text = INSTRUCTION + dump(rows)
         if i:
             text += "\nRetry. Check the exact number of rows and allowed names."
         if (
@@ -36,7 +45,7 @@ def score(r):
         answers = decode(a["reply"], rows)
         if answers is not None:
             predictions = [answers[j] for j in indices]
-    if predictions is None and len(attempts) == 1:
+    if predictions is None and len(attempts) == 1 and r["arm"] != "context":
         raise ValueError("missing retry")
     if r["elapsed"] + 0.000002 < sum(a["seconds"] for a in attempts):
         raise ValueError("timing")
@@ -70,13 +79,14 @@ def score(r):
         correct=len(batch) - len(wrong),
         sites=len(batch),
         wrong=wrong,
+        predictions=predictions or [None] * len(batch),
     )
 
 
-def table(rows):
+def table(rows, arms=ARMS):
     keys = "passed first_correct sites correct turns tokens output uncached cached elapsed retries".split()
     return {
-        arm: {k: round(sum(r[k] for r in rows if r["arm"] == arm), 6) for k in keys} for arm in ARMS
+        arm: {k: round(sum(r[k] for r in rows if r["arm"] == arm), 6) for k in keys} for arm in arms
     }
 
 

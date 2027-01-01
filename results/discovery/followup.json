@@ -1,0 +1,376 @@
+{
+  "totals": {
+    "all": {
+      "passed": 7,
+      "first_correct": 7,
+      "sites": 162,
+      "correct": 155,
+      "turns": 12,
+      "tokens": 7319,
+      "output": 887,
+      "uncached": 6432,
+      "cached": 0,
+      "elapsed": 55.361178,
+      "retries": 0
+    },
+    "reuse": {
+      "passed": 8,
+      "first_correct": 8,
+      "sites": 162,
+      "correct": 157,
+      "turns": 12,
+      "tokens": 5406,
+      "output": 756,
+      "uncached": 4650,
+      "cached": 0,
+      "elapsed": 52.660161,
+      "retries": 0
+    },
+    "context": {
+      "passed": 7,
+      "first_correct": 7,
+      "sites": 162,
+      "correct": 156,
+      "turns": 12,
+      "tokens": 8163,
+      "output": 655,
+      "uncached": 7508,
+      "cached": 0,
+      "elapsed": 79.856808,
+      "retries": 0
+    }
+  },
+  "models": {
+    "gpt-6-luna": {
+      "all": {
+        "passed": 3,
+        "first_correct": 3,
+        "sites": 81,
+        "correct": 76,
+        "turns": 6,
+        "tokens": 3848,
+        "output": 632,
+        "uncached": 3216,
+        "cached": 0,
+        "elapsed": 33.867235,
+        "retries": 0
+      },
+      "reuse": {
+        "passed": 4,
+        "first_correct": 4,
+        "sites": 81,
+        "correct": 79,
+        "turns": 6,
+        "tokens": 2895,
+        "output": 570,
+        "uncached": 2325,
+        "cached": 0,
+        "elapsed": 28.803521,
+        "retries": 0
+      },
+      "context": {
+        "passed": 3,
+        "first_correct": 3,
+        "sites": 81,
+        "correct": 77,
+        "turns": 6,
+        "tokens": 4189,
+        "output": 435,
+        "uncached": 3754,
+        "cached": 0,
+        "elapsed": 37.808658,
+        "retries": 0
+      }
+    },
+    "gpt-6.1-terra": {
+      "all": {
+        "passed": 4,
+        "first_correct": 4,
+        "sites": 81,
+        "correct": 79,
+        "turns": 6,
+        "tokens": 3471,
+        "output": 255,
+        "uncached": 3216,
+        "cached": 0,
+        "elapsed": 21.493944,
+        "retries": 0
+      },
+      "reuse": {
+        "passed": 4,
+        "first_correct": 4,
+        "sites": 81,
+        "correct": 78,
+        "turns": 6,
+        "tokens": 2511,
+        "output": 186,
+        "uncached": 2325,
+        "cached": 0,
+        "elapsed": 23.856641,
+        "retries": 0
+      },
+      "context": {
+        "passed": 4,
+        "first_correct": 4,
+        "sites": 81,
+        "correct": 79,
+        "turns": 6,
+        "tokens": 3974,
+        "output": 220,
+        "uncached": 3754,
+        "cached": 0,
+        "elapsed": 42.048151,
+        "retries": 0
+      }
+    }
+  },
+  "comparison": {
+    "saved": {
+      "tokens": -11.532,
+      "uncached": -16.729,
+      "turns": 0.0,
+      "seconds": -44.247
+    },
+    "extra_requests": [],
+    "losses": [
+      "gpt-6-luna/3/1"
+    ],
+    "time_ci": [
+      -76.674,
+      -19.271
+    ],
+    "changed": 12,
+    "faster": 4,
+    "efficiency": {
+      "baseline": {
+        "task_count": 12,
+        "passed_tasks": 7,
+        "accuracy": 0.583333,
+        "total_turns": 12,
+        "mean_turns": 1.0,
+        "prompt_tokens": 6432,
+        "completion_tokens": 887,
+        "total_tokens": 7319,
+        "priced_tasks": 0,
+        "total_cost_usd": null,
+        "cached_prompt_tokens": 0,
+        "uncached_prompt_tokens": 6432,
+        "prompt_cache_hit_rate": 0.0,
+        "initial_prompt_tokens": 6432,
+        "initial_cached_prompt_tokens": 0,
+        "total_elapsed_seconds": 55.361178459,
+        "total_tool_calls": 0
+      },
+      "candidate": {
+        "task_count": 12,
+        "passed_tasks": 7,
+        "accuracy": 0.583333,
+        "total_turns": 12,
+        "mean_turns": 1.0,
+        "prompt_tokens": 7508,
+        "completion_tokens": 655,
+        "total_tokens": 8163,
+        "priced_tasks": 0,
+        "total_cost_usd": null,
+        "cached_prompt_tokens": 0,
+        "uncached_prompt_tokens": 7508,
+        "prompt_cache_hit_rate": 0.0,
+        "initial_prompt_tokens": 7508,
+        "initial_cached_prompt_tokens": 0,
+        "total_elapsed_seconds": 79.856808087,
+        "total_tool_calls": 0
+      },
+      "comparison": {
+        "accuracy_maintained": false,
+        "turns_increased": false,
+        "tokens_increased": true,
+        "uncached_prompt_token_delta": 1076,
+        "prompt_delta_by_phase": {
+          "initial": {
+            "prompt_tokens": 1076,
+            "cached_prompt_tokens": 0,
+            "uncached_prompt_tokens": 1076
+          },
+          "followup": {
+            "prompt_tokens": 0,
+            "cached_prompt_tokens": 0,
+            "uncached_prompt_tokens": 0
+          }
+        },
+        "elapsed_seconds_increased": true,
+        "tool_calls_increased": false
+      },
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 1
+        }
+      ],
+      "passed": false
+    }
+  },
+  "agreement": {
+    "all": {
+      "agreed": 77,
+      "wrong": 1,
+      "errors": [
+        {
+          "batch": 2,
+          "index": 4,
+          "file": "attr/validators.py",
+          "line": 236,
+          "expected": "hash",
+          "answers": {
+            "gpt-6.1-terra": "default",
+            "gpt-6-luna": "repr"
+          }
+        },
+        {
+          "batch": 2,
+          "index": 10,
+          "file": "attr/validators.py",
+          "line": 598,
+          "expected": "converter",
+          "answers": {
+            "gpt-6.1-terra": "converter",
+            "gpt-6-luna": "default"
+          }
+        },
+        {
+          "batch": 4,
+          "index": 2,
+          "file": "click/shell_completion.py",
+          "line": 329,
+          "expected": "err",
+          "answers": {
+            "gpt-6.1-terra": "err",
+            "gpt-6-luna": "color"
+          }
+        },
+        {
+          "batch": 6,
+          "index": 2,
+          "file": "pydantic/_internal/_decorators.py",
+          "line": 259,
+          "expected": "unwrap_partial",
+          "answers": {
+            "gpt-6.1-terra": "unwrap_class_static_method",
+            "gpt-6-luna": "unwrap_class_static_method"
+          }
+        },
+        {
+          "batch": 6,
+          "index": 3,
+          "file": "pydantic/_internal/_decorators.py",
+          "line": 704,
+          "expected": "unwrap_class_static_method",
+          "answers": {
+            "gpt-6.1-terra": "unwrap_class_static_method",
+            "gpt-6-luna": "unwrap_partial"
+          }
+        }
+      ]
+    },
+    "reuse": {
+      "agreed": 77,
+      "wrong": 0,
+      "errors": [
+        {
+          "batch": 2,
+          "index": 4,
+          "file": "attr/validators.py",
+          "line": 236,
+          "expected": "hash",
+          "answers": {
+            "gpt-6.1-terra": "default",
+            "gpt-6-luna": "repr"
+          }
+        },
+        {
+          "batch": 6,
+          "index": 0,
+          "file": "huggingface_hub/serialization/_torch.py",
+          "line": 855,
+          "expected": "discard_names",
+          "answers": {
+            "gpt-6.1-terra": "preferred_names",
+            "gpt-6-luna": "discard_names"
+          }
+        },
+        {
+          "batch": 6,
+          "index": 2,
+          "file": "pydantic/_internal/_decorators.py",
+          "line": 259,
+          "expected": "unwrap_partial",
+          "answers": {
+            "gpt-6.1-terra": "unwrap_partial",
+            "gpt-6-luna": "unwrap_class_static_method"
+          }
+        },
+        {
+          "batch": 6,
+          "index": 3,
+          "file": "pydantic/_internal/_decorators.py",
+          "line": 704,
+          "expected": "unwrap_class_static_method",
+          "answers": {
+            "gpt-6.1-terra": "unwrap_partial",
+            "gpt-6-luna": "unwrap_class_static_method"
+          }
+        }
+      ]
+    },
+    "context": {
+      "agreed": 79,
+      "wrong": 2,
+      "errors": [
+        {
+          "batch": 2,
+          "index": 4,
+          "file": "attr/validators.py",
+          "line": 236,
+          "expected": "hash",
+          "answers": {
+            "gpt-6.1-terra": "default",
+            "gpt-6-luna": "default"
+          }
+        },
+        {
+          "batch": 2,
+          "index": 10,
+          "file": "attr/validators.py",
+          "line": 598,
+          "expected": "converter",
+          "answers": {
+            "gpt-6.1-terra": "converter",
+            "gpt-6-luna": "default"
+          }
+        },
+        {
+          "batch": 3,
+          "index": 10,
+          "file": "click/exceptions.py",
+          "line": 274,
+          "expected": "file",
+          "answers": {
+            "gpt-6-luna": "nl",
+            "gpt-6.1-terra": "file"
+          }
+        },
+        {
+          "batch": 6,
+          "index": 2,
+          "file": "pydantic/_internal/_decorators.py",
+          "line": 259,
+          "expected": "unwrap_partial",
+          "answers": {
+            "gpt-6.1-terra": "unwrap_class_static_method",
+            "gpt-6-luna": "unwrap_class_static_method"
+          }
+        }
+      ]
+    }
+  }
+}
