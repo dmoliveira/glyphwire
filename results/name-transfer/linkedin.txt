@@ -1,0 +1,18 @@
+We cut token use by 37.2% in a coding-agent experiment. Every local shortcut was correct. We still lost a correct answer.
+
+We hid a keyword in 46 Python calls from Black, Django, NetworkX and Rich. Luna and Terra first had to agree on the missing label. In the alternative workflow, a local tool filled 26 matching names and sent only 20 cases to the models.
+
+Full agreement — 5,830 tokens, 44 correct, 2 for review.
+Names first — 3,662 tokens, 43 correct, 3 for review.
+
+What changed? On a smaller NetworkX batch, Luna declined a keyword it had previously recovered. Terra still got it right. The loss happened on a call we kept.
+
+We also tried pairs of valid calls that looked identical after masking. Both models guessed the same way in all eight pairs. Agreement couldn’t recover information we had removed.
+
+My takeaway is to check every previously correct answer after compression, including the ones whose wording didn’t change.
+
+Small study, five batches, one run per distinct prompt and model. The report includes the protocol, observations and replay scripts.
+
+https://github.com/dmoliveira/glyphwire/tree/research/name-transfer/results/name-transfer
+
+#CodingAgents #AIEngineering #OpenSource

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=1200">
+<title>Glyphwire · Can a variable name replace a model call?</title>
+<style>
+@page{size:1200px 1500px;margin:0}
+*{box-sizing:border-box}
+body{margin:0;background:#e5eae3;color:#123632;font-family:-apple-system,BlinkMacSystemFont,Arial,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+main{width:1200px;height:1500px;margin:auto;background:#f8f8ef;display:flex;flex-direction:column}
+header,footer,.line,.row{display:flex;align-items:center;justify-content:space-between}
+header{font-size:34px;letter-spacing:-1.2px;font-weight:700}
+header b{background:#c2ff86;color:#0c3734;padding:6px 12px 9px;border-radius:13px;letter-spacing:-2px;margin-right:13px}
+small,.tag,footer,.labels{font:600 22px/1.4 ui-monospace,Menlo,monospace;letter-spacing:1px}
+.hero{background:#0b3333;color:white;padding:58px 68px 55px}
+.hero small{color:#c7ddd2}
+h1{font-size:80px;line-height:1.025;letter-spacing:-4px;margin:55px 0 24px}
+h1 em{color:#c2ff86;font-style:normal}
+p{margin:0;font-size:31px;line-height:1.34;letter-spacing:-.55px}
+.hero p{color:#daeae3;max-width:1040px}
+.method{margin:42px 68px 0}
+.tag{color:#00664f;text-transform:uppercase}
+.method p{margin-top:11px}
+.chart{margin:40px 68px 0;border-top:2px solid #b5c8bb;padding:23px 0 0}
+.row{display:grid;grid-template-columns:330px 1fr 142px 131px;gap:16px;font-size:30px;line-height:1.2;letter-spacing:-.6px;font-weight:570;min-height:70px;font-variant-numeric:tabular-nums}
+.labels{font-size:20px;text-transform:uppercase;letter-spacing:.75px;color:#486660;min-height:38px}
+.row span:last-child,.row span:nth-child(3){text-align:right}
+.rail{height:30px;border-radius:5px;background:#e2e8dd}.bar{background:#526a76;height:100%;border-radius:5px}
+.feature{color:#006550;font-weight:750}.feature .bar{background:#008568}
+.numbers{background:#e1f3ce;border-radius:20px;display:grid;grid-template-columns:1fr 1fr 1fr;margin:28px 68px 0;padding:25px 0 30px}
+.numbers div{padding-left:34px;border-left:2px solid #bfd9ae;font-size:25px;letter-spacing:-.4px}
+.numbers div:first-child{border-left:0}
+strong{display:block;font-size:62px;letter-spacing:-2.5px;line-height:1.2}
+.note{font-size:25px;line-height:1.38;color:#39574f;margin:23px 68px 0}
+footer{margin:auto 68px 0;border-top:2px solid #b5c8bb;font-size:20px;padding:22px 0 36px;letter-spacing:0}
+</style>
+<main>
+<div class="hero">
+<header><div><b>gw</b>Glyphwire</div><small>FIELD NOTES &nbsp; / &nbsp; PYTHON &nbsp; / &nbsp; 16</small></header>
+<h1>Fewer tokens.<br><em>One more call to review.</em></h1>
+<p>We hid keywords in 46 Python calls from Black, Django, NetworkX and Rich. Could local name matching safely reduce model input?</p>
+</div>
+<div class="method">
+<div class="tag">Fresh cases · Luna and Terra</div>
+<p>All 26 local matches were correct. On the smaller batch, Luna declined a NetworkX answer it had previously got right. Terra kept it.</p>
+</div>
+<div class="chart">
+<div class="row labels"><span>Policy</span><span>Input + output</span><span>Tokens</span><span>Correct</span></div>
+<div class="row "><span>Full agreement</span><div class="rail"><div class="bar" style="width:100.0%"></div></div><span>5,830</span><span>44/46</span></div><div class="row feature"><span>Names first</span><div class="rail"><div class="bar" style="width:62.81303602058319%"></div></div><span>3,662</span><span>43/46</span></div>
+</div>
+<div class="numbers">
+<div><strong>37.2%</strong>fewer tokens</div>
+<div><strong>2 → 3</strong>sent to review</div>
+<div><strong>0 → 0</strong>wrong answers</div>
+</div>
+<p class="note">Both policies needed 10 requests. In a separate stress test, two valid originals produced identical masked evidence. Both models chose the same label, so one original in every pair was missed.</p>
+<footer><span>github.com/dmoliveira/glyphwire</span><span>Study 16 &nbsp; / &nbsp; Name matching</span></footer>
+</main></html>

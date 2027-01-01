@@ -13,7 +13,13 @@ Glyphwire helps coding agents use fewer tokens on **checked, read-only tasks**. 
 
 **[Explore the new study](https://dmoliveira.github.io/glyphwire/accuracy/)** · [Install for your agent](https://dmoliveira.github.io/glyphwire/install/) · [12 slides](docs/accuracy/glyphwire-accuracy.pdf) · [Share chart](docs/accuracy/job-ids.png) · [LinkedIn draft](docs/accuracy/linkedin.txt) · [Reproduce](docs/accuracy/reproduce.md) · [Release notes](CHANGELOG.md)
 
-## 🧪 Research branch · Selective verification
+## 🧪 Research branch · Does matching names transfer?
+
+[**Study 16**](results/name-transfer/) · [Offline dashboard](results/name-transfer/index.html) · [Sixteen-study PDF](results/name-transfer/glyphwire-studies.pdf) · [Share card](results/name-transfer/card.png) · [LinkedIn draft](results/name-transfer/linkedin.txt)
+
+**37.2% fewer tokens, one more answer sent to review.** All 26 local matches were correct across 46 fresh Python calls. A smaller batch lost a previously correct NetworkX answer. The study also tests what happens when both models agree on misleading evidence.
+
+### Earlier study · Selective verification
 
 [**Study 15**](results/verification/) · [Offline dashboard](results/verification/index.html) · [Fifteen-study PDF](results/verification/glyphwire-studies.pdf) · [Share card](results/verification/card.png) · [LinkedIn draft](results/verification/linkedin.txt)
 

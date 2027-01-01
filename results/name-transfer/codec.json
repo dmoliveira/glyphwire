@@ -1,0 +1,117 @@
+{
+  "tokenizers": [
+    "o200k_base",
+    "cl100k_base"
+  ],
+  "totals": {
+    "labels": [
+      128,
+      126
+    ],
+    "indices": [
+      97,
+      97
+    ],
+    "digits": [
+      17,
+      17
+    ],
+    "decimal": [
+      10,
+      10
+    ]
+  },
+  "batches": {
+    "black-1": {
+      "labels": [
+        7,
+        7
+      ],
+      "indices": [
+        7,
+        7
+      ],
+      "digits": [
+        1,
+        1
+      ],
+      "decimal": [
+        1,
+        1
+      ]
+    },
+    "django-1": {
+      "labels": [
+        45,
+        45
+      ],
+      "indices": [
+        25,
+        25
+      ],
+      "digits": [
+        4,
+        4
+      ],
+      "decimal": [
+        2,
+        2
+      ]
+    },
+    "networkx-1": {
+      "labels": [
+        35,
+        35
+      ],
+      "indices": [
+        29,
+        29
+      ],
+      "digits": [
+        5,
+        5
+      ],
+      "decimal": [
+        3,
+        3
+      ]
+    },
+    "networkx-2": {
+      "labels": [
+        25,
+        24
+      ],
+      "indices": [
+        23,
+        23
+      ],
+      "digits": [
+        4,
+        4
+      ],
+      "decimal": [
+        2,
+        2
+      ]
+    },
+    "rich-1": {
+      "labels": [
+        16,
+        15
+      ],
+      "indices": [
+        13,
+        13
+      ],
+      "digits": [
+        3,
+        3
+      ],
+      "decimal": [
+        2,
+        2
+      ]
+    }
+  },
+  "stress_vectors": 256
+}

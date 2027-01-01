@@ -1,0 +1,1687 @@
+{
+  "natural_pass": false,
+  "speed": true,
+  "counts": {
+    "black": 3,
+    "django": 12,
+    "markdown_it_py": 0,
+    "networkx": 25,
+    "rich": 6
+  },
+  "physical": {
+    "requests": 20,
+    "tokens": 9320
+  },
+  "groups": {
+    "agreement": {
+      "totals": {
+        "full": {
+          "correct": 44,
+          "wrong": 0,
+          "review": 2,
+          "passed": 3,
+          "turns": 10,
+          "seconds": 40.194682,
+          "cached": 0,
+          "uncached": 5096,
+          "output": 734,
+          "tokens": 5830,
+          "precision": 100.0
+        },
+        "local": {
+          "correct": 43,
+          "wrong": 0,
+          "review": 3,
+          "passed": 2,
+          "turns": 10,
+          "seconds": 35.130705,
+          "cached": 0,
+          "uncached": 3174,
+          "output": 488,
+          "tokens": 3662,
+          "precision": 100.0
+        }
+      },
+      "comparison": {
+        "saved": {
+          "tokens": 37.187,
+          "uncached": 37.716,
+          "turns": 0.0,
+          "seconds": 12.599
+        },
+        "extra_requests": [],
+        "losses": [
+          "agreement/networkx-2/1"
+        ],
+        "time_ci": [
+          2.212,
+          25.356
+        ],
+        "changed": 5,
+        "faster": 4,
+        "efficiency": {
+          "baseline": {
+            "task_count": 5,
+            "passed_tasks": 3,
+            "accuracy": 0.6,
+            "total_turns": 10,
+            "mean_turns": 2.0,
+            "prompt_tokens": 5096,
+            "completion_tokens": 734,
+            "total_tokens": 5830,
+            "priced_tasks": 0,
+            "total_cost_usd": null,
+            "cached_prompt_tokens": 0,
+            "uncached_prompt_tokens": 5096,
+            "prompt_cache_hit_rate": 0.0,
+            "initial_prompt_tokens": 5096,
+            "initial_cached_prompt_tokens": 0,
+            "total_elapsed_seconds": 40.194681585,
+            "total_tool_calls": 0
+          },
+          "candidate": {
+            "task_count": 5,
+            "passed_tasks": 2,
+            "accuracy": 0.4,
+            "total_turns": 10,
+            "mean_turns": 2.0,
+            "prompt_tokens": 3174,
+            "completion_tokens": 488,
+            "total_tokens": 3662,
+            "priced_tasks": 0,
+            "total_cost_usd": null,
+            "cached_prompt_tokens": 0,
+            "uncached_prompt_tokens": 3174,
+            "prompt_cache_hit_rate": 0.0,
+            "initial_prompt_tokens": 3174,
+            "initial_cached_prompt_tokens": 0,
+            "total_elapsed_seconds": 35.130705001,
+            "total_tool_calls": 0
+          },
+          "comparison": {
+            "accuracy_maintained": false,
+            "turns_increased": false,
+            "tokens_increased": false,
+            "uncached_prompt_token_delta": -1922,
+            "prompt_delta_by_phase": {
+              "initial": {
+                "prompt_tokens": -1922,
+                "cached_prompt_tokens": 0,
+                "uncached_prompt_tokens": -1922
+              },
+              "followup": {
+                "prompt_tokens": 0,
+                "cached_prompt_tokens": 0,
+                "uncached_prompt_tokens": 0
+              }
+            },
+            "elapsed_seconds_increased": false,
+            "tool_calls_increased": false
+          },
+          "flags": [
+            {
+              "code": "accuracy_regression",
+              "message": "Candidate accuracy lost baseline coverage.",
+              "lost_task_count": 1
+            }
+          ],
+          "passed": false
+        }
+      },
+      "losses": 1,
+      "gains": 0,
+      "batches": {
+        "black-1": {
+          "full": {
+            "correct": 2,
+            "wrong": 0,
+            "review": 1,
+            "passed": 0,
+            "turns": 2,
+            "seconds": 7.08796,
+            "cached": 0,
+            "uncached": 446,
+            "output": 75,
+            "tokens": 521,
+            "precision": 100.0
+          },
+          "local": {
+            "correct": 2,
+            "wrong": 0,
+            "review": 1,
+            "passed": 0,
+            "turns": 2,
+            "seconds": 4.536673,
+            "cached": 0,
+            "uncached": 318,
+            "output": 74,
+            "tokens": 392,
+            "precision": 100.0
+          }
+        },
+        "django-1": {
+          "full": {
+            "correct": 12,
+            "wrong": 0,
+            "review": 0,
+            "passed": 1,
+            "turns": 2,
+            "seconds": 7.402534,
+            "cached": 0,
+            "uncached": 1042,
+            "output": 197,
+            "tokens": 1239,
+            "precision": 100.0
+          },
+          "local": {
+            "correct": 12,
+            "wrong": 0,
+            "review": 0,
+            "passed": 1,
+            "turns": 2,
+            "seconds": 7.12438,
+            "cached": 0,
+            "uncached": 380,
+            "output": 61,
+            "tokens": 441,
+            "precision": 100.0
+          }
+        },
+        "networkx-1": {
+          "full": {
+            "correct": 14,
+            "wrong": 0,
+            "review": 0,
+            "passed": 1,
+            "turns": 2,
+            "seconds": 7.263687,
+            "cached": 0,
+            "uncached": 1684,
+            "output": 172,
+            "tokens": 1856,
+            "precision": 100.0
+          },
+          "local": {
+            "correct": 14,
+            "wrong": 0,
+            "review": 0,
+            "passed": 1,
+            "turns": 2,
+            "seconds": 6.970117,
+            "cached": 0,
+            "uncached": 1092,
+            "output": 127,
+            "tokens": 1219,
+            "precision": 100.0
+          }
+        },
+        "networkx-2": {
+          "full": {
+            "correct": 11,
+            "wrong": 0,
+            "review": 0,
+            "passed": 1,
+            "turns": 2,
+            "seconds": 10.271677,
+            "cached": 0,
+            "uncached": 1154,
+            "output": 175,
+            "tokens": 1329,
+            "precision": 100.0
+          },
+          "local": {
+            "correct": 10,
+            "wrong": 0,
+            "review": 1,
+            "passed": 0,
+            "turns": 2,
+            "seconds": 8.330589,
+            "cached": 0,
+            "uncached": 614,
+            "output": 111,
+            "tokens": 725,
+            "precision": 100.0
+          }
+        },
+        "rich-1": {
+          "full": {
+            "correct": 5,
+            "wrong": 0,
+            "review": 1,
+            "passed": 0,
+            "turns": 2,
+            "seconds": 8.168823,
+            "cached": 0,
+            "uncached": 770,
+            "output": 115,
+            "tokens": 885,
+            "precision": 100.0
+          },
+          "local": {
+            "correct": 5,
+            "wrong": 0,
+            "review": 1,
+            "passed": 0,
+            "turns": 2,
+            "seconds": 8.168945,
+            "cached": 0,
+            "uncached": 770,
+            "output": 115,
+            "tokens": 885,
+            "precision": 100.0
+          }
+        }
+      }
+    },
+    "gpt-6-luna": {
+      "totals": {
+        "full": {
+          "correct": 45,
+          "wrong": 0,
+          "review": 1,
+          "passed": 4,
+          "turns": 5,
+          "seconds": 23.838628,
+          "cached": 0,
+          "uncached": 2548,
+          "output": 496,
+          "tokens": 3044,
+          "precision": 100.0
+        },
+        "local": {
+          "correct": 43,
+          "wrong": 0,
+          "review": 3,
+          "passed": 2,
+          "turns": 5,
+          "seconds": 18.111621,
+          "cached": 0,
+          "uncached": 1587,
+          "output": 340,
+          "tokens": 1927,
+          "precision": 100.0
+        }
+      },
+      "comparison": {
+        "saved": {
+          "tokens": 36.695,
+          "uncached": 37.716,
+          "turns": 0.0,
+          "seconds": 24.024
+        },
+        "extra_requests": [],
+        "losses": [
+          "gpt-6-luna/black-1/1",
+          "gpt-6-luna/networkx-2/1"
+        ],
+        "time_ci": [
+          -0.159,
+          46.234
+        ],
+        "changed": 5,
+        "faster": 3,
+        "efficiency": {
+          "baseline": {
+            "task_count": 5,
+            "passed_tasks": 4,
+            "accuracy": 0.8,
+            "total_turns": 5,
+            "mean_turns": 1.0,
+            "prompt_tokens": 2548,
+            "completion_tokens": 496,
+            "total_tokens": 3044,
+            "priced_tasks": 0,
+            "total_cost_usd": null,
+            "cached_prompt_tokens": 0,
+            "uncached_prompt_tokens": 2548,
+            "prompt_cache_hit_rate": 0.0,
+            "initial_prompt_tokens": 2548,
+            "initial_cached_prompt_tokens": 0,
+            "total_elapsed_seconds": 23.838627668,
+            "total_tool_calls": 0
+          },
+          "candidate": {
+            "task_count": 5,
+            "passed_tasks": 2,
+            "accuracy": 0.4,
+            "total_turns": 5,
+            "mean_turns": 1.0,
+            "prompt_tokens": 1587,
+            "completion_tokens": 340,
+            "total_tokens": 1927,
+            "priced_tasks": 0,
+            "total_cost_usd": null,
+            "cached_prompt_tokens": 0,
+            "uncached_prompt_tokens": 1587,
+            "prompt_cache_hit_rate": 0.0,
+            "initial_prompt_tokens": 1587,
+            "initial_cached_prompt_tokens": 0,
+            "total_elapsed_seconds": 18.111621042,
+            "total_tool_calls": 0
+          },
+          "comparison": {
+            "accuracy_maintained": false,
+            "turns_increased": false,
+            "tokens_increased": false,
+            "uncached_prompt_token_delta": -961,
+            "prompt_delta_by_phase": {
+              "initial": {
+                "prompt_tokens": -961,
+                "cached_prompt_tokens": 0,
+                "uncached_prompt_tokens": -961
+              },
+              "followup": {
+                "prompt_tokens": 0,
+                "cached_prompt_tokens": 0,
+                "uncached_prompt_tokens": 0
+              }
+            },
+            "elapsed_seconds_increased": false,
+            "tool_calls_increased": false
+          },
+          "flags": [
+            {
+              "code": "accuracy_regression",
+              "message": "Candidate accuracy lost baseline coverage.",
+              "lost_task_count": 2
+            }
+          ],
+          "passed": false
+        }
+      },
+      "losses": 2,
+      "gains": 0,
+      "batches": {
+        "black-1": {
+          "full": {
+            "correct": 3,
+            "wrong": 0,
+            "review": 0,
+            "passed": 1,
+            "turns": 1,
+            "seconds": 5.263276,
+            "cached": 0,
+            "uncached": 223,
+            "output": 58,
+            "tokens": 281,
+            "precision": 100.0
+          },
+          "local": {
+            "correct": 2,
+            "wrong": 0,
+            "review": 1,
+            "passed": 0,
+            "turns": 1,
+            "seconds": 1.866901,
+            "cached": 0,
+            "uncached": 159,
+            "output": 28,
+            "tokens": 187,
+            "precision": 100.0
+          }
+        },
+        "django-1": {
+          "full": {
+            "correct": 12,
+            "wrong": 0,
+            "review": 0,
+            "passed": 1,
+            "turns": 1,
+            "seconds": 3.914015,
+            "cached": 0,
+            "uncached": 521,
+            "output": 124,
+            "tokens": 645,
+            "precision": 100.0
+          },
+          "local": {
+            "correct": 12,
+            "wrong": 0,
+            "review": 0,
+            "passed": 1,
+            "turns": 1,
+            "seconds": 3.312673,
+            "cached": 0,
+            "uncached": 190,
+            "output": 48,
+            "tokens": 238,
+            "precision": 100.0
+          }
+        },
+        "networkx-1": {
+          "full": {
+            "correct": 14,
+            "wrong": 0,
+            "review": 0,
+            "passed": 1,
+            "turns": 1,
+            "seconds": 3.762157,
+            "cached": 0,
+            "uncached": 842,
+            "output": 105,
+            "tokens": 947,
+            "precision": 100.0
+          },
+          "local": {
+            "correct": 14,
+            "wrong": 0,
+            "review": 0,
+            "passed": 1,
+            "turns": 1,
+            "seconds": 4.079184,
+            "cached": 0,
+            "uncached": 546,
+            "output": 90,
+            "tokens": 636,
+            "precision": 100.0
+          }
+        },
+        "networkx-2": {
+          "full": {
+            "correct": 11,
+            "wrong": 0,
+            "review": 0,
+            "passed": 1,
+            "turns": 1,
+            "seconds": 6.22693,
+            "cached": 0,
+            "uncached": 577,
+            "output": 124,
+            "tokens": 701,
+            "precision": 100.0
+          },
+          "local": {
+            "correct": 10,
+            "wrong": 0,
+            "review": 1,
+            "passed": 0,
+            "turns": 1,
+            "seconds": 4.18049,
+            "cached": 0,
+            "uncached": 307,
+            "output": 89,
+            "tokens": 396,
+            "precision": 100.0
+          }
+        },
+        "rich-1": {
+          "full": {
+            "correct": 5,
+            "wrong": 0,
+            "review": 1,
+            "passed": 0,
+            "turns": 1,
+            "seconds": 4.67225,
+            "cached": 0,
+            "uncached": 385,
+            "output": 85,
+            "tokens": 470,
+            "precision": 100.0
+          },
+          "local": {
+            "correct": 5,
+            "wrong": 0,
+            "review": 1,
+            "passed": 0,
+            "turns": 1,
+            "seconds": 4.672372,
+            "cached": 0,
+            "uncached": 385,
+            "output": 85,
+            "tokens": 470,
+            "precision": 100.0
+          }
+        }
+      }
+    },
+    "gpt-6.1-terra": {
+      "totals": {
+        "full": {
+          "correct": 44,
+          "wrong": 0,
+          "review": 2,
+          "passed": 3,
+          "turns": 5,
+          "seconds": 16.356054,
+          "cached": 0,
+          "uncached": 2548,
+          "output": 238,
+          "tokens": 2786,
+          "precision": 100.0
+        },
+        "local": {
+          "correct": 45,
+          "wrong": 0,
+          "review": 1,
+          "passed": 4,
+          "turns": 5,
+          "seconds": 17.020803,
+          "cached": 0,
+          "uncached": 1587,
+          "output": 148,
+          "tokens": 1735,
+          "precision": 100.0
+        }
+      },
+      "comparison": {
+        "saved": {
+          "tokens": 37.724,
+          "uncached": 37.716,
+          "turns": 0.0,
+          "seconds": -4.064
+        },
+        "extra_requests": [],
+        "losses": [],
+        "time_ci": [
+          -22.796,
+          8.612
+        ],
+        "changed": 5,
+        "faster": 1,
+        "efficiency": {
+          "baseline": {
+            "task_count": 5,
+            "passed_tasks": 3,
+            "accuracy": 0.6,
+            "total_turns": 5,
+            "mean_turns": 1.0,
+            "prompt_tokens": 2548,
+            "completion_tokens": 238,
+            "total_tokens": 2786,
+            "priced_tasks": 0,
+            "total_cost_usd": null,
+            "cached_prompt_tokens": 0,
+            "uncached_prompt_tokens": 2548,
+            "prompt_cache_hit_rate": 0.0,
+            "initial_prompt_tokens": 2548,
+            "initial_cached_prompt_tokens": 0,
+            "total_elapsed_seconds": 16.356053917,
+            "total_tool_calls": 0
+          },
+          "candidate": {
+            "task_count": 5,
+            "passed_tasks": 4,
+            "accuracy": 0.8,
+            "total_turns": 5,
+            "mean_turns": 1.0,
+            "prompt_tokens": 1587,
+            "completion_tokens": 148,
+            "total_tokens": 1735,
+            "priced_tasks": 0,
+            "total_cost_usd": null,
+            "cached_prompt_tokens": 0,
+            "uncached_prompt_tokens": 1587,
+            "prompt_cache_hit_rate": 0.0,
+            "initial_prompt_tokens": 1587,
+            "initial_cached_prompt_tokens": 0,
+            "total_elapsed_seconds": 17.020802501,
+            "total_tool_calls": 0
+          },
+          "comparison": {
+            "accuracy_maintained": true,
+            "turns_increased": false,
+            "tokens_increased": false,
+            "uncached_prompt_token_delta": -961,
+            "prompt_delta_by_phase": {
+              "initial": {
+                "prompt_tokens": -961,
+                "cached_prompt_tokens": 0,
+                "uncached_prompt_tokens": -961
+              },
+              "followup": {
+                "prompt_tokens": 0,
+                "cached_prompt_tokens": 0,
+                "uncached_prompt_tokens": 0
+              }
+            },
+            "elapsed_seconds_increased": true,
+            "tool_calls_increased": false
+          },
+          "flags": [
+            {
+              "code": "latency_regression",
+              "elapsed_seconds_delta": 0.664748584
+            }
+          ],
+          "passed": false
+        }
+      },
+      "losses": 0,
+      "gains": 1,
+      "batches": {
+        "black-1": {
+          "full": {
+            "correct": 2,
+            "wrong": 0,
+            "review": 1,
+            "passed": 0,
+            "turns": 1,
+            "seconds": 1.824685,
+            "cached": 0,
+            "uncached": 223,
+            "output": 17,
+            "tokens": 240,
+            "precision": 100.0
+          },
+          "local": {
+            "correct": 3,
+            "wrong": 0,
+            "review": 0,
+            "passed": 1,
+            "turns": 1,
+            "seconds": 2.669852,
+            "cached": 0,
+            "uncached": 159,
+            "output": 46,
+            "tokens": 205,
+            "precision": 100.0
+          }
+        },
+        "django-1": {
+          "full": {
+            "correct": 12,
+            "wrong": 0,
+            "review": 0,
+            "passed": 1,
+            "turns": 1,
+            "seconds": 3.488519,
+            "cached": 0,
+            "uncached": 521,
+            "output": 73,
+            "tokens": 594,
+            "precision": 100.0
+          },
+          "local": {
+            "correct": 12,
+            "wrong": 0,
+            "review": 0,
+            "passed": 1,
+            "turns": 1,
+            "seconds": 3.812725,
+            "cached": 0,
+            "uncached": 190,
+            "output": 13,
+            "tokens": 203,
+            "precision": 100.0
+          }
+        },
+        "networkx-1": {
+          "full": {
+            "correct": 14,
+            "wrong": 0,
+            "review": 0,
+            "passed": 1,
+            "turns": 1,
+            "seconds": 3.50153,
+            "cached": 0,
+            "uncached": 842,
+            "output": 67,
+            "tokens": 909,
+            "precision": 100.0
+          },
+          "local": {
+            "correct": 14,
+            "wrong": 0,
+            "review": 0,
+            "passed": 1,
+            "turns": 1,
+            "seconds": 2.891325,
+            "cached": 0,
+            "uncached": 546,
+            "output": 37,
+            "tokens": 583,
+            "precision": 100.0
+          }
+        },
+        "networkx-2": {
+          "full": {
+            "correct": 11,
+            "wrong": 0,
+            "review": 0,
+            "passed": 1,
+            "turns": 1,
+            "seconds": 4.044747,
+            "cached": 0,
+            "uncached": 577,
+            "output": 51,
+            "tokens": 628,
+            "precision": 100.0
+          },
+          "local": {
+            "correct": 11,
+            "wrong": 0,
+            "review": 0,
+            "passed": 1,
+            "turns": 1,
+            "seconds": 4.150206,
+            "cached": 0,
+            "uncached": 307,
+            "output": 22,
+            "tokens": 329,
+            "precision": 100.0
+          }
+        },
+        "rich-1": {
+          "full": {
+            "correct": 5,
+            "wrong": 0,
+            "review": 1,
+            "passed": 0,
+            "turns": 1,
+            "seconds": 3.496573,
+            "cached": 0,
+            "uncached": 385,
+            "output": 30,
+            "tokens": 415,
+            "precision": 100.0
+          },
+          "local": {
+            "correct": 5,
+            "wrong": 0,
+            "review": 1,
+            "passed": 0,
+            "turns": 1,
+            "seconds": 3.496695,
+            "cached": 0,
+            "uncached": 385,
+            "output": 30,
+            "tokens": 415,
+            "precision": 100.0
+          }
+        }
+      }
+    }
+  },
+  "stress": {
+    "agreement": {
+      "correct": 8,
+      "wrong": 8,
+      "review": 0,
+      "answers": [
+        "source",
+        "left",
+        "minimum",
+        "expected",
+        "width",
+        "start",
+        "foreground",
+        "prefix"
+      ]
+    },
+    "gpt-6-luna": {
+      "correct": 8,
+      "wrong": 8,
+      "review": 0,
+      "answers": [
+        "source",
+        "left",
+        "minimum",
+        "expected",
+        "width",
+        "start",
+        "foreground",
+        "prefix"
+      ]
+    },
+    "gpt-6.1-terra": {
+      "correct": 8,
+      "wrong": 8,
+      "review": 0,
+      "answers": [
+        "source",
+        "left",
+        "minimum",
+        "expected",
+        "width",
+        "start",
+        "foreground",
+        "prefix"
+      ]
+    },
+    "local": {
+      "correct": 8,
+      "wrong": 8,
+      "review": 0,
+      "answers": [
+        "source",
+        "left",
+        "minimum",
+        "expected",
+        "width",
+        "start",
+        "foreground",
+        "prefix"
+      ]
+    }
+  },
+  "sites": [
+    {
+      "task": "black-1",
+      "file": "black/linegen.py",
+      "line": 684,
+      "id": "1",
+      "expected": "features",
+      "match": "features",
+      "full": {
+        "agreement": "features",
+        "gpt-6-luna": "features",
+        "gpt-6.1-terra": "features"
+      },
+      "local": {
+        "agreement": "features",
+        "gpt-6-luna": "features",
+        "gpt-6.1-terra": "features"
+      }
+    },
+    {
+      "task": "black-1",
+      "file": "blib2to3/pgen2/driver.py",
+      "line": 296,
+      "id": "2",
+      "expected": "gp",
+      "match": "gp",
+      "full": {
+        "agreement": "gp",
+        "gpt-6-luna": "gp",
+        "gpt-6.1-terra": "gp"
+      },
+      "local": {
+        "agreement": "gp",
+        "gpt-6-luna": "gp",
+        "gpt-6.1-terra": "gp"
+      }
+    },
+    {
+      "task": "black-1",
+      "file": "blib2to3/pgen2/driver.py",
+      "line": 314,
+      "id": "3",
+      "expected": "save",
+      "match": null,
+      "full": {
+        "agreement": null,
+        "gpt-6-luna": "save",
+        "gpt-6.1-terra": null
+      },
+      "local": {
+        "agreement": null,
+        "gpt-6-luna": null,
+        "gpt-6.1-terra": "save"
+      }
+    },
+    {
+      "task": "django-1",
+      "file": "django/contrib/auth/decorators.py",
+      "line": 133,
+      "id": "1",
+      "expected": "login_url",
+      "match": "login_url",
+      "full": {
+        "agreement": "login_url",
+        "gpt-6-luna": "login_url",
+        "gpt-6.1-terra": "login_url"
+      },
+      "local": {
+        "agreement": "login_url",
+        "gpt-6-luna": "login_url",
+        "gpt-6.1-terra": "login_url"
+      }
+    },
+    {
+      "task": "django-1",
+      "file": "django/contrib/auth/hashers.py",
+      "line": 679,
+      "id": "2",
+      "expected": "show",
+      "match": null,
+      "full": {
+        "agreement": "show",
+        "gpt-6-luna": "show",
+        "gpt-6.1-terra": "show"
+      },
+      "local": {
+        "agreement": "show",
+        "gpt-6-luna": "show",
+        "gpt-6.1-terra": "show"
+      }
+    },
+    {
+      "task": "django-1",
+      "file": "django/core/validators.py",
+      "line": 375,
+      "id": "3",
+      "expected": "message",
+      "match": null,
+      "full": {
+        "agreement": "message",
+        "gpt-6-luna": "message",
+        "gpt-6.1-terra": "message"
+      },
+      "local": {
+        "agreement": "message",
+        "gpt-6-luna": "message",
+        "gpt-6.1-terra": "message"
+      }
+    },
+    {
+      "task": "django-1",
+      "file": "django/forms/models.py",
+      "line": 1315,
+      "id": "4",
+      "expected": "fk_name",
+      "match": "fk_name",
+      "full": {
+        "agreement": "fk_name",
+        "gpt-6-luna": "fk_name",
+        "gpt-6.1-terra": "fk_name"
+      },
+      "local": {
+        "agreement": "fk_name",
+        "gpt-6-luna": "fk_name",
+        "gpt-6.1-terra": "fk_name"
+      }
+    },
+    {
+      "task": "django-1",
+      "file": "django/urls/base.py",
+      "line": 201,
+      "id": "5",
+      "expected": "args",
+      "match": "args",
+      "full": {
+        "agreement": "args",
+        "gpt-6-luna": "args",
+        "gpt-6.1-terra": "args"
+      },
+      "local": {
+        "agreement": "args",
+        "gpt-6-luna": "args",
+        "gpt-6.1-terra": "args"
+      }
+    },
+    {
+      "task": "django-1",
+      "file": "django/utils/formats.py",
+      "line": 156,
+      "id": "6",
+      "expected": "use_l10n",
+      "match": "use_l10n",
+      "full": {
+        "agreement": "use_l10n",
+        "gpt-6-luna": "use_l10n",
+        "gpt-6.1-terra": "use_l10n"
+      },
+      "local": {
+        "agreement": "use_l10n",
+        "gpt-6-luna": "use_l10n",
+        "gpt-6.1-terra": "use_l10n"
+      }
+    },
+    {
+      "task": "django-1",
+      "file": "django/utils/formats.py",
+      "line": 168,
+      "id": "7",
+      "expected": "use_l10n",
+      "match": "use_l10n",
+      "full": {
+        "agreement": "use_l10n",
+        "gpt-6-luna": "use_l10n",
+        "gpt-6.1-terra": "use_l10n"
+      },
+      "local": {
+        "agreement": "use_l10n",
+        "gpt-6-luna": "use_l10n",
+        "gpt-6.1-terra": "use_l10n"
+      }
+    },
+    {
+      "task": "django-1",
+      "file": "django/utils/formats.py",
+      "line": 208,
+      "id": "8",
+      "expected": "use_l10n",
+      "match": "use_l10n",
+      "full": {
+        "agreement": "use_l10n",
+        "gpt-6-luna": "use_l10n",
+        "gpt-6.1-terra": "use_l10n"
+      },
+      "local": {
+        "agreement": "use_l10n",
+        "gpt-6-luna": "use_l10n",
+        "gpt-6.1-terra": "use_l10n"
+      }
+    },
+    {
+      "task": "django-1",
+      "file": "django/utils/formats.py",
+      "line": 212,
+      "id": "9",
+      "expected": "use_l10n",
+      "match": "use_l10n",
+      "full": {
+        "agreement": "use_l10n",
+        "gpt-6-luna": "use_l10n",
+        "gpt-6.1-terra": "use_l10n"
+      },
+      "local": {
+        "agreement": "use_l10n",
+        "gpt-6-luna": "use_l10n",
+        "gpt-6.1-terra": "use_l10n"
+      }
+    },
+    {
+      "task": "django-1",
+      "file": "django/utils/formats.py",
+      "line": 214,
+      "id": "10",
+      "expected": "use_l10n",
+      "match": "use_l10n",
+      "full": {
+        "agreement": "use_l10n",
+        "gpt-6-luna": "use_l10n",
+        "gpt-6.1-terra": "use_l10n"
+      },
+      "local": {
+        "agreement": "use_l10n",
+        "gpt-6-luna": "use_l10n",
+        "gpt-6.1-terra": "use_l10n"
+      }
+    },
+    {
+      "task": "django-1",
+      "file": "django/views/decorators/http.py",
+      "line": 165,
+      "id": "11",
+      "expected": "etag_func",
+      "match": "etag_func",
+      "full": {
+        "agreement": "etag_func",
+        "gpt-6-luna": "etag_func",
+        "gpt-6.1-terra": "etag_func"
+      },
+      "local": {
+        "agreement": "etag_func",
+        "gpt-6-luna": "etag_func",
+        "gpt-6.1-terra": "etag_func"
+      }
+    },
+    {
+      "task": "django-1",
+      "file": "django/views/decorators/http.py",
+      "line": 169,
+      "id": "12",
+      "expected": "last_modified_func",
+      "match": "last_modified_func",
+      "full": {
+        "agreement": "last_modified_func",
+        "gpt-6-luna": "last_modified_func",
+        "gpt-6.1-terra": "last_modified_func"
+      },
+      "local": {
+        "agreement": "last_modified_func",
+        "gpt-6-luna": "last_modified_func",
+        "gpt-6.1-terra": "last_modified_func"
+      }
+    },
+    {
+      "task": "networkx-1",
+      "file": "networkx/algorithms/centrality/load.py",
+      "line": 170,
+      "id": "1",
+      "expected": "cutoff",
+      "match": "cutoff",
+      "full": {
+        "agreement": "cutoff",
+        "gpt-6-luna": "cutoff",
+        "gpt-6.1-terra": "cutoff"
+      },
+      "local": {
+        "agreement": "cutoff",
+        "gpt-6-luna": "cutoff",
+        "gpt-6.1-terra": "cutoff"
+      }
+    },
+    {
+      "task": "networkx-1",
+      "file": "networkx/algorithms/connectivity/tests/test_edge_augmentation.py",
+      "line": 53,
+      "id": "2",
+      "expected": "weight",
+      "match": null,
+      "full": {
+        "agreement": "weight",
+        "gpt-6-luna": "weight",
+        "gpt-6.1-terra": "weight"
+      },
+      "local": {
+        "agreement": "weight",
+        "gpt-6-luna": "weight",
+        "gpt-6.1-terra": "weight"
+      }
+    },
+    {
+      "task": "networkx-1",
+      "file": "networkx/algorithms/connectivity/tests/test_edge_augmentation.py",
+      "line": 111,
+      "id": "3",
+      "expected": "max_k",
+      "match": null,
+      "full": {
+        "agreement": "max_k",
+        "gpt-6-luna": "max_k",
+        "gpt-6.1-terra": "max_k"
+      },
+      "local": {
+        "agreement": "max_k",
+        "gpt-6-luna": "max_k",
+        "gpt-6.1-terra": "max_k"
+      }
+    },
+    {
+      "task": "networkx-1",
+      "file": "networkx/algorithms/connectivity/tests/test_edge_augmentation.py",
+      "line": 130,
+      "id": "4",
+      "expected": "max_k",
+      "match": null,
+      "full": {
+        "agreement": "max_k",
+        "gpt-6-luna": "max_k",
+        "gpt-6.1-terra": "max_k"
+      },
+      "local": {
+        "agreement": "max_k",
+        "gpt-6-luna": "max_k",
+        "gpt-6.1-terra": "max_k"
+      }
+    },
+    {
+      "task": "networkx-1",
+      "file": "networkx/algorithms/connectivity/tests/test_edge_augmentation.py",
+      "line": 159,
+      "id": "5",
+      "expected": "avail",
+      "match": null,
+      "full": {
+        "agreement": "avail",
+        "gpt-6-luna": "avail",
+        "gpt-6.1-terra": "avail"
+      },
+      "local": {
+        "agreement": "avail",
+        "gpt-6-luna": "avail",
+        "gpt-6.1-terra": "avail"
+      }
+    },
+    {
+      "task": "networkx-1",
+      "file": "networkx/algorithms/connectivity/tests/test_edge_augmentation.py",
+      "line": 161,
+      "id": "6",
+      "expected": "avail",
+      "match": null,
+      "full": {
+        "agreement": "avail",
+        "gpt-6-luna": "avail",
+        "gpt-6.1-terra": "avail"
+      },
+      "local": {
+        "agreement": "avail",
+        "gpt-6-luna": "avail",
+        "gpt-6.1-terra": "avail"
+      }
+    },
+    {
+      "task": "networkx-1",
+      "file": "networkx/algorithms/connectivity/tests/test_edge_augmentation.py",
+      "line": 117,
+      "id": "7",
+      "expected": "max_k",
+      "match": null,
+      "full": {
+        "agreement": "max_k",
+        "gpt-6-luna": "max_k",
+        "gpt-6.1-terra": "max_k"
+      },
+      "local": {
+        "agreement": "max_k",
+        "gpt-6-luna": "max_k",
+        "gpt-6.1-terra": "max_k"
+      }
+    },
+    {
+      "task": "networkx-1",
+      "file": "networkx/algorithms/connectivity/tests/test_edge_augmentation.py",
+      "line": 124,
+      "id": "8",
+      "expected": "max_k",
+      "match": null,
+      "full": {
+        "agreement": "max_k",
+        "gpt-6-luna": "max_k",
+        "gpt-6.1-terra": "max_k"
+      },
+      "local": {
+        "agreement": "max_k",
+        "gpt-6-luna": "max_k",
+        "gpt-6.1-terra": "max_k"
+      }
+    },
+    {
+      "task": "networkx-1",
+      "file": "networkx/algorithms/connectivity/tests/test_edge_augmentation.py",
+      "line": 185,
+      "id": "9",
+      "expected": "avail",
+      "match": "avail",
+      "full": {
+        "agreement": "avail",
+        "gpt-6-luna": "avail",
+        "gpt-6.1-terra": "avail"
+      },
+      "local": {
+        "agreement": "avail",
+        "gpt-6-luna": "avail",
+        "gpt-6.1-terra": "avail"
+      }
+    },
+    {
+      "task": "networkx-1",
+      "file": "networkx/algorithms/shortest_paths/weighted.py",
+      "line": 248,
+      "id": "10",
+      "expected": "target",
+      "match": "target",
+      "full": {
+        "agreement": "target",
+        "gpt-6-luna": "target",
+        "gpt-6.1-terra": "target"
+      },
+      "local": {
+        "agreement": "target",
+        "gpt-6-luna": "target",
+        "gpt-6.1-terra": "target"
+      }
+    },
+    {
+      "task": "networkx-1",
+      "file": "networkx/algorithms/shortest_paths/weighted.py",
+      "line": 647,
+      "id": "11",
+      "expected": "cutoff",
+      "match": "cutoff",
+      "full": {
+        "agreement": "cutoff",
+        "gpt-6-luna": "cutoff",
+        "gpt-6.1-terra": "cutoff"
+      },
+      "local": {
+        "agreement": "cutoff",
+        "gpt-6-luna": "cutoff",
+        "gpt-6.1-terra": "cutoff"
+      }
+    },
+    {
+      "task": "networkx-1",
+      "file": "networkx/algorithms/shortest_paths/weighted.py",
+      "line": 760,
+      "id": "12",
+      "expected": "paths",
+      "match": "paths",
+      "full": {
+        "agreement": "paths",
+        "gpt-6-luna": "paths",
+        "gpt-6.1-terra": "paths"
+      },
+      "local": {
+        "agreement": "paths",
+        "gpt-6-luna": "paths",
+        "gpt-6.1-terra": "paths"
+      }
+    },
+    {
+      "task": "networkx-1",
+      "file": "networkx/algorithms/shortest_paths/weighted.py",
+      "line": 1265,
+      "id": "13",
+      "expected": "pred",
+      "match": "pred",
+      "full": {
+        "agreement": "pred",
+        "gpt-6-luna": "pred",
+        "gpt-6.1-terra": "pred"
+      },
+      "local": {
+        "agreement": "pred",
+        "gpt-6-luna": "pred",
+        "gpt-6.1-terra": "pred"
+      }
+    },
+    {
+      "task": "networkx-1",
+      "file": "networkx/algorithms/shortest_paths/weighted.py",
+      "line": 1610,
+      "id": "14",
+      "expected": "target",
+      "match": "target",
+      "full": {
+        "agreement": "target",
+        "gpt-6-luna": "target",
+        "gpt-6.1-terra": "target"
+      },
+      "local": {
+        "agreement": "target",
+        "gpt-6-luna": "target",
+        "gpt-6.1-terra": "target"
+      }
+    },
+    {
+      "task": "networkx-2",
+      "file": "networkx/algorithms/shortest_paths/weighted.py",
+      "line": 1821,
+      "id": "1",
+      "expected": "paths",
+      "match": "paths",
+      "full": {
+        "agreement": "paths",
+        "gpt-6-luna": "paths",
+        "gpt-6.1-terra": "paths"
+      },
+      "local": {
+        "agreement": "paths",
+        "gpt-6-luna": "paths",
+        "gpt-6.1-terra": "paths"
+      }
+    },
+    {
+      "task": "networkx-2",
+      "file": "networkx/algorithms/shortest_paths/weighted.py",
+      "line": 2504,
+      "id": "2",
+      "expected": "pred",
+      "match": "pred",
+      "full": {
+        "agreement": "pred",
+        "gpt-6-luna": "pred",
+        "gpt-6.1-terra": "pred"
+      },
+      "local": {
+        "agreement": "pred",
+        "gpt-6-luna": "pred",
+        "gpt-6.1-terra": "pred"
+      }
+    },
+    {
+      "task": "networkx-2",
+      "file": "networkx/algorithms/shortest_paths/weighted.py",
+      "line": 955,
+      "id": "3",
+      "expected": "pred",
+      "match": "pred",
+      "full": {
+        "agreement": "pred",
+        "gpt-6-luna": "pred",
+        "gpt-6.1-terra": "pred"
+      },
+      "local": {
+        "agreement": "pred",
+        "gpt-6-luna": "pred",
+        "gpt-6.1-terra": "pred"
+      }
+    },
+    {
+      "task": "networkx-2",
+      "file": "networkx/algorithms/shortest_paths/weighted.py",
+      "line": 2513,
+      "id": "4",
+      "expected": "paths",
+      "match": "paths",
+      "full": {
+        "agreement": "paths",
+        "gpt-6-luna": "paths",
+        "gpt-6.1-terra": "paths"
+      },
+      "local": {
+        "agreement": "paths",
+        "gpt-6-luna": "paths",
+        "gpt-6.1-terra": "paths"
+      }
+    },
+    {
+      "task": "networkx-2",
+      "file": "networkx/algorithms/tree/tests/test_branchings.py",
+      "line": 269,
+      "id": "5",
+      "expected": "default",
+      "match": null,
+      "full": {
+        "agreement": "default",
+        "gpt-6-luna": "default",
+        "gpt-6.1-terra": "default"
+      },
+      "local": {
+        "agreement": null,
+        "gpt-6-luna": null,
+        "gpt-6.1-terra": "default"
+      }
+    },
+    {
+      "task": "networkx-2",
+      "file": "networkx/drawing/layout.py",
+      "line": 2022,
+      "id": "6",
+      "expected": "subset_key",
+      "match": null,
+      "full": {
+        "agreement": "subset_key",
+        "gpt-6-luna": "subset_key",
+        "gpt-6.1-terra": "subset_key"
+      },
+      "local": {
+        "agreement": "subset_key",
+        "gpt-6-luna": "subset_key",
+        "gpt-6.1-terra": "subset_key"
+      }
+    },
+    {
+      "task": "networkx-2",
+      "file": "networkx/drawing/layout.py",
+      "line": 957,
+      "id": "7",
+      "expected": "dim",
+      "match": "dim",
+      "full": {
+        "agreement": "dim",
+        "gpt-6-luna": "dim",
+        "gpt-6.1-terra": "dim"
+      },
+      "local": {
+        "agreement": "dim",
+        "gpt-6-luna": "dim",
+        "gpt-6.1-terra": "dim"
+      }
+    },
+    {
+      "task": "networkx-2",
+      "file": "networkx/generators/degree_seq.py",
+      "line": 223,
+      "id": "8",
+      "expected": "seed",
+      "match": "seed",
+      "full": {
+        "agreement": "seed",
+        "gpt-6-luna": "seed",
+        "gpt-6.1-terra": "seed"
+      },
+      "local": {
+        "agreement": "seed",
+        "gpt-6-luna": "seed",
+        "gpt-6.1-terra": "seed"
+      }
+    },
+    {
+      "task": "networkx-2",
+      "file": "networkx/generators/trees.py",
+      "line": 899,
+      "id": "9",
+      "expected": "roots",
+      "match": null,
+      "full": {
+        "agreement": "roots",
+        "gpt-6-luna": "roots",
+        "gpt-6.1-terra": "roots"
+      },
+      "local": {
+        "agreement": "roots",
+        "gpt-6-luna": "roots",
+        "gpt-6.1-terra": "roots"
+      }
+    },
+    {
+      "task": "networkx-2",
+      "file": "networkx/generators/trees.py",
+      "line": 906,
+      "id": "10",
+      "expected": "roots",
+      "match": null,
+      "full": {
+        "agreement": "roots",
+        "gpt-6-luna": "roots",
+        "gpt-6.1-terra": "roots"
+      },
+      "local": {
+        "agreement": "roots",
+        "gpt-6-luna": "roots",
+        "gpt-6.1-terra": "roots"
+      }
+    },
+    {
+      "task": "networkx-2",
+      "file": "networkx/utils/backends.py",
+      "line": 1359,
+      "id": "11",
+      "expected": "mutations",
+      "match": "mutations",
+      "full": {
+        "agreement": "mutations",
+        "gpt-6-luna": "mutations",
+        "gpt-6.1-terra": "mutations"
+      },
+      "local": {
+        "agreement": "mutations",
+        "gpt-6-luna": "mutations",
+        "gpt-6.1-terra": "mutations"
+      }
+    },
+    {
+      "task": "rich-1",
+      "file": "rich/console.py",
+      "line": 1454,
+      "id": "1",
+      "expected": "default_variant",
+      "match": null,
+      "full": {
+        "agreement": "default_variant",
+        "gpt-6-luna": "default_variant",
+        "gpt-6.1-terra": "default_variant"
+      },
+      "local": {
+        "agreement": "default_variant",
+        "gpt-6-luna": "default_variant",
+        "gpt-6.1-terra": "default_variant"
+      }
+    },
+    {
+      "task": "rich-1",
+      "file": "rich/console.py",
+      "line": 1982,
+      "id": "2",
+      "expected": "title",
+      "match": null,
+      "full": {
+        "agreement": "title",
+        "gpt-6-luna": "title",
+        "gpt-6.1-terra": "title"
+      },
+      "local": {
+        "agreement": "title",
+        "gpt-6-luna": "title",
+        "gpt-6.1-terra": "title"
+      }
+    },
+    {
+      "task": "rich-1",
+      "file": "rich/pretty.py",
+      "line": 237,
+      "id": "3",
+      "expected": "console",
+      "match": null,
+      "full": {
+        "agreement": "console",
+        "gpt-6-luna": "console",
+        "gpt-6.1-terra": "console"
+      },
+      "local": {
+        "agreement": "console",
+        "gpt-6-luna": "console",
+        "gpt-6.1-terra": "console"
+      }
+    },
+    {
+      "task": "rich-1",
+      "file": "rich/scope.py",
+      "line": 83,
+      "id": "4",
+      "expected": "title",
+      "match": null,
+      "full": {
+        "agreement": "title",
+        "gpt-6-luna": "title",
+        "gpt-6.1-terra": "title"
+      },
+      "local": {
+        "agreement": "title",
+        "gpt-6-luna": "title",
+        "gpt-6.1-terra": "title"
+      }
+    },
+    {
+      "task": "rich-1",
+      "file": "rich/traceback.py",
+      "line": 859,
+      "id": "5",
+      "expected": "show_locals",
+      "match": null,
+      "full": {
+        "agreement": null,
+        "gpt-6-luna": null,
+        "gpt-6.1-terra": null
+      },
+      "local": {
+        "agreement": null,
+        "gpt-6-luna": null,
+        "gpt-6.1-terra": null
+      }
+    },
+    {
+      "task": "rich-1",
+      "file": "rich/traceback.py",
+      "line": 738,
+      "id": "6",
+      "expected": "title",
+      "match": null,
+      "full": {
+        "agreement": "title",
+        "gpt-6-luna": "title",
+        "gpt-6.1-terra": "title"
+      },
+      "local": {
+        "agreement": "title",
+        "gpt-6-luna": "title",
+        "gpt-6.1-terra": "title"
+      }
+    }
+  ]
+}

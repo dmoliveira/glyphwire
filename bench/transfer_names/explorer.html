@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Glyphwire 16 · Matching names</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#f7f8ee;color:#103b39;font:17px/1.5 system-ui}main,section{max-width:940px;padding:28px;margin:auto}header{background:#0b3333;color:white}b,em{color:#c2ff86;font-style:normal}h1{font-size:clamp(36px,6vw,65px);letter-spacing:-.045em;line-height:1.05;margin:30px 0 16px}p{max-width:710px}h2{margin:0}select{padding:8px;font:inherit;background:white;color:inherit;border-radius:6px}details{border-top:1px solid #b5c8bb;padding:15px 0;overflow-wrap:anywhere}summary{cursor:pointer;font-weight:650;margin-bottom:6px}.line{display:grid;grid-template-columns:54px 1fr 62px;align-items:center;font-size:15px;font-variant-numeric:tabular-nums;text-align:right;gap:10px}.line span:first-child{text-align:left}i{height:12px;background:#05826b;border-radius:3px}.line+.line i{background:#526a76}article{padding:14px;background:#e1f3ce;border-radius:8px;margin:18px 0}code{white-space:pre-wrap}small{letter-spacing:.12em}
+</style>
+<style>article,section,details{overflow-wrap:anywhere}select{max-width:100%}h2{margin-top:28px}summary{font-weight:700}.outcome{overflow-wrap:anywhere;border-bottom:1px solid #ccd7c7;padding:13px 0}.outcome div{font-family:ui-monospace,monospace;font-size:14px}#cases{margin-bottom:30px}</style>
+<header><section><small><b>GLYPHWIRE</b> &nbsp; / &nbsp; STUDY 16</small>
+<h1>Can a name tell us<br><em>which keyword belongs?</em></h1>
+<p>We masked keywords in 46 Python calls from four packages. The host filled 26 legal name matches directly. Luna and Terra saw only the remaining 20. We compared that with asking both models about every call.</p></section></header>
+<main><h2>The cost of skipping easy cases</h2>
+<p><select id="model" aria-label="Model"></select> <select id="batch" aria-label="Batch"></select> <select id="metric" aria-label="Measure"><option value="tokens">Total tokens</option><option value="uncached">Input</option><option value="output">Output</option><option value="seconds">Sequential seconds</option><option value="correct">Correct</option><option value="wrong">Wrong</option><option value="review">Review</option><option value="turns">Requests</option></select></p>
+<div id="chart"></div><article id="delta"></article>
+<p>Agreement requires both answers to match on all sites sent to the models. The individual views reuse those replies. Rich had no local matches, so both policies used the same responses. Times exclude source discovery and human review.</p>
+<h2>Which calls needed review?</h2><p>Every site where either policy missed or deferred the original label in the selected view.</p><div id="cases"></div>
+<h2>Two originals, one visible prompt</h2>
+<p>Try changing the original call. Both choices are legal. Once the keyword disappears, every field the models see is identical.</p>
+<select id="original" aria-label="Original call"><option>copy(source=source)</option><option>copy(destination=source)</option></select>
+<article id="example"></article>
+<p>Luna, Terra and the local rule all picked the matching name in eight synthetic pairs. That gives eight correct and eight wrong across the 16 possible originals. This balanced stress test cannot estimate how often misleading names occur in practice.</p>
+<h2>When the sender knows the answer</h2>
+<p>Two tools sharing the same ordered menus can transfer the correct labels as one number per batch. These bars count only the label payload across five batches. They exclude menus, instructions, integrity checks and model inference.</p>
+<select id="tok" aria-label="Tokenizer"><option>o200k_base</option><option>cl100k_base</option></select>
+<div id="wire"></div><p>The mixed-radix format gives every possible combination a distinct number. It recovered all 46 labels exactly and passed all 256 synthetic combinations. An incorrect number or menu order can silently produce different valid labels.</p>
+<p><a href="summary.json">Results</a> · <a href="trials.jsonl">Calls</a> · <a href="codec.json">Payload counts</a> · <a href="glyphwire-studies.pdf">16 studies</a></p></main>
+<script>__D3__</script><script>
+const data=__DATA__,d=gwD3,el=id=>document.getElementById(id);
+for(const m of Object.keys(data.groups))d.select('#model').append('option').text(m);
+for(const t of ['All batches',...Object.keys(data.groups.agreement.batches)])d.select('#batch').append('option').text(t);
+function bars(id,names,values,notes){
+ const chart=d.select(id);chart.selectAll('*').remove();
+ const scale=d.scaleLinear().domain([0,Math.max(1,...values)]).range([0,100]);
+ values.forEach((v,i)=>{
+ const p=chart.append('div').attr('class','outcome');
+ p.append('strong').text(names[i]+' · '+v.toLocaleString('en-US',{maximumFractionDigits:2}));
+ p.append('i').style('display','block').style('margin','8px 0').style('background',i===values.length-1?'#008568':'#526a76').style('width',scale(v)+'%');
+ if(notes)p.append('div').text(notes[i]);
+ });
+}
+function draw(){
+ const m=el('model').value,b=el('batch').value,k=el('metric').value,g=data.groups[m];
+ const rows=Object.values(g.batches[b]||g.totals);
+ bars('#chart',['Full','Names first'],rows.map(r=>r[k]),rows.map(r=>r.correct+' correct · '+r.wrong+' wrong · '+r.review+' for review'));
+ const sites=data.sites.filter(s=>s.task===b||b==='All batches');
+ const lost=sites.filter(s=>s.full[m]===s.expected&&s.local[m]!==s.expected).length;
+ el('delta').textContent=(100*(1-rows[1].tokens/rows[0].tokens)).toFixed(1)+'% fewer tokens · '+lost+' lost from the correct set · '+sites.filter(s=>s.match!==null).length+' local matches';
+ const cases=d.select('#cases');cases.selectAll('*').remove();
+ const show=sites.filter(s=>s.full[m]!==s.expected||s.local[m]!==s.expected);
+ if(!show.length)cases.append('p').text('All selected answers were correct.');
+ for(const s of show){
+ const row=cases.append('div').attr('class','outcome');
+ row.append('strong').text(s.file+' · line '+s.line);
+ row.append('div').text('Full '+(s.full[m]??'review')+' → names first '+(s.local[m]??'review')+' · expected '+s.expected);
+ }
+ el('example').textContent='Masked copy(?=source) · both models chose source · '+(el('original').selectedIndex?'wrong':'correct');
+ bars('#wire',['JSON labels','JSON indexes','Fixed-width digits','Mixed radix'],Object.values(data.codec.totals).map(v=>v[el('tok').selectedIndex]));
+}
+document.querySelectorAll('select').forEach(e=>e.onchange=draw);draw();
+</script></html>
