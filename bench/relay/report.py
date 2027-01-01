@@ -1,10 +1,11 @@
 """Deterministic live replay. Host transport and measured CLI usage stay separate."""
 
+import argparse
 import json
-import sys
+from itertools import combinations
 from pathlib import Path
 
-from glyphwire._json import load
+from glyphwire._json import dump, load
 
 from ..dispatch.report import compare
 from ..stats import percentile
@@ -26,9 +27,12 @@ def decode(text, size):
     return answer
 
 
-def score(r, p, page, provider=provide):
+def score(r, p, page, variant=None):
     if (
         not p.items() <= r.items()
+        or type(r["calls"]) is not int
+        or len(r["steps"]) < 1 + r["calls"]
+        or any(type(s) is not int or type(c) is not int or not 0 <= c <= s for s, c in r["steps"])
         or r["calls"] != len(r["trace"])
         or not 0 < r["seconds"] <= r["elapsed"]
         or not r["steps"]
@@ -36,8 +40,10 @@ def score(r, p, page, provider=provide):
         or r["output"] < 1
     ):
         raise ValueError("observation drift")
+    provider = variant.provide if variant else provide
+    sign = variant.fingerprint if variant else fingerprint
     text, frames = provider(page, p["arm"])
-    digest = fingerprint(page, p["target"], p["arm"], text, frames)
+    digest = sign(page, p["target"], p["arm"], text, frames)
     for event in r["trace"]:
         if (
             event["hash"] != digest
@@ -45,11 +51,17 @@ def score(r, p, page, provider=provide):
             or not 0 <= event["seconds"] <= r["elapsed"]
         ):
             raise ValueError("tool drift")
-    answer = decode(r["reply"], len(page.ids))
-    truth = page.answer(p["target"])
+    if variant and hasattr(variant, "resolve"):
+        answer = variant.resolve(page, p["arm"], r["reply"])
+        if dump(r["answer"]) != dump(answer):
+            raise ValueError("answer mapping drift")
+        truth = variant.oracle(page, p["target"])
+    else:
+        answer = decode(r["reply"], len(page.ids))
+        truth = page.answer(p["target"])
     passed = r["calls"] == 1 and answer == truth
     mapped = [page.ids[i - 1] for i in (answer or [])]
-    source = [jid for jid, state in zip(page.ids, page.labels, strict=True) if state == p["target"]]
+    source = [page.ids[i - 1] for i in truth]
     if passed and mapped != source:
         raise ValueError("ID drift")
     prompt = sum(s for s, _ in r["steps"])
@@ -118,45 +130,65 @@ def contrast(rows, a, b):
     )
 
 
-def analyze(raw):
+def analyze(raw, variant=None):
+    if variant:
+        plans = variant.schedule()
+        cases = variant.cases()
+        expected = variant.oracle
+        arms = variant.ARMS
+    else:
+        plans = schedule()
+        cases = tasks()
+
+        def expected(p, t):
+            return p.answer(t)
+
+        arms = ARMS
     records = []
     errors = []
-    for (p, page), line in zip(schedule(), raw.splitlines(), strict=True):
+    for (p, page), line in zip(plans, raw.splitlines(), strict=True):
         obs = load(line)
-        record = score(obs, p, page)
+        record = score(obs, p, page, variant)
         if not record["passed"]:
             errors.append(
                 dict(
                     **p,
                     repo=page.repo,
-                    expected=page.answer(p["target"]),
+                    expected=expected(page, p["target"]),
                     reply=obs["reply"],
                     calls=obs["calls"],
                 )
             )
         records.append(record)
-    comparison = {
-        a + "-" + b: contrast(records, a, b)
-        for a, b in (("pairs", "groups"), ("pairs", "default"), ("groups", "default"))
-    }
+    comparison = {a + "-" + b: contrast(records, a, b) for a, b in combinations(arms, 2)}
     return dict(
-        totals=summarize(records, ARMS),
-        models={m: summarize([r for r in records if r["model"] == m], ARMS) for m in MODELS},
+        totals=summarize(records, arms),
+        models={m: summarize([r for r in records if r["model"] == m], arms) for m in MODELS},
         comparisons=comparison,
         errors=errors,
         tasks={
             p.key: dict(
                 repo=p.repo,
                 size=len(p.ids),
-                expected=p.answer(t),
+                expected=expected(p, t),
                 target=t,
-                totals=summarize([r for r in records if r["task"] == p.key], ARMS),
+                totals=summarize([r for r in records if r["task"] == p.key], arms),
             )
-            for p, t in tasks()
+            for p, t in cases
         },
     )
 
 
 if __name__ == "__main__":
-    path = Path(sys.argv[1]) if len(sys.argv) > 1 else OUT / "trials.jsonl"
-    print(json.dumps(analyze(path.read_text()), indent=2))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("path", nargs="?", type=Path)
+    flags = parser.add_mutually_exclusive_group()
+    flags.add_argument("--references", action="store_true")
+    flags.add_argument("--fresh", action="store_true")
+    args = parser.parse_args()
+    from . import references, transfer
+
+    variant = references if args.references else transfer if args.fresh else None
+    filename = "references" if args.references else "replication" if args.fresh else "trials"
+    path = args.path or OUT / (filename + ".jsonl")
+    print(json.dumps(analyze(path.read_text(), variant), indent=2))

@@ -70,12 +70,12 @@ def schedule():
                 yield dict(task=page.key, target=target, model=model, arm=arm), page
 
 
-def run(client, plan, page):
+def run(client, plan, page, provider=provide):
     trace = []
 
     def respond(name, args):
         start = perf_counter()
-        text, frames = provide(page, plan["arm"])
+        text, frames = provider(page, plan["arm"])
         trace.append(
             dict(
                 seconds=perf_counter() - start,
@@ -92,8 +92,8 @@ def run(client, plan, page):
     return dict(**plan, **result, elapsed=perf_counter() - start, trace=trace)
 
 
-def main(path):
-    plans = list(schedule())
+def main(path, planner=schedule, provider=provide):
+    plans = list(planner())
     done = [load(line) for line in path.read_text().splitlines()] if path.exists() else []
     if len(done) > len(plans) or any(
         not p.items() <= r.items() for (p, _), r in zip(plans, done, strict=False)
@@ -101,7 +101,7 @@ def main(path):
         raise ValueError("schedule drift")
     with connected() as client, path.open("a") as out:
         for i, (p, page) in enumerate(plans[len(done) :], len(done) + 1):
-            row = run(client, p, page)
+            row = run(client, p, page, provider)
             print(dump(row), file=out, flush=True)
             print(i, p, row["calls"], len(row["steps"]), flush=True)
 
