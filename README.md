@@ -13,7 +13,15 @@ Glyphwire helps coding agents use fewer tokens on **checked, read-only tasks**. 
 
 **[Explore the new study](https://dmoliveira.github.io/glyphwire/accuracy/)** · [Install for your agent](https://dmoliveira.github.io/glyphwire/install/) · [12 slides](docs/accuracy/glyphwire-accuracy.pdf) · [Share chart](docs/accuracy/job-ids.png) · [LinkedIn draft](docs/accuracy/linkedin.txt) · [Reproduce](docs/accuracy/reproduce.md) · [Release notes](CHANGELOG.md)
 
-## 🧪 Research branch · How much of a patch should an agent write?
+## 🧪 Research branch · What should a source tool send back?
+
+[**Study 22**](results/workflow22/) · [Interactive dashboard and evidence](https://github.com/dmoliveira/glyphwire/raw/e8c0347c71c6db3eb16648e42478e172309a39d4/results/workflow22/glyphwire-22.zip) · [All 22 studies](results/workflow22/glyphwire-studies.pdf) · [Results by job](results/workflow22/TABLES.md) · [Share graphic](results/workflow22/card.png) · [LinkedIn draft](results/workflow22/linkedin.txt)
+
+**34.0% fewer tokens across 16 matched repairs.** GPT-6 Luna and GPT-6.1 Terra requested a Python module through a tool and returned a patch. All 48 primary jobs restored the original source on eight seeded regressions. Removing prose saved tokens on every pair. Timing remained inconclusive.
+
+In a separate follow-up, sending a known module directly saved another 31.9% against the matching two-example tool workflow. [Inspect a local file](results/workflow22/REPRODUCE.md#try-the-view-on-your-code) or run `python3 -m bench.workflow22 --job 1 --source` to replay an example. Production defaults are unchanged.
+
+### Earlier study · How much of a patch should an agent write?
 
 [**Study 21**](results/edits/) · [Interactive dashboard and share kit](https://github.com/dmoliveira/glyphwire/raw/c54e9fcabc2e2d73ad6359737dd322740313e3d3/results/edits/glyphwire-21.zip) · [All 21 studies](results/edits/glyphwire-studies.pdf) · [Detailed results](results/edits/TABLES.md) · [Share graphic](results/edits/card.png) · [LinkedIn draft](results/edits/linkedin.txt)
 
