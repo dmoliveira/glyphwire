@@ -13,7 +13,15 @@ Glyphwire helps coding agents use fewer tokens on **checked, read-only tasks**. 
 
 **[Explore the new study](https://dmoliveira.github.io/glyphwire/accuracy/)** · [Install for your agent](https://dmoliveira.github.io/glyphwire/install/) · [12 slides](docs/accuracy/glyphwire-accuracy.pdf) · [Share chart](docs/accuracy/job-ids.png) · [LinkedIn draft](docs/accuracy/linkedin.txt) · [Reproduce](docs/accuracy/reproduce.md) · [Release notes](CHANGELOG.md)
 
-## 🧪 Research branch · Who should choose the file?
+## 🧪 Research branch · Four formats, same score, different bugs
+
+[**Study 24**](results/shape24/) · [Interactive explorer and evidence](https://github.com/dmoliveira/glyphwire/raw/8f15437f94a04185ff23062e24db00f5a2948120/results/shape24/glyphwire-24.zip) · [Share card](results/shape24/card.png) · [All 24 studies](results/shape24/glyphwire-studies.pdf)
+
+**All four edit formats passed 20 of 24 paired jobs.** Adding a JSON response schema to identical instructions increased total tokens by 9.6%. A compact string list saved 12.1% against that schema and 1.4% against a nested array, with one array pass gained and one lost.
+
+Across 128 scored sessions with GPT-6 Luna and GPT-6.1 Terra, the [most persistent failure](results/shape24/#one-missing-rule--8-additional-sessions) involved an option interaction. A short clarification helped on that selected case while another check caught a regression.
+
+### Earlier study · Who should choose the file?
 
 [**Study 23**](results/routing23/) · [Interactive explorer and evidence](https://github.com/dmoliveira/glyphwire/raw/b9909d5445124b7599e93fdc112dd2fe57717c98/results/routing23/glyphwire-23.zip) · [Share card](results/routing23/card.png) · [All 23 studies](results/routing23/glyphwire-studies.pdf)
 
