@@ -44,7 +44,16 @@ def confirm_public(key):
     return key
 
 
-def schedule():
+def schedule(repeat=False):
+    if repeat:
+        groups = {}
+        for p in schedule():
+            if p["arm"] in ("whole", "body"):
+                groups.setdefault((p["task"], p["model"]), []).append(p)
+        for pair in reversed(list(groups.values())):
+            for pos, p in enumerate(reversed(pair)):
+                yield p | dict(pos=pos, block=2)
+        return
     for i, key in enumerate(TASKS):
         for m in (i % 2, 1 - i % 2):
             for pos, j in enumerate(ORDER[(i + 2 * m) % 4]):
@@ -76,10 +85,10 @@ def question(key, arm):
     return "\n".join((ISSUES[key], evidence(PROBES[key], arm in ("group", "both")), numbered))
 
 
-def main(path):
+def main(path, repeat=False):
     with ThreadPoolExecutor(max_workers=4) as pool:
         print("Verified public files", list(pool.map(confirm_public, TASKS)), flush=True)
-    planned = list(schedule())
+    planned = list(schedule(repeat))
     done = list(map(load, path.read_text().splitlines())) if path.exists() else []
     if len(done) > len(planned) or any(
         not p.items() <= r.items() or r["prompt"] != digest(question(p["task"], p["arm"]))
@@ -101,4 +110,4 @@ def main(path):
 
 
 if __name__ == "__main__":
-    main(Path(sys.argv[1]))
+    main(Path(sys.argv[1]), "--repeat" in sys.argv)
