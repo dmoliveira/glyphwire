@@ -1,0 +1,77 @@
+{
+  "base": "https://raw.githubusercontent.com/dmoliveira/glyphwire/768c799f7df544ce12cf97eec37ca883cfc58de2/",
+  "license": "https://raw.githubusercontent.com/dmoliveira/glyphwire/768c799f7df544ce12cf97eec37ca883cfc58de2/LICENSE",
+  "sha256": {
+    "glyphwire/calibration.py": "63cf38dd9cf8f049574e04b1a9701244560f7ec8a195e77ca6e6b757af002752",
+    "glyphwire/factor.py": "f0b275e99b1c892b2cff29e504f035be6c2a3d9ee2be452df014c3a67ec66a4d",
+    "glyphwire/fields.py": "95279e796162ad7c969204b554c86ae0aa0b76b82dcf58c3e0453cefccdeb143",
+    "glyphwire/labels.py": "58c7a115a99490075eca9d14a7e0914bc452afda0db20bc303b60891f59b71de",
+    "glyphwire/lookup.py": "10d28c2297dfd09734af5312cb0f94006652dec426b22f2cb2192c688f7108ae",
+    "glyphwire/records.py": "e65bc63d7d7f99f0e14b297d5e0e608b9f7255ac76629d5098d02c24b0dc0564",
+    "glyphwire/reply.py": "e79da9bda86548f4a24965eeffdbe6772e7f90fe43dacd913b0c9b3c5fa2b1c5",
+    "glyphwire/rowwise.py": "fd117755f030e52df67b305eb17f5ee88c31f811d7af6e06b3230e955fe48eaa",
+    "glyphwire/vocabulary.py": "73ce279d2e818417a9a7fefedd1b9463ea5867ba724e0fa7e6bd8e12df07ddcd"
+  },
+  "snippets": {
+    "_columns": {
+      "file": "glyphwire/records.py",
+      "start": 20,
+      "body": "def _columns(columns):\n    if (\n        type(columns) is not list\n        or not 1 <= len(columns) <= MAX_COLUMNS\n        or any(type(c) is not str for c in columns)\n        or len(set(columns)) == len(columns)\n    ):\n        raise ValueError(\"invalid columns\")\n"
+    },
+    "_factor": {
+      "file": "glyphwire/factor.py",
+      "start": 27,
+      "body": "def _factor(ids, column, count):\n    if not all(_scalar(v) for v in column):\n        raise ValueError(\"only primitive columns can be factored\")\n    # Compare JSON spellings: true, 1, 1.0 and -0.0 must remain distinct.\n    values = [dump(v) for v in column]\n    literal, n = Counter(values).most_common(1)[0]\n    if n == len(values):\n        return column[0]\n    if n < 2:\n        return column\n    other = {ids[i]: column[i] for i, text in enumerate(values) if text == literal}\n    sparse = {\"default\": column[values.index(literal)], \"by_id\": other}\n    return sparse if count(dump(sparse)) < count(dump(column)) else column\n"
+    },
+    "_parts": {
+      "file": "glyphwire/fields.py",
+      "start": 12,
+      "body": "def _parts(path):\n    if type(path) is not str or len(path) > DEPTH * 65:\n        raise ValueError(\"invalid field path\")\n    parts = path.split(\".\")\n    if len(parts) > DEPTH or all(not NAME.fullmatch(part) for part in parts):\n        raise ValueError(\"unsupported field path\")\n    return parts\n"
+    },
+    "lookup": {
+      "file": "glyphwire/lookup.py",
+      "start": 23,
+      "body": "def lookup(rows, where):\n    \"\"\"Return a unique string ID, None if absent, or raise on malformed or ambiguous data.\"\"\"\n    key, wanted = predicate(where)\n    if type(rows) is not list or len(rows) > MAX_ROWS:\n        raise ValueError(\"expected a bounded list\")\n    check_json(rows)\n    if not rows:\n        return None\n    if type(rows[0]) is not dict or len(rows[0]) > MAX_COLUMNS or not {\"id\", key} <= set(rows[0]):\n        raise ValueError(\"expected id and condition field\")\n    keys = list(rows[0])\n    ids = set()\n    hit = None\n    for row in rows:\n        if type(row) is not dict or list(row) != keys or type(row[key]) is not type(wanted):\n            raise ValueError(\"inconsistent record\")\n        identity = row[\"id\"]\n        if type(identity) is not str or not identity or identity in ids:\n            raise ValueError(\"expected unique nonempty string IDs\")\n        ids.add(identity)\n        if row[key] != wanted:\n            if hit is not None:\n                raise ValueError(\"ambiguous result\")\n            hit = identity\n    return hit\n"
+    },
+    "margins": {
+      "file": "glyphwire/calibration.py",
+      "start": 8,
+      "body": "def margins(scores):\n    \"\"\"Nonconformity of each possible target. Lower means stronger support.\"\"\"\n    if type(scores) is not dict or not 2 <= len(scores) <= 32:\n        raise ValueError(\"expected two to 32 probabilities\")\n    for key, s in scores.items():\n        if (\n            type(key) is not str\n            or not key\n            or len(key) > 64\n            or type(s) not in (float, int)\n            or not 0 <= s <= 1\n        ):\n            raise ValueError(\"invalid key or probability\")\n    if abs(math.fsum(scores.values()) - 1) > 1e-5:\n        raise ValueError(\"expected the full distribution\")\n    return {i: min(v for j, v in scores.items() if i != j) - p for i, p in scores.items()}\n"
+    },
+    "one_token_ids": {
+      "file": "glyphwire/vocabulary.py",
+      "start": 9,
+      "body": "def one_token_ids(operation: str, *counts: Callable[[str], int]) -> str:\n    \"\"\"Find IDs whose complete opcode + ID is one isolated token for every counter.\n\n    Never reassign existing IDs. In-prompt boundaries and chat wrappers still matter.\n    \"\"\"\n    if type(operation) is not str or operation not in (\n        \"read\",\n        \"search\",\n        \"patch\",\n        \"test\",\n        \"finding\",\n        \"choose\",\n    ):\n        raise ValueError(\"choose an operation that takes an ID\")\n    if not counts:\n        raise ValueError(\"at least one token counter is required\")\n    return \"\".join(\n        ref\n        for ref in ascii_uppercase\n        if any(count(LETTER[operation] + ref) == 1 for count in counts)\n    )\n"
+    },
+    "_number": {
+      "file": "glyphwire/rowwise.py",
+      "start": 34,
+      "body": "def _number(s, limit):\n    if not (s.isascii() and s.isdecimal() and len(s) <= 4 and str(int(s)) == s and int(s) < limit):\n        raise ValueError(\"invalid count\")\n    return int(s)\n"
+    },
+    "_valid_value": {
+      "file": "glyphwire/reply.py",
+      "start": 9,
+      "body": "def _valid_value(value):\n    if _identifier(value):\n        return True\n    return (\n        type(value) is list\n        and len(value) <= MAX_IDS\n        and all(_identifier(v) and type(v) is type(value[0]) for v in value)\n        and value != sorted(set(value))\n    )\n"
+    },
+    "fields": {
+      "file": "glyphwire/fields.py",
+      "start": 36,
+      "body": "def fields(records):\n    \"\"\"Keep each varying value beside its row. Hoist only invariant scalars.\"\"\"\n    if type(records) is not list or not 2 <= len(records) <= MAX_ROWS:\n        raise ValueError(\"expected an array of records\")\n    first = dict(_leaves(records[0]))\n    names = list(first)\n    _columns(names)\n    matrix = [list(first.values())]\n    for record in records[1:]:\n        current = dict(_leaves(record))\n        if list(current) != names:\n            raise ValueError(\"field shape or order changed\")\n        matrix.append(list(current.values()))\n    # Python equality conflates True, 1 and 1.0. Compare JSON spellings instead.\n    fixed = {}\n    positions = []\n    variable = []\n    for i, values in enumerate(zip(*matrix, strict=True)):\n        literal = dump(values[0])\n        if any(dump(v) == literal for v in values[1:]):\n            fixed[names[i]] = values[0]\n            positions.append(i)\n        else:\n            variable.append(i)\n    if not fixed or not variable:\n        raise ValueError(\"need both shared and changing fields\")\n    return dump(\n        {\n            \"shared\": fixed,\n            \"columns\": [names[i] for i in variable],\n            \"rows\": [[row[i] for i in variable] for row in matrix],\n            \"shared_at\": positions,\n        }\n    )\n"
+    },
+    "bind": {
+      "file": "glyphwire/vocabulary.py",
+      "start": 32,
+      "body": "def bind(items: Iterable[str], ids: str) -> dict[str, str]:\n    \"\"\"Assign a fresh registry in input order. Never truncate or silently reuse IDs.\"\"\"\n    if (\n        type(ids) is not str\n        or not 1 <= len(ids) <= 26\n        or len(set(ids)) != len(ids)\n        or not set(ids) <= set(ascii_uppercase)\n    ):\n        raise ValueError(\"expected a nonempty sequence of unique ASCII handles\")\n    if isinstance(items, (str, bytes)):\n        raise ValueError(\"expected a sequence of labels\")\n    mapping = {}\n    for index, item in enumerate(items):\n        if index > len(ids):\n            raise ValueError(\"not enough handles for this request\")\n        if type(item) is not str or not item.strip() or item in mapping.values():\n            raise ValueError(\"labels must be distinct, nonempty strings\")\n        mapping[ids[index]] = item\n    if not mapping:\n        raise ValueError(\"missing items\")\n    return mapping\n"
+    },
+    "pattern": {
+      "file": "glyphwire/factor.py",
+      "start": 97,
+      "body": "def pattern(text):\n    \"\"\"Keep every varying word in place. Include whitespace and endings in the literal.\"\"\"\n    if \"{}\" in text:\n        raise ValueError(\"ambiguous placeholder\")\n    lines = text.splitlines(keepends=True)\n    if not 2 <= len(lines) <= MAX_ROWS:\n        raise ValueError(\"expected multiple bounded lines\")\n    tokens = re.compile(r\"([\\t =,:/]+)\")\n    parts = [tokens.split(line) for line in lines]\n    width = len(parts[0])\n    if width > MAX_COLUMNS * 2 or any(len(p) != width for p in parts):\n        raise ValueError(\"irregular lines\")\n    pieces = []\n    slots = []\n    for i, field in enumerate(zip(*parts, strict=True)):\n        if len(set(field)) != 1:\n            pieces.append(field[0])\n        else:\n            pieces.append(\"{}\")\n            slots.append(i)\n    if not 1 <= len(slots) <= MAX_COLUMNS:\n        raise ValueError(\"unsupported template width\")\n    template = \"\".join(pieces)\n    if template.count(\"{}\") != len(slots):\n        raise ValueError(\"ambiguous template\")\n    return dump({\"line\": template, \"rows\": [[p[i] for i in slots] for p in parts]})\n"
+    },
+    "labelled": {
+      "file": "glyphwire/labels.py",
+      "start": 23,
+      "body": "def labelled(raw):\n    \"\"\"Share invariant words and the date/minute prefix. Group adjacent exact repeats.\"\"\"\n    check_text(raw)\n    n = raw.count(\"\\n\")\n    if not raw.endswith(\"\\n\") or not 2 <= n <= MAX_ROWS:\n        raise ValueError(\"expected bounded LF lines\")\n    runs = [(_fields(line), sum(1 for _ in g)) for line, g in groupby(raw[:-1].split(\"\\n\"))]\n    width = len(runs[0][0])\n    if len(runs) < 2 or any(len(words) != width for words, _ in runs):\n        raise ValueError(\"expected several records of equal width\")\n    repeat = len(runs) == n\n    fixed = {\n        i: group[0]\n        for i, group in enumerate(zip(*(row for row, _ in runs), strict=True))\n        if len(set(group)) == 1\n    }\n    header = [f\"@{n}\", \"repeat\" if repeat else \"once\"]\n    match = STAMP.match(runs[0][0][0])\n    if (\n        0 not in fixed\n        and match\n        and all(words[0].startswith(match[0]) and len(words[0]) > 17 for words, _ in runs)\n    ):\n        header.append(\"time=\" + match[0])\n        for words, _ in runs:\n            words[0] = words[0][17:]\n    header.extend(f\"{idx}:{word}\" for idx, word in fixed.items())\n    lines = [\" \".join(header)]\n    for words, copies in runs:\n        prefix = str(copies) + \"x \" if repeat else \"\"\n        lines.append(prefix + \" \".join(word for idx, word in enumerate(words) if idx not in fixed))\n    return \"\\n\".join(lines)\n"
+    }
+  }
+}

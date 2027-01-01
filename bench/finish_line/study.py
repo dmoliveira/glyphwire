@@ -10,8 +10,10 @@ from glyphwire._json import dump, load
 from ..agents.study import digest, tool
 from ..evidence.client import MODELS, connected
 from .cases import BUGS, TASKS, check, source
+from .public import inspect_pins, manifest
 
 OUT = Path("results/finish-line")
+PUBLIC = inspect_pins()
 ARMS = ("rows", "groups", "final", "both")
 # Balanced first-order carryover, each model gets two complete blocks.
 ORDER = ((0, 1, 3, 2), (1, 2, 0, 3), (2, 3, 1, 0), (3, 0, 2, 1))
@@ -90,13 +92,13 @@ class Workspace:
             return "Invalid function selection"
         blocks = []
         for name in selected:
-            src = source(name)
+            src = PUBLIC[name]
             self.seen.add(name)
             blocks.append(
-                src.path
+                src["file"]
                 + "\n"
                 + "\n".join(
-                    f"{i} {line}" for i, line in enumerate(src.text.splitlines(), src.start)
+                    f"{i} {line}" for i, line in enumerate(src["body"].splitlines(), src["start"])
                 )
             )
         return "\n".join(blocks)
@@ -218,6 +220,12 @@ def feedback(ws, reply):
 
 
 def main(path, tasks=TASKS, arms=ARMS):
+    if manifest()["snippets"] != PUBLIC:
+        raise ValueError("public provenance check failed")
+    print(
+        "Verified MIT inputs via anonymous GitHub download. Only public snippets and synthetic data.",
+        flush=True,
+    )
     plans = list(schedule(tasks, arms))
     for name in BUGS:
         source(name)
