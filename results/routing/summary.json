@@ -1,0 +1,1215 @@
+{
+  "totals": {
+    "plain": {
+      "n": 12,
+      "layouts": {
+        "plain": 12
+      },
+      "passed": 11,
+      "first_correct": 11,
+      "sites": 94,
+      "local": 0,
+      "retries": 0,
+      "turns": 12,
+      "tokens": 4061,
+      "uncached": 3442,
+      "cached": 0,
+      "output": 619,
+      "elapsed": 78.028564,
+      "prep": 13.110331
+    },
+    "local": {
+      "n": 12,
+      "layouts": {
+        "plain": 12
+      },
+      "passed": 12,
+      "first_correct": 11,
+      "sites": 96,
+      "local": 52,
+      "retries": 1,
+      "turns": 13,
+      "tokens": 2945,
+      "uncached": 2527,
+      "cached": 0,
+      "output": 418,
+      "elapsed": 73.826526,
+      "prep": 13.367398
+    },
+    "routed": {
+      "n": 12,
+      "layouts": {
+        "plain": 8,
+        "grouped": 2,
+        "aliases": 2
+      },
+      "passed": 12,
+      "first_correct": 12,
+      "sites": 96,
+      "local": 52,
+      "retries": 0,
+      "turns": 12,
+      "tokens": 2793,
+      "uncached": 2334,
+      "cached": 0,
+      "output": 459,
+      "elapsed": 67.787026,
+      "prep": 12.878714
+    }
+  },
+  "models": {
+    "gpt-6-luna": {
+      "plain": {
+        "n": 6,
+        "layouts": {
+          "plain": 6
+        },
+        "passed": 6,
+        "first_correct": 6,
+        "sites": 48,
+        "local": 0,
+        "retries": 0,
+        "turns": 6,
+        "tokens": 2093,
+        "uncached": 1721,
+        "cached": 0,
+        "output": 372,
+        "elapsed": 45.169375,
+        "prep": 6.6069
+      },
+      "local": {
+        "n": 6,
+        "layouts": {
+          "plain": 6
+        },
+        "passed": 6,
+        "first_correct": 5,
+        "sites": 48,
+        "local": 26,
+        "retries": 1,
+        "turns": 7,
+        "tokens": 1558,
+        "uncached": 1358,
+        "cached": 0,
+        "output": 200,
+        "elapsed": 35.047723,
+        "prep": 4.644962
+      },
+      "routed": {
+        "n": 6,
+        "layouts": {
+          "plain": 4,
+          "grouped": 1,
+          "aliases": 1
+        },
+        "passed": 6,
+        "first_correct": 6,
+        "sites": 48,
+        "local": 26,
+        "retries": 0,
+        "turns": 6,
+        "tokens": 1427,
+        "uncached": 1167,
+        "cached": 0,
+        "output": 260,
+        "elapsed": 30.387508,
+        "prep": 5.071683
+      }
+    },
+    "gpt-6.1-terra": {
+      "plain": {
+        "n": 6,
+        "layouts": {
+          "plain": 6
+        },
+        "passed": 5,
+        "first_correct": 5,
+        "sites": 46,
+        "local": 0,
+        "retries": 0,
+        "turns": 6,
+        "tokens": 1968,
+        "uncached": 1721,
+        "cached": 0,
+        "output": 247,
+        "elapsed": 32.859189,
+        "prep": 6.503432
+      },
+      "local": {
+        "n": 6,
+        "layouts": {
+          "plain": 6
+        },
+        "passed": 6,
+        "first_correct": 6,
+        "sites": 48,
+        "local": 26,
+        "retries": 0,
+        "turns": 6,
+        "tokens": 1387,
+        "uncached": 1169,
+        "cached": 0,
+        "output": 218,
+        "elapsed": 38.778804,
+        "prep": 8.722436
+      },
+      "routed": {
+        "n": 6,
+        "layouts": {
+          "plain": 4,
+          "grouped": 1,
+          "aliases": 1
+        },
+        "passed": 6,
+        "first_correct": 6,
+        "sites": 48,
+        "local": 26,
+        "retries": 0,
+        "turns": 6,
+        "tokens": 1366,
+        "uncached": 1167,
+        "cached": 0,
+        "output": 199,
+        "elapsed": 37.399518,
+        "prep": 7.80703
+      }
+    }
+  },
+  "tasks": {
+    "anyio": {
+      "locations": [
+        [
+          "anyio/_backends/_asyncio.py",
+          902,
+          17,
+          "CancelScope"
+        ],
+        [
+          "anyio/_core/_fileio.py",
+          407,
+          19,
+          "self._path.match"
+        ],
+        [
+          "anyio/_core/_sockets.py",
+          208,
+          24,
+          "getaddrinfo"
+        ],
+        [
+          "anyio/streams/text.py",
+          43,
+          24,
+          "decoder_class"
+        ],
+        [
+          "anyio/_core/_synchronization.py",
+          44,
+          1,
+          "dataclass"
+        ],
+        [
+          "anyio/_core/_synchronization.py",
+          363,
+          19,
+          "SemaphoreAdapter"
+        ],
+        [
+          "anyio/to_interpreter.py",
+          126,
+          37,
+          "to_thread.run_sync"
+        ],
+        [
+          "anyio/streams/buffered.py",
+          11,
+          1,
+          "dataclass"
+        ]
+      ],
+      "layout": "plain",
+      "local": 7,
+      "estimates": {
+        "plain": [
+          83,
+          80
+        ],
+        "grouped": [
+          86,
+          83
+        ]
+      },
+      "totals": {
+        "plain": {
+          "n": 2,
+          "layouts": {
+            "plain": 2
+          },
+          "passed": 2,
+          "first_correct": 2,
+          "sites": 16,
+          "local": 0,
+          "retries": 0,
+          "turns": 2,
+          "tokens": 645,
+          "uncached": 572,
+          "cached": 0,
+          "output": 73,
+          "elapsed": 20.551283,
+          "prep": 5.183794
+        },
+        "local": {
+          "n": 2,
+          "layouts": {
+            "plain": 2
+          },
+          "passed": 2,
+          "first_correct": 2,
+          "sites": 16,
+          "local": 14,
+          "retries": 0,
+          "turns": 2,
+          "tokens": 281,
+          "uncached": 258,
+          "cached": 0,
+          "output": 23,
+          "elapsed": 17.207886,
+          "prep": 6.080204
+        },
+        "routed": {
+          "n": 2,
+          "layouts": {
+            "plain": 2
+          },
+          "passed": 2,
+          "first_correct": 2,
+          "sites": 16,
+          "local": 14,
+          "retries": 0,
+          "turns": 2,
+          "tokens": 281,
+          "uncached": 258,
+          "cached": 0,
+          "output": 23,
+          "elapsed": 13.057794,
+          "prep": 2.583105
+        }
+      }
+    },
+    "attrs": {
+      "locations": [
+        [
+          "attr/validators.py",
+          198,
+          1,
+          "attrs"
+        ],
+        [
+          "attr/_make.py",
+          1059,
+          37,
+          "_make_init_script"
+        ],
+        [
+          "attr/_make.py",
+          2799,
+          20,
+          "_add_eq"
+        ],
+        [
+          "attr/_make.py",
+          329,
+          16,
+          "a.evolve"
+        ],
+        [
+          "attr/_make.py",
+          2918,
+          12,
+          "_add_hash"
+        ],
+        [
+          "attr/validators.py",
+          236,
+          24,
+          "attrib"
+        ],
+        [
+          "attr/_funcs.py",
+          165,
+          16,
+          "_asdict_anything"
+        ],
+        [
+          "attr/validators.py",
+          594,
+          1,
+          "attrs"
+        ]
+      ],
+      "layout": "plain",
+      "local": 5,
+      "estimates": {
+        "plain": [
+          120,
+          116
+        ],
+        "aliases": [
+          124,
+          120
+        ],
+        "grouped": [
+          120,
+          116
+        ]
+      },
+      "totals": {
+        "plain": {
+          "n": 2,
+          "layouts": {
+            "plain": 2
+          },
+          "passed": 1,
+          "first_correct": 1,
+          "sites": 14,
+          "local": 0,
+          "retries": 0,
+          "turns": 2,
+          "tokens": 672,
+          "uncached": 514,
+          "cached": 0,
+          "output": 158,
+          "elapsed": 15.834284,
+          "prep": 2.055658
+        },
+        "local": {
+          "n": 2,
+          "layouts": {
+            "plain": 2
+          },
+          "passed": 2,
+          "first_correct": 2,
+          "sites": 16,
+          "local": 10,
+          "retries": 0,
+          "turns": 2,
+          "tokens": 438,
+          "uncached": 332,
+          "cached": 0,
+          "output": 106,
+          "elapsed": 8.815399,
+          "prep": 0.711013
+        },
+        "routed": {
+          "n": 2,
+          "layouts": {
+            "plain": 2
+          },
+          "passed": 2,
+          "first_correct": 2,
+          "sites": 16,
+          "local": 10,
+          "retries": 0,
+          "turns": 2,
+          "tokens": 448,
+          "uncached": 332,
+          "cached": 0,
+          "output": 116,
+          "elapsed": 6.908563,
+          "prep": 0.395629
+        }
+      }
+    },
+    "click": {
+      "locations": [
+        [
+          "click/parser.py",
+          294,
+          26,
+          "_Argument"
+        ],
+        [
+          "click/core.py",
+          139,
+          11,
+          "sorted"
+        ],
+        [
+          "click/types.py",
+          759,
+          8,
+          "info_dict.update"
+        ],
+        [
+          "click/core.py",
+          3127,
+          8,
+          "warnings.warn"
+        ],
+        [
+          "click/core.py",
+          2212,
+          18,
+          "self.type.get_metavar"
+        ],
+        [
+          "click/core.py",
+          3076,
+          14,
+          "self.type.get_metavar"
+        ],
+        [
+          "click/core.py",
+          1576,
+          8,
+          "info_dict.update"
+        ],
+        [
+          "click/core.py",
+          1194,
+          34,
+          "parser.parse_args"
+        ]
+      ],
+      "layout": "grouped",
+      "local": 3,
+      "estimates": {
+        "plain": [
+          167,
+          162
+        ],
+        "aliases": [
+          170,
+          165
+        ],
+        "grouped": [
+          166,
+          161
+        ]
+      },
+      "totals": {
+        "plain": {
+          "n": 2,
+          "layouts": {
+            "plain": 2
+          },
+          "passed": 2,
+          "first_correct": 2,
+          "sites": 16,
+          "local": 0,
+          "retries": 0,
+          "turns": 2,
+          "tokens": 611,
+          "uncached": 526,
+          "cached": 0,
+          "output": 85,
+          "elapsed": 9.83386,
+          "prep": 0.766575
+        },
+        "local": {
+          "n": 2,
+          "layouts": {
+            "plain": 2
+          },
+          "passed": 2,
+          "first_correct": 2,
+          "sites": 16,
+          "local": 6,
+          "retries": 0,
+          "turns": 2,
+          "tokens": 491,
+          "uncached": 426,
+          "cached": 0,
+          "output": 65,
+          "elapsed": 12.864521,
+          "prep": 1.479149
+        },
+        "routed": {
+          "n": 2,
+          "layouts": {
+            "grouped": 2
+          },
+          "passed": 2,
+          "first_correct": 2,
+          "sites": 16,
+          "local": 6,
+          "retries": 0,
+          "turns": 2,
+          "tokens": 489,
+          "uncached": 424,
+          "cached": 0,
+          "output": 65,
+          "elapsed": 14.670944,
+          "prep": 4.525424
+        }
+      }
+    },
+    "fastapi": {
+      "locations": [
+        [
+          "fastapi/security/open_id_connect_url.py",
+          69,
+          21,
+          "OpenIdConnectModel"
+        ],
+        [
+          "fastapi/encoders.py",
+          281,
+          30,
+          "jsonable_encoder"
+        ],
+        [
+          "fastapi/applications.py",
+          932,
+          41,
+          "routing.APIRouter"
+        ],
+        [
+          "fastapi/utils.py",
+          129,
+          23,
+          "create_model"
+        ],
+        [
+          "fastapi/dependencies/utils.py",
+          460,
+          25,
+          "params.Query"
+        ],
+        [
+          "fastapi/applications.py",
+          2563,
+          15,
+          "self.router.post"
+        ],
+        [
+          "fastapi/security/http.py",
+          423,
+          15,
+          "HTTPAuthorizationCredentials"
+        ],
+        [
+          "fastapi/applications.py",
+          1145,
+          12,
+          "self.router.add_api_route"
+        ]
+      ],
+      "layout": "aliases",
+      "local": 1,
+      "estimates": {
+        "plain": [
+          249,
+          239
+        ],
+        "aliases": [
+          248,
+          238
+        ],
+        "grouped": [
+          248,
+          238
+        ]
+      },
+      "totals": {
+        "plain": {
+          "n": 2,
+          "layouts": {
+            "plain": 2
+          },
+          "passed": 2,
+          "first_correct": 2,
+          "sites": 16,
+          "local": 0,
+          "retries": 0,
+          "turns": 2,
+          "tokens": 775,
+          "uncached": 630,
+          "cached": 0,
+          "output": 145,
+          "elapsed": 9.686314,
+          "prep": 1.853181
+        },
+        "local": {
+          "n": 2,
+          "layouts": {
+            "plain": 2
+          },
+          "passed": 2,
+          "first_correct": 2,
+          "sites": 16,
+          "local": 2,
+          "retries": 0,
+          "turns": 2,
+          "tokens": 697,
+          "uncached": 590,
+          "cached": 0,
+          "output": 107,
+          "elapsed": 12.340725,
+          "prep": 2.284103
+        },
+        "routed": {
+          "n": 2,
+          "layouts": {
+            "aliases": 2
+          },
+          "passed": 2,
+          "first_correct": 2,
+          "sites": 16,
+          "local": 2,
+          "retries": 0,
+          "turns": 2,
+          "tokens": 716,
+          "uncached": 588,
+          "cached": 0,
+          "output": 128,
+          "elapsed": 12.230389,
+          "prep": 1.628719
+        }
+      }
+    },
+    "flask": {
+      "locations": [
+        [
+          "flask/sansio/app.py",
+          405,
+          23,
+          "self.url_map_class"
+        ],
+        [
+          "flask/sansio/app.py",
+          905,
+          15,
+          "_wz_redirect"
+        ],
+        [
+          "flask/sansio/scaffold.py",
+          35,
+          17,
+          "t.TypeVar"
+        ],
+        [
+          "flask/app.py",
+          361,
+          15,
+          "open"
+        ],
+        [
+          "flask/app.py",
+          914,
+          12,
+          "request_started.send"
+        ],
+        [
+          "flask/app.py",
+          840,
+          8,
+          "got_request_exception.send"
+        ],
+        [
+          "flask/cli.py",
+          633,
+          12,
+          "click.secho"
+        ],
+        [
+          "flask/sansio/blueprints.py",
+          26,
+          20,
+          "t.TypeVar"
+        ]
+      ],
+      "layout": "plain",
+      "local": 5,
+      "estimates": {
+        "plain": [
+          133,
+          130
+        ],
+        "grouped": [
+          140,
+          137
+        ]
+      },
+      "totals": {
+        "plain": {
+          "n": 2,
+          "layouts": {
+            "plain": 2
+          },
+          "passed": 2,
+          "first_correct": 2,
+          "sites": 16,
+          "local": 0,
+          "retries": 0,
+          "turns": 2,
+          "tokens": 661,
+          "uncached": 582,
+          "cached": 0,
+          "output": 79,
+          "elapsed": 12.427126,
+          "prep": 2.1954
+        },
+        "local": {
+          "n": 2,
+          "layouts": {
+            "plain": 2
+          },
+          "passed": 2,
+          "first_correct": 1,
+          "sites": 16,
+          "local": 10,
+          "retries": 1,
+          "turns": 3,
+          "tokens": 617,
+          "uncached": 547,
+          "cached": 0,
+          "output": 70,
+          "elapsed": 14.295057,
+          "prep": 1.96539
+        },
+        "routed": {
+          "n": 2,
+          "layouts": {
+            "plain": 2
+          },
+          "passed": 2,
+          "first_correct": 2,
+          "sites": 16,
+          "local": 10,
+          "retries": 0,
+          "turns": 2,
+          "tokens": 438,
+          "uncached": 358,
+          "cached": 0,
+          "output": 80,
+          "elapsed": 12.927966,
+          "prep": 2.494061
+        }
+      }
+    },
+    "httpcore": {
+      "locations": [
+        [
+          "httpcore/_backends/anyio.py",
+          115,
+          53,
+          "anyio.connect_tcp"
+        ],
+        [
+          "httpcore/_sync/http2.py",
+          249,
+          8,
+          "self._h2_state.send_headers"
+        ],
+        [
+          "httpcore/_async/http_proxy.py",
+          336,
+          39,
+          "AsyncHTTP11Connection"
+        ],
+        [
+          "httpcore/_sync/interfaces.py",
+          33,
+          18,
+          "enforce_headers"
+        ],
+        [
+          "httpcore/_sync/http11.py",
+          217,
+          23,
+          "self._network_stream.read"
+        ],
+        [
+          "httpcore/_backends/trio.py",
+          49,
+          22,
+          "self._stream.send_all"
+        ],
+        [
+          "httpcore/_sync/connection.py",
+          111,
+          17,
+          "exponential_backoff"
+        ],
+        [
+          "httpcore/_sync/http_proxy.py",
+          330,
+          39,
+          "HTTP2Connection"
+        ]
+      ],
+      "layout": "plain",
+      "local": 5,
+      "estimates": {
+        "plain": [
+          141,
+          138
+        ],
+        "grouped": [
+          148,
+          145
+        ]
+      },
+      "totals": {
+        "plain": {
+          "n": 2,
+          "layouts": {
+            "plain": 2
+          },
+          "passed": 2,
+          "first_correct": 2,
+          "sites": 16,
+          "local": 0,
+          "retries": 0,
+          "turns": 2,
+          "tokens": 697,
+          "uncached": 618,
+          "cached": 0,
+          "output": 79,
+          "elapsed": 9.695699,
+          "prep": 1.055723
+        },
+        "local": {
+          "n": 2,
+          "layouts": {
+            "plain": 2
+          },
+          "passed": 2,
+          "first_correct": 2,
+          "sites": 16,
+          "local": 10,
+          "retries": 0,
+          "turns": 2,
+          "tokens": 421,
+          "uncached": 374,
+          "cached": 0,
+          "output": 47,
+          "elapsed": 8.302938,
+          "prep": 0.84754
+        },
+        "routed": {
+          "n": 2,
+          "layouts": {
+            "plain": 2
+          },
+          "passed": 2,
+          "first_correct": 2,
+          "sites": 16,
+          "local": 10,
+          "retries": 0,
+          "turns": 2,
+          "tokens": 421,
+          "uncached": 374,
+          "cached": 0,
+          "output": 47,
+          "elapsed": 7.99137,
+          "prep": 1.251775
+        }
+      }
+    }
+  },
+  "comparisons": {
+    "plain-local": {
+      "saved": {
+        "tokens": 27.481,
+        "uncached": 26.583,
+        "turns": -8.333,
+        "seconds": 5.385
+      },
+      "extra_requests": [
+        "gpt-6-luna/flask/1"
+      ],
+      "losses": [
+        "gpt-6-luna/flask/1"
+      ],
+      "time_ci": [
+        -19.005,
+        25.611
+      ],
+      "changed": 12,
+      "faster": 5,
+      "efficiency": {
+        "baseline": {
+          "task_count": 12,
+          "passed_tasks": 11,
+          "accuracy": 0.916667,
+          "total_turns": 12,
+          "mean_turns": 1.0,
+          "prompt_tokens": 3442,
+          "completion_tokens": 619,
+          "total_tokens": 4061,
+          "priced_tasks": 0,
+          "total_cost_usd": null,
+          "cached_prompt_tokens": 0,
+          "uncached_prompt_tokens": 3442,
+          "prompt_cache_hit_rate": 0.0,
+          "initial_prompt_tokens": 3442,
+          "initial_cached_prompt_tokens": 0,
+          "total_elapsed_seconds": 78.028564293,
+          "total_tool_calls": 0
+        },
+        "candidate": {
+          "task_count": 12,
+          "passed_tasks": 12,
+          "accuracy": 1.0,
+          "total_turns": 13,
+          "mean_turns": 1.083,
+          "prompt_tokens": 2527,
+          "completion_tokens": 418,
+          "total_tokens": 2945,
+          "priced_tasks": 0,
+          "total_cost_usd": null,
+          "cached_prompt_tokens": 0,
+          "uncached_prompt_tokens": 2527,
+          "prompt_cache_hit_rate": 0.0,
+          "initial_prompt_tokens": 2527,
+          "initial_cached_prompt_tokens": 0,
+          "total_elapsed_seconds": 73.826526415,
+          "total_tool_calls": 0
+        },
+        "comparison": {
+          "accuracy_maintained": true,
+          "turns_increased": true,
+          "tokens_increased": false,
+          "uncached_prompt_token_delta": -915,
+          "prompt_delta_by_phase": {
+            "initial": {
+              "prompt_tokens": -915,
+              "cached_prompt_tokens": 0,
+              "uncached_prompt_tokens": -915
+            },
+            "followup": {
+              "prompt_tokens": 0,
+              "cached_prompt_tokens": 0,
+              "uncached_prompt_tokens": 0
+            }
+          },
+          "elapsed_seconds_increased": false,
+          "tool_calls_increased": false,
+          "uncached_increases": {
+            "prompt_growth": {
+              "task_count": 1,
+              "extra_tokens": 77
+            }
+          }
+        },
+        "flags": [
+          {
+            "code": "turn_count_regression",
+            "message": "Candidate used more turns while maintaining or improving accuracy.",
+            "turn_delta": 1
+          }
+        ],
+        "diagnostics": [
+          {
+            "code": "task_token_regression",
+            "task_count": 1,
+            "max_token_delta": 85
+          },
+          {
+            "code": "task_uncached_prompt_regression",
+            "task_count": 1,
+            "max_uncached_prompt_token_delta": 77
+          },
+          {
+            "code": "task_latency_regression",
+            "task_count": 7,
+            "max_elapsed_seconds_delta": 4.757476208
+          }
+        ],
+        "passed": false
+      },
+      "criteria_met": false
+    },
+    "plain-routed": {
+      "saved": {
+        "tokens": 31.224,
+        "uncached": 32.191,
+        "turns": 0.0,
+        "seconds": 13.125
+      },
+      "extra_requests": [],
+      "losses": [],
+      "time_ci": [
+        -21.132,
+        37.665
+      ],
+      "changed": 12,
+      "faster": 6,
+      "efficiency": {
+        "baseline": {
+          "task_count": 12,
+          "passed_tasks": 11,
+          "accuracy": 0.916667,
+          "total_turns": 12,
+          "mean_turns": 1.0,
+          "prompt_tokens": 3442,
+          "completion_tokens": 619,
+          "total_tokens": 4061,
+          "priced_tasks": 0,
+          "total_cost_usd": null,
+          "cached_prompt_tokens": 0,
+          "uncached_prompt_tokens": 3442,
+          "prompt_cache_hit_rate": 0.0,
+          "initial_prompt_tokens": 3442,
+          "initial_cached_prompt_tokens": 0,
+          "total_elapsed_seconds": 78.028564293,
+          "total_tool_calls": 0
+        },
+        "candidate": {
+          "task_count": 12,
+          "passed_tasks": 12,
+          "accuracy": 1.0,
+          "total_turns": 12,
+          "mean_turns": 1.0,
+          "prompt_tokens": 2334,
+          "completion_tokens": 459,
+          "total_tokens": 2793,
+          "priced_tasks": 0,
+          "total_cost_usd": null,
+          "cached_prompt_tokens": 0,
+          "uncached_prompt_tokens": 2334,
+          "prompt_cache_hit_rate": 0.0,
+          "initial_prompt_tokens": 2334,
+          "initial_cached_prompt_tokens": 0,
+          "total_elapsed_seconds": 67.787025791,
+          "total_tool_calls": 0
+        },
+        "comparison": {
+          "accuracy_maintained": true,
+          "turns_increased": false,
+          "tokens_increased": false,
+          "uncached_prompt_token_delta": -1108,
+          "prompt_delta_by_phase": {
+            "initial": {
+              "prompt_tokens": -1108,
+              "cached_prompt_tokens": 0,
+              "uncached_prompt_tokens": -1108
+            },
+            "followup": {
+              "prompt_tokens": 0,
+              "cached_prompt_tokens": 0,
+              "uncached_prompt_tokens": 0
+            }
+          },
+          "elapsed_seconds_increased": false,
+          "tool_calls_increased": false
+        },
+        "flags": [],
+        "diagnostics": [
+          {
+            "code": "task_latency_regression",
+            "task_count": 6,
+            "max_elapsed_seconds_delta": 3.259336209
+          }
+        ],
+        "passed": true
+      },
+      "criteria_met": false
+    },
+    "local-routed": {
+      "saved": {
+        "tokens": 5.161,
+        "uncached": 7.638,
+        "turns": 7.692,
+        "seconds": 8.181
+      },
+      "extra_requests": [],
+      "losses": [],
+      "time_ci": [
+        -3.144,
+        18.478
+      ],
+      "changed": 12,
+      "faster": 7,
+      "efficiency": {
+        "baseline": {
+          "task_count": 12,
+          "passed_tasks": 12,
+          "accuracy": 1.0,
+          "total_turns": 13,
+          "mean_turns": 1.083,
+          "prompt_tokens": 2527,
+          "completion_tokens": 418,
+          "total_tokens": 2945,
+          "priced_tasks": 0,
+          "total_cost_usd": null,
+          "cached_prompt_tokens": 0,
+          "uncached_prompt_tokens": 2527,
+          "prompt_cache_hit_rate": 0.0,
+          "initial_prompt_tokens": 2527,
+          "initial_cached_prompt_tokens": 0,
+          "total_elapsed_seconds": 73.826526415,
+          "total_tool_calls": 0
+        },
+        "candidate": {
+          "task_count": 12,
+          "passed_tasks": 12,
+          "accuracy": 1.0,
+          "total_turns": 12,
+          "mean_turns": 1.0,
+          "prompt_tokens": 2334,
+          "completion_tokens": 459,
+          "total_tokens": 2793,
+          "priced_tasks": 0,
+          "total_cost_usd": null,
+          "cached_prompt_tokens": 0,
+          "uncached_prompt_tokens": 2334,
+          "prompt_cache_hit_rate": 0.0,
+          "initial_prompt_tokens": 2334,
+          "initial_cached_prompt_tokens": 0,
+          "total_elapsed_seconds": 67.787025791,
+          "total_tool_calls": 0
+        },
+        "comparison": {
+          "accuracy_maintained": true,
+          "turns_increased": false,
+          "tokens_increased": false,
+          "uncached_prompt_token_delta": -193,
+          "prompt_delta_by_phase": {
+            "initial": {
+              "prompt_tokens": -193,
+              "cached_prompt_tokens": 0,
+              "uncached_prompt_tokens": -193
+            },
+            "followup": {
+              "prompt_tokens": 0,
+              "cached_prompt_tokens": 0,
+              "uncached_prompt_tokens": 0
+            }
+          },
+          "elapsed_seconds_increased": false,
+          "tool_calls_increased": false
+        },
+        "flags": [],
+        "diagnostics": [
+          {
+            "code": "task_token_regression",
+            "task_count": 2,
+            "max_token_delta": 29
+          },
+          {
+            "code": "task_latency_regression",
+            "task_count": 5,
+            "max_elapsed_seconds_delta": 2.409538625
+          }
+        ],
+        "passed": true
+      },
+      "criteria_met": true
+    }
+  },
+  "misses": [
+    {
+      "task": "attrs",
+      "model": "gpt-6.1-terra",
+      "arm": "plain",
+      "wrong": [
+        1,
+        8
+      ],
+      "valid": true
+    }
+  ]
+}

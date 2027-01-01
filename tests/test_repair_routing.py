@@ -77,3 +77,34 @@ class RoutingTest(unittest.TestCase):
             self.assertEqual(len(job.text), min(len(v) for _, v in study.options(job.pending)))
         with patch.object(study, "costs", side_effect=lambda s: (len(s), -len(s))):
             self.assertEqual(study.Job("demo", "routed").layout, "plain")
+
+
+class SpellingControl(unittest.TestCase):
+    def test_intentional_swap(self):
+        from bench.routing.alignment import hint, paired
+
+        call = ast.parse("flip(left=right, right=left)").body[0].value
+        expected = [k.arg for k in call.keywords]
+        guess = paired([hint(k.value) for k in call.keywords], sorted(expected))
+        self.assertEqual(guess, ["right", "left"])
+        self.assertNotEqual(guess, expected)
+        self.assertIsNone(paired(["left", "left"], sorted(expected)))
+        self.assertIsNone(paired([None, None], sorted(expected)))
+
+
+class FramingTest(unittest.TestCase):
+    def test_trim_only(self):
+        from bench.routing.recovery import normalize
+
+        rows = [[1, ["_async_wrapper", "exception"]]]
+        values = [["_async_wrapper", "exception"]]
+        self.assertEqual(normalize(dump([[" _async_wrapper", "exception\t"]]), rows), dump(values))
+        for bad in (
+            "_async wrapper",
+            "_async_wrapper\n",
+            "exception",
+            "Exception",
+            "\u200b_async_wrapper",
+            7,
+        ):
+            self.assertIsNone(normalize(dump([[bad, "exception"]]), rows))

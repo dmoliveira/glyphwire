@@ -1,0 +1,44 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Glyphwire 12 · Keyword repair</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#f7f8ee;color:#103b39;font:17px/1.5 system-ui}main,section{max-width:940px;padding:28px;margin:auto}header{background:#0b3333;color:white}b,em{color:#c2ff86;font-style:normal}h1{font-size:clamp(36px,6vw,65px);letter-spacing:-.045em;line-height:1.05;margin:30px 0 16px}p{max-width:710px}h2{margin:0}select{padding:8px;font:inherit;background:white;color:inherit;border-radius:6px}details{border-top:1px solid #b5c8bb;padding:15px 0;overflow-wrap:anywhere}summary{cursor:pointer;font-weight:650;margin-bottom:6px}.line{display:grid;grid-template-columns:54px 1fr 62px;align-items:center;font-size:15px;font-variant-numeric:tabular-nums;text-align:right;gap:10px}.line span:first-child{text-align:left}i{height:12px;background:#05826b;border-radius:3px}.line+.line i{background:#526a76}article{padding:14px;background:#e1f3ce;border-radius:8px;margin:18px 0}code{white-space:pre-wrap}small{letter-spacing:.12em}
+</style>
+<header><section><small><b>GLYPHWIRE</b> &nbsp; / &nbsp; STUDY 12</small>
+<h1>One possible label?<br><em>Skip that question.</em></h1>
+<p>We masked labels in eight calls from each of six Python packages. Each agent received the allowed set per call. An exact repair restores every affected file byte for byte.</p></section></header>
+<main><h2>Where did the savings come from?</h2>
+<p><select aria-label="Subset" id="model"></select> <select aria-label="Measure" id="metric"><option value="tokens">Total tokens</option><option value="elapsed">Elapsed seconds</option><option value="uncached">Uncached input</option><option value="output">Output tokens</option><option value="prep">Preparation seconds</option><option value="sites">Correct calls</option></select></p>
+<article id="summary"></article><div id="chart"></div>
+<h2>Inspect the misses</h2>
+<p>Each line identifies a trial and the IDs of the calls that differed from the original. The model never saw this check.</p>
+<article id="errors"></article>
+<h2>What changed?</h2>
+<p><strong>Full report</strong> shows every call. <strong>Local only</strong> fills in every single-choice label first. <strong>Local + routing</strong> also compares file aliases, file groups and unchanged rows. Every path supplies the report upfront.</p>
+<p>Each package and model combination ran once per path. Timing includes masking, encoding, thread setup and compilation. We omitted shared indexing and startup. Timing differences on a single trial can be noisy.</p>
+<h2>Why labels still need review</h2>
+<p>The expression <code>flip(left=right, right=left)</code> contains both expected labels. Matching the spellings alone would reverse the intended mapping.</p></main>
+<script>__D3__</script>
+<script>
+const data=__DATA__,d=gwD3;
+for(const key of Object.keys(data.groups))d.select('#model').append('option').text(key);
+function draw(){
+ const subset=model.value,k=metric.value,rows=Object.values(data.groups[subset]);
+ const scale=d.scaleLinear().domain([0,d.max(rows,r=>r[k])]).range([0,100]);
+ const chart=d.select('#chart');chart.selectAll('*').remove();
+ const fmt=v=>['elapsed','prep'].includes(k)?v.toFixed(3)+' s':v.toLocaleString('en-US');
+ const delta=(a,b)=>{const p=100*(b[k]/a[k]-1);return (p>=0?'+':'')+p.toFixed(1)+'%'};
+ d.select('#summary').text('Local vs full '+delta(rows[0],rows[1])+' · routing vs local '+delta(rows[1],rows[2])+' · combined vs full '+delta(rows[0],rows[2]));
+ rows.forEach((r,i)=>{
+ const panel=chart.append('details').attr('open','');
+ panel.append('summary').text(data.labels[i]+' · '+fmt(r[k]));
+ panel.append('i').style('display','block').style('width',scale(r[k])+'%').style('background',i===2?'#008568':'#526a76');
+ panel.append('div').text(r.passed+'/'+r.n+' exact packages · '+r.sites+'/'+(r.n*8)+' calls · '+r.retries+' retries');
+ if(i===2)panel.append('div').text('Layouts used · '+Object.entries(r.layouts).map(([key,n])=>key+' '+n).join(' · '));
+ });
+ const errors=d.select('#errors');errors.selectAll('*').remove();
+ const misses=data.misses.filter(r=>[r.model,r.task,'All trials'].includes(subset));
+ if(!misses.length)errors.append('div').text('All repairs in this selection matched the source.');
+ for(const m of misses)errors.append('div').text([m.task,m.model,m.arm,'IDs '+m.wrong.join(', ')].join(' · '));
+}
+document.querySelectorAll('select').forEach(el=>el.onchange=draw);draw();
+</script></html>

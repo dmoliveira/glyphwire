@@ -1,0 +1,65 @@
+{
+  "round_trips": {
+    "plain": 6,
+    "grouped": 6,
+    "aliases": 3
+  },
+  "changed": [
+    [
+      "click",
+      "gpt-6-luna"
+    ],
+    [
+      "click",
+      "gpt-6.1-terra"
+    ],
+    [
+      "fastapi",
+      "gpt-6.1-terra"
+    ],
+    [
+      "fastapi",
+      "gpt-6-luna"
+    ]
+  ],
+  "first": {
+    "plain": {
+      "n": 12,
+      "inputs": 3442,
+      "outputs": 619,
+      "total": 4061
+    },
+    "local": {
+      "n": 12,
+      "inputs": 2338,
+      "outputs": 394,
+      "total": 2732
+    },
+    "routed": {
+      "n": 12,
+      "inputs": 2334,
+      "outputs": 459,
+      "total": 2793
+    }
+  },
+  "first_changed": {
+    "plain": {
+      "n": 4,
+      "inputs": 1156,
+      "outputs": 230,
+      "total": 1386
+    },
+    "local": {
+      "n": 4,
+      "inputs": 1016,
+      "outputs": 172,
+      "total": 1188
+    },
+    "routed": {
+      "n": 4,
+      "inputs": 1012,
+      "outputs": 193,
+      "total": 1205
+    }
+  }
+}

@@ -1,0 +1,16 @@
+When does a coding agent need to see a problem?
+
+We hid keyword labels in 48 calls from six Python packages. Each call came with the set of names it could use. For 26 calls, there was only one possible answer.
+
+Letting the host fill those in and choosing a compact report for the rest cut total model tokens by 31.2%. Across Luna and Terra, the combined approach restored all 12 package runs byte for byte.
+
+The interesting part was the control. Once we handled the obvious cases locally, changing the report format saved just four input tokens across 12 first attempts.
+
+One reply included an extra space. Retrying it cost 213 tokens. That single retry outweighed the format savings.
+
+Timing was mixed. Luna was faster, Terra was slower. These were constrained restoration tasks, and we still need to test how often real workflows supply the necessary evidence.
+
+The raw trials, failures and interactive report are here.
+https://github.com/dmoliveira/glyphwire/tree/research/repair-routing/results/routing
+
+#CodingAgents #DeveloperTools #OpenSource

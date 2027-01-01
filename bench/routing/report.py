@@ -83,7 +83,13 @@ def analyze(raw):
     groups = {m: table([r for r in rows if r["model"] == m]) for m in MODELS}
     comparisons = {}
     for base, candidate in [("plain", "local"), ("plain", "routed"), ("local", "routed")]:
-        c = compare(rows, base, candidate)
+        # The shared dispatch evaluator reserves "routed" for its own policy.
+        pair = [
+            r | {"arm": "left" if r["arm"] == base else "right"}
+            for r in rows
+            if r["arm"] in (base, candidate)
+        ]
+        c = compare(pair, "left", "right")
         c["criteria_met"] = (
             not c["losses"]
             and not c["extra_requests"]

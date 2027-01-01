@@ -13,7 +13,13 @@ Glyphwire helps coding agents use fewer tokens on **checked, read-only tasks**. 
 
 **[Explore the new study](https://dmoliveira.github.io/glyphwire/accuracy/)** · [Install for your agent](https://dmoliveira.github.io/glyphwire/install/) · [12 slides](docs/accuracy/glyphwire-accuracy.pdf) · [Share chart](docs/accuracy/job-ids.png) · [LinkedIn draft](docs/accuracy/linkedin.txt) · [Reproduce](docs/accuracy/reproduce.md) · [Release notes](CHANGELOG.md)
 
-## 🧪 Research branch · Adaptive vocabulary
+## 🧪 Research branch · Keyword repair
+
+[**Study 12**](results/routing/) · [Offline explorer](results/routing/index.html) · [Twelve-study PDF](results/routing/glyphwire-studies.pdf) · [Share card](results/routing/card.png) · [LinkedIn draft](results/routing/linkedin.txt)
+
+**31.2% fewer tokens and 12/12 exact package repairs** with local resolution and report selection. The host already knew the allowed keyword set for each call. Layout changes alone saved four input tokens across the first attempts. Terra was slower, so the method remains experimental.
+
+### Earlier study · Adaptive vocabulary
 
 [**Study 11**](results/vocabulary/) · [Offline explorer](results/vocabulary/index.html) · [Eleven-study PDF](results/vocabulary/glyphwire-studies.pdf) · [Share card](results/vocabulary/card.png) · [LinkedIn draft](results/vocabulary/linkedin.txt)
 
