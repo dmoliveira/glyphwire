@@ -1,0 +1,1399 @@
+{
+  "plural": {
+    "slug": "xolox/python-humanfriendly",
+    "source": "humanfriendly/text.py",
+    "symbol": "pluralize",
+    "parent": "ccbefe56303d9978c91e87f1bfac09e8f6a7004c",
+    "fix": "82d2e55ce7cae435360a7c0c8f17fa83dd5cad67",
+    "tests": {
+      "humanfriendly/tests.py": "a3e4d657eb96e43fefc0c7658f3864ebaf29164331088b4a1f210da83bc33f41"
+    },
+    "original": "37d283af532fbccc0ebdf004e708556a653049b12e349e30e10b011b3acc13b8",
+    "corrected": "f8bb425cb8eb2e66d40b26d63d822001f0d8759726344e719dcbb020d6c4b9a8",
+    "before": {
+      "start": 275,
+      "body": "def pluralize(count, singular, plural=None):\n    \"\"\"\n    Combine a count with the singular or plural form of a word.\n\n    If the plural form of the word is not provided it is obtained by\n    concatenating the singular form of the word with the letter \"s\". Of course\n    this will not always be correct, which is why you have the option to\n    specify both forms.\n\n    :param count: The count (a number).\n    :param singular: The singular form of the word (a string).\n    :param plural: The plural form of the word (a string or :data:`None`).\n    :returns: The count and singular/plural word concatenated (a string).\n    \"\"\"\n    if not plural:\n        plural = singular + 's'\n    return '%s %s' % (count, singular if math.floor(float(count)) == 1 else plural)",
+      "omit": [
+        276,
+        277,
+        278,
+        279,
+        280,
+        281,
+        282,
+        283,
+        284,
+        285,
+        286,
+        287,
+        288
+      ]
+    },
+    "after": {
+      "start": 274,
+      "body": "def pluralize(count, singular, plural=None):\n    \"\"\"\n    Combine a count with the singular or plural form of a word.\n\n    If the plural form of the word is not provided it is obtained by\n    concatenating the singular form of the word with the letter \"s\". Of course\n    this will not always be correct, which is why you have the option to\n    specify both forms.\n\n    :param count: The count (a number).\n    :param singular: The singular form of the word (a string).\n    :param plural: The plural form of the word (a string or :data:`None`).\n    :returns: The count and singular or plural word concatenated (a string).\n    \"\"\"\n    if not plural:\n        plural = singular + 's'\n    return '%s %s' % (count, singular if float(count) == 1.0 else plural)",
+      "omit": [
+        275,
+        276,
+        277,
+        278,
+        279,
+        280,
+        281,
+        282,
+        283,
+        284,
+        285,
+        286,
+        287
+      ]
+    },
+    "notices": {
+      "ccbefe56303d9978c91e87f1bfac09e8f6a7004c/LICENSE.txt": {
+        "path": "licenses/python-humanfriendly-0bef4ffb1855.txt",
+        "sha256": "0bef4ffb1855b65570304f2018c6d44e4bab97bd5df8716ecd7800014d717267",
+        "published": "0bef4ffb1855b65570304f2018c6d44e4bab97bd5df8716ecd7800014d717267"
+      },
+      "82d2e55ce7cae435360a7c0c8f17fa83dd5cad67/LICENSE.txt": {
+        "path": "licenses/python-humanfriendly-0bef4ffb1855.txt",
+        "sha256": "0bef4ffb1855b65570304f2018c6d44e4bab97bd5df8716ecd7800014d717267",
+        "published": "0bef4ffb1855b65570304f2018c6d44e4bab97bd5df8716ecd7800014d717267"
+      }
+    }
+  },
+  "tag": {
+    "slug": "pypa/packaging",
+    "source": "src/packaging/tags.py",
+    "symbol": "_mac_binary_formats",
+    "parent": "68cdb4d400823b401c1a40969964f509636a8094",
+    "fix": "45d15309ac4a2411196e800378f257ade132483d",
+    "tests": {
+      "tests/test_tags.py": "5ce5ceb769222394c04456e33a887e1cd4123aa817a662e2fa965f7579b1034b"
+    },
+    "original": "11a0b34aef68464672354c781f4ebf8e0019f41ce1b79bf4fa4321ee57e6c82c",
+    "corrected": "c9b426942852e030cd311196dc8429d910798ca25c1c1a0cbd9ccfd12356d2e2",
+    "before": {
+      "start": 543,
+      "body": "def _mac_binary_formats(version: AppleVersion, cpu_arch: str) -> list[str]:\n    formats = [cpu_arch]\n    if cpu_arch == \"x86_64\":\n        if version < (10, 4):\n            return []\n        formats.extend([\"intel\", \"fat64\", \"fat32\"])\n\n    elif cpu_arch == \"i386\":\n        if version < (10, 4):\n            return []\n        formats.extend([\"intel\", \"fat32\", \"fat\"])\n\n    elif cpu_arch == \"ppc64\":\n        # TODO: Need to care about 32-bit PPC for ppc64 through 10.2?\n        if version > (10, 5) or version < (10, 4):\n            return []\n        formats.append(\"fat64\")\n\n    elif cpu_arch == \"ppc\":\n        if version > (10, 6):\n            return []\n        formats.extend([\"fat32\", \"fat\"])\n\n    if cpu_arch in {\"arm64\", \"x86_64\"}:\n        formats.append(\"universal2\")\n\n    if cpu_arch in {\"x86_64\", \"i386\", \"ppc64\", \"ppc\", \"intel\"}:\n        formats.append(\"universal\")\n\n    return formats",
+      "omit": [
+        549,
+        554,
+        556,
+        560,
+        565,
+        568,
+        571
+      ]
+    },
+    "after": {
+      "start": 543,
+      "body": "def _mac_binary_formats(version: AppleVersion, cpu_arch: str) -> list[str]:\n    formats = [cpu_arch]\n    if cpu_arch == \"x86_64\":\n        if version < (10, 4):\n            return []\n        formats.extend([\"intel\", \"fat64\", \"fat3\"])\n\n    elif cpu_arch == \"i386\":\n        if version < (10, 4):\n            return []\n        formats.extend([\"intel\", \"fat3\", \"fat\"])\n\n    elif cpu_arch == \"ppc64\":\n        # TODO: Need to care about 32-bit PPC for ppc64 through 10.2?\n        if version > (10, 5) or version < (10, 4):\n            return []\n        formats.append(\"fat64\")\n\n    elif cpu_arch == \"ppc\":\n        if version > (10, 6):\n            return []\n        formats.extend([\"fat3\", \"fat\"])\n\n    if cpu_arch in {\"arm64\", \"x86_64\"}:\n        formats.append(\"universal2\")\n\n    if cpu_arch in {\"x86_64\", \"i386\", \"ppc64\", \"ppc\", \"intel\"}:\n        formats.append(\"universal\")\n\n    return formats",
+      "omit": [
+        549,
+        554,
+        556,
+        560,
+        565,
+        568,
+        571
+      ]
+    },
+    "notices": {
+      "68cdb4d400823b401c1a40969964f509636a8094/LICENSE": {
+        "path": "licenses/packaging-cad1ef5bd340.txt",
+        "sha256": "cad1ef5bd340d73e074ba614d26f7deaca5c7940c3d8c34852e65c4909686c48",
+        "published": "cad1ef5bd340d73e074ba614d26f7deaca5c7940c3d8c34852e65c4909686c48"
+      },
+      "68cdb4d400823b401c1a40969964f509636a8094/LICENSE.APACHE": {
+        "path": "licenses/packaging-0d542e0c8804.txt",
+        "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+        "published": "bb28c48e3e078166e91cfc2b6db7ffebb8a0973b9e23b3df060561292d8d69ec"
+      },
+      "68cdb4d400823b401c1a40969964f509636a8094/LICENSE.BSD": {
+        "path": "licenses/packaging-b70e7e9b742f.txt",
+        "sha256": "b70e7e9b742f1cc6f948b34c16aa39ffece94196364bc88ff0d2180f0028fac5",
+        "published": "b70e7e9b742f1cc6f948b34c16aa39ffece94196364bc88ff0d2180f0028fac5"
+      },
+      "45d15309ac4a2411196e800378f257ade132483d/LICENSE": {
+        "path": "licenses/packaging-cad1ef5bd340.txt",
+        "sha256": "cad1ef5bd340d73e074ba614d26f7deaca5c7940c3d8c34852e65c4909686c48",
+        "published": "cad1ef5bd340d73e074ba614d26f7deaca5c7940c3d8c34852e65c4909686c48"
+      },
+      "45d15309ac4a2411196e800378f257ade132483d/LICENSE.APACHE": {
+        "path": "licenses/packaging-0d542e0c8804.txt",
+        "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+        "published": "bb28c48e3e078166e91cfc2b6db7ffebb8a0973b9e23b3df060561292d8d69ec"
+      },
+      "45d15309ac4a2411196e800378f257ade132483d/LICENSE.BSD": {
+        "path": "licenses/packaging-b70e7e9b742f.txt",
+        "sha256": "b70e7e9b742f1cc6f948b34c16aa39ffece94196364bc88ff0d2180f0028fac5",
+        "published": "b70e7e9b742f1cc6f948b34c16aa39ffece94196364bc88ff0d2180f0028fac5"
+      }
+    }
+  },
+  "hour": {
+    "slug": "dateutil/dateutil",
+    "source": "dateutil/parser/isoparser.py",
+    "symbol": "isoparser._parse_isotime",
+    "parent": "9edac50ef325156e06356304087feeb20e4b7d4a",
+    "fix": "34906dcd4112197c8f6386f799c10b8a34cb248f",
+    "tests": {
+      "dateutil/test/test_isoparser.py": "9f7763a74f94d5f3a16c9375adfb45ec9f4a317dd9b75e54b0e424d48dd354f0"
+    },
+    "original": "05e104a887aa85c8229390a9d7f1b9033b6ca9aca9f8c02bdda56a00aa355d17",
+    "corrected": "332d02229994c425cdb78f2fd793b4622c51b4a34c11f3362e46fd3fd91805d2",
+    "before": {
+      "start": 330,
+      "body": "    def _parse_isotime(self, timestr):\n        len_str = len(timestr)\n        components = [0, 0, 0, 0, None]\n        pos = 0\n        comp = -1\n\n        if len(timestr) < 2:\n            raise ValueError('ISO time too short')\n\n        has_sep = len_str >= 3 and timestr[2:3] == self._TIME_SEP\n\n        while pos < len_str and comp < 5:\n            comp += 1\n\n            if timestr[pos:pos + 1] in b'-+Zz':\n                # Detect time zone boundary\n                components[-1] = self._parse_tzstr(timestr[pos:])\n                pos = len_str\n                break\n\n            if comp < 3:\n                # Hour, minute, second\n                components[comp] = int(timestr[pos:pos + 2])\n                pos += 2\n                if (has_sep and pos < len_str and\n                        timestr[pos:pos + 1] == self._TIME_SEP):\n                    pos += 1\n\n            if comp == 3:\n                # Fraction of a second\n                frac = self._FRACTION_REGEX.match(timestr[pos:])\n                if not frac:\n                    continue\n\n                us_str = frac.group(1)[:6]  # Truncate to microseconds\n                components[comp] = int(us_str) * 10**(6 - len(us_str))\n                pos += len(frac.group())\n\n        if pos < len_str:\n            raise ValueError('Unused components in ISO string')\n\n        if components[0] == 24:\n            # Standard supports 00:00 and 24:00 as representations of midnight\n            if any(component != 0 for component in components[1:4]):\n                raise ValueError('Hour may only be 24 at 24:00:00.000')\n\n        return components",
+      "omit": [
+        335,
+        338,
+        340,
+        343,
+        345,
+        349,
+        351,
+        357,
+        359,
+        363,
+        367,
+        370,
+        372,
+        375
+      ]
+    },
+    "after": {
+      "start": 330,
+      "body": "    def _parse_isotime(self, timestr):\n        len_str = len(timestr)\n        components = [0, 0, 0, 0, None]\n        pos = 0\n        comp = -1\n\n        if len(timestr) < 2:\n            raise ValueError('ISO time too short')\n\n        has_sep = False\n\n        while pos < len_str and comp < 5:\n            comp += 1\n\n            if timestr[pos:pos + 1] in b'-+Zz':\n                # Detect time zone boundary\n                components[-1] = self._parse_tzstr(timestr[pos:])\n                pos = len_str\n                break\n\n            if comp == 1 and timestr[pos:pos+1] == self._TIME_SEP:\n                has_sep = True\n                pos += 1\n            elif comp == 2 and has_sep:\n                if timestr[pos:pos+1] != self._TIME_SEP:\n                    raise ValueError('Inconsistent use of colon separator')\n                pos += 1\n\n            if comp < 3:\n                # Hour, minute, second\n                components[comp] = int(timestr[pos:pos + 2])\n                pos += 2\n\n            if comp == 3:\n                # Fraction of a second\n                frac = self._FRACTION_REGEX.match(timestr[pos:])\n                if not frac:\n                    continue\n\n                us_str = frac.group(1)[:6]  # Truncate to microseconds\n                components[comp] = int(us_str) * 10**(6 - len(us_str))\n                pos += len(frac.group())\n\n        if pos < len_str:\n            raise ValueError('Unused components in ISO string')\n\n        if components[0] == 24:\n            # Standard supports 00:00 and 24:00 as representations of midnight\n            if any(component != 0 for component in components[1:4]):\n                raise ValueError('Hour may only be 24 at 24:00:00.000')\n\n        return components",
+      "omit": [
+        335,
+        338,
+        340,
+        343,
+        345,
+        349,
+        357,
+        359,
+        362,
+        364,
+        368,
+        372,
+        375,
+        377,
+        380
+      ]
+    },
+    "notices": {
+      "9edac50ef325156e06356304087feeb20e4b7d4a/LICENSE": {
+        "path": "licenses/dateutil-ba00f51a0d92.txt",
+        "sha256": "ba00f51a0d92823b5a1cde27d8b5b9d2321e67ed8da9bc163eff96d5e17e577e",
+        "published": "9313256b27c4a1b7666c433acbf70a447383df0ea8c4b59bee0b6e412a281f92"
+      },
+      "34906dcd4112197c8f6386f799c10b8a34cb248f/LICENSE": {
+        "path": "licenses/dateutil-ba00f51a0d92.txt",
+        "sha256": "ba00f51a0d92823b5a1cde27d8b5b9d2321e67ed8da9bc163eff96d5e17e577e",
+        "published": "9313256b27c4a1b7666c433acbf70a447383df0ea8c4b59bee0b6e412a281f92"
+      }
+    }
+  },
+  "integer": {
+    "slug": "pallets/jinja",
+    "source": "src/jinja2/filters.py",
+    "symbol": "do_int",
+    "parent": "20be10e566a505cc47bdec5fa6ad56d5fbdfb4ae",
+    "fix": "2eb4542cbab101910d220229a8f09c94f76c19d1",
+    "tests": {
+      "tests/test_filters.py": "07d1f75783c44a6f418d6debeea448e9f94acd7524a1d077837dadfda9b0cb70"
+    },
+    "original": "ae0cde7afaae996136a6bea9e6b3a1515909475a3186cf11854944c63983b89c",
+    "corrected": "0443b3f9ad74452a5c005819f4f87e9753aefd4c5cdf4ad6bc1855c8a3bcfcb6",
+    "before": {
+      "start": 984,
+      "body": "def do_int(value: t.Any, default: int = 0, base: int = 10) -> int:\n    \"\"\"Convert the value into an integer. If the\n    conversion doesn't work it will return ``0``. You can\n    override this default using the first parameter. You\n    can also override the default base (10) in the second\n    parameter, which handles input with prefixes such as\n    0b, 0o and 0x for bases 2, 8 and 16 respectively.\n    The base is ignored for decimal numbers and non-string values.\n    \"\"\"\n    try:\n        if isinstance(value, str):\n            return int(value, base)\n\n        return int(value)\n    except (TypeError, ValueError):\n        # this quirk is necessary so that \"42.23\"|int gives 42.\n        try:\n            return int(float(value))\n        except (TypeError, ValueError):\n            return default",
+      "omit": [
+        985,
+        986,
+        987,
+        988,
+        989,
+        990,
+        991,
+        992,
+        996,
+        999
+      ]
+    },
+    "after": {
+      "start": 984,
+      "body": "def do_int(value: t.Any, default: int = 0, base: int = 10) -> int:\n    \"\"\"Convert the value into an integer. If the\n    conversion doesn't work it will return ``0``. You can\n    override this default using the first parameter. You\n    can also override the default base (10) in the second\n    parameter, which handles input with prefixes such as\n    0b, 0o and 0x for bases 2, 8 and 16 respectively.\n    The base is ignored for decimal numbers and non-string values.\n    \"\"\"\n    try:\n        if isinstance(value, str):\n            return int(value, base)\n\n        return int(value)\n    except (TypeError, ValueError):\n        # this quirk is necessary so that \"42.23\"|int gives 42.\n        try:\n            return int(float(value))\n        except (TypeError, ValueError, OverflowError):\n            return default",
+      "omit": [
+        985,
+        986,
+        987,
+        988,
+        989,
+        990,
+        991,
+        992,
+        996,
+        999
+      ]
+    },
+    "notices": {
+      "20be10e566a505cc47bdec5fa6ad56d5fbdfb4ae/LICENSE.txt": {
+        "path": "licenses/jinja-3b49dcee4105.txt",
+        "sha256": "3b49dcee4105eb37bac10faf1be260408fe85d252b8e9df2e0979fc1e094437b",
+        "published": "3b49dcee4105eb37bac10faf1be260408fe85d252b8e9df2e0979fc1e094437b"
+      },
+      "2eb4542cbab101910d220229a8f09c94f76c19d1/LICENSE.txt": {
+        "path": "licenses/jinja-3b49dcee4105.txt",
+        "sha256": "3b49dcee4105eb37bac10faf1be260408fe85d252b8e9df2e0979fc1e094437b",
+        "published": "3b49dcee4105eb37bac10faf1be260408fe85d252b8e9df2e0979fc1e094437b"
+      }
+    }
+  },
+  "argument": {
+    "slug": "pallets/click",
+    "source": "src/click/core.py",
+    "symbol": "Argument.make_metavar",
+    "parent": "8929d392781c8113bc569f388c15c47b94f86581",
+    "fix": "762c97eef7c1b3779678992f26a553a2a8c80793",
+    "tests": {
+      "tests/test_basic.py": "435ce11bf421a0fb9bba20d5438b8e5be751b2f731305331ea612104609b7b04"
+    },
+    "original": "40303be8d87e112922a94f22961f3e6ee7ff7e28c8c3bfa38e42f19dd5275463",
+    "corrected": "ad9cfbea284d4c5578636b31a771fe9bddc6c4bd9a703e4faacd08a1b12f9ae9",
+    "before": {
+      "start": 3568,
+      "body": "    def make_metavar(self, ctx: Context) -> str:\n        if self.metavar is not None:\n            return self.metavar\n        var = self.type.get_metavar(param=self, ctx=ctx)\n        if not var:\n            var = self.name.upper()\n        if self.deprecated:\n            var += \"!\"\n        if not self.required:\n            var = f\"[{var}]\"\n        if self.nargs != 1:\n            var += \"...\"\n        return var",
+      "omit": []
+    },
+    "after": {
+      "start": 3568,
+      "body": "    def make_metavar(self, ctx: Context) -> str:\n        if self.metavar is not None:\n            return self.metavar\n        var = self.type.get_metavar(param=self, ctx=ctx)\n        if not var:\n            var = self.name.upper()\n        # Types like ``Choice`` and ``DateTime`` already surround their metavar\n        # with square brackets to enumerate the allowed values. Reuse those\n        # outer brackets as the optional-argument indicator instead of wrapping\n        # the metavar in a second pair, which would produce ``[[a|b|c]]``.\n        already_bracketed = var.startswith(\"[\") and var.endswith(\"]\")\n        if self.deprecated:\n            var += \"!\"\n        if not self.required and not already_bracketed:\n            var = f\"[{var}]\"\n        if self.nargs != 1:\n            var += \"...\"\n        return var",
+      "omit": [
+        3574,
+        3575,
+        3576,
+        3577
+      ]
+    },
+    "notices": {
+      "8929d392781c8113bc569f388c15c47b94f86581/LICENSE.txt": {
+        "path": "licenses/click-9a8ad106a394.txt",
+        "sha256": "9a8ad106a394e853bfe21f42f4e72d592819a22805d991b5f3275029292b658d",
+        "published": "9a8ad106a394e853bfe21f42f4e72d592819a22805d991b5f3275029292b658d"
+      },
+      "762c97eef7c1b3779678992f26a553a2a8c80793/LICENSE.txt": {
+        "path": "licenses/click-9a8ad106a394.txt",
+        "sha256": "9a8ad106a394e853bfe21f42f4e72d592819a22805d991b5f3275029292b658d",
+        "published": "9a8ad106a394e853bfe21f42f4e72d592819a22805d991b5f3275029292b658d"
+      }
+    }
+  },
+  "digits": {
+    "slug": "tqdm/tqdm",
+    "source": "tqdm/std.py",
+    "symbol": "tqdm.format_num",
+    "parent": "9a11b2e591d77d5ff2dc1e27fb469f27e78b6dbf",
+    "fix": "b38a9221c4b2723a82d8b186c0fd8e7b05771a12",
+    "tests": {
+      "tests/tests_tqdm.py": "be7366d159b0752cbc764772215d56b67650970299a8cb364266ec27adb04a5b"
+    },
+    "original": "cc8c9bb703f87bbcd650f7cb120011a0dd69657b5e7f2e0455ce1a2d327003a1",
+    "corrected": "0ac71d65f483adde26ed3b2d8940bd5c14615d17927f604bce14356cb50aad66",
+    "before": {
+      "start": 423,
+      "body": "    def format_num(n):\n        \"\"\"\n        Intelligent scientific notation (.3g).\n\n        Parameters\n        ----------\n        n  : int or float or Numeric\n            A Number.\n\n        Returns\n        -------\n        out  : str\n            Formatted number.\n        \"\"\"\n        f = '{0:.3g}'.format(n).replace('+0', '+').replace('-0', '-')\n        n = str(n)\n        return f if len(f) < len(n) else n",
+      "omit": [
+        424,
+        425,
+        426,
+        427,
+        428,
+        429,
+        430,
+        431,
+        432,
+        433,
+        434,
+        435,
+        436
+      ]
+    },
+    "after": {
+      "start": 423,
+      "body": "    def format_num(n):\n        \"\"\"\n        Intelligent scientific notation (.3g).\n\n        Parameters\n        ----------\n        n  : int or float or Numeric\n            A Number.\n\n        Returns\n        -------\n        out  : str\n            Formatted number.\n        \"\"\"\n        f = f'{n:.3g}'.replace('e+0', 'e+').replace('e-0', 'e-')\n        n = str(n)\n        return f if len(f) < len(n) else n",
+      "omit": [
+        424,
+        425,
+        426,
+        427,
+        428,
+        429,
+        430,
+        431,
+        432,
+        433,
+        434,
+        435,
+        436
+      ]
+    },
+    "notices": {
+      "9a11b2e591d77d5ff2dc1e27fb469f27e78b6dbf/LICENCE": {
+        "path": "licenses/tqdm-b615d2d74808.txt",
+        "sha256": "b615d2d748088a5a09324296420d9fe096b4d515a71e4340542ef7b7b3110f1e",
+        "published": "b615d2d748088a5a09324296420d9fe096b4d515a71e4340542ef7b7b3110f1e"
+      },
+      "b38a9221c4b2723a82d8b186c0fd8e7b05771a12/LICENCE": {
+        "path": "licenses/tqdm-b615d2d74808.txt",
+        "sha256": "b615d2d748088a5a09324296420d9fe096b4d515a71e4340542ef7b7b3110f1e",
+        "published": "b615d2d748088a5a09324296420d9fe096b4d515a71e4340542ef7b7b3110f1e"
+      }
+    }
+  },
+  "stamp": {
+    "slug": "hynek/structlog",
+    "source": "src/structlog/processors.py",
+    "symbol": "MaybeTimeStamper.__call__",
+    "parent": "99bd5a909079c7e8966c2be74db9149b4f17d54c",
+    "fix": "c44431c544095e61163598372737c1c76a91790f",
+    "tests": {
+      "tests/processors/test_renderers.py": "e863049692017d83d7caf5c1ef8622fa9b865dac0948421af1a4a63e7daf0dc9"
+    },
+    "original": "cde54e4b0c88260ea5a318b02953c628b74a0cbe1bfc2aae8287b50e173b7d14",
+    "corrected": "8803c78a292bc6ca55110924792119e81681ae2cc49966dfe154e9f396036538",
+    "before": {
+      "start": 592,
+      "body": "    def __call__(\n        self, logger: WrappedLogger, name: str, event_dict: EventDict\n    ) -> EventDict:\n        if \"timestamp\" not in event_dict:\n            return self.stamper(logger, name, event_dict)\n\n        return event_dict",
+      "omit": [
+        597
+      ]
+    },
+    "after": {
+      "start": 592,
+      "body": "    def __call__(\n        self, logger: WrappedLogger, name: str, event_dict: EventDict\n    ) -> EventDict:\n        if self.stamper.key not in event_dict:\n            return self.stamper(logger, name, event_dict)\n\n        return event_dict",
+      "omit": [
+        597
+      ]
+    },
+    "notices": {
+      "99bd5a909079c7e8966c2be74db9149b4f17d54c/COPYRIGHT": {
+        "path": "licenses/structlog-d5ccacc4ec1a.txt",
+        "sha256": "d5ccacc4ec1aa37d078fa597d32992736946a8712b5642629b332a10572b3d5d",
+        "published": "d5ccacc4ec1aa37d078fa597d32992736946a8712b5642629b332a10572b3d5d"
+      },
+      "99bd5a909079c7e8966c2be74db9149b4f17d54c/LICENSE-APACHE": {
+        "path": "licenses/structlog-0d542e0c8804.txt",
+        "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+        "published": "bb28c48e3e078166e91cfc2b6db7ffebb8a0973b9e23b3df060561292d8d69ec"
+      },
+      "99bd5a909079c7e8966c2be74db9149b4f17d54c/LICENSE-MIT": {
+        "path": "licenses/structlog-2bc12bb94eec.txt",
+        "sha256": "2bc12bb94eec2ccea211daebb763235bec3169276197a7be1f858963db31c5dd",
+        "published": "2bc12bb94eec2ccea211daebb763235bec3169276197a7be1f858963db31c5dd"
+      },
+      "99bd5a909079c7e8966c2be74db9149b4f17d54c/NOTICE": {
+        "path": "licenses/structlog-274a71ae0642.txt",
+        "sha256": "274a71ae064275a87378f2a93ad2cf351b2929f016e280a33fc3c836a3f0f84c",
+        "published": "274a71ae064275a87378f2a93ad2cf351b2929f016e280a33fc3c836a3f0f84c"
+      },
+      "c44431c544095e61163598372737c1c76a91790f/COPYRIGHT": {
+        "path": "licenses/structlog-d5ccacc4ec1a.txt",
+        "sha256": "d5ccacc4ec1aa37d078fa597d32992736946a8712b5642629b332a10572b3d5d",
+        "published": "d5ccacc4ec1aa37d078fa597d32992736946a8712b5642629b332a10572b3d5d"
+      },
+      "c44431c544095e61163598372737c1c76a91790f/LICENSE-APACHE": {
+        "path": "licenses/structlog-0d542e0c8804.txt",
+        "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+        "published": "bb28c48e3e078166e91cfc2b6db7ffebb8a0973b9e23b3df060561292d8d69ec"
+      },
+      "c44431c544095e61163598372737c1c76a91790f/LICENSE-MIT": {
+        "path": "licenses/structlog-2bc12bb94eec.txt",
+        "sha256": "2bc12bb94eec2ccea211daebb763235bec3169276197a7be1f858963db31c5dd",
+        "published": "2bc12bb94eec2ccea211daebb763235bec3169276197a7be1f858963db31c5dd"
+      },
+      "c44431c544095e61163598372737c1c76a91790f/NOTICE": {
+        "path": "licenses/structlog-274a71ae0642.txt",
+        "sha256": "274a71ae064275a87378f2a93ad2cf351b2929f016e280a33fc3c836a3f0f84c",
+        "published": "274a71ae064275a87378f2a93ad2cf351b2929f016e280a33fc3c836a3f0f84c"
+      }
+    }
+  },
+  "variant": {
+    "slug": "python-babel/babel",
+    "source": "babel/core.py",
+    "symbol": "parse_locale",
+    "parent": "5279170b51de43a48d3a2505eb12399c81112d8a",
+    "fix": "8bbaa65826843391f97605bbde5c0f0a6105fd1e",
+    "tests": {
+      "tests/test_core.py": "a19efbe385d503a2f0b0f326145157ec142d87a93685ee7c32159843a8c1f66e"
+    },
+    "original": "65949074277566dd469941c5d841269a8372527a9346f438147f4f9dbb5b59a0",
+    "corrected": "c439a9eb5a4d04e780712ae344bfa8eccaf39c4bbb255a0bf47aa52a49c78db0",
+    "before": {
+      "start": 1043,
+      "body": "def parse_locale(identifier, sep='_'):\n    \"\"\"Parse a locale identifier into a tuple of the form ``(language,\n    territory, script, variant)``.\n\n    >>> parse_locale('zh_CN')\n    ('zh', 'CN', None, None)\n    >>> parse_locale('zh_Hans_CN')\n    ('zh', 'CN', 'Hans', None)\n\n    The default component separator is \"_\", but a different separator can be\n    specified using the `sep` parameter:\n\n    >>> parse_locale('zh-CN', sep='-')\n    ('zh', 'CN', None, None)\n\n    If the identifier cannot be parsed into a locale, a `ValueError` exception\n    is raised:\n\n    >>> parse_locale('not_a_LOCALE_String')\n    Traceback (most recent call last):\n      ...\n    ValueError: 'not_a_LOCALE_String' is not a valid locale identifier\n\n    Encoding information and locale modifiers are removed from the identifier:\n\n    >>> parse_locale('it_IT@euro')\n    ('it', 'IT', None, None)\n    >>> parse_locale('en_US.UTF-8')\n    ('en', 'US', None, None)\n    >>> parse_locale('de_DE.iso885915@euro')\n    ('de', 'DE', None, None)\n\n    See :rfc:`4646` for more information.\n\n    :param identifier: the locale identifier string\n    :param sep: character that separates the different components of the locale\n                identifier\n    :raise `ValueError`: if the string does not appear to be a valid locale\n                         identifier\n    \"\"\"\n    if '.' in identifier:\n        # this is probably the charset/encoding, which we don't care about\n        identifier = identifier.split('.', 1)[0]\n    if '@' in identifier:\n        # this is a locale modifier such as @euro, which we don't care about\n        # either\n        identifier = identifier.split('@', 1)[0]\n\n    parts = identifier.split(sep)\n    lang = parts.pop(0).lower()\n    if not lang.isalpha():\n        raise ValueError('expected only letters, got %r' % lang)\n\n    script = territory = variant = None\n    if parts:\n        if len(parts[0]) == 4 and parts[0].isalpha():\n            script = parts.pop(0).title()\n\n    if parts:\n        if len(parts[0]) == 2 and parts[0].isalpha():\n            territory = parts.pop(0).upper()\n        elif len(parts[0]) == 3 and parts[0].isdigit():\n            territory = parts.pop(0)\n\n    if parts:\n        if len(parts[0]) == 4 and parts[0][0].isdigit() or \\\n                len(parts[0]) >= 5 and parts[0][0].isalpha():\n            variant = parts.pop()\n\n    if parts:\n        raise ValueError('%r is not a valid locale identifier' % identifier)\n\n    return lang, territory, script, variant",
+      "omit": [
+        1044,
+        1045,
+        1046,
+        1047,
+        1048,
+        1049,
+        1050,
+        1051,
+        1052,
+        1053,
+        1054,
+        1055,
+        1056,
+        1057,
+        1058,
+        1059,
+        1060,
+        1061,
+        1062,
+        1063,
+        1064,
+        1065,
+        1066,
+        1067,
+        1068,
+        1069,
+        1070,
+        1071,
+        1072,
+        1073,
+        1074,
+        1075,
+        1076,
+        1077,
+        1078,
+        1079,
+        1080,
+        1081,
+        1082,
+        1084,
+        1087,
+        1088,
+        1090,
+        1095,
+        1100,
+        1106,
+        1111,
+        1114
+      ]
+    },
+    "after": {
+      "start": 1043,
+      "body": "def parse_locale(identifier, sep='_'):\n    \"\"\"Parse a locale identifier into a tuple of the form ``(language,\n    territory, script, variant)``.\n\n    >>> parse_locale('zh_CN')\n    ('zh', 'CN', None, None)\n    >>> parse_locale('zh_Hans_CN')\n    ('zh', 'CN', 'Hans', None)\n    >>> parse_locale('ca_es_valencia')\n    ('ca', 'ES', None, 'VALENCIA')\n    >>> parse_locale('en_150')\n    ('en', '150', None, None)\n    >>> parse_locale('en_us_posix')\n    ('en', 'US', None, 'POSIX')\n\n    The default component separator is \"_\", but a different separator can be\n    specified using the `sep` parameter:\n\n    >>> parse_locale('zh-CN', sep='-')\n    ('zh', 'CN', None, None)\n\n    If the identifier cannot be parsed into a locale, a `ValueError` exception\n    is raised:\n\n    >>> parse_locale('not_a_LOCALE_String')\n    Traceback (most recent call last):\n      ...\n    ValueError: 'not_a_LOCALE_String' is not a valid locale identifier\n\n    Encoding information and locale modifiers are removed from the identifier:\n\n    >>> parse_locale('it_IT@euro')\n    ('it', 'IT', None, None)\n    >>> parse_locale('en_US.UTF-8')\n    ('en', 'US', None, None)\n    >>> parse_locale('de_DE.iso885915@euro')\n    ('de', 'DE', None, None)\n\n    See :rfc:`4646` for more information.\n\n    :param identifier: the locale identifier string\n    :param sep: character that separates the different components of the locale\n                identifier\n    :raise `ValueError`: if the string does not appear to be a valid locale\n                         identifier\n    \"\"\"\n    if '.' in identifier:\n        # this is probably the charset/encoding, which we don't care about\n        identifier = identifier.split('.', 1)[0]\n    if '@' in identifier:\n        # this is a locale modifier such as @euro, which we don't care about\n        # either\n        identifier = identifier.split('@', 1)[0]\n\n    parts = identifier.split(sep)\n    lang = parts.pop(0).lower()\n    if not lang.isalpha():\n        raise ValueError('expected only letters, got %r' % lang)\n\n    script = territory = variant = None\n    if parts:\n        if len(parts[0]) == 4 and parts[0].isalpha():\n            script = parts.pop(0).title()\n\n    if parts:\n        if len(parts[0]) == 2 and parts[0].isalpha():\n            territory = parts.pop(0).upper()\n        elif len(parts[0]) == 3 and parts[0].isdigit():\n            territory = parts.pop(0)\n\n    if parts:\n        if len(parts[0]) == 4 and parts[0][0].isdigit() or \\\n                len(parts[0]) >= 5 and parts[0][0].isalpha():\n            variant = parts.pop().upper()\n\n    if parts:\n        raise ValueError('%r is not a valid locale identifier' % identifier)\n\n    return lang, territory, script, variant",
+      "omit": [
+        1044,
+        1045,
+        1046,
+        1047,
+        1048,
+        1049,
+        1050,
+        1051,
+        1052,
+        1053,
+        1054,
+        1055,
+        1056,
+        1057,
+        1058,
+        1059,
+        1060,
+        1061,
+        1062,
+        1063,
+        1064,
+        1065,
+        1066,
+        1067,
+        1068,
+        1069,
+        1070,
+        1071,
+        1072,
+        1073,
+        1074,
+        1075,
+        1076,
+        1077,
+        1078,
+        1079,
+        1080,
+        1081,
+        1082,
+        1083,
+        1084,
+        1085,
+        1086,
+        1087,
+        1088,
+        1090,
+        1093,
+        1094,
+        1096,
+        1101,
+        1106,
+        1112,
+        1117,
+        1120
+      ]
+    },
+    "notices": {
+      "5279170b51de43a48d3a2505eb12399c81112d8a/LICENSE": {
+        "path": "licenses/babel-d20900c6fac6.txt",
+        "sha256": "d20900c6fac6ad1f5a19b05408e7683a1423eee8b69e0475b878e96f089d225c",
+        "published": "d20900c6fac6ad1f5a19b05408e7683a1423eee8b69e0475b878e96f089d225c"
+      },
+      "8bbaa65826843391f97605bbde5c0f0a6105fd1e/LICENSE": {
+        "path": "licenses/babel-d20900c6fac6.txt",
+        "sha256": "d20900c6fac6ad1f5a19b05408e7683a1423eee8b69e0475b878e96f089d225c",
+        "published": "d20900c6fac6ad1f5a19b05408e7683a1423eee8b69e0475b878e96f089d225c"
+      }
+    }
+  },
+  "boolean": {
+    "slug": "python-markdown/markdown",
+    "source": "markdown/util.py",
+    "symbol": "parseBoolValue",
+    "parent": "d7e0f99babd33700aa02edd4760deab800c8b5b1",
+    "fix": "ed661f74428670df810d4d702cd31c760693b455",
+    "tests": {
+      "tests/test_apis.py": "0a5e19bef2589bd6802d52f5d8fb6f12dd8a9ae98796081d63ecb803b279b69d"
+    },
+    "original": "7d6b7da1bb702170f3bfac659bece9365a7b04352ece73c33531698d885f31fa",
+    "corrected": "a1872c1ef07023b4eb053adabde9b0e48efda9307b09954be508059ad090e58e",
+    "before": {
+      "start": 89,
+      "body": "def parseBoolValue(value, fail_on_errors=True, preserve_none=False):\n    \"\"\"Parses a string representing bool value. If parsing was successful,\n       returns True or False. If preserve_none=True, returns True, False, \n       or None. If parsing was not successful, raises  ValueError, or, if \n       fail_on_errors=False, returns None.\"\"\"\n    if not isinstance(value, string_type):\n        if preserve_none and value is None:\n            return  value\n        return bool(value)\n    elif value.lower() in ('true', 'yes', 'y', 'on', '1'):\n        return True\n    elif value.lower() in ('false', 'no', 'n', 'off', '0'):\n        return False\n    elif preserve_none and value.lower() == 'none':\n        return None\n    elif fail_on_errors:\n        raise ValueError('Cannot parse bool value: %r' % value)",
+      "omit": [
+        90,
+        91,
+        92,
+        93
+      ]
+    },
+    "after": {
+      "start": 89,
+      "body": "def parseBoolValue(value, fail_on_errors=True, preserve_none=False):\n    \"\"\"Parses a string representing bool value. If parsing was successful,\n       returns True or False. If preserve_none=True, returns True, False, \n       or None. If parsing was not successful, raises  ValueError, or, if \n       fail_on_errors=False, returns None.\"\"\"\n    if not isinstance(value, string_type):\n        if preserve_none and value is None:\n            return  value\n        return bool(value)\n    elif preserve_none and value.lower() == 'none':\n        return None\n    elif value.lower() in ('true', 'yes', 'y', 'on', '1'):\n        return True\n    elif value.lower() in ('false', 'no', 'n', 'off', '0', 'none'):\n        return False\n    elif fail_on_errors:\n        raise ValueError('Cannot parse bool value: %r' % value)",
+      "omit": [
+        90,
+        91,
+        92,
+        93
+      ]
+    },
+    "notices": {
+      "d7e0f99babd33700aa02edd4760deab800c8b5b1/LICENSE.md": {
+        "path": "licenses/markdown-956c3b678228.txt",
+        "sha256": "956c3b678228a216142df38d039bba56ee6509d3298e7a4b8dd5bc3eaa80fe33",
+        "published": "f4c5fd08835fbe0f0df8ce9c208e4fa35c31b7544b9711173f3a49916f4b4f5d"
+      },
+      "ed661f74428670df810d4d702cd31c760693b455/LICENSE.md": {
+        "path": "licenses/markdown-956c3b678228.txt",
+        "sha256": "956c3b678228a216142df38d039bba56ee6509d3298e7a4b8dd5bc3eaa80fe33",
+        "published": "f4c5fd08835fbe0f0df8ce9c208e4fa35c31b7544b9711173f3a49916f4b4f5d"
+      }
+    }
+  },
+  "url": {
+    "slug": "pallets/werkzeug",
+    "source": "src/werkzeug/routing/converters.py",
+    "symbol": "FloatConverter.to_url",
+    "parent": "f7e37f0bf510fa355fdac3e922cc2078916b021f",
+    "fix": "594452f6a4fe4de38a544962fbf04bfc9d37fbc2",
+    "tests": {
+      "tests/test_routing.py": "a6e8541fd1a5089f8dd353c14bcc65cc7c595971a46f7387e9a6c72afe081c87"
+    },
+    "original": "eaa80eb315e207e6612904045ba9eaa48ba8b134b6c8627abf606d410dcbf613",
+    "corrected": "269f7f9fe945883f88ecf556e80c956003e73929c2fe160020c8235e0c2ac29c",
+    "before": {
+      "start": 275,
+      "body": "    def to_url(self, value: t.Any) -> str:\n        value = float(value)\n\n        if not math.isfinite(value):\n            raise ValidationError(\"Infinity or NaN are not allowed.\")\n\n        if not self.signed and value < 0:\n            raise ValidationError(\"Negative values are not allowed.\")\n\n        if (self.min is not None and value < self.min) or (\n            self.max is not None and value > self.max\n        ):\n            raise ValidationError(\"Outside of allowed range.\")\n\n        # Use `str(value)` if it doesn't produce scientific notation.\n        if \"e\" not in (value_str := str(value)):\n            return value_str\n\n        sig, _, exp_str = value_str.partition(\"e\")\n        left, _, right = sig.partition(\".\")\n        exp = int(exp_str)\n\n        # A big number. Expand trailing zeros in the integer part.\n        if exp > 0:\n            return f\"{left}{right}{'0' * (exp - len(right))}.0\"\n\n        # A small number. Expand leading zeros in the fraction part.\n        return f\"0.{'0' * (-exp - len(left))}{left}{right}\"",
+      "omit": [
+        277,
+        280,
+        283,
+        288,
+        289,
+        292,
+        296,
+        297,
+        300,
+        301
+      ]
+    },
+    "after": {
+      "start": 275,
+      "body": "    def to_url(self, value: t.Any) -> str:\n        value = float(value)\n\n        if not math.isfinite(value):\n            raise ValidationError(\"Infinity or NaN are not allowed.\")\n\n        if not self.signed and value < 0:\n            raise ValidationError(\"Negative values are not allowed.\")\n\n        if (self.min is not None and value < self.min) or (\n            self.max is not None and value > self.max\n        ):\n            raise ValidationError(\"Outside of allowed range.\")\n\n        # Use `str(value)` if it doesn't produce scientific notation.\n        if \"e\" not in (value_str := str(value)):\n            return value_str\n\n        sig, _, exp_str = value_str.partition(\"e\")\n        left, _, right = sig.partition(\".\")\n        exp = int(exp_str)\n\n        # A big number. Expand trailing zeros in the integer part.\n        if exp > 0:\n            return f\"{left}{right}{'0' * (exp - len(right))}.0\"\n\n        # A small number. Expand leading zeros in the fraction part.\n        if left.startswith(\"-\"):\n            left = left[1:]\n            start = \"-0\"\n        else:\n            start = \"0\"\n\n        return f\"{start}.{'0' * (-exp - len(left))}{left}{right}\"",
+      "omit": [
+        277,
+        280,
+        283,
+        288,
+        289,
+        292,
+        296,
+        297,
+        300,
+        301,
+        307
+      ]
+    },
+    "notices": {
+      "f7e37f0bf510fa355fdac3e922cc2078916b021f/LICENSE.txt": {
+        "path": "licenses/werkzeug-3b49dcee4105.txt",
+        "sha256": "3b49dcee4105eb37bac10faf1be260408fe85d252b8e9df2e0979fc1e094437b",
+        "published": "3b49dcee4105eb37bac10faf1be260408fe85d252b8e9df2e0979fc1e094437b"
+      },
+      "594452f6a4fe4de38a544962fbf04bfc9d37fbc2/LICENSE.txt": {
+        "path": "licenses/werkzeug-3b49dcee4105.txt",
+        "sha256": "3b49dcee4105eb37bac10faf1be260408fe85d252b8e9df2e0979fc1e094437b",
+        "published": "3b49dcee4105eb37bac10faf1be260408fe85d252b8e9df2e0979fc1e094437b"
+      }
+    }
+  },
+  "year": {
+    "slug": "arrow-py/arrow",
+    "source": "arrow/util.py",
+    "symbol": "iso_to_gregorian",
+    "parent": "559e010ca046a741a758302896ce58ad8a7dd40f",
+    "fix": "1babb3753a77e7eb53ec950931d873db93770e7c",
+    "tests": {
+      "tests/factory_tests.py": "a691b5257e3b6b6c20aa2f1be9c1356df53449d8ffca85e78e8b3c2fa53f7cc3"
+    },
+    "original": "6050fc887220079044665b44754cb981029db2d2a096986a4d1779878a06a4c3",
+    "corrected": "2a40ee56559eee854aa4004a9779a3537302c5d947d2d3bc32a2c8f90cb907a2",
+    "before": {
+      "start": 22,
+      "body": "def iso_to_gregorian(iso_year, iso_week, iso_day):\n    \"\"\"Converts an iso weekday tuple into a datetime object.\"\"\"\n\n    if iso_week == 0 or iso_day == 0:\n        raise ValueError(\n            \"Iso Calendar week and day values must be 1-53 and 1-7 respectively.\"\n        )\n\n    # The first week of the year always contains 4 Jan.\n    fourth_jan = datetime.date(iso_year, 1, 4)\n    delta = datetime.timedelta(fourth_jan.isoweekday() - 1)\n    year_start = fourth_jan - delta\n    gregorian = year_start + datetime.timedelta(days=iso_day - 1, weeks=iso_week - 1)\n\n    return gregorian",
+      "omit": [
+        23,
+        24,
+        29,
+        30,
+        35
+      ]
+    },
+    "after": {
+      "start": 22,
+      "body": "def iso_to_gregorian(iso_year, iso_week, iso_day):\n    \"\"\"Converts an iso weekday tuple into a datetime object.\"\"\"\n\n    if not 1 <= iso_week <= 53:\n        raise ValueError(\"Iso Calendar week value must be between 1-53.\")\n\n    if not 1 <= iso_day <= 7:\n        raise ValueError(\"Iso Calendar day value must be between 1-7\")\n\n    # The first week of the year always contains 4 Jan.\n    fourth_jan = datetime.date(iso_year, 1, 4)\n    delta = datetime.timedelta(fourth_jan.isoweekday() - 1)\n    year_start = fourth_jan - delta\n    gregorian = year_start + datetime.timedelta(days=iso_day - 1, weeks=iso_week - 1)\n\n    return gregorian",
+      "omit": [
+        23,
+        24,
+        27,
+        30,
+        31,
+        36
+      ]
+    },
+    "notices": {
+      "559e010ca046a741a758302896ce58ad8a7dd40f/LICENSE": {
+        "path": "licenses/arrow-a4b7601be505.txt",
+        "sha256": "a4b7601be50569c2c96a9818fc809b0149410c84c99714d60c9d4fb0ae861fa2",
+        "published": "a4b7601be50569c2c96a9818fc809b0149410c84c99714d60c9d4fb0ae861fa2"
+      },
+      "1babb3753a77e7eb53ec950931d873db93770e7c/LICENSE": {
+        "path": "licenses/arrow-a4b7601be505.txt",
+        "sha256": "a4b7601be50569c2c96a9818fc809b0149410c84c99714d60c9d4fb0ae861fa2",
+        "published": "a4b7601be50569c2c96a9818fc809b0149410c84c99714d60c9d4fb0ae861fa2"
+      }
+    }
+  },
+  "length": {
+    "slug": "life4/textdistance",
+    "source": "textdistance/algorithms/base.py",
+    "symbol": "Base.normalized_distance",
+    "parent": "247f142285aa6c587fd40c6830353fdbcc02c146",
+    "fix": "2e2d074566c9ce21c559d7b62eff2e4414a8d72d",
+    "tests": {
+      "tests/test_common.py": "f14a30853a6c7d5b95b04aaf31f9a0765a4b61ae82c6c8a6cea5f3e8c5cb348f"
+    },
+    "original": "982185d79894236ec5669b8acc299d1d0160d9019366d108248a933818ff52c1",
+    "corrected": "8fcf9035eaf9eb046dc526bac10131714b1d73d6d7a648183827239602cb6476",
+    "before": {
+      "start": 39,
+      "body": "    def normalized_distance(self, *sequences):\n        \"\"\"Get distance from 0 to 1\n        \"\"\"\n        maximum = self.maximum(*sequences)\n        if maximum == 0:\n            return 1\n        return self.distance(*sequences) / maximum",
+      "omit": [
+        40,
+        41
+      ]
+    },
+    "after": {
+      "start": 39,
+      "body": "    def normalized_distance(self, *sequences):\n        \"\"\"Get distance from 0 to 1\n        \"\"\"\n        maximum = self.maximum(*sequences)\n        if maximum == 0:\n            return 0\n        return self.distance(*sequences) / maximum",
+      "omit": [
+        40,
+        41
+      ]
+    },
+    "notices": {
+      "247f142285aa6c587fd40c6830353fdbcc02c146/LICENSE": {
+        "path": "licenses/textdistance-a0e57f3899f1.txt",
+        "sha256": "a0e57f3899f173db90cde68c69b07eaea57c1ad8be4359105eeb0f805c681092",
+        "published": "a0e57f3899f173db90cde68c69b07eaea57c1ad8be4359105eeb0f805c681092"
+      },
+      "2e2d074566c9ce21c559d7b62eff2e4414a8d72d/LICENSE": {
+        "path": "licenses/textdistance-a0e57f3899f1.txt",
+        "sha256": "a0e57f3899f173db90cde68c69b07eaea57c1ad8be4359105eeb0f805c681092",
+        "published": "a0e57f3899f173db90cde68c69b07eaea57c1ad8be4359105eeb0f805c681092"
+      }
+    }
+  },
+  "summary": {
+    "slug": "pallets/click",
+    "source": "src/click/utils.py",
+    "symbol": "make_default_short_help",
+    "parent": "801a29f1a85db0845d1277d8e031800b003eff61",
+    "fix": "17a82fc9255ed52f42bb84d9a6649780d8438bdc",
+    "tests": {
+      "tests/test_basic.py": "eea15f0c350aef3aca9a7c90c65ff149b8c47343373b001e10ccd19795c16901"
+    },
+    "original": "9f40395de0a99dea7075f627b2caeb9b926102e7bd6b4c41cf6c5d4fcf66924b",
+    "corrected": "5de9ccb6695fa185a9cf956e3f33c6847487c5d45a343cabe37ab23dc94a85ab",
+    "before": {
+      "start": 50,
+      "body": "def make_default_short_help(help, max_length=45):\n    \"\"\"Return a condensed version of help string.\"\"\"\n    words = help.split()\n    total_length = 0\n    result = []\n    done = False\n\n    for word in words:\n        if word[-1:] == \".\":\n            done = True\n        new_length = 1 + len(word) if result else len(word)\n        if total_length + new_length > max_length:\n            result.append(\"...\")\n            done = True\n        else:\n            if result:\n                result.append(\" \")\n            result.append(word)\n        if done:\n            break\n        total_length += new_length\n\n    return \"\".join(result)",
+      "omit": [
+        51,
+        56,
+        71
+      ]
+    },
+    "after": {
+      "start": 50,
+      "body": "def make_default_short_help(help, max_length=45):\n    \"\"\"Return a condensed version of help string.\"\"\"\n    line_ending = help.find(\"\\n\\n\")\n    if line_ending != -1:\n        help = help[:line_ending]\n    words = help.split()\n    total_length = 0\n    result = []\n    done = False\n\n    for word in words:\n        if word[-1:] == \".\":\n            done = True\n        new_length = 1 + len(word) if result else len(word)\n        if total_length + new_length > max_length:\n            result.append(\"...\")\n            done = True\n        else:\n            if result:\n                result.append(\" \")\n            result.append(word)\n        if done:\n            break\n        total_length += new_length\n\n    return \"\".join(result)",
+      "omit": [
+        51,
+        59,
+        74
+      ]
+    },
+    "notices": {
+      "801a29f1a85db0845d1277d8e031800b003eff61/LICENSE.rst": {
+        "path": "licenses/click-9a8ad106a394.txt",
+        "sha256": "9a8ad106a394e853bfe21f42f4e72d592819a22805d991b5f3275029292b658d",
+        "published": "9a8ad106a394e853bfe21f42f4e72d592819a22805d991b5f3275029292b658d"
+      },
+      "17a82fc9255ed52f42bb84d9a6649780d8438bdc/LICENSE.rst": {
+        "path": "licenses/click-9a8ad106a394.txt",
+        "sha256": "9a8ad106a394e853bfe21f42f4e72d592819a22805d991b5f3275029292b658d",
+        "published": "9a8ad106a394e853bfe21f42f4e72d592819a22805d991b5f3275029292b658d"
+      }
+    }
+  },
+  "duration": {
+    "slug": "dateutil/dateutil",
+    "source": "dateutil/relativedelta.py",
+    "symbol": "relativedelta.__eq__",
+    "parent": "ca8e98bf8c78a85a4006cee40228e6bcaa4faeb9",
+    "fix": "7cab191c0659aee524cdd0e514984a7e4a6c28df",
+    "tests": {
+      "dateutil/test/test.py": "9974c0c49b1044fac5c9d33e7b78d87e1e389f4a0b7930341df3a3a7beb1f96b"
+    },
+    "original": "066720499046c32bd15e86564343badec584da7f1d0a2cdef9a91a44280d2506",
+    "corrected": "60b75ac7bd04a9f077a41a9f25d0bea3ac0e2f9e91010c36557344c1add6e3c9",
+    "before": {
+      "start": 409,
+      "body": "    def __eq__(self, other):\n        if not isinstance(other, relativedelta):\n            return False\n        if self.weekday or other.weekday:\n            if not self.weekday or not other.weekday:\n                return False\n            if self.weekday.weekday != other.weekday.weekday:\n                return False\n            n1, n2 = self.weekday.n, other.weekday.n\n            if n1 != n2 and not ((not n1 or n1 == 1) and (not n2 or n2 == 1)):\n                return False\n        return (self.years == other.years and\n                self.months == other.months and\n                self.days == other.days and\n                self.hours == other.hours and\n                self.minutes == other.minutes and\n                self.seconds == other.seconds and\n                self.leapdays == other.leapdays and\n                self.year == other.year and\n                self.month == other.month and\n                self.day == other.day and\n                self.hour == other.hour and\n                self.minute == other.minute and\n                self.second == other.second and\n                self.microsecond == other.microsecond)",
+      "omit": []
+    },
+    "after": {
+      "start": 409,
+      "body": "    def __eq__(self, other):\n        if not isinstance(other, relativedelta):\n            return False\n        if self.weekday or other.weekday:\n            if not self.weekday or not other.weekday:\n                return False\n            if self.weekday.weekday != other.weekday.weekday:\n                return False\n            n1, n2 = self.weekday.n, other.weekday.n\n            if n1 != n2 and not ((not n1 or n1 == 1) and (not n2 or n2 == 1)):\n                return False\n        return (self.years == other.years and\n                self.months == other.months and\n                self.days == other.days and\n                self.hours == other.hours and\n                self.minutes == other.minutes and\n                self.seconds == other.seconds and\n                self.microseconds == other.microseconds and\n                self.leapdays == other.leapdays and\n                self.year == other.year and\n                self.month == other.month and\n                self.day == other.day and\n                self.hour == other.hour and\n                self.minute == other.minute and\n                self.second == other.second and\n                self.microsecond == other.microsecond)",
+      "omit": []
+    },
+    "notices": {
+      "ca8e98bf8c78a85a4006cee40228e6bcaa4faeb9/LICENSE": {
+        "path": "licenses/dateutil-3cfa61b56c5c.txt",
+        "sha256": "3cfa61b56c5ca76f71bbcaadd125e79c8edbfb8963649c2a2e3b74de2548563a",
+        "published": "3cfa61b56c5ca76f71bbcaadd125e79c8edbfb8963649c2a2e3b74de2548563a"
+      },
+      "7cab191c0659aee524cdd0e514984a7e4a6c28df/LICENSE": {
+        "path": "licenses/dateutil-3cfa61b56c5c.txt",
+        "sha256": "3cfa61b56c5ca76f71bbcaadd125e79c8edbfb8963649c2a2e3b74de2548563a",
+        "published": "3cfa61b56c5ca76f71bbcaadd125e79c8edbfb8963649c2a2e3b74de2548563a"
+      }
+    }
+  },
+  "column": {
+    "slug": "python-excel/xlrd",
+    "source": "xlrd/xlsx.py",
+    "symbol": "cell_name_to_rowx_colx",
+    "parent": "a7a22475cbfd76bcc75d5d755c6ded794d53abc7",
+    "fix": "af1ef24db75e3b27fe0906800f36f1572c2815c0",
+    "tests": {
+      "tests/test_lower_case_cellnames.xlsx": "188d13459e03bc505e337e1508d440e427cab3dfd71280667bcbe5c1010abf51",
+      "tests/test_open_workbook.py": "db78b4215fe3cbf89cf6ce2a07798a3d055ecce2831bf8cae9ebd40229599e35"
+    },
+    "original": "2f8147bc988dc16171dff60785997022b948ca11e44133111953cbf4e32b8162",
+    "corrected": "fb9cf7c63db36a12a81e1a6598ec659a87377fb656911d98430922c247206aaa",
+    "before": {
+      "start": 86,
+      "body": "def cell_name_to_rowx_colx(cell_name, letter_value=_UPPERCASE_1_REL_INDEX,\n        allow_no_col=False):\n    # Extract column index from cell name\n    # A<row number> => 0, Z =>25, AA => 26, XFD => 16383\n    colx = 0\n    charx = -1\n    try:\n        for c in cell_name:\n            charx += 1\n            lv = letter_value[c]\n            if lv:\n                colx = colx * 26 + lv\n            else: # start of row number; can't be '0'\n                if charx == 0:\n                    # there was no col marker\n                    if allow_no_col:\n                        colx = None\n                        break\n                    else:\n                        raise Exception(\n                                'Missing col in cell name %r', cell_name)\n                else:\n                    colx = colx - 1\n                    assert 0 <= colx < X12_MAX_COLS\n                    break\n    except KeyError:\n        raise Exception('Unexpected character %r in cell name %r' % (c, cell_name))\n    rowx = int(cell_name[charx:]) - 1\n    return rowx, colx",
+      "omit": [
+        88,
+        89,
+        100
+      ]
+    },
+    "after": {
+      "start": 86,
+      "body": "def cell_name_to_rowx_colx(cell_name, letter_value=_UPPERCASE_1_REL_INDEX,\n        allow_no_col=False):\n    # Extract column index from cell name\n    # A<row number> => 0, Z =>25, AA => 26, XFD => 16383\n    colx = 0\n    charx = -1\n    try:\n        for c in cell_name.upper():\n            charx += 1\n            lv = letter_value[c]\n            if lv:\n                colx = colx * 26 + lv\n            else: # start of row number; can't be '0'\n                if charx == 0:\n                    # there was no col marker\n                    if allow_no_col:\n                        colx = None\n                        break\n                    else:\n                        raise Exception(\n                                'Missing col in cell name %r', cell_name)\n                else:\n                    colx = colx - 1\n                    assert 0 <= colx < X12_MAX_COLS\n                    break\n    except KeyError:\n        raise Exception('Unexpected character %r in cell name %r' % (c, cell_name))\n    rowx = int(cell_name[charx:]) - 1\n    return rowx, colx",
+      "omit": [
+        88,
+        89,
+        100
+      ]
+    },
+    "notices": {
+      "a7a22475cbfd76bcc75d5d755c6ded794d53abc7/LICENSE": {
+        "path": "licenses/xlrd-b5a5dbce6026.txt",
+        "sha256": "b5a5dbce60265e305a815a6cb83ed07f24519d8ba644f2a307994488bced8815",
+        "published": "b5a5dbce60265e305a815a6cb83ed07f24519d8ba644f2a307994488bced8815"
+      },
+      "af1ef24db75e3b27fe0906800f36f1572c2815c0/LICENSE": {
+        "path": "licenses/xlrd-b5a5dbce6026.txt",
+        "sha256": "b5a5dbce60265e305a815a6cb83ed07f24519d8ba644f2a307994488bced8815",
+        "published": "b5a5dbce60265e305a815a6cb83ed07f24519d8ba644f2a307994488bced8815"
+      }
+    }
+  },
+  "level": {
+    "slug": "hynek/structlog",
+    "source": "src/structlog/_log_levels.py",
+    "symbol": "add_log_level",
+    "parent": "ac37281c66efe82f4dfc8f812ab91f391548fd6b",
+    "fix": "0b7da2847cfe398a450a7f34c5f4586904e9df4e",
+    "tests": {
+      "tests/test_stdlib.py": "85837e1ac56134a20a38399f53ea87a9b687b5e6c19dd9a4449fdb4d08c974f5"
+    },
+    "original": "7dc44e1b274947f25e4fc9fb2756ab5a3a84443413d755cfe39be1514aca3eb7",
+    "corrected": "95644c8e0c3f9970e07601874f683e982f99421879b02045194d27c9abd093a8",
+    "before": {
+      "start": 49,
+      "body": "def add_log_level(\n    logger: logging.Logger, method_name: str, event_dict: EventDict\n) -> EventDict:\n    \"\"\"\n    Add the log level to the event dict under the ``level`` key.\n\n    Since that's just the log method name, this processor works with non-stdlib\n    logging as well. Therefore it's importable both from `structlog.processors`\n    as well as from `structlog.stdlib`.\n\n    .. versionadded:: 15.0.0\n    .. versionchanged:: 20.2.0\n       Importable from `structlog.processors` (additionally to\n       `structlog.stdlib`).\n    \"\"\"\n    if method_name == \"warn\":\n        # The stdlib has an alias\n        method_name = \"warning\"\n\n    event_dict[\"level\"] = method_name\n\n    return event_dict",
+      "omit": [
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        65,
+        67,
+        69
+      ]
+    },
+    "after": {
+      "start": 49,
+      "body": "def add_log_level(\n    logger: logging.Logger, method_name: str, event_dict: EventDict\n) -> EventDict:\n    \"\"\"\n    Add the log level to the event dict under the ``level`` key.\n\n    Since that's just the log method name, this processor works with non-stdlib\n    logging as well. Therefore it's importable both from `structlog.processors`\n    as well as from `structlog.stdlib`.\n\n    .. versionadded:: 15.0.0\n    .. versionchanged:: 20.2.0\n       Importable from `structlog.processors` (additionally to\n       `structlog.stdlib`).\n    .. versionchanged:: 24.1.0\n       Added mapping from \"exception\" to \"error\"\n    \"\"\"\n    if method_name == \"warn\":\n        # The stdlib has an alias\n        method_name = \"warning\"\n    elif method_name == \"exception\":\n        # exception(\"\") method is the same as error(\"\", exc_info=True)\n        method_name = \"error\"\n\n    event_dict[\"level\"] = method_name\n\n    return event_dict",
+      "omit": [
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        67,
+        70,
+        72,
+        74
+      ]
+    },
+    "notices": {
+      "ac37281c66efe82f4dfc8f812ab91f391548fd6b/COPYRIGHT": {
+        "path": "licenses/structlog-d5ccacc4ec1a.txt",
+        "sha256": "d5ccacc4ec1aa37d078fa597d32992736946a8712b5642629b332a10572b3d5d",
+        "published": "d5ccacc4ec1aa37d078fa597d32992736946a8712b5642629b332a10572b3d5d"
+      },
+      "ac37281c66efe82f4dfc8f812ab91f391548fd6b/LICENSE-APACHE": {
+        "path": "licenses/structlog-0d542e0c8804.txt",
+        "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+        "published": "bb28c48e3e078166e91cfc2b6db7ffebb8a0973b9e23b3df060561292d8d69ec"
+      },
+      "ac37281c66efe82f4dfc8f812ab91f391548fd6b/LICENSE-MIT": {
+        "path": "licenses/structlog-2bc12bb94eec.txt",
+        "sha256": "2bc12bb94eec2ccea211daebb763235bec3169276197a7be1f858963db31c5dd",
+        "published": "2bc12bb94eec2ccea211daebb763235bec3169276197a7be1f858963db31c5dd"
+      },
+      "ac37281c66efe82f4dfc8f812ab91f391548fd6b/NOTICE": {
+        "path": "licenses/structlog-274a71ae0642.txt",
+        "sha256": "274a71ae064275a87378f2a93ad2cf351b2929f016e280a33fc3c836a3f0f84c",
+        "published": "274a71ae064275a87378f2a93ad2cf351b2929f016e280a33fc3c836a3f0f84c"
+      },
+      "0b7da2847cfe398a450a7f34c5f4586904e9df4e/COPYRIGHT": {
+        "path": "licenses/structlog-d5ccacc4ec1a.txt",
+        "sha256": "d5ccacc4ec1aa37d078fa597d32992736946a8712b5642629b332a10572b3d5d",
+        "published": "d5ccacc4ec1aa37d078fa597d32992736946a8712b5642629b332a10572b3d5d"
+      },
+      "0b7da2847cfe398a450a7f34c5f4586904e9df4e/LICENSE-APACHE": {
+        "path": "licenses/structlog-0d542e0c8804.txt",
+        "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+        "published": "bb28c48e3e078166e91cfc2b6db7ffebb8a0973b9e23b3df060561292d8d69ec"
+      },
+      "0b7da2847cfe398a450a7f34c5f4586904e9df4e/LICENSE-MIT": {
+        "path": "licenses/structlog-2bc12bb94eec.txt",
+        "sha256": "2bc12bb94eec2ccea211daebb763235bec3169276197a7be1f858963db31c5dd",
+        "published": "2bc12bb94eec2ccea211daebb763235bec3169276197a7be1f858963db31c5dd"
+      },
+      "0b7da2847cfe398a450a7f34c5f4586904e9df4e/NOTICE": {
+        "path": "licenses/structlog-274a71ae0642.txt",
+        "sha256": "274a71ae064275a87378f2a93ad2cf351b2929f016e280a33fc3c836a3f0f84c",
+        "published": "274a71ae064275a87378f2a93ad2cf351b2929f016e280a33fc3c836a3f0f84c"
+      }
+    }
+  },
+  "entity": {
+    "slug": "python-markdown/markdown",
+    "source": "markdown/extensions/codehilite.py",
+    "symbol": "HiliteTreeprocessor.code_unescape",
+    "parent": "570625884328ea3c71000391de77776691074033",
+    "fix": "071c4f1420ac3c80ad621522b9996bcc1cd94bcf",
+    "tests": {
+      "tests/test_syntax/extensions/test_code_hilite.py": "b911f9a75b9ea3aeb7faed6a94614178effaa949709484cf84789c0148cad2ea"
+    },
+    "original": "ee8dbfd8cae1f981d3461febd56a7ae3bb0fdb3c3ad3b25bd4c94a67eb67e4a3",
+    "corrected": "0156cfd197b7eefd05466c925dcb095a61b36ae94a74bf30fe0f874b582be008",
+    "before": {
+      "start": 226,
+      "body": "    def code_unescape(self, text):\n        \"\"\"Unescape code.\"\"\"\n        text = text.replace(\"&amp;\", \"&\")\n        text = text.replace(\"&lt;\", \"<\")\n        text = text.replace(\"&gt;\", \">\")\n        return text",
+      "omit": [
+        227
+      ]
+    },
+    "after": {
+      "start": 226,
+      "body": "    def code_unescape(self, text):\n        \"\"\"Unescape code.\"\"\"\n        text = text.replace(\"&lt;\", \"<\")\n        text = text.replace(\"&gt;\", \">\")\n        # Escaped '&' should be replaced at the end to avoid\n        # conflicting with < and >.\n        text = text.replace(\"&amp;\", \"&\")\n        return text",
+      "omit": [
+        227,
+        230,
+        231
+      ]
+    },
+    "notices": {
+      "570625884328ea3c71000391de77776691074033/LICENSE.md": {
+        "path": "licenses/markdown-6f1193cb6347.txt",
+        "sha256": "6f1193cb634718e65c3a537d6e25ebd614820ec0ef693cfc12248112638d64da",
+        "published": "6f1193cb634718e65c3a537d6e25ebd614820ec0ef693cfc12248112638d64da"
+      },
+      "071c4f1420ac3c80ad621522b9996bcc1cd94bcf/LICENSE.md": {
+        "path": "licenses/markdown-6f1193cb6347.txt",
+        "sha256": "6f1193cb634718e65c3a537d6e25ebd614820ec0ef693cfc12248112638d64da",
+        "published": "6f1193cb634718e65c3a537d6e25ebd614820ec0ef693cfc12248112638d64da"
+      }
+    }
+  },
+  "grouping": {
+    "slug": "xolox/python-humanfriendly",
+    "source": "humanfriendly/__init__.py",
+    "symbol": "format_number",
+    "parent": "f4efa449bfcc671dd07a43d33c19ded9e2346548",
+    "fix": "6f3d9803f3d258d3e51e33c5e0235cdcb08510f5",
+    "tests": {
+      "humanfriendly/tests.py": "f690482ce12cd679251ea59f1590e3ad515bfdf27ab08c5f629031de6f6c373b"
+    },
+    "original": "4cf3fd7a917e473963285d4084e9e5f266cb0f9a25e3cca665cbe965bfa46ac6",
+    "corrected": "7e0cef85adde07e10d60f4633653bca3665b5e7e400153f2d60262dfe2668c77",
+    "before": {
+      "start": 331,
+      "body": "def format_number(number, num_decimals=2):\n    \"\"\"\n    Format a number as a string including thousands separators.\n\n    :param number: The number to format (a number like an :class:`int`,\n                   :class:`long` or :class:`float`).\n    :param num_decimals: The number of decimals to render (2 by default). If no\n                         decimal places are required to represent the number\n                         they will be omitted regardless of this argument.\n    :returns: The formatted number (a string).\n\n    This function is intended to make it easier to recognize the order of size\n    of the number being formatted.\n\n    Here's an example:\n\n    >>> from humanfriendly import format_number\n    >>> print(format_number(6000000))\n    6,000,000\n    > print(format_number(6000000000.42))\n    6,000,000,000.42\n    > print(format_number(6000000000.42, num_decimals=0))\n    6,000,000,000\n    \"\"\"\n    integer_part, _, decimal_part = str(float(number)).partition('.')\n    reversed_digits = ''.join(reversed(integer_part))\n    parts = []\n    while reversed_digits:\n        parts.append(reversed_digits[:3])\n        reversed_digits = reversed_digits[3:]\n    formatted_number = ''.join(reversed(','.join(parts)))\n    decimals_to_add = decimal_part[:num_decimals].rstrip('0')\n    if decimals_to_add:\n        formatted_number += '.' + decimals_to_add\n    return formatted_number",
+      "omit": [
+        332,
+        333,
+        334,
+        335,
+        336,
+        337,
+        338,
+        339,
+        340,
+        341,
+        342,
+        343,
+        344,
+        345,
+        346,
+        347,
+        348,
+        349,
+        350,
+        351,
+        352,
+        353,
+        354
+      ]
+    },
+    "after": {
+      "start": 331,
+      "body": "def format_number(number, num_decimals=2):\n    \"\"\"\n    Format a number as a string including thousands separators.\n\n    :param number: The number to format (a number like an :class:`int`,\n                   :class:`long` or :class:`float`).\n    :param num_decimals: The number of decimals to render (2 by default). If no\n                         decimal places are required to represent the number\n                         they will be omitted regardless of this argument.\n    :returns: The formatted number (a string).\n\n    This function is intended to make it easier to recognize the order of size\n    of the number being formatted.\n\n    Here's an example:\n\n    >>> from humanfriendly import format_number\n    >>> print(format_number(6000000))\n    6,000,000\n    > print(format_number(6000000000.42))\n    6,000,000,000.42\n    > print(format_number(6000000000.42, num_decimals=0))\n    6,000,000,000\n    \"\"\"\n    integer_part, _, decimal_part = str(float(number)).partition('.')\n    negative_sign = integer_part.startswith('-')\n    reversed_digits = ''.join(reversed(integer_part.lstrip('-')))\n    parts = []\n    while reversed_digits:\n        parts.append(reversed_digits[:3])\n        reversed_digits = reversed_digits[3:]\n    formatted_number = ''.join(reversed(','.join(parts)))\n    decimals_to_add = decimal_part[:num_decimals].rstrip('0')\n    if decimals_to_add:\n        formatted_number += '.' + decimals_to_add\n    if negative_sign:\n        formatted_number = '-' + formatted_number\n    return formatted_number",
+      "omit": [
+        332,
+        333,
+        334,
+        335,
+        336,
+        337,
+        338,
+        339,
+        340,
+        341,
+        342,
+        343,
+        344,
+        345,
+        346,
+        347,
+        348,
+        349,
+        350,
+        351,
+        352,
+        353,
+        354
+      ]
+    },
+    "notices": {
+      "f4efa449bfcc671dd07a43d33c19ded9e2346548/LICENSE.txt": {
+        "path": "licenses/python-humanfriendly-0bef4ffb1855.txt",
+        "sha256": "0bef4ffb1855b65570304f2018c6d44e4bab97bd5df8716ecd7800014d717267",
+        "published": "0bef4ffb1855b65570304f2018c6d44e4bab97bd5df8716ecd7800014d717267"
+      },
+      "6f3d9803f3d258d3e51e33c5e0235cdcb08510f5/LICENSE.txt": {
+        "path": "licenses/python-humanfriendly-0bef4ffb1855.txt",
+        "sha256": "0bef4ffb1855b65570304f2018c6d44e4bab97bd5df8716ecd7800014d717267",
+        "published": "0bef4ffb1855b65570304f2018c6d44e4bab97bd5df8716ecd7800014d717267"
+      }
+    }
+  },
+  "timestamp": {
+    "slug": "arrow-py/arrow",
+    "source": "arrow/util.py",
+    "symbol": "is_timestamp",
+    "parent": "e6b4f634d74bdffbbc360c29b88164ab36c6a8b7",
+    "fix": "130ff6813253cfaf2bb114f934db49ff2815d176",
+    "tests": {
+      "tests/factory_tests.py": "a5d6c1b93ca92f0f7be33689b4e779d745b2573c29fd8f7aac22f33bf4998d9b"
+    },
+    "original": "5430d73228bbb9d510e755b3537f562adc476cc3d0a166911ec73184bb704427",
+    "corrected": "1db494bc6766abfa3585060597d42b90d3f184600747fef479ce8ffd29a2761a",
+    "before": {
+      "start": 25,
+      "body": "def is_timestamp(value):\n    try:\n        float(value)\n        return True\n    except:\n        return False",
+      "omit": []
+    },
+    "after": {
+      "start": 25,
+      "body": "def is_timestamp(value):\n    if type(value) == bool:\n        return False\n    try:\n        float(value)\n        return True\n    except:\n        return False",
+      "omit": []
+    },
+    "notices": {
+      "e6b4f634d74bdffbbc360c29b88164ab36c6a8b7/LICENSE": {
+        "path": "licenses/arrow-a4b7601be505.txt",
+        "sha256": "a4b7601be50569c2c96a9818fc809b0149410c84c99714d60c9d4fb0ae861fa2",
+        "published": "a4b7601be50569c2c96a9818fc809b0149410c84c99714d60c9d4fb0ae861fa2"
+      },
+      "130ff6813253cfaf2bb114f934db49ff2815d176/LICENSE": {
+        "path": "licenses/arrow-a4b7601be505.txt",
+        "sha256": "a4b7601be50569c2c96a9818fc809b0149410c84c99714d60c9d4fb0ae861fa2",
+        "published": "a4b7601be50569c2c96a9818fc809b0149410c84c99714d60c9d4fb0ae861fa2"
+      }
+    }
+  },
+  "config": {
+    "slug": "pytest-dev/iniconfig",
+    "source": "iniconfig.py",
+    "symbol": "IniConfig._parseline",
+    "parent": "6ee30dc8261abe1efae3a453501d3e9d82681c82",
+    "fix": "625bed8e3bfb8187054ec8e8adca3e426bcc9162",
+    "tests": {
+      "test_iniconfig.py": "8c223b36e61fb8ef4c19a0333548f3f34719c434b72b576b68be50a2b99447b7"
+    },
+    "original": "ce2941202d267d9840bf6c77d5730339e1bb775932751afba59a5c6064275e74",
+    "corrected": "81baf9537dd69a714ac0e40324bd94bede01d9e26c3489e304c423488d38c546",
+    "before": {
+      "start": 97,
+      "body": "    def _parseline(self, line, lineno):\n        # comments\n        line = line.split('#')[0].rstrip()\n        # blank lines\n        if not line:\n            return None, None\n        # section\n        if line[0] == '[' and line[-1] == ']':\n            return line[1:-1], None\n        # value\n        elif not line[0].isspace():\n            i = line.find(\": \")\n            if i != -1:\n                name, value = line.split(\": \", 1)\n            else:\n                try:\n                    name, value = line.split('=', 1)\n                except ValueError:\n                    self._raise(lineno, 'unexpected line: %s')\n            return name.strip(), value.strip()\n        # continuation\n        else:\n            return None, line.strip()",
+      "omit": [
+        98,
+        100,
+        103,
+        106,
+        117
+      ]
+    },
+    "after": {
+      "start": 97,
+      "body": "    def _parseline(self, line, lineno):\n        # comments\n        line = line.split('#')[0].rstrip()\n        # blank lines\n        if not line:\n            return None, None\n        # section\n        if line[0] == '[' and line[-1] == ']':\n            return line[1:-1], None\n        # value\n        elif not line[0].isspace():\n            try:\n                name, value = line.split('=', 1)\n                if \": \" in name:\n                    raise ValueError()\n            except ValueError:\n                try:\n                    name, value = line.split(\": \", 1)\n                except ValueError:\n                    self._raise(lineno, 'unexpected line: %s')\n            return name.strip(), value.strip()\n        # continuation\n        else:\n            return None, line.strip()",
+      "omit": [
+        98,
+        100,
+        103,
+        106,
+        118
+      ]
+    },
+    "notices": {
+      "6ee30dc8261abe1efae3a453501d3e9d82681c82/LICENSE": {
+        "path": "licenses/iniconfig-2af680c39ef4.txt",
+        "sha256": "2af680c39ef493fb82830356d1d3df1acb5a06033cba2dec7a19e21caa77a866",
+        "published": "f02ea52a2715cb0843a2f9ff934fa31671f100cec50bcd070663cf5c900e8997"
+      },
+      "625bed8e3bfb8187054ec8e8adca3e426bcc9162/LICENSE": {
+        "path": "licenses/iniconfig-2af680c39ef4.txt",
+        "sha256": "2af680c39ef493fb82830356d1d3df1acb5a06033cba2dec7a19e21caa77a866",
+        "published": "f02ea52a2715cb0843a2f9ff934fa31671f100cec50bcd070663cf5c900e8997"
+      }
+    }
+  },
+  "fraction": {
+    "slug": "python-babel/babel",
+    "source": "babel/dates.py",
+    "symbol": "DateTimeFormat.format_frac_seconds",
+    "parent": "853db81022719002147f6d6f59be1dde95dceb16",
+    "fix": "d02d6a89ae476976c2c18a16edbd5b6b280b7c85",
+    "tests": {
+      "tests/test_date_time_format.py": "bac0df0faa88b62e176f8158a6ac279e48e3be0c43a1351b0f519500ddd25161"
+    },
+    "original": "637352c5a1dbb9349fffcf66c912ea941b033a50eb5b1d0723bbb34146e2aeb1",
+    "corrected": "e5c3208ab52ebc38afee245897127183495ff1ebf9aee9894b7d99c743973580",
+    "before": {
+      "start": 1739,
+      "body": "    def format_frac_seconds(self, num: int) -> str:\n        \"\"\" Return fractional seconds.\n\n        Rounds the time's microseconds to the precision given by the number \\\n        of digits passed in.\n        \"\"\"\n        value = self.value.microsecond / 1000000\n        return self.format(round(value, num) * 10**num, num)",
+      "omit": [
+        1740,
+        1741,
+        1742,
+        1743,
+        1744
+      ]
+    },
+    "after": {
+      "start": 1739,
+      "body": "    def format_frac_seconds(self, num: int) -> str:\n        \"\"\" Return fractional seconds.\n\n        Truncates the time's microseconds to the number of digits passed in,\n        as specified by UTS #35.\n        \"\"\"\n        micro = self.value.microsecond\n        frac = micro // 10**(6 - num) if num <= 6 else micro * 10**(num - 6)\n        return self.format(frac, num)",
+      "omit": [
+        1740,
+        1741,
+        1742,
+        1743,
+        1744
+      ]
+    },
+    "notices": {
+      "853db81022719002147f6d6f59be1dde95dceb16/LICENSE": {
+        "path": "licenses/babel-86bad5758c78.txt",
+        "sha256": "86bad5758c7859ba06251f8f12eee885eca31369923dfb2b87a7c13c3634d870",
+        "published": "86bad5758c7859ba06251f8f12eee885eca31369923dfb2b87a7c13c3634d870"
+      },
+      "d02d6a89ae476976c2c18a16edbd5b6b280b7c85/LICENSE": {
+        "path": "licenses/babel-86bad5758c78.txt",
+        "sha256": "86bad5758c7859ba06251f8f12eee885eca31369923dfb2b87a7c13c3634d870",
+        "published": "86bad5758c7859ba06251f8f12eee885eca31369923dfb2b87a7c13c3634d870"
+      }
+    }
+  },
+  "name": {
+    "slug": "pallets/jinja",
+    "source": "src/jinja2/utils.py",
+    "symbol": "object_type_repr",
+    "parent": "e1b5e50ca33f4b10d033c96de007d18b510ecab9",
+    "fix": "f15452f130b82090ca1e1f650b5b7662496633db",
+    "tests": {
+      "tests/test_api.py": "cb9b24b67939302c5b5dc5e2314843d2aff72ea1a705ba20f0d0b3cb40a4640d"
+    },
+    "original": "dba07d1c8da555668763c88e9d04c9cc07022f83d838b880dd5efd766de83921",
+    "corrected": "9eb81de056dbad655b4e17114e7c6970f816b969d7f5b76a41678993ea73b36a",
+    "before": {
+      "start": 159,
+      "body": "def object_type_repr(obj):\n    \"\"\"Returns the name of the object's type.  For some recognized\n    singletons the name of the object is returned instead. (For\n    example for `None` and `Ellipsis`).\n    \"\"\"\n    if obj is None:\n        return \"None\"\n    elif obj is Ellipsis:\n        return \"Ellipsis\"\n    # __builtin__ in 2.x, builtins in 3.x\n    if obj.__class__.__module__ in (\"__builtin__\", \"builtins\"):\n        name = obj.__class__.__name__\n    else:\n        name = obj.__class__.__module__ + \".\" + obj.__class__.__name__\n    return \"%s object\" % name",
+      "omit": [
+        160,
+        161,
+        162,
+        163,
+        168
+      ]
+    },
+    "after": {
+      "start": 159,
+      "body": "def object_type_repr(obj):\n    \"\"\"Returns the name of the object's type.  For some recognized\n    singletons the name of the object is returned instead. (For\n    example for `None` and `Ellipsis`).\n    \"\"\"\n    if obj is None:\n        return \"None\"\n    elif obj is Ellipsis:\n        return \"Ellipsis\"\n\n    cls = type(obj)\n\n    # __builtin__ in 2.x, builtins in 3.x\n    if cls.__module__ in (\"__builtin__\", \"builtins\"):\n        name = cls.__name__\n    else:\n        name = cls.__module__ + \".\" + cls.__name__\n\n    return \"%s object\" % name",
+      "omit": [
+        160,
+        161,
+        162,
+        163,
+        168,
+        170,
+        171,
+        176
+      ]
+    },
+    "notices": {
+      "e1b5e50ca33f4b10d033c96de007d18b510ecab9/LICENSE.rst": {
+        "path": "licenses/jinja-3b49dcee4105.txt",
+        "sha256": "3b49dcee4105eb37bac10faf1be260408fe85d252b8e9df2e0979fc1e094437b",
+        "published": "3b49dcee4105eb37bac10faf1be260408fe85d252b8e9df2e0979fc1e094437b"
+      },
+      "f15452f130b82090ca1e1f650b5b7662496633db/LICENSE.rst": {
+        "path": "licenses/jinja-3b49dcee4105.txt",
+        "sha256": "3b49dcee4105eb37bac10faf1be260408fe85d252b8e9df2e0979fc1e094437b",
+        "published": "3b49dcee4105eb37bac10faf1be260408fe85d252b8e9df2e0979fc1e094437b"
+      }
+    }
+  },
+  "option": {
+    "slug": "pallets/click",
+    "source": "src/click/types.py",
+    "symbol": "BoolParamType.convert",
+    "parent": "a11a5da0a8459f4098ec884b7cc52534336856db",
+    "fix": "0c1f7f096a3399d50da22856890f1e42b365344a",
+    "tests": {
+      "tests/test_options.py": "a638927cfd12c16321fb67a37c2615865352f2d1c48334c9333885e0526a0b50"
+    },
+    "original": "d62601985cc0c95bc9ef4f567866f91ffd97e268689fc6572745b3f7e651868f",
+    "corrected": "754afaf7436657996486eda6552bf9d5f325bce010a50700d0b3fa7b8a102811",
+    "before": {
+      "start": 497,
+      "body": "    def convert(self, value, param, ctx):\n        if isinstance(value, bool):\n            return bool(value)\n        value = value.lower()\n        if value in {\"1\", \"true\", \"t\", \"yes\", \"y\", \"on\"}:\n            return True\n        elif value in {\"0\", \"false\", \"f\", \"no\", \"n\", \"off\"}:\n            return False\n        self.fail(f\"{value!r} is not a valid boolean value.\", param, ctx)",
+      "omit": []
+    },
+    "after": {
+      "start": 497,
+      "body": "    def convert(self, value, param, ctx):\n        if isinstance(value, bool):\n            return bool(value)\n\n        norm = value.strip().lower()\n\n        if norm in {\"1\", \"true\", \"t\", \"yes\", \"y\", \"on\"}:\n            return True\n\n        if norm in {\"0\", \"false\", \"f\", \"no\", \"n\", \"off\"}:\n            return False\n\n        self.fail(f\"{value!r} is not a valid boolean value.\", param, ctx)",
+      "omit": [
+        500,
+        502,
+        505,
+        508
+      ]
+    },
+    "notices": {
+      "a11a5da0a8459f4098ec884b7cc52534336856db/LICENSE.rst": {
+        "path": "licenses/click-9a8ad106a394.txt",
+        "sha256": "9a8ad106a394e853bfe21f42f4e72d592819a22805d991b5f3275029292b658d",
+        "published": "9a8ad106a394e853bfe21f42f4e72d592819a22805d991b5f3275029292b658d"
+      },
+      "0c1f7f096a3399d50da22856890f1e42b365344a/LICENSE.rst": {
+        "path": "licenses/click-9a8ad106a394.txt",
+        "sha256": "9a8ad106a394e853bfe21f42f4e72d592819a22805d991b5f3275029292b658d",
+        "published": "9a8ad106a394e853bfe21f42f4e72d592819a22805d991b5f3275029292b658d"
+      }
+    }
+  },
+  "logging": {
+    "slug": "hynek/structlog",
+    "source": "src/structlog/stdlib.py",
+    "symbol": "render_to_log_kwargs",
+    "parent": "767ec8b9a196263bf9d8addcd4cb031433a49d4b",
+    "fix": "b16e08f0c2989be813b666c62e633a70e59cfb42",
+    "tests": {
+      "tests/test_stdlib.py": "198d1fe9c3f8205a0bdbfc3d3a76b06e6bc4ac598ad549bc8420ea1e058ce48c"
+    },
+    "original": "c2176a129ead709365ab6029a7a726004ab03d20e8f49eadaffd980d4239f71d",
+    "corrected": "830dbf8c0a3c41bd5af299cb44815cda5254472116707f039c74d704cb792d2a",
+    "before": {
+      "start": 876,
+      "body": "def render_to_log_kwargs(\n    _: logging.Logger, __: str, event_dict: EventDict\n) -> EventDict:\n    \"\"\"\n    Render ``event_dict`` into keyword arguments for `logging.log`.\n\n    The ``event`` field is translated into ``msg`` and the rest of the\n    *event_dict* is added as ``extra``.\n\n    This allows you to defer formatting to `logging`.\n\n    .. versionadded:: 17.1.0\n    .. versionchanged:: 22.1.0\n       ``exc_info``, ``stack_info``, and ``stackLevel`` are passed as proper\n       kwargs and not put into ``extra``.\n    \"\"\"\n    return {\n        \"msg\": event_dict.pop(\"event\"),\n        \"extra\": event_dict,\n        **{\n            kw: event_dict.pop(kw)\n            for kw in (\"exc_info\", \"stack_info\", \"stackLevel\")\n            if kw in event_dict\n        },\n    }",
+      "omit": [
+        879,
+        880,
+        881,
+        882,
+        883,
+        884,
+        885,
+        886,
+        887,
+        888,
+        889,
+        890,
+        891
+      ]
+    },
+    "after": {
+      "start": 876,
+      "body": "def render_to_log_kwargs(\n    _: logging.Logger, __: str, event_dict: EventDict\n) -> EventDict:\n    \"\"\"\n    Render ``event_dict`` into keyword arguments for `logging.log`.\n    See `logging.Logger`'s ``_log`` method for kwargs reference.\n\n    The ``event`` field is translated into ``msg`` and the rest of the\n    *event_dict* is added as ``extra``.\n\n    This allows you to defer formatting to `logging`.\n\n    .. versionadded:: 17.1.0\n    .. versionchanged:: 22.1.0\n       ``exc_info``, ``stack_info``, and ``stacklevel`` are passed as proper\n       kwargs and not put into ``extra``.\n    .. versionchanged:: 24.2.0\n       ``stackLevel`` corrected to ``stacklevel``.\n    \"\"\"\n    return {\n        \"msg\": event_dict.pop(\"event\"),\n        \"extra\": event_dict,\n        **{\n            kw: event_dict.pop(kw)\n            for kw in (\"exc_info\", \"stack_info\", \"stacklevel\")\n            if kw in event_dict\n        },\n    }",
+      "omit": [
+        879,
+        880,
+        881,
+        882,
+        883,
+        884,
+        885,
+        886,
+        887,
+        888,
+        889,
+        890,
+        891,
+        892,
+        893,
+        894
+      ]
+    },
+    "notices": {
+      "767ec8b9a196263bf9d8addcd4cb031433a49d4b/COPYRIGHT": {
+        "path": "licenses/structlog-d5ccacc4ec1a.txt",
+        "sha256": "d5ccacc4ec1aa37d078fa597d32992736946a8712b5642629b332a10572b3d5d",
+        "published": "d5ccacc4ec1aa37d078fa597d32992736946a8712b5642629b332a10572b3d5d"
+      },
+      "767ec8b9a196263bf9d8addcd4cb031433a49d4b/LICENSE-APACHE": {
+        "path": "licenses/structlog-0d542e0c8804.txt",
+        "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+        "published": "bb28c48e3e078166e91cfc2b6db7ffebb8a0973b9e23b3df060561292d8d69ec"
+      },
+      "767ec8b9a196263bf9d8addcd4cb031433a49d4b/LICENSE-MIT": {
+        "path": "licenses/structlog-2bc12bb94eec.txt",
+        "sha256": "2bc12bb94eec2ccea211daebb763235bec3169276197a7be1f858963db31c5dd",
+        "published": "2bc12bb94eec2ccea211daebb763235bec3169276197a7be1f858963db31c5dd"
+      },
+      "767ec8b9a196263bf9d8addcd4cb031433a49d4b/NOTICE": {
+        "path": "licenses/structlog-274a71ae0642.txt",
+        "sha256": "274a71ae064275a87378f2a93ad2cf351b2929f016e280a33fc3c836a3f0f84c",
+        "published": "274a71ae064275a87378f2a93ad2cf351b2929f016e280a33fc3c836a3f0f84c"
+      },
+      "b16e08f0c2989be813b666c62e633a70e59cfb42/COPYRIGHT": {
+        "path": "licenses/structlog-d5ccacc4ec1a.txt",
+        "sha256": "d5ccacc4ec1aa37d078fa597d32992736946a8712b5642629b332a10572b3d5d",
+        "published": "d5ccacc4ec1aa37d078fa597d32992736946a8712b5642629b332a10572b3d5d"
+      },
+      "b16e08f0c2989be813b666c62e633a70e59cfb42/LICENSE-APACHE": {
+        "path": "licenses/structlog-0d542e0c8804.txt",
+        "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+        "published": "bb28c48e3e078166e91cfc2b6db7ffebb8a0973b9e23b3df060561292d8d69ec"
+      },
+      "b16e08f0c2989be813b666c62e633a70e59cfb42/LICENSE-MIT": {
+        "path": "licenses/structlog-2bc12bb94eec.txt",
+        "sha256": "2bc12bb94eec2ccea211daebb763235bec3169276197a7be1f858963db31c5dd",
+        "published": "2bc12bb94eec2ccea211daebb763235bec3169276197a7be1f858963db31c5dd"
+      },
+      "b16e08f0c2989be813b666c62e633a70e59cfb42/NOTICE": {
+        "path": "licenses/structlog-274a71ae0642.txt",
+        "sha256": "274a71ae064275a87378f2a93ad2cf351b2929f016e280a33fc3c836a3f0f84c",
+        "published": "274a71ae064275a87378f2a93ad2cf351b2929f016e280a33fc3c836a3f0f84c"
+      }
+    }
+  }
+}
