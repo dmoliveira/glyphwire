@@ -15,7 +15,7 @@ VERSION = 1
 MAX_ROWS = 256
 MAX_MENU = 64
 MAX_FRAME = 256 * 1024
-KINDS = ("L", "G", "X", "F", "M")
+KINDS = ("L", "G", "X", "F", "M", "P")
 INDEXED = ("F", "M")
 
 
@@ -111,7 +111,30 @@ def exceptions(values):
     return [len(values), default, mapping]
 
 
+def palette(values):
+    """Exploratory single-frame dictionary in descending frequency order."""
+    mapping = groups(values)
+    alphabet = sorted(mapping, key=lambda x: -len(mapping[x]))
+    if len(alphabet) > MAX_MENU:
+        raise ValueError("too many labels")
+    number = 0
+    digits = {x: i for i, x in enumerate(alphabet)}
+    for x in values:
+        number = number * len(alphabet) + digits[x]
+    return [alphabet, str(number)]
+
+
 def expand(kind, n, payload):
+    if kind == "P":
+        if type(payload) is not list or len(payload) != 2 or type(payload[0]) is not list:
+            raise ValueError("palette")
+        if not n and payload == [[], "0"]:
+            return ()
+        options, number = payload
+        values = indexed("M", n, Catalog((tuple(options),)), number)
+        if palette(values) != payload:
+            raise ValueError("noncanonical palette")
+        return values
     if kind == "L":
         if type(payload) is not list or len(payload) != n:
             raise ValueError("label count")
@@ -156,7 +179,7 @@ def pack(t, values, kind, book=None):
         raise ValueError("vector")
     values = tuple(map(label, values))
     if kind not in INDEXED:
-        body = {"L": list, "G": groups, "X": exceptions}[kind](values)
+        body = {"L": list, "G": groups, "X": exceptions, "P": palette}[kind](values)
         return frame(t, kind, 0, body)
     if not isinstance(book, Catalog):
         raise ValueError("catalog required")

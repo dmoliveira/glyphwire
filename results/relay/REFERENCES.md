@@ -1,0 +1,9 @@
+# Exploratory follow-up · Can a model send a set by name?
+
+After starting the main trial and seeing its first results, freeze an independent test of emission. Twelve other archived attempts, no overlapping attempt IDs with the primary trial. Both models see each of three formats in rotated order. All three start from the same verified one-frame palette transfer. The host retains the full snapshot.
+
+Use questions whose answers are unions of complete groups defined by job state. Some require quantitative comparisons, ties, thresholds, multi-group selection or an empty answer. In rows, each group includes its name, count and member positions. The model returns the sorted position list. In words, it gets names and counts, returning the selected names as JSON. In letters, it gets a local single-letter key next to each name and count and emits the selected keys or a dash for none. The two short formats allow arbitrary ordering of unique groups and resolve deterministically to sorted positions. Each tool invocation creates its own mapping. The host never guesses a missing group or accepts text as an instruction.
+
+Predeclare cases, questions and model instructions in references.py. Compare words and letters against grouped rows and each other, using the same timing, correctness, cost and extra-turn tests as the main trial. Include every trial. Do not parse arbitrary English for eligibility. An independent fixture oracle grades the result. Unsupported row-sensitive queries must retain row evidence or stop. For these known, typed predicates a direct host evaluation is also possible and should be preferred where that interface exists.
+
+This follow-up tests the additional value of a smaller vocabulary once the host already holds the rows. Resource ceiling is 72 additional model sessions. There are no answer-dependent retries.
