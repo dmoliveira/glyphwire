@@ -13,7 +13,15 @@ Glyphwire helps coding agents use fewer tokens on **checked, read-only tasks**. 
 
 **[Explore the new study](https://dmoliveira.github.io/glyphwire/accuracy/)** · [Install for your agent](https://dmoliveira.github.io/glyphwire/install/) · [12 slides](docs/accuracy/glyphwire-accuracy.pdf) · [Share chart](docs/accuracy/job-ids.png) · [LinkedIn draft](docs/accuracy/linkedin.txt) · [Reproduce](docs/accuracy/reproduce.md) · [Release notes](CHANGELOG.md)
 
-## 🧪 Research branch · What should a source tool send back?
+## 🧪 Research branch · Who should choose the file?
+
+[**Study 23**](results/routing23/) · [Interactive explorer and evidence](https://github.com/dmoliveira/glyphwire/raw/b9909d5445124b7599e93fdc112dd2fe57717c98/results/routing23/glyphwire-23.zip) · [Share card](results/routing23/card.png) · [All 23 studies](results/routing23/glyphwire-studies.pdf)
+
+**Clear matches saved 27.9% of tokens. Wrong guesses cost 12.9% more.** On 12 historical bugs with GPT-6 Luna and GPT-6.1 Terra, a selective replay saved 6.9% overall and kept all 21 baseline passes. The host supplied source in six of the 24 comparisons.
+
+In a separate two-file experiment, sending all three candidate excerpts with no tool saved 31.1% but lost a passing repair. [See how one extra character affected the result](results/routing23/#one-character-changed-the-verdict).
+
+### Earlier study · What should a source tool send back?
 
 [**Study 22**](results/workflow22/) · [Interactive dashboard and evidence](https://github.com/dmoliveira/glyphwire/raw/e8c0347c71c6db3eb16648e42478e172309a39d4/results/workflow22/glyphwire-22.zip) · [All 22 studies](results/workflow22/glyphwire-studies.pdf) · [Results by job](results/workflow22/TABLES.md) · [Share graphic](results/workflow22/card.png) · [LinkedIn draft](results/workflow22/linkedin.txt)
 
