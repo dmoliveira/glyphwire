@@ -1,0 +1,14 @@
+# A second question · Which two checks should run?
+
+This is a separate, exploratory analysis specified while early live jobs were running, before grading model replies or running the perturbations. Its output cannot change the model calls or grades. The [main experiment](PROTOCOL.md) always runs every local check.
+
+Suppose a host can afford the reproducer and two other checks. Can the old code help it choose? We use the fact that all six prior-behavior inputs give the same observed result before and after the maintainer repair. That fact is verified retrospectively here. In deployment the six would have to be trusted, existing regression checks.
+
+1. Perturb each conditional in the original function. Invert an if or conditional expression, swap and/or, or invert a comparison. Skip code inside loops to avoid changing termination. Use the six preservation inputs and compare outputs to the original. Each variant yields a set of checks that detect it.
+2. Discard empty sets and collapse duplicate detection sets. Try all 15 pairs of checks. Select the pair that detects the most distinct sets, breaking ties by the earliest pair in the original order. If there is no signal, this returns the two ordinary checks. The selection sees no model replies, held-out outputs or fixed-source variants.
+3. Separately, perturb the maintainer-fixed version by forcing conditions true or false, shifting small integer literals by one, or substituting one comparison boundary for another. Apply one change at a time to executable statements. Exclude loop contents, signatures and docstrings. Check unmodified variants after source reformatting against the fixture references. Run each synthetic group in WASI. Score only variants that pass the supplied example and fail a held-out case. Collapse variants with identical observed outcomes per issue. Keep the raw measurements.
+4. Compare detection using the two ordinary checks, the selected pair, the exact mean across all 15 pairs, and all six checks. Repeat the comparison on recorded first model proposals that passed the example but failed held-out cases, including any rejected by later live checks. These are diagnostics of the same proposals, with no hypothetical retries or cost savings counted.
+
+Reported detection applies to the chosen transformations. Synthetic variants are correlated and some are unrealistic. Test selection incurs extra work. The result is exploratory even if it agrees with model-generated repairs. The comparison with the full six checks is an upper bound for this pool, not a correctness guarantee.
+
+Program variants as a test of benchmark adequacy are motivated by [Li and colleagues](https://arxiv.org/abs/2604.01518). We use two disjoint transformation recipes, one for selecting among existing checks and one for evaluating detection. We independently implement both here.
