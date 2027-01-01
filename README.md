@@ -13,7 +13,15 @@ Glyphwire helps coding agents use fewer tokens on **checked, read-only tasks**. 
 
 **[Explore the new study](https://dmoliveira.github.io/glyphwire/accuracy/)** · [Install for your agent](https://dmoliveira.github.io/glyphwire/install/) · [12 slides](docs/accuracy/glyphwire-accuracy.pdf) · [Share chart](docs/accuracy/job-ids.png) · [LinkedIn draft](docs/accuracy/linkedin.txt) · [Reproduce](docs/accuracy/reproduce.md) · [Release notes](CHANGELOG.md)
 
-## 🧪 Research branch · Should the agent repeat the patch?
+## 🧪 Research branch · Can we skip a turn and still fix the bug?
+
+[**Study 27**](results/recovery27/) · [Offline explorer and evidence](https://github.com/dmoliveira/glyphwire/raw/d36c11cf56045b83bbc64c199ce7a23e306945b3/results/recovery27/glyphwire-27.zip) · [Share card](results/recovery27/card.png) · [All 27 studies](results/recovery27/glyphwire-studies.pdf)
+
+**41.3% fewer total tokens, with the same 23 of 24 jobs passing.** In a repeat on 12 historical Python bugs with Luna and Terra, the host tested the delivered edit and asked the same model thread for a correction only on local failure. Excluding cache reads, savings were 25.75%. Speed remains uncertain.
+
+Only two jobs needed recovery. On the remaining failure, a manual one-line relocation passed all 17 checks. [See why the original edit missed](results/recovery27/#one-line-off).
+
+### Earlier study · Should the agent repeat the patch?
 
 [**Study 26**](results/receipt26/) · [Offline explorer and evidence](https://github.com/dmoliveira/glyphwire/raw/c9471a44bea1fca1fa6922662c1a429236c3f43f/results/receipt26/glyphwire-26.zip) · [Share card](results/receipt26/card.png) · [All 26 studies](results/receipt26/glyphwire-studies.pdf)
 
