@@ -1,0 +1,9 @@
+# Study 25 · How short can a complete option rule be?
+
+Study 24 found a failure when two options interacted. Test fresh, authored Python functions that previously ignored one flag. Six choose one winning label. Six compose transformations. Vary the new option's position, implementation style and argument order. Each function takes three Boolean flags and one text input. This is a controlled synthetic benchmark, separate from historical repairs.
+
+Run Brief (request and single-option example), Prose (add the full three-flag policy in one sentence), Compact (add that same policy as an ordered list with an operator and legend). The host must have trusted policy metadata. Brief deliberately leaves simultaneous behavior unspecified. Only Compact vs Prose tests compression at equal policy coverage. No additional retries, edits to prompts or suffix stripping. Each model sees every permutation once within each family. Separate ephemeral Codex CLI sessions at low effort with no tools. Use two model streams.
+
+Compare strict pass rates, paired gains and losses, calls, extra turns at equal or better accuracy, total reported input and output tokens including cache, and response time excluding setup and verification. Timing is descriptive on this loaded host. Check each distinct proposal in an isolated guest. A task passes only on all 32 cases covering eight flag combinations and four strings. Separate 16 unchanged controls, four single-option cases and 12 interaction cases. Validate the original functions against the base oracle. Count malformed proposals as failed. Report only task-level comparisons, since the probes share code.
+
+A lost Prose pass blocks promotion. Require at least 10% total savings without losses to justify a larger replication for savings alone. No claims about unseen production projects or private reasoning.
