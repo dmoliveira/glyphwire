@@ -1,0 +1,582 @@
+{
+  "totals": {
+    "all": {
+      "passed": 7,
+      "first_correct": 7,
+      "sites": 162,
+      "correct": 155,
+      "turns": 12,
+      "tokens": 7319,
+      "output": 887,
+      "uncached": 6432,
+      "cached": 0,
+      "elapsed": 55.361178,
+      "retries": 0
+    },
+    "reuse": {
+      "passed": 8,
+      "first_correct": 8,
+      "sites": 162,
+      "correct": 157,
+      "turns": 12,
+      "tokens": 5406,
+      "output": 756,
+      "uncached": 4650,
+      "cached": 0,
+      "elapsed": 52.660161,
+      "retries": 0
+    }
+  },
+  "models": {
+    "gpt-6-luna": {
+      "all": {
+        "passed": 3,
+        "first_correct": 3,
+        "sites": 81,
+        "correct": 76,
+        "turns": 6,
+        "tokens": 3848,
+        "output": 632,
+        "uncached": 3216,
+        "cached": 0,
+        "elapsed": 33.867235,
+        "retries": 0
+      },
+      "reuse": {
+        "passed": 4,
+        "first_correct": 4,
+        "sites": 81,
+        "correct": 79,
+        "turns": 6,
+        "tokens": 2895,
+        "output": 570,
+        "uncached": 2325,
+        "cached": 0,
+        "elapsed": 28.803521,
+        "retries": 0
+      }
+    },
+    "gpt-6.1-terra": {
+      "all": {
+        "passed": 4,
+        "first_correct": 4,
+        "sites": 81,
+        "correct": 79,
+        "turns": 6,
+        "tokens": 3471,
+        "output": 255,
+        "uncached": 3216,
+        "cached": 0,
+        "elapsed": 21.493944,
+        "retries": 0
+      },
+      "reuse": {
+        "passed": 4,
+        "first_correct": 4,
+        "sites": 81,
+        "correct": 78,
+        "turns": 6,
+        "tokens": 2511,
+        "output": 186,
+        "uncached": 2325,
+        "cached": 0,
+        "elapsed": 23.856641,
+        "retries": 0
+      }
+    }
+  },
+  "comparison": {
+    "saved": {
+      "tokens": 26.137,
+      "uncached": 27.705,
+      "turns": 0.0,
+      "seconds": 4.879
+    },
+    "extra_requests": [],
+    "losses": [],
+    "time_ci": [
+      -11.123,
+      22.262
+    ],
+    "changed": 12,
+    "faster": 6,
+    "efficiency": {
+      "baseline": {
+        "task_count": 12,
+        "passed_tasks": 7,
+        "accuracy": 0.583333,
+        "total_turns": 12,
+        "mean_turns": 1.0,
+        "prompt_tokens": 6432,
+        "completion_tokens": 887,
+        "total_tokens": 7319,
+        "priced_tasks": 0,
+        "total_cost_usd": null,
+        "cached_prompt_tokens": 0,
+        "uncached_prompt_tokens": 6432,
+        "prompt_cache_hit_rate": 0.0,
+        "initial_prompt_tokens": 6432,
+        "initial_cached_prompt_tokens": 0,
+        "total_elapsed_seconds": 55.361178459,
+        "total_tool_calls": 0
+      },
+      "candidate": {
+        "task_count": 12,
+        "passed_tasks": 8,
+        "accuracy": 0.666667,
+        "total_turns": 12,
+        "mean_turns": 1.0,
+        "prompt_tokens": 4650,
+        "completion_tokens": 756,
+        "total_tokens": 5406,
+        "priced_tasks": 0,
+        "total_cost_usd": null,
+        "cached_prompt_tokens": 0,
+        "uncached_prompt_tokens": 4650,
+        "prompt_cache_hit_rate": 0.0,
+        "initial_prompt_tokens": 4650,
+        "initial_cached_prompt_tokens": 0,
+        "total_elapsed_seconds": 52.660161083,
+        "total_tool_calls": 0
+      },
+      "comparison": {
+        "accuracy_maintained": true,
+        "turns_increased": false,
+        "tokens_increased": false,
+        "uncached_prompt_token_delta": -1782,
+        "prompt_delta_by_phase": {
+          "initial": {
+            "prompt_tokens": -1782,
+            "cached_prompt_tokens": 0,
+            "uncached_prompt_tokens": -1782
+          },
+          "followup": {
+            "prompt_tokens": 0,
+            "cached_prompt_tokens": 0,
+            "uncached_prompt_tokens": 0
+          }
+        },
+        "elapsed_seconds_increased": false,
+        "tool_calls_increased": false
+      },
+      "flags": [],
+      "diagnostics": [
+        {
+          "code": "task_latency_regression",
+          "task_count": 6,
+          "max_elapsed_seconds_delta": 2.573454583
+        }
+      ],
+      "passed": true
+    }
+  },
+  "losses": 2,
+  "gains": 4,
+  "conflicts": 1,
+  "ceiling": 80,
+  "batches": [
+    {
+      "n": 14,
+      "unique": 9,
+      "results": {
+        "all": {
+          "passed": 2,
+          "first_correct": 2,
+          "sites": 28,
+          "correct": 28,
+          "turns": 2,
+          "tokens": 1048,
+          "output": 92,
+          "uncached": 956,
+          "cached": 0,
+          "elapsed": 10.279709,
+          "retries": 0
+        },
+        "reuse": {
+          "passed": 2,
+          "first_correct": 2,
+          "sites": 28,
+          "correct": 28,
+          "turns": 2,
+          "tokens": 749,
+          "output": 51,
+          "uncached": 698,
+          "cached": 0,
+          "elapsed": 6.281948,
+          "retries": 0
+        }
+      }
+    },
+    {
+      "n": 14,
+      "unique": 9,
+      "results": {
+        "all": {
+          "passed": 0,
+          "first_correct": 0,
+          "sites": 28,
+          "correct": 25,
+          "turns": 2,
+          "tokens": 1613,
+          "output": 135,
+          "uncached": 1478,
+          "cached": 0,
+          "elapsed": 8.726326,
+          "retries": 0
+        },
+        "reuse": {
+          "passed": 0,
+          "first_correct": 0,
+          "sites": 28,
+          "correct": 26,
+          "turns": 2,
+          "tokens": 1152,
+          "output": 142,
+          "uncached": 1010,
+          "cached": 0,
+          "elapsed": 10.008401,
+          "retries": 0
+        }
+      }
+    },
+    {
+      "n": 14,
+      "unique": 9,
+      "results": {
+        "all": {
+          "passed": 2,
+          "first_correct": 2,
+          "sites": 28,
+          "correct": 28,
+          "turns": 2,
+          "tokens": 1055,
+          "output": 173,
+          "uncached": 882,
+          "cached": 0,
+          "elapsed": 8.36875,
+          "retries": 0
+        },
+        "reuse": {
+          "passed": 2,
+          "first_correct": 2,
+          "sites": 28,
+          "correct": 28,
+          "turns": 2,
+          "tokens": 803,
+          "output": 169,
+          "uncached": 634,
+          "cached": 0,
+          "elapsed": 8.343015,
+          "retries": 0
+        }
+      }
+    },
+    {
+      "n": 14,
+      "unique": 8,
+      "results": {
+        "all": {
+          "passed": 1,
+          "first_correct": 1,
+          "sites": 28,
+          "correct": 27,
+          "turns": 2,
+          "tokens": 1262,
+          "output": 130,
+          "uncached": 1132,
+          "cached": 0,
+          "elapsed": 8.122419,
+          "retries": 0
+        },
+        "reuse": {
+          "passed": 2,
+          "first_correct": 2,
+          "sites": 28,
+          "correct": 28,
+          "turns": 2,
+          "tokens": 847,
+          "output": 159,
+          "uncached": 688,
+          "cached": 0,
+          "elapsed": 8.467536,
+          "retries": 0
+        }
+      }
+    },
+    {
+      "n": 14,
+      "unique": 11,
+      "results": {
+        "all": {
+          "passed": 2,
+          "first_correct": 2,
+          "sites": 28,
+          "correct": 28,
+          "turns": 2,
+          "tokens": 1070,
+          "output": 156,
+          "uncached": 914,
+          "cached": 0,
+          "elapsed": 9.46382,
+          "retries": 0
+        },
+        "reuse": {
+          "passed": 2,
+          "first_correct": 2,
+          "sites": 28,
+          "correct": 28,
+          "turns": 2,
+          "tokens": 861,
+          "output": 81,
+          "uncached": 780,
+          "cached": 0,
+          "elapsed": 7.42158,
+          "retries": 0
+        }
+      }
+    },
+    {
+      "n": 11,
+      "unique": 8,
+      "results": {
+        "all": {
+          "passed": 0,
+          "first_correct": 0,
+          "sites": 22,
+          "correct": 19,
+          "turns": 2,
+          "tokens": 1271,
+          "output": 201,
+          "uncached": 1070,
+          "cached": 0,
+          "elapsed": 10.400155,
+          "retries": 0
+        },
+        "reuse": {
+          "passed": 0,
+          "first_correct": 0,
+          "sites": 22,
+          "correct": 19,
+          "turns": 2,
+          "tokens": 994,
+          "output": 154,
+          "uncached": 840,
+          "cached": 0,
+          "elapsed": 12.137682,
+          "retries": 0
+        }
+      }
+    }
+  ],
+  "packages": {
+    "anyio-4.9.0-py3-none-any.whl": {
+      "files": 40,
+      "calls": 193,
+      "direct": 110,
+      "multiple": 5,
+      "excluded_truth": 0,
+      "single": 1
+    },
+    "attrs-25.3.0-py3-none-any.whl": {
+      "files": 19,
+      "calls": 85,
+      "direct": 77,
+      "single": 23,
+      "excluded_truth": 0,
+      "multiple": 21
+    },
+    "click-8.2.1-py3-none-any.whl": {
+      "files": 16,
+      "calls": 196,
+      "direct": 80,
+      "single": 11,
+      "excluded_truth": 0,
+      "multiple": 19
+    },
+    "fastapi-0.115.12-py3-none-any.whl": {
+      "files": 44,
+      "calls": 265,
+      "direct": 175,
+      "single": 40,
+      "excluded_truth": 0,
+      "multiple": 4
+    },
+    "flask-3.1.1-py3-none-any.whl": {
+      "files": 24,
+      "calls": 153,
+      "direct": 29
+    },
+    "httpcore-1.0.9-py3-none-any.whl": {
+      "files": 31,
+      "calls": 195,
+      "direct": 114,
+      "single": 20,
+      "excluded_truth": 0
+    },
+    "httpx-0.28.1-py3-none-any.whl": {
+      "files": 23,
+      "calls": 212,
+      "direct": 88,
+      "multiple": 4,
+      "excluded_truth": 0,
+      "single": 19
+    },
+    "jinja2-3.1.6-py3-none-any.whl": {
+      "files": 25,
+      "calls": 188,
+      "direct": 39,
+      "single": 4,
+      "excluded_truth": 0,
+      "multiple": 7
+    },
+    "packaging-25.0-py3-none-any.whl": {
+      "files": 16,
+      "calls": 89,
+      "direct": 42,
+      "single": 8,
+      "excluded_truth": 0,
+      "multiple": 2
+    },
+    "starlette-0.46.2-py3-none-any.whl": {
+      "files": 34,
+      "calls": 160,
+      "direct": 95
+    },
+    "werkzeug-3.1.3-py3-none-any.whl": {
+      "files": 52,
+      "calls": 310,
+      "direct": 177,
+      "single": 10,
+      "excluded_truth": 0,
+      "multiple": 4
+    },
+    "pytest-8.3.5-py3-none-any.whl": {
+      "files": 71,
+      "calls": 940,
+      "direct": 307,
+      "single": 18,
+      "excluded_truth": 0,
+      "multiple": 1
+    },
+    "typer-0.16.0-py3-none-any.whl": {
+      "files": 16,
+      "calls": 178,
+      "direct": 93,
+      "single": 43,
+      "excluded_truth": 0,
+      "multiple": 1
+    },
+    "huggingface_hub-0.32.4-py3-none-any.whl": {
+      "files": 137,
+      "calls": 1210,
+      "direct": 501,
+      "single": 68,
+      "excluded_truth": 0,
+      "multiple": 4
+    },
+    "pydantic-2.11.7-py3-none-any.whl": {
+      "files": 104,
+      "calls": 1033,
+      "direct": 443,
+      "single": 50,
+      "excluded_truth": 0,
+      "multiple": 9
+    }
+  },
+  "scan": {
+    "files": 652,
+    "calls": 5407,
+    "direct": 2370,
+    "multiple": 81,
+    "single": 315
+  },
+  "names": {
+    "n": 81,
+    "proposed": 36,
+    "wrong": 0,
+    "abstain": 45
+  },
+  "attributes": {
+    "n": 81,
+    "proposed": 39,
+    "wrong": 0,
+    "abstain": 42
+  },
+  "errors": [
+    {
+      "model": "gpt-6.1-terra",
+      "arm": "all",
+      "batch": "2",
+      "indices": [
+        4
+      ]
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "arm": "reuse",
+      "batch": "2",
+      "indices": [
+        4
+      ]
+    },
+    {
+      "model": "gpt-6-luna",
+      "arm": "reuse",
+      "batch": "2",
+      "indices": [
+        4
+      ]
+    },
+    {
+      "model": "gpt-6-luna",
+      "arm": "all",
+      "batch": "2",
+      "indices": [
+        4,
+        10
+      ]
+    },
+    {
+      "model": "gpt-6-luna",
+      "arm": "all",
+      "batch": "4",
+      "indices": [
+        2
+      ]
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "arm": "all",
+      "batch": "6",
+      "indices": [
+        2
+      ]
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "arm": "reuse",
+      "batch": "6",
+      "indices": [
+        0,
+        3
+      ]
+    },
+    {
+      "model": "gpt-6-luna",
+      "arm": "reuse",
+      "batch": "6",
+      "indices": [
+        2
+      ]
+    },
+    {
+      "model": "gpt-6-luna",
+      "arm": "all",
+      "batch": "6",
+      "indices": [
+        2,
+        3
+      ]
+    }
+  ]
+}
