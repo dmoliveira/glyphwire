@@ -13,7 +13,15 @@ Glyphwire helps coding agents use fewer tokens on **checked, read-only tasks**. 
 
 **[Explore the new study](https://dmoliveira.github.io/glyphwire/accuracy/)** · [Install for your agent](https://dmoliveira.github.io/glyphwire/install/) · [12 slides](docs/accuracy/glyphwire-accuracy.pdf) · [Share chart](docs/accuracy/job-ids.png) · [LinkedIn draft](docs/accuracy/linkedin.txt) · [Reproduce](docs/accuracy/reproduce.md) · [Release notes](CHANGELOG.md)
 
-## 🧪 Research branch · Four formats, same score, different bugs
+## 🧪 Research branch · What must a short prompt keep?
+
+[**Study 25**](results/options25/) · [Interactive explorer and evidence](https://github.com/dmoliveira/glyphwire/raw/973a69b0c9e60243d0b1690c7e6d7488281a3516/results/options25/glyphwire-25.zip) · [Share card](results/options25/card.png) · [All 25 studies](results/options25/glyphwire-studies.pdf)
+
+**Shorter patch instructions saved 9.5% of tokens on 14 historical Python defects.** Across 28 matched jobs on GPT-6 Luna and GPT-6.1 Terra, the short version kept all 24 baseline passes and gained one. Elapsed time rose 0.4%.
+
+On a separate synthetic option benchmark, keeping the full rule and shortening the instructions saved 15.5% with 24/24 passes. Omitting the rule left only 8/24. [Try the read-only policy renderer](results/options25/#try-the-policy-renderer).
+
+### Earlier study · Four formats, same score, different bugs
 
 [**Study 24**](results/shape24/) · [Interactive explorer and evidence](https://github.com/dmoliveira/glyphwire/raw/8f15437f94a04185ff23062e24db00f5a2948120/results/shape24/glyphwire-24.zip) · [Share card](results/shape24/card.png) · [All 24 studies](results/shape24/glyphwire-studies.pdf)
 
