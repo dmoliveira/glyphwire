@@ -1,0 +1,243 @@
+{
+  "empty": {
+    "tests": [
+      "test_interpose",
+      "test_interpose_empty"
+    ],
+    "before": [
+      "test_interpose_empty"
+    ],
+    "after": []
+  },
+  "width": {
+    "tests": [
+      "test_bits",
+      "test_bits_len_bound"
+    ],
+    "before": [
+      "test_bits_len_bound"
+    ],
+    "after": []
+  },
+  "camel": {
+    "tests": [
+      "test_camelize[Product-product]",
+      "test_camelize[SpecialGuest-special_guest]",
+      "test_camelize[ApplicationController-application_controller]",
+      "test_camelize[Area51Controller-area51_controller]",
+      "test_camelize_with_lower_downcases_the_first_letter",
+      "test_camelize_empty_string[True]",
+      "test_camelize_empty_string[False]",
+      "test_camelize_with_underscores"
+    ],
+    "before": [
+      "test_camelize_empty_string[False]"
+    ],
+    "after": []
+  },
+  "unique": {
+    "tests": [
+      "AllUniqueTests::test_basic",
+      "AllUniqueTests::test_falsey_key_is_honoured",
+      "AllUniqueTests::test_infinite",
+      "AllUniqueTests::test_key",
+      "AllUniqueTests::test_non_hashable",
+      "AllUniqueTests::test_partially_hashable"
+    ],
+    "before": [
+      "AllUniqueTests::test_falsey_key_is_honoured"
+    ],
+    "after": []
+  },
+  "integer": {
+    "tests": [
+      "test_intcomma[test_args0-100]",
+      "test_intcomma[test_args1-1,000]",
+      "test_intcomma[test_args2-10,123]",
+      "test_intcomma[test_args3-10,311]",
+      "test_intcomma[test_args4-1,000,000]",
+      "test_intcomma[test_args5-1,234,567.25]",
+      "test_intcomma[test_args6-100]",
+      "test_intcomma[test_args7-1,000]",
+      "test_intcomma[test_args8-10,123]",
+      "test_intcomma[test_args9-10,311]",
+      "test_intcomma[test_args10-1,000,000]",
+      "test_intcomma[test_args11-1,234,567.1234567]",
+      "test_intcomma[test_args12-1,234,567]",
+      "test_intcomma[test_args13-1,234,567.1]",
+      "test_intcomma[test_args14-1,234,567.1234567000]",
+      "test_intcomma[test_args15-1,234,567.0]",
+      "test_intcomma[test_args16-None]",
+      "test_intcomma[test_args17-14,308.4]",
+      "test_intcomma[test_args18-14,308.4]",
+      "test_intcomma[test_args19-14,308.4]",
+      "test_intcomma[test_args20-14,308.40]",
+      "test_intcomma[test_args21-14,308.400]",
+      "test_intcomma[test_args22-1,234.5454545]",
+      "test_intcomma[test_args23-1,234.5454545]",
+      "test_intcomma[test_args24-1,235]",
+      "test_intcomma[test_args25-1,234.5]",
+      "test_intcomma[test_args26-1,234.55]",
+      "test_intcomma[test_args27-1,234.545]",
+      "test_intcomma[test_args28-1,234.5454545000]",
+      "test_intcomma[test_args29-NaN]",
+      "test_intcomma[test_args30-+Inf]",
+      "test_intcomma[test_args31--Inf]",
+      "test_intcomma[test_args32-NaN]",
+      "test_intcomma[test_args33--Inf]",
+      "test_intcomma_large_integer[1]",
+      "test_intcomma_large_integer[-1]"
+    ],
+    "before": [
+      "test_intcomma_large_integer[1]",
+      "test_intcomma_large_integer[-1]"
+    ],
+    "after": []
+  },
+  "iterator": {
+    "tests": [
+      "test_addlist",
+      "test_addlist_iterator"
+    ],
+    "before": [
+      "test_addlist_iterator"
+    ],
+    "after": []
+  },
+  "bucket": {
+    "tests": [
+      "BucketTests::test_basic",
+      "BucketTests::test_falsey_validator_is_honoured",
+      "BucketTests::test_getitem_miss_does_not_add_key",
+      "BucketTests::test_in",
+      "BucketTests::test_in_does_not_add_key",
+      "BucketTests::test_in_does_not_add_key_with_validator",
+      "BucketTests::test_keys_are_only_those_seen",
+      "BucketTests::test_list",
+      "BucketTests::test_list_validator",
+      "BucketTests::test_validator"
+    ],
+    "before": [
+      "BucketTests::test_falsey_validator_is_honoured"
+    ],
+    "after": []
+  },
+  "separator": {
+    "tests": [
+      "test_parameterize[Donald E. Knuth-donald-e-knuth]",
+      "test_parameterize[Random text with *(bad)* characters-random-text-with-bad-characters]",
+      "test_parameterize[Allow_Under_Scores-allow_under_scores]",
+      "test_parameterize[Trailing bad characters!@#-trailing-bad-characters]",
+      "test_parameterize[!@#Leading bad characters-leading-bad-characters]",
+      "test_parameterize[Squeeze   separators-squeeze-separators]",
+      "test_parameterize[Test with + sign-test-with-sign]",
+      "test_parameterize[Test with malformed utf8 \\xa9-test-with-malformed-utf8]",
+      "test_parameterize_and_normalize[Malm\\xf6-malmo]",
+      "test_parameterize_and_normalize[Gar\\xe7ons-garcons]",
+      "test_parameterize_and_normalize[Ops\\xd9-opsu]",
+      "test_parameterize_and_normalize[\\xc6r\\xf8sk\\xf8bing-rskbing]",
+      "test_parameterize_and_normalize[A\\xdflar-alar]",
+      "test_parameterize_and_normalize[Japanese: \\u65e5\\u672c\\u8a9e-japanese]",
+      "test_parameterize_with_custom_separator[Donald E. Knuth-donald_e_knuth]",
+      "test_parameterize_with_custom_separator[Random text with *(bad)* characters-random_text_with_bad_characters]",
+      "test_parameterize_with_custom_separator[With-some-dashes-with-some-dashes]",
+      "test_parameterize_with_custom_separator[Retain_underscore-retain_underscore]",
+      "test_parameterize_with_custom_separator[Trailing bad characters!@#-trailing_bad_characters]",
+      "test_parameterize_with_custom_separator[!@#Leading bad characters-leading_bad_characters]",
+      "test_parameterize_with_custom_separator[Squeeze   separators-squeeze_separators]",
+      "test_parameterize_with_custom_separator[Test with + sign-test_with_sign]",
+      "test_parameterize_with_custom_separator[Test with malformed utf8 \\xa9-test_with_malformed_utf8]",
+      "test_parameterize_with_multi_character_separator[Donald E. Knuth-donald-e-knuth]",
+      "test_parameterize_with_multi_character_separator[Random text with *(bad)* characters-random-text-with-bad-characters]",
+      "test_parameterize_with_multi_character_separator[Allow_Under_Scores-allow_under_scores]",
+      "test_parameterize_with_multi_character_separator[Trailing bad characters!@#-trailing-bad-characters]",
+      "test_parameterize_with_multi_character_separator[!@#Leading bad characters-leading-bad-characters]",
+      "test_parameterize_with_multi_character_separator[Squeeze   separators-squeeze-separators]",
+      "test_parameterize_with_multi_character_separator[Test with + sign-test-with-sign]",
+      "test_parameterize_with_multi_character_separator[Test with malformed utf8 \\xa9-test-with-malformed-utf8]",
+      "test_parameterize_with_literal_separator[One Two-\\\\]",
+      "test_parameterize_with_literal_separator[One Two-\\\\1]",
+      "test_parameterize_with_literal_separator[One Two-\\\\n]",
+      "test_parameterize_with_literal_separator[One Two-\\\\g<name>]",
+      "test_parameterize_with_literal_separator[!One Two!-\\\\]",
+      "test_parameterize_with_literal_separator[!One Two!-\\\\1]",
+      "test_parameterize_with_literal_separator[!One Two!-\\\\n]",
+      "test_parameterize_with_literal_separator[!One Two!-\\\\g<name>]",
+      "test_parameterize_with_no_separator[Donald E. Knuth-donaldeknuth]",
+      "test_parameterize_with_no_separator[With-some-dashes-with-some-dashes]",
+      "test_parameterize_with_no_separator[Random text with *(bad)* characters-randomtextwithbadcharacters]",
+      "test_parameterize_with_no_separator[Trailing bad characters!@#-trailingbadcharacters]",
+      "test_parameterize_with_no_separator[!@#Leading bad characters-leadingbadcharacters]",
+      "test_parameterize_with_no_separator[Squeeze   separators-squeezeseparators]",
+      "test_parameterize_with_no_separator[Test with + sign-testwithsign]",
+      "test_parameterize_with_no_separator[Test with malformed utf8 \\xa9-testwithmalformedutf8]"
+    ],
+    "before": [
+      "test_parameterize_with_literal_separator[One Two-\\\\]",
+      "test_parameterize_with_literal_separator[One Two-\\\\1]",
+      "test_parameterize_with_literal_separator[One Two-\\\\n]",
+      "test_parameterize_with_literal_separator[One Two-\\\\g<name>]",
+      "test_parameterize_with_literal_separator[!One Two!-\\\\]",
+      "test_parameterize_with_literal_separator[!One Two!-\\\\1]",
+      "test_parameterize_with_literal_separator[!One Two!-\\\\n]",
+      "test_parameterize_with_literal_separator[!One Two!-\\\\g<name>]"
+    ],
+    "after": []
+  },
+  "fraction": {
+    "tests": [
+      "test_fractional[1-1]",
+      "test_fractional[2.0-2]",
+      "test_fractional[1.3333333333333333-1 1/3]",
+      "test_fractional[0.8333333333333334-5/6]",
+      "test_fractional[7-7]",
+      "test_fractional[8.9-8 9/10]",
+      "test_fractional[ten-ten]",
+      "test_fractional[None-None]",
+      "test_fractional[0.3333333333333333-1/3]",
+      "test_fractional[1.5-1 1/2]",
+      "test_fractional[0.3-3/10]",
+      "test_fractional[0.333-333/1000]",
+      "test_fractional[nan-NaN0]",
+      "test_fractional[inf-+Inf]",
+      "test_fractional[-inf--Inf0]",
+      "test_fractional[nan-NaN1]",
+      "test_fractional[-inf--Inf1]",
+      "test_fractional[-1.3--1 3/10]",
+      "test_fractional[-2.5--2 1/2]",
+      "test_fractional[-0.5--1/2]",
+      "test_fractional[0-0]",
+      "test_fractional[0.0-0]",
+      "test_fractional[2.9999999-3]",
+      "test_fractional[0.9999999-1]",
+      "test_fractional[-2.9999999--3]"
+    ],
+    "before": [
+      "test_fractional[0-0]",
+      "test_fractional[0.0-0]",
+      "test_fractional[2.9999999-3]",
+      "test_fractional[0.9999999-1]",
+      "test_fractional[-2.9999999--3]"
+    ],
+    "after": []
+  },
+  "padding": {
+    "tests": [
+      "ReplaceTests::test_basic",
+      "ReplaceTests::test_count",
+      "ReplaceTests::test_empty_iterable_window_size",
+      "ReplaceTests::test_empty_iterable_window_size_match",
+      "ReplaceTests::test_iterable_substitutes",
+      "ReplaceTests::test_window_size",
+      "ReplaceTests::test_window_size_count",
+      "ReplaceTests::test_window_size_end",
+      "ReplaceTests::test_window_size_large",
+      "ReplaceTests::test_window_size_zero"
+    ],
+    "before": [
+      "ReplaceTests::test_empty_iterable_window_size",
+      "ReplaceTests::test_empty_iterable_window_size_match"
+    ],
+    "after": []
+  }
+}
