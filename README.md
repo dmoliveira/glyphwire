@@ -15,7 +15,7 @@ Glyphwire helps coding agents use fewer tokens on **checked, read-only tasks**. 
 
 ## 🧪 Research branch · Can a variable replace a line number?
 
-[**Study 28**](results/guard28/) · [Offline explorer and evidence](https://github.com/dmoliveira/glyphwire/raw/b532cd12d28bfa3034ae3bf82b574d22175eb283/results/guard28/glyphwire-28.zip) · [Share card](results/guard28/card.png) · [All 28 studies](results/guard28/glyphwire-studies.pdf)
+[**Study 28**](results/guard28/) · [Offline explorer and evidence](https://github.com/dmoliveira/glyphwire/raw/a37f23c4c6c07d92e36601552aa189a5f55cb184/results/guard28/glyphwire-28.zip) · [Share card](results/guard28/card.png) · [All 28 studies](results/guard28/glyphwire-studies.pdf)
 
 **15.2% fewer total tokens across 24 matched jobs.** On 12 synthetic Python functions with unique type checks, Luna and Terra produced all 24 requested edits with either format. Naming the variable let us omit line numbers from the source. We saw no speedup.
 

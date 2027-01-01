@@ -1,6 +1,6 @@
 # Study 28 · Can a variable replace a line number?
 
-[Download the offline explorer and evidence](https://github.com/dmoliveira/glyphwire/raw/b532cd12d28bfa3034ae3bf82b574d22175eb283/results/guard28/glyphwire-28.zip) · [Share card](card.png) · [All 28 studies](glyphwire-studies.pdf) · [LinkedIn draft](linkedin.txt) · [Reproduce](REPRODUCE.md)
+[Download the offline explorer and evidence](https://github.com/dmoliveira/glyphwire/raw/a37f23c4c6c07d92e36601552aa189a5f55cb184/results/guard28/glyphwire-28.zip) · [Share card](card.png) · [All 28 studies](glyphwire-studies.pdf) · [LinkedIn draft](linkedin.txt) · [Reproduce](REPRODUCE.md)
 
 **Using a variable to identify a unique Python type check reduced total tokens by 15.2% across 24 matched jobs.** Every job used fewer tokens. All 24 edits were correct on both the original source and a deliberately shifted copy. Summed time increased 1.8%.
 
@@ -63,6 +63,19 @@ The automatic subject check is a post hoc replay of Line. It compares the old va
 Our [negative controls](controls.json) duplicated, removed or already widened one target. Name refused all 72 altered inputs. When we deliberately substituted another valid variable in both the address and replacement, **24 of 24 wrong requests passed the resolver**. Only the independent task check caught the error. A valid address does not guarantee the right intent.
 
 In the [historical audit](audit.json) a simple single-line subject comparison applied to only **3 of 57** Study 27 attempts, all on rounding. It flagged the known misplaced edit, missed a reserved-test failure and left one passing edit alone. This is too little coverage to estimate reliability on general repairs.
+
+### How often is a name unique in package code?
+
+A separate [static census](coverage.json) covered 142 Python file versions from six pinned projects. Among 659 direct two-argument `isinstance` calls inside functions, 651 used a simple variable. We counted how many sites a hypothetical syntax-aware resolver could identify unambiguously within the function.
+
+| Address | Unique sites | Share of all 659 |
+|---|---:|---:|
+| Variable alone | 314 | 47.6% |
+| Variable and original type expression | 591 | 89.7% |
+
+Including the original type expression distinguished **277 more sites**. For the narrower case of a simple variable checked against `int`, 54 of 72 sites were unique by variable and type. **Zero** matched the synthetic resolver’s exact standalone line pattern and indentation. A real adapter would need to parse the code and preserve its original layout.
+
+These are counts of source locations, not successful repairs. Changed file versions can repeat unchanged functions, and one project contributed 542 of the 659 calls. No model saw these files in Study 28. [Counting rules](REPRODUCE.md#optional-package-census)
 
 **Decision.** Name cleared the predeclared 10% token target without losing a passing job. Keep it experimental. Next, test repeated variables across nested scopes and caller-controlled target lists on unfamiliar source, with independent behavior tests and an explicit fallback for ambiguity.
 
